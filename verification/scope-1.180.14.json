@@ -1,0 +1,26 @@
+{
+  "version": "1.180.14",
+  "baseline_tag": "v1.180.13",
+  "baseline": "c8ef0238e6fbdaa37d7226479ce069ef591a3ec1",
+  "change_id": "CC-20261129-03",
+  "origin": "cloud-code",
+  "files": 1117,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/references/companion-routing.md",
+    "skills/workflow-orchestrator/SKILL.md"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 1109,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.180.14 routes FrameMotion 0.10.0's pop-up paper worlds (papercraft) and the user's own Excalidraw drawings drawn by hand (excalidraw-sketch) (owner 2026-11-29): one row of pipeline-core/references/companion-routing.md. No new skill, no behaviour change outside routing text."
+}

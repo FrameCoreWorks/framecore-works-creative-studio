@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.180.14, 2026-11-29
+
+Trigger: the owner's request of 2026-11-29 (four repositories to rewrite as FrameMotion engines, orchestrated from Studio as before).
+
+- **Routing only:** the motion row of `pipeline-core/references/companion-routing.md` names FrameMotion 0.10.0's two new looks: a pop-up paper world (`papercraft`) and a drawing the user made in Excalidraw, drawn on by hand (`excalidraw-sketch`, a way of the whiteboard engine). No new skill; Studio still builds no motion.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.180.13, 2026-11-27
 
 Trigger: the owner's handover section 13 of 2026-11-27 (Recast plus voice replacement, costs and the choice of route for a 1:1 reel rebuild).
