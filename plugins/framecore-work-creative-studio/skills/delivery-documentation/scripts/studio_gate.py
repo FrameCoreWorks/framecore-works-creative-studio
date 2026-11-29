@@ -35,6 +35,7 @@ from pathlib import Path
 SCHEMA = 'studio-gate/1'
 SPEC_SCHEMA = 'studio-gate-spec/1'
 REPORT_DIR = '.studio-gate'
+SPEC_NAME = 'gate.json'          # the brief's requirements; never a deliverable itself
 SKILLS = Path(__file__).resolve().parents[2]
 TOOLS = {
     'motion_activity': SKILLS / 'delivery-documentation/scripts/motion_activity.py',
@@ -408,7 +409,8 @@ def waive(path, reason):
 def deliverables(folder):
     for item in sorted(Path(folder).rglob('*')):
         rel = item.relative_to(folder)
-        if item.is_file() and item.suffix.lower() in DELIVERABLE and not any(p.startswith('.') for p in rel.parts):
+        if (item.is_file() and item.suffix.lower() in DELIVERABLE and item.name != SPEC_NAME
+                and not any(p.startswith('.') for p in rel.parts)):
             yield item
 
 

@@ -5,7 +5,9 @@ PASS or user-waived report from skills/delivery-documentation/scripts/studio_gat
 It reads the hook event from stdin, looks for folders named `export` up to four levels below the session folder and
 checks each deliverable file against its report. It never runs the media checks itself (the model does, with the
 gate script) and never changes a file. An export folder counts when it already holds gate reports or a deliverable
-changed in the last 12 hours, so old projects with an export folder stay quiet. After two blocks in a row it lets
+changed in the last 12 hours, so old projects with an export folder stay quiet. Without a Studio marker (gate
+reports in export/.studio-gate/ or a gate.json in export/ or next to it) only media files count (video, audio, images,
+GIF), so a code project's export/data.json or report.html never blocks an unrelated session (audit 2026-11-29). After two blocks in a row it lets
 the turn end with a visible warning instead of looping. Any internal error lets the turn end with a warning.
 """
 import json
@@ -23,6 +25,7 @@ MAX_DEPTH = 4
 MAX_DIRS = 4000
 RECENT_SECONDS = 12 * 3600
 MAX_BLOCKS = 2
+MEDIA = set().union(*(studio_gate.KINDS[k] for k in ('video', 'audio', 'image'))) | {'.gif'}
 SKIP_DIRS = {'node_modules', '.git', 'upstream', '__pycache__', 'venv', '.venv', 'dist', 'build', 'Library'}
 
 
@@ -46,7 +49,10 @@ def open_files(start, now=None):
     found = []
     for folder in export_folders(start):
         adopted = (folder / studio_gate.REPORT_DIR).is_dir()
+        marked = adopted or any((place / studio_gate.SPEC_NAME).is_file() for place in (folder, folder.parent))
         for path in studio_gate.deliverables(folder):
+            if not marked and path.suffix.lower() not in MEDIA:
+                continue
             if not adopted and now - path.stat().st_mtime > RECENT_SECONDS:
                 continue
             state = studio_gate.file_state(path)

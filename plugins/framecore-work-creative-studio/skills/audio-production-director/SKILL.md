@@ -5,7 +5,7 @@ description: "Music, sound and voice direction: soundtrack concepts, music-gener
 
 # Audio Production
 
-For supplied-audio analysis, semantic selection, trimming and soundtrack evidence, ask Earshot through FrameCore Works Toolbox (`toolbox:toolbox`, in Codex `toolbox`) when it is in the skill list and follow [sound through Toolbox](../pipeline-core/references/companion-routing.md#sound-through-toolbox); without it use Studio's `listen.py`, named by the engine that ran. This owner retains audio direction, music/voice/rights and review; Motion Graphics implements authorized procedural sound.
+For supplied-audio analysis, semantic selection, trimming and soundtrack evidence, ask Earshot through FrameCore Works Toolbox (`toolbox:toolbox`, in Codex `toolbox`) when it is in the skill list and follow [sound through Toolbox](../pipeline-core/references/companion-routing.md#sound-through-toolbox); without it use the Earshot copy bundled in FrameMotion or FrameMotion's `listen.py` when `framemotion:framemotion` is readable, named by the engine that ran (Studio has no sound scripts of its own since 1.178.0). This owner retains audio direction, music/voice/rights and review; Motion Graphics implements authorized procedural sound.
 
 Before final delivery of a substantive authored, revised or generated creative artifact, automatically apply [output review](../pipeline-core/references/loop-protocol.md#automatic-output-review). Reuse domain QA in one bounded loop; inspect actual media, preserve accepted locks and stop unchanged on a pass. This does not run for greetings, menus or onboarding questions. When Superpowers is in the skill list, load `superpowers:systematic-debugging` before diagnosing a reproducible technical defect and `superpowers:verification-before-completion` before calling a deliverable ready; Studio keeps ownership.
 
@@ -25,7 +25,7 @@ Read the existing [production task packet](references/production-task-packet.md)
 
 ## Choose the requested direction
 
-- **Picture-first:** when a user supplies a video or locked sequence, inspect the real video and audible track if the host has a suitable authorized inspection path. Build sound around measured cuts and actions; where code runs, `footage.py cuts` measures the cuts. If inspection is unavailable, use the supplied cut list or ask for the specific timing notes needed; do not invent the edit's tempo.
+- **Picture-first:** when a user supplies a video or locked sequence, inspect the real video and audible track if the host has a suitable authorized inspection path. Build sound around measured cuts and actions; where code runs and `framemotion:framemotion` is readable, its `motion-sound/footage.py cuts` measures the cuts. If inspection is unavailable, use the supplied cut list or ask for the specific timing notes needed; do not invent the edit's tempo.
 - **Music-first:** when a user has a chosen track or asks for visuals to follow music, inspect the actual song or supplied pulse landmarks. Pass verified/estimated musical anchors and intended emotional changes to sequence and video owners; do not turn every beat into a cut.
 - If the user has not chosen a direction and it changes the work materially, ask one concise question. Otherwise infer from their concrete request and keep the assumption visible.
 - A combined brief may request both routes. Preserve shared campaign/story locks and exact selected text while audio and picture owners build their respective parts.

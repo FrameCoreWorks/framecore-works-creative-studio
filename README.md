@@ -59,7 +59,7 @@ Each guide also holds the step-by-step terminal procedure, checks and updates fo
 - [FrameCore Works Toolbox](https://github.com/FrameCoreWorks/framecore-works-toolbox): reviewed tools that extend Studio, with the built-in Earshot sound engine.
 - Voice And Narration and Brand Kit: measured voice-overs, and a brand kit read from a website. Both are built into Studio since 1.180.8, not separate plugins.
 
-Companion versions on their `main` branches (26 November 2026): FrameMotion 0.9.0, FrameCut 0.1.11, Toolbox 1.17.0, Open Assets 0.9.0 (pinned by this marketplace). Each companion except FrameMotion (needed for motion graphics) and FrameCut (needed for editing and captions) is optional and also works on its own. If Open Assets finds nothing in a cloud session, the environment is probably blocking the media sites: see [If search fails](https://github.com/FrameCoreWorks/framecore-open-assets#if-search-fails).
+Companion versions Studio was checked with (29 November 2026): FrameMotion 0.10.0, FrameCut 0.1.15, Toolbox 1.18.2 (all three follow their repository's `main` in this marketplace), Open Assets 0.9.0 (pinned by this marketplace). In Claude Code, installing Studio also installs Toolbox, FrameMotion and FrameCut (about 160 MB in all, most of it FrameMotion's engines); Open Assets is asked for. Studio still works without any of them, but motion graphics need FrameMotion and editing and captions need FrameCut. Each companion also works on its own. If Open Assets finds nothing in a cloud session, the environment is probably blocking the media sites: see [If search fails](https://github.com/FrameCoreWorks/framecore-open-assets#if-search-fails).
 
 ## For advanced users
 

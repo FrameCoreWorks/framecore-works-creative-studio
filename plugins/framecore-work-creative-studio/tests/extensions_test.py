@@ -452,7 +452,9 @@ class Registry(unittest.TestCase):
             steps = toolbox['hosts'][host]['manual_steps']
             for needle in ('capabilities/earshot/scripts/runtime.py', 'status --json', 'install --tier', 'fetch-models', 'toolbox:toolbox'):
                 self.assertIn(needle, steps, host)
-        self.assertIn('claude plugin install toolbox@framecore-works-toolbox', toolbox['hosts']['claude_code']['manual_steps'])
+        # Since 1.180.7 (owner decision 2026-11-18) Toolbox comes from Studio's single marketplace (audit 2026-11-29).
+        self.assertIn('claude plugin install toolbox@framecore-works ', toolbox['hosts']['claude_code']['manual_steps'])
+        self.assertNotIn('install toolbox@framecore-works-toolbox', json.dumps(toolbox['hosts']))
         hosts = json.dumps(toolbox['hosts'])
         for second_route in ('pip install', 'archive/', '.zip', 'download.pytorch.org'):
             self.assertNotIn(second_route, hosts)
@@ -492,16 +494,17 @@ class Registry(unittest.TestCase):
         guide = (PLUGIN / 'skills/workflow-orchestrator/references/extensions.md').read_text(encoding='utf-8')
         section = guide.split('## Companion check after an update', 1)[1].split('\n## ', 1)[0]
         for needle in ('toolbox:toolbox', 'framecore-open-assets:open-assets', 'install both', 'The answer is the consent',
-                       'claude plugin install toolbox@framecore-works-toolbox', 'framecore-open-assets@framecore-works',
+                       'claude plugin install toolbox@framecore-works`', 'framecore-open-assets@framecore-works',
                        'Plugin Creator', 'install_codex.py', 'never touch an existing engine folder'):
             self.assertIn(needle, section)
+        self.assertNotIn('@framecore-works-toolbox', section)
         # 2026-10-31: Codex CLI 0.166.0 installs plugins from Studio's marketplace; the plugin route comes first, and its
         # skill names are the namespaced ones, so a helper-made native entry next to it would duplicate Studio's companions.
         for needle in ('codex plugin add toolbox@framecore-works', 'codex plugin add framecore-open-assets@framecore-works'):
             self.assertIn(needle, section)
         registry = json.loads((PLUGIN / 'skills/workflow-orchestrator/assets/extensions/extensions.json').read_text(encoding='utf-8'))
         steps = {e['id']: e['hosts']['codex']['manual_steps'] for e in registry['extensions'] if e['id'] in ('framecore-works-toolbox', 'framecore-open-assets')}
-        self.assertIn('codex plugin add toolbox@framecore-works-toolbox', steps['framecore-works-toolbox'])
+        self.assertIn('codex plugin add toolbox@framecore-works ', steps['framecore-works-toolbox'])
         self.assertIn('codex plugin add framecore-open-assets@framecore-works', steps['framecore-open-assets'])
         self.assertIn('#companion-check-after-an-update',
                       (PLUGIN / 'skills/workflow-orchestrator/SKILL.md').read_text(encoding='utf-8'))

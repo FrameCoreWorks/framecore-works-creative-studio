@@ -136,7 +136,20 @@ class Intake(unittest.TestCase):
         code, out, _ = run('check', str(path), '--json')
         report = json.loads(out)
         self.assertEqual(code, 0)
-        self.assertTrue(any('reviewed 1.17.0' in w for w in report['ledger_entry']['intake_warnings']))
+        self.assertTrue(any('reviewed 1.18.2' in w for w in report['ledger_entry']['intake_warnings']))
+
+    def test_framemotion_bundled_earshot_is_a_registered_provider(self):
+        # Audit 2026-11-29 (Gemini F-03): without Toolbox, companion routing sends sound work to the Earshot copy bundled
+        # in FrameMotion, whose envelope reports plugin 'framemotion', capability 'earshot'; intake must accept it.
+        path, _ = self.result(provider={'plugin': 'framemotion', 'version': '0.10.0', 'capability': 'earshot',
+                                        'operation': 'run', 'command': 'sfx'})
+        code, out, _ = run('check', str(path), '--json')
+        report = json.loads(out)
+        self.assertEqual((code, report['status']), (0, 'PASS'), report)
+        self.assertEqual(report['ledger_entry']['intake_warnings'], [])
+        path, _ = self.result(provider={'plugin': 'framemotion', 'version': '0.10.0', 'capability': 'earshot',
+                                        'operation': 'import_source_record'})
+        self.assertIn('UNKNOWN_PROVIDER', [e['code'] for e in json.loads(run('check', str(path), '--json')[1])['errors']])
 
     def test_an_unreadable_output_is_reported(self):
         path, _ = self.result()

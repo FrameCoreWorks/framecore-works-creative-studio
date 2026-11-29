@@ -2,7 +2,7 @@
 
 Source version: **1.180.14**. Date: 2026-11-29. Change ID: `CC-20261129-03` (origin: cloud-code).
 
-Companion cleanup: **Open Assets 0.2.1** is published at `0ec35cf` and saved as `pluginrel_6ae1e793e458819183183bc46e9d9859`. All 61 surviving files were read back (60 exact; Codex JSON formatting/key order only), and all four removed dossiers are absent. The package contains only 14 qualified providers / 23 confirmed Work media paths and no held provider entries. Studio and Earshot package bytes are unchanged. [Cleanup evidence](verification/open-assets-0.2.1-cleanup.json) and [saved-package readback](verification/open-assets-0.2.1-hosted.json).
+Earlier hosted-companion record (2026-10, kept as history): companion cleanup: **Open Assets 0.2.1** is published at `0ec35cf` and saved as `pluginrel_6ae1e793e458819183183bc46e9d9859`. All 61 surviving files were read back (60 exact; Codex JSON formatting/key order only), and all four removed dossiers are absent. The package contains only 14 qualified providers / 23 confirmed Work media paths and no held provider entries. Studio and Earshot package bytes are unchanged. [Cleanup evidence](verification/open-assets-0.2.1-cleanup.json) and [saved-package readback](verification/open-assets-0.2.1-hosted.json).
 
 | Field | Value |
 |---|---|
