@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.180.16, 2026-11-29
+
+Trigger: the companions' audit-fix releases of 2026-11-29.
+
+- **Companion versions:** Studio's marketplace pins Open Assets 0.9.1 (`d75fa88`); the companion registry, the extensions registry and the README name Toolbox 1.18.3, FrameCut 0.1.16 and Open Assets 0.9.1 (FrameMotion stays 0.10.0). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.180.15, 2026-11-29
 
 Trigger: two independent audits of the five FrameCore Works repositories on 2026-11-29 (a Fable report and a Gemini report from the owner), each finding checked against the source; only confirmed items are fixed. The full list, with the findings not changed and why, is in `docs/handover-2026-11-29.md`.

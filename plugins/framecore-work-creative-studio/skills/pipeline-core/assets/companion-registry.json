@@ -13,8 +13,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "1.18.2",
-        "commit": "9782af24acf7b469052d5ebb66e6865364084c7c"
+        "version": "1.18.3",
+        "commit": "a9d01c4002b4bd3fd56a1d1022f50bc42fafb545"
       },
       "capabilities": {
         "earshot": {
@@ -47,8 +47,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.9.0",
-        "commit": "abee722b583703ec032a5fd39e139299923b493b"
+        "version": "0.9.1",
+        "commit": "d75fa88e68f9882d47588c643d08fa605e801cdc"
       },
       "capabilities": {
         "open-assets": {
@@ -113,8 +113,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.1.15",
-        "commit": "67b2e6c09b9883215c1f517929fe82958e8b85c7"
+        "version": "0.1.16",
+        "commit": "dc3a660ddf900585c816651e179fc4180c96e6bf"
       },
       "capabilities": {
         "framecut": {

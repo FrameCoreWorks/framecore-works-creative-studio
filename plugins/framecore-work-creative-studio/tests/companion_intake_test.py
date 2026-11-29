@@ -136,7 +136,8 @@ class Intake(unittest.TestCase):
         code, out, _ = run('check', str(path), '--json')
         report = json.loads(out)
         self.assertEqual(code, 0)
-        self.assertTrue(any('reviewed 1.18.2' in w for w in report['ledger_entry']['intake_warnings']))
+        reviewed = json.loads((PLUGIN / 'skills/pipeline-core/assets/companion-registry.json').read_text())['companions']['toolbox']['reviewed']['version']
+        self.assertTrue(any(f'reviewed {reviewed}' in w for w in report['ledger_entry']['intake_warnings']))
 
     def test_framemotion_bundled_earshot_is_a_registered_provider(self):
         # Audit 2026-11-29 (Gemini F-03): without Toolbox, companion routing sends sound work to the Earshot copy bundled

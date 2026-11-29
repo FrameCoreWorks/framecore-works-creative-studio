@@ -1,3 +1,3 @@
-# Creative Studio 1.180.15
+# Creative Studio 1.180.16
 
-Fixes from the 2026-11-29 audits: install guides for the single marketplace, current companion versions, FrameMotion's bundled Earshot accepted, dead sound-script references removed, and a delivery-gate hook that no longer stops unrelated code projects. Details in CHANGELOG.md and docs/handover-2026-11-29.md.
+Companion versions moved to Toolbox 1.18.3, FrameCut 0.1.16 and Open Assets 0.9.1 (pin d75fa88).
