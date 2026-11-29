@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.180.15, 2026-11-29
+
+Trigger: two independent audits of the five FrameCore Works repositories on 2026-11-29 (a Fable report and a Gemini report from the owner), each finding checked against the source; only confirmed items are fixed. The full list, with the findings not changed and why, is in `docs/handover-2026-11-29.md`.
+
+- **Install guides:** `CLAUDE_INSTALL.md`, `CODEX_INSTALL.md`, `CODEX_UPDATE.md` and `workflow-orchestrator/references/extensions.md` now describe only the single marketplace of 1.180.7. Toolbox, FrameMotion and FrameCut are `toolbox@framecore-works`, `framemotion@framecore-works` and `framecut@framecore-works`; their own marketplaces are only for use without Studio (and Toolbox's for its third-party catalog entries). Old copies (`toolbox@framecore-works-toolbox`, `framemotion@framemotion`, `framecut@framecut`, `voice-narration`, `brand-kit`) appear only in removal steps, so an existing user ends with one copy of each plugin. A test fails on the old install commands.
+- **Companion versions:** the companion registry, the extensions registry and the README agree on Toolbox 1.18.2, FrameMotion 0.10.0 and FrameCut 0.1.15 (they said 1.17.0, 0.4.0 and 0.1.4, and the README other versions again); a test keeps them equal.
+- **Sound without Toolbox:** the registry lists the Earshot copy bundled in FrameMotion, so a result from it is accepted instead of refused as an unknown provider. References to Studio's own `listen.py`, `sound.py`, `synth.py` and `footage.py`, removed in 1.178.0, now name FrameMotion's tools.
+- **Delivery gate hook:** without a Studio marker (`export/.studio-gate/`, or `gate.json` in or next to `export/`) the Stop hook counts only media files, so a code project's `export/data.json` no longer stops a turn; `gate.json` itself is never a deliverable. The README and install guide now say the plugin has this hook and what it writes.
+- **Records:** root `NOTICE` matches the package notice; CI installs pikepdf for the PDF preflight tests (test-only, not shipped); the roadmap records the single-marketplace decision; new handover.
+- No new skill; `workflow-orchestrator/SKILL.md` unchanged. Checked in Claude Code 2.1.332 (isolated install from this marketplace: "+ 3 dependencies"). Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.180.14, 2026-11-29
 
 Trigger: the owner's request of 2026-11-29 (four repositories to rewrite as FrameMotion engines, orchestrated from Studio as before).
