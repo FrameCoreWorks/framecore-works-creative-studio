@@ -12,7 +12,7 @@ Retain `interaction_mode`, `pace`, `entry_context` and `learning_context` in loc
 
 ## Included utilities
 
-The complete original source is in the [pinned archive](../../../integrations/workflow-kit/workflow-kit-55c8bf1-source.tar.gz). When local persistence is requested and a shell is available, extract this archive into a separate, explicitly chosen scratch/source directory first. The expanded reference mirror contains non-discoverable source names and must not be used as an upstream installation. Then use the extracted source root and an explicit user-project target:
+The complete original source is the [workflow kit at commit `55c8bf1`](https://github.com/FrameCoreWorks/framecore-works-codex-chatgpt-workflow-kit/tree/55c8bf19962c7bf7fb43648637ee433d990eb2a9); since 1.181.0 Studio no longer bundles its archive. When local persistence is requested and a shell is available, download that commit into a separate, explicitly chosen scratch/source directory first. The few kit files left under `integrations/workflow-kit/` are not an upstream installation. Then use the extracted source root and an explicit user-project target:
 
 ```bash
 node <extracted-source-root>/tools/init-memory-cache.mjs --target <user-project>

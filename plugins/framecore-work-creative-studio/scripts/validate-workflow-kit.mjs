@@ -26,11 +26,19 @@ export function validateWorkflowKit(root, packageFiles) {
       const body = text(stub.path);
       if (body.startsWith('---') || /^name:/m.test(body) || !packageFiles.includes(stub.target) || createHash('sha256').update(body).digest('hex') !== stub.sha256) fail('KIT_DISCOVERY_STUB', stub.path);
     }
-    const archive = read(manifest.archive?.path);
-    if (archive.length !== manifest.archive?.bytes || createHash('sha256').update(archive).digest('hex') !== manifest.archive?.sha256) fail('KIT_SOURCE_ARCHIVE', 'Pinned archive differs');
+    // Owner decision 2026-11-29 (audit F-006): Studio 1.181.0 removed the pinned archive and every source file that nothing
+    // in the package uses; the manifest keeps their identity (bundled_path null, removed_in) and the source is the pinned commit.
+    if (manifest.archive?.removed_in) {
+      if (packageFiles.includes(manifest.archive.path) || !/^[0-9a-f]{64}$/.test(manifest.archive.sha256 ?? '')) fail('KIT_SOURCE_ARCHIVE', 'Removed archive must stay absent and keep its recorded hash');
+    } else {
+      const archive = read(manifest.archive?.path);
+      if (archive.length !== manifest.archive?.bytes || createHash('sha256').update(archive).digest('hex') !== manifest.archive?.sha256) fail('KIT_SOURCE_ARCHIVE', 'Pinned archive differs');
+    }
+    const bundled = sourceFiles.filter(item => item.bundled_path !== null);
+    for (const item of sourceFiles) if (item.bundled_path === null && (!item.removed_in || !/^[0-9a-f]{64}$/.test(item.sha256 ?? ''))) fail('KIT_SOURCE_PATH', 'Removed source file needs removed_in and its hash: ' + item.source_path);
     const snapshotFiles = packageFiles.filter(file => file.startsWith('integrations/workflow-kit/upstream/') && !stubPaths.has(file)).sort();
-    if (!equal(sourceFiles.map(item => item.bundled_path).sort(), snapshotFiles)) fail('KIT_SOURCE_INVENTORY', 'Snapshot has missing, duplicated or unlisted files');
-    for (const item of sourceFiles) {
+    if (!equal(bundled.map(item => item.bundled_path).sort(), snapshotFiles)) fail('KIT_SOURCE_INVENTORY', 'Snapshot has missing, duplicated or unlisted files');
+    for (const item of bundled) {
       if (item.bundled_path !== 'integrations/workflow-kit/upstream/' + item.source_path.replace(/\/SKILL\.md$/, '/SKILL.source.md')) fail('KIT_SOURCE_PATH', String(item.source_path));
       const content = read(item.bundled_path);
       if (content.length !== item.bytes || createHash('sha256').update(content).digest('hex') !== item.sha256) fail('KIT_SOURCE_HASH', item.source_path);

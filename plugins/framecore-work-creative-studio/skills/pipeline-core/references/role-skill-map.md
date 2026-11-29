@@ -10,8 +10,8 @@ guardrails that can support one or more roles.
 
 Studio installs skills, not project agents. The second column names the agent
 file that the upstream workflow kit renders for a project that installs the kit
-itself; Studio keeps those files only as vendored upstream sources
-(`integrations/workflow-kit/upstream/.codex/agents/`) and does not create them.
+itself; Studio does not bundle or create them (the kit's source manifest records
+them at the pinned commit).
 In Studio, a role ID is a temporary responsibility inside the current task,
 performed with the supporting skills from their installed directories. Only a
 project that separately installed the upstream kit, and whose host registered

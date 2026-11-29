@@ -123,7 +123,7 @@ test('a passing Copy Pack cannot acquire a compulsory rewrite cycle', () => fixt
   assert.ok(codes(root).includes('KIT_COPY_REVIEW_POLICY'));
 }));
 test('corrupted or extra snapshot files fail byte inventory', () => {
-  fixture(root => {edit(root,'integrations/workflow-kit/upstream/README.md',t=>t+'\ncorrupted\n');assert.ok(codes(root).includes('KIT_SOURCE_HASH'));});
+  fixture(root => {edit(root,'integrations/workflow-kit/upstream/LICENSE',t=>t+'\ncorrupted\n');assert.ok(codes(root).includes('KIT_SOURCE_HASH'));});
   fixture(root => {fs.writeFileSync(path.join(root,'integrations/workflow-kit/upstream/extra.txt'),'x');assert.ok(codes(root).includes('KIT_SOURCE_INVENTORY'));});
 });
 test('source skill omissions and active resource omissions are rejected', () => {

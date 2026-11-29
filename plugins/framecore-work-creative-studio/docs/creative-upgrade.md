@@ -33,9 +33,9 @@ The first sample is structurally valid but blocked for execution because its ref
 
 ## Source discovery repair
 
-The dev.30 host catalog exposed 35 source skills alongside their canonical Studio counterparts. Overlay updates cannot remove old paths. In dev.31 their old source `SKILL.md` paths contain inert Markdown pointers without skill metadata. Original entrypoint bytes are retained under `SKILL.source.md` and in the [complete pinned source archive](../integrations/workflow-kit/workflow-kit-55c8bf1-source.tar.gz). The [manifest](../integrations/workflow-kit/source-manifest.json) records hashes and paths.
+The dev.30 host catalog exposed 35 source skills alongside their canonical Studio counterparts. Overlay updates cannot remove old paths. In dev.31 their old source `SKILL.md` paths contain inert Markdown pointers without skill metadata. Until 1.180.16 the original entrypoint bytes were also kept under `SKILL.source.md` and in a pinned source archive; 1.181.0 removed both (owner decision 2026-11-29), and the original source is the [kit at commit `55c8bf1`](https://github.com/FrameCoreWorks/framecore-works-codex-chatgpt-workflow-kit/tree/55c8bf19962c7bf7fb43648637ee433d990eb2a9). The [manifest](../integrations/workflow-kit/source-manifest.json) records hashes and paths.
 
-Extract the original archive into a separate workspace before using upstream development or installation tools. Do not treat the expanded reference mirror as an installable upstream checkout. Canonical checks scan all skill entrypoints recursively; a refreshed host catalog must be checked separately before claiming host-level removal of the duplicates.
+Download that commit into a separate workspace before using upstream development or installation tools. Do not treat the remaining kit files as an installable upstream checkout. Canonical checks scan all skill entrypoints recursively; a refreshed host catalog must be checked separately before claiming host-level removal of the duplicates.
 
 ## Evidence and next practical step
 

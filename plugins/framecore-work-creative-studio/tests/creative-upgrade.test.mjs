@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import crypto from 'node:crypto';
 import {reviewSequence, reviewTaste} from '../scripts/review-creative-plan.mjs';
 import {validateStudio} from '../scripts/validate-studio.mjs';
 
@@ -79,17 +80,15 @@ test('CLI is read-only and reports malformed JSON separately from invalid plans'
     fs.writeFileSync(input,'{');assert.equal(run().status,2);
   } finally {fs.rmSync(temp,{recursive:true,force:true});}
 });
-test('exact archive preserves every original source path and file byte',()=>{
-  const code=`import hashlib,json,pathlib,tarfile,sys
-root=pathlib.Path(sys.argv[1]); m=json.loads((root/'integrations/workflow-kit/source-manifest.json').read_text())
-with tarfile.open(root/m['archive']['path'],'r:gz') as a:
- members=a.getmembers(); assert len(members)==len(m['source_files'])==359
- assert {v.name for v in members}=={v['source_path'] for v in m['source_files']}
- for v in m['source_files']:
-  member=a.getmember(v['source_path']); assert member.isfile()
-  content=a.extractfile(member).read(); assert len(content)==v['bytes']; assert hashlib.sha256(content).hexdigest()==v['sha256'],v['source_path']
-`;
-  const result=spawnSync('python3',['-c',code,root],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);
+test('removed workflow-kit sources keep their recorded identity while bundled ones still match',()=>{
+  const m=JSON.parse(fs.readFileSync(path.join(root,'integrations/workflow-kit/source-manifest.json'),'utf8'));
+  assert.equal(m.source_files.length,359);assert.equal(m.archive.removed_in,'1.181.0');assert.ok(!fs.existsSync(path.join(root,m.archive.path)));
+  for(const v of m.source_files){
+    assert.match(v.sha256,/^[0-9a-f]{64}$/);
+    if(v.bundled_path===null){assert.equal(v.removed_in,'1.181.0',v.source_path);continue;}
+    const content=fs.readFileSync(path.join(root,v.bundled_path));assert.equal(content.length,v.bytes);
+    assert.equal(crypto.createHash('sha256').update(content).digest('hex'),v.sha256,v.source_path);
+  }
 });
 test('reintroducing source skill frontmatter is detected by recursive discovery',()=>fixture(temp=>{
   const m=JSON.parse(fs.readFileSync(path.join(temp,'integrations/workflow-kit/source-manifest.json'),'utf8'));
@@ -97,9 +96,12 @@ test('reintroducing source skill frontmatter is detected by recursive discovery'
   fs.writeFileSync(pointer,'---\nname: duplicate\ndescription: unwanted source entry\n---\n');
   const result=codes(temp);assert.ok(result.includes('RECURSIVE_DISCOVERY'));assert.ok(result.includes('KIT_DISCOVERY_STUB'));
 }));
-test('archive corruption is detected independently of the expanded source mirror',()=>fixture(temp=>{
+test('a removed workflow-kit archive or source file cannot quietly return',()=>fixture(temp=>{
   const m=JSON.parse(fs.readFileSync(path.join(temp,'integrations/workflow-kit/source-manifest.json'),'utf8'));
-  fs.appendFileSync(path.join(temp,m.archive.path),'corrupt');assert.ok(codes(temp).includes('KIT_SOURCE_ARCHIVE'));
+  fs.writeFileSync(path.join(temp,m.archive.path),'x');
+  const removed=m.source_files.find(v=>v.bundled_path===null&&!v.source_path.endsWith('/SKILL.md'));
+  const back=path.join(temp,'integrations/workflow-kit/upstream',removed.source_path);fs.mkdirSync(path.dirname(back),{recursive:true});fs.writeFileSync(back,'x');
+  const result=codes(temp);assert.ok(result.includes('KIT_SOURCE_ARCHIVE'));assert.ok(result.includes('KIT_SOURCE_INVENTORY'));
 }));
 test('orphaning a registered upgrade resource is caught even when every file still exists',()=>fixture(temp=>{
   const reference='skills/tool-routing-cost/references/execution-adapter-contract.md';
