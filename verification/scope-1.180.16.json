@@ -1,0 +1,28 @@
+{
+  "version": "1.180.16",
+  "baseline_tag": "v1.180.15",
+  "baseline": "c8517c4ff65d8e8205f49fec4b95fb5df5533718",
+  "change_id": "CC-20261129-05",
+  "origin": "cloud-code",
+  "files": 1117,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json",
+    "tests/companion_intake_test.py"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 1107,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.180.16 moves the companion versions to the 2026-11-29 audit-fix releases: Open Assets 0.9.1 pinned at d75fa88, Toolbox 1.18.3 and FrameCut 0.1.16 in both registries and the README. No new skill, no routing change."
+}
