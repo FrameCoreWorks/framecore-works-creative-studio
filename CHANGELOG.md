@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.181.0, 2026-11-29
+
+Owner decision 2026-11-29 (decision card "Tak, oba (osobny PR)") on two findings of the 2026-11-29 audit.
+
+- **Workflow kit cleanup (audit F-006).** Studio deleted 336 unused files (about 7.4 MB) from `integrations/workflow-kit/`: the pinned source archive, the upstream `.github` banner, preview, templates and workflows, the 35 `SKILL.source.md` copies and the rest of the upstream mirror (scripts, tests, docs, agent templates). Nothing in Studio read them. Kept: `source-manifest.json`, which still records every upstream path, size and SHA-256 (removed files now carry `bundled_path: null` and `removed_in: 1.181.0`), the 35 inert `SKILL.md` stubs, the 23 example artifacts that `pipeline-core/assets/artifact-schemas.json` cites, and the upstream `LICENSE` and `NOTICE`. The complete source is the kit repository at commit `55c8bf1`. `validate-workflow-kit.mjs` checks that removed files stay absent and bundled ones still match their hashes. The exact list is in [scope](verification/scope-1.181.0.json).
+- **Records archive (audit F-009).** Changelog entries up to 1.169.1 moved to [docs/archive/changelog-to-1.169.md](docs/archive/changelog-to-1.169.md) and ledger entries up to `CC-20261104` to [docs/archive/development-ledger-to-1.169.md](docs/archive/development-ledger-to-1.169.md), unchanged except for relative links. The mandatory reading in AGENTS.md drops from about 1 MB to about 170 KB. The `verification/` folder and `VERIFICATION.md` stay where they are because release tooling and tests read them.
+- **Text.** Project recovery, the integration policy, compact routing, the role map, the workflow-kit integration note and the creative-upgrade note now point to the pinned commit instead of the removed archive. AGENTS.md records the owner exception. The release script's ledger line now counts removed paths.
+
 ## 1.180.16, 2026-11-29
 
 Trigger: the companions' audit-fix releases of 2026-11-29.
