@@ -1,3 +1,3 @@
-# Creative Studio 1.180.16
+# Creative Studio 1.181.0
 
-Companion versions moved to Toolbox 1.18.3, FrameCut 0.1.16 and Open Assets 0.9.1 (pin d75fa88).
+Housekeeping release on the owner's decision of 2026-11-29: about 7.4 MB of unused workflow-kit source files are gone from the package (provenance stays in its source manifest), and changelog and ledger entries up to 1.169.1 moved to `docs/archive/`. No skill, routing or startup text changed in behavior.

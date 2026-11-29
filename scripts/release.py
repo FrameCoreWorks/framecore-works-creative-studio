@@ -255,7 +255,7 @@ def update_records(old, new, change_id, args, canonical, checks, browser, claude
 - Result: the release commit carrying this entry (package {new})
 - Package version: {old} -> {new}
 - Scope: {args.summary}
-- Shared package changed: yes; {len(scope['changed'])} changed, {len(scope['added'])} added, 0 removed ([scope](../verification/scope-{new}.json))
+- Shared package changed: yes; {len(scope['changed'])} changed, {len(scope['added'])} added, {len(scope['removed'])} removed ([scope](../verification/scope-{new}.json))
 
 Verification:
 
