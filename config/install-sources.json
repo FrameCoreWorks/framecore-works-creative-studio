@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.180.13",
+  "version": "1.180.14",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -46,12 +46,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 972,
-      "sha256": "09f95b0869b907c39015a36243ff79c2c06fafc979b67db4aa69be2efdc24b06"
+      "sha256": "93d705b229b77183460b42e9d2e4f437727d9a2a52640e7fec2bbefcb1df8189"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2366,
-      "sha256": "1e82938fdaf84a73f4c22777172318e91e16445bbdadb24c30f953a82d4b0f9a"
+      "sha256": "a95e7d877d437c86bfd5a543378fccbf9e3fd987fe430abbfc30d8088015611d"
     },
     {
       "path": "LICENSE",
@@ -66,7 +66,7 @@
     {
       "path": "README.md",
       "bytes": 22733,
-      "sha256": "bc0d19270463b4404364d1e070969ea9a1a41f391542eb3fe786d689ee11f93c"
+      "sha256": "85f0c959c298589ba48dbf4d0bbdf5263f5b6db437130542c92f75e227a472a5"
     },
     {
       "path": "assets/logo.png",
@@ -106,7 +106,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 14029,
-      "sha256": "c4506ac0f8136abdcc7bb34ede27d5f10d385c268b6320e03fc1866fcd91b63f"
+      "sha256": "22ce6989a14985263a55cf39e216b9fe70d2a6458c01f1c6bb3bc3cb83184db1"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -125,8 +125,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 360028,
-      "sha256": "90f61041c165b4306fc812060e870ab23aa4fc1e28db7de526e7e0297b2a8618"
+      "bytes": 360641,
+      "sha256": "34cb6b9e9909daeb96bdd92adf115bd81b142490789970c2bd72afe2bf9d0a87"
     },
     {
       "path": "docs/research-ledger.json",
@@ -2406,7 +2406,7 @@
     {
       "path": "plugin.json",
       "bytes": 2477,
-      "sha256": "c063861ba28a6eb7414065679caab8ebf9c3de9a5c2c8380127857365d8f7cfe"
+      "sha256": "ade8f47824d6c8cc78b09185b89d66c5769d29406ad125531e25d2e231d1fe30"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -3715,8 +3715,8 @@
     },
     {
       "path": "skills/pipeline-core/references/companion-routing.md",
-      "bytes": 19212,
-      "sha256": "f341b691edd9e91bf8a24560485fc5aa6969345dde925fedbff69b88185c8913"
+      "bytes": 19363,
+      "sha256": "9d237d285ce4fc00953e684978bf25486e03ea27c985242e7c683104e60c58f2"
     },
     {
       "path": "skills/pipeline-core/references/craft-rules.md",
@@ -5186,7 +5186,7 @@
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 31225,
-      "sha256": "66977a50c3d4cb405f6044cb7bd91d750d1ea9a61840af4c973a4003b3bbb807"
+      "sha256": "b642869163d482b3ee2b42c16a4daaca2fe5f0add1dcd945c555ad97f1f237bd"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",

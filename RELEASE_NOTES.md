@@ -1,3 +1,3 @@
-# Creative Studio 1.180.13
+# Creative Studio 1.180.14
 
-Studio 1.180.13: the 1:1 reel-rebuild route names the choice between a person swap with lip-sync and new frames and clips, and forbids voice-cloning dubs of someone else's footage.
+Studio 1.180.14: routes two new FrameMotion 0.10.0 looks, pop-up paper worlds and the user's own Excalidraw drawings drawn by hand. Routing only, no new skill.
