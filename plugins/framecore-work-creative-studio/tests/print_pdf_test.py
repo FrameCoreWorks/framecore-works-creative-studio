@@ -211,7 +211,10 @@ class PrintPdfTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('pdftoppm'), 'pdftoppm (poppler) is needed')
     def test_compare_reports_changes_inside_and_outside_the_region(self):
-        from reportlab.pdfgen import canvas
+        try:
+            from reportlab.pdfgen import canvas
+        except ImportError:
+            self.skipTest('reportlab is optional')
         paths = []
         for index, x_mm in enumerate((20, 20, 60)):
             path = self.root / f'v{index}.pdf'

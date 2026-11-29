@@ -174,7 +174,11 @@ class StopHook(Base):
         patcher.start()
         self.addCleanup(patcher.stop)
 
+    def mark(self):
+        (self.root / 'gate.json').write_text('{"schema": "studio-gate-spec/1"}', encoding='utf-8')
+
     def test_unchecked_file_blocks_the_turn_and_names_the_fix(self):
+        self.mark()
         (self.export / 'post.txt').write_text('Tekst.\n', encoding='utf-8')
         out = hook.decide(self.event())
         self.assertEqual(out['decision'], 'block')
@@ -203,13 +207,29 @@ class StopHook(Base):
         self.assertIn('cut.mp4', out['reason'])
         self.assertNotIn('node_modules', out['reason'])
 
+    def test_unmarked_export_folder_counts_only_media(self):
+        # Audit 2026-11-29 (F-004): a code project's export/data.json must not block the turn of an unrelated session.
+        for name in ('data.json', 'notes.md', 'report.html', 'table.csv', 'log.txt'):
+            (self.export / name).write_text('{}', encoding='utf-8')
+        self.assertIsNone(hook.decide(self.event()))
+        (self.export / 'reel.mp4').write_bytes(b'x')     # a fresh film still counts without any Studio marker
+        self.assertIn('reel.mp4', hook.decide(self.event())['reason'])
+
+    def test_a_studio_marker_arms_every_deliverable_kind(self):
+        (self.export / 'data.json').write_text('{}', encoding='utf-8')
+        self.assertIsNone(hook.decide(self.event()))
+        (self.export / 'gate.json').write_text('{"schema": "studio-gate-spec/1"}', encoding='utf-8')
+        self.assertIn('data.json', hook.decide(self.event())['reason'])
+
     def test_loop_guard_lets_the_turn_end_with_a_warning(self):
+        self.mark()
         (self.export / 'post.txt').write_text('Tekst.\n', encoding='utf-8')
         results = [hook.decide(self.event(active=i > 0)) for i in range(3)]
         self.assertEqual([('decision' in r) for r in results], [True, True, False])
         self.assertIn('NOT PASSED', results[2]['systemMessage'])
 
     def test_hook_process_prints_json_only_and_survives_bad_input(self):
+        self.mark()
         (self.export / 'post.txt').write_text('Tekst.\n', encoding='utf-8')
         env = {**os.environ, 'PLUGIN_DATA': str(self.root / '.data')}
         done = subprocess.run([sys.executable, '-B', str(HOOK)], input=json.dumps(self.event()), capture_output=True, text=True, env=env, timeout=60)

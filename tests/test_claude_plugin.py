@@ -175,7 +175,7 @@ class Guides(unittest.TestCase):
             self.assertEqual(len(rest), 2, guide)
             self.assertNotIn('earshot-audio', rest[0], guide)
             self.assertIn('FrameCoreWorks/framecore-open-assets', text, guide)
-        self.assertIn('toolbox@framecore-works-toolbox', (ROOT / 'CLAUDE_INSTALL.md').read_text())
+        self.assertIn('toolbox@framecore-works`', (ROOT / 'CLAUDE_INSTALL.md').read_text())
         self.assertIn('Plugin Creator', (ROOT / 'CHATGPT_INSTALL.md').read_text().split('FrameCore Works Toolbox', 1)[1])
 
     def test_existing_users_update_without_losses_or_duplicates(self):
@@ -189,7 +189,7 @@ class Guides(unittest.TestCase):
         # Since 1.180.7 Studio's marketplace lists Toolbox, FrameMotion and FrameCut itself: no other marketplace is added first.
         self.assertNotIn('framecore-works-toolbox\n', install)
         for phrase in ('claude plugin marketplace remove framecore-works', 'claude plugin list --json',
-                       'claude plugin uninstall toolbox@framecore-works', 'claude plugin install toolbox@framecore-works-toolbox',
+                       'claude plugin uninstall toolbox@framecore-works-toolbox', 'claude plugin install toolbox@framecore-works`',
                        'Never run `claude plugin prune`',
                        'own plugins, marketplaces, skills and settings'):
             self.assertIn(phrase, guide)
@@ -197,14 +197,49 @@ class Guides(unittest.TestCase):
         codex = (ROOT / 'CODEX_INSTALL.md').read_text()
         for phrase in ('codex plugin marketplace add FrameCoreWorks/framecore-works-creative-studio',
                        'codex plugin add framecore-work-creative-studio@framecore-works',
-                       'codex plugin marketplace add FrameCoreWorks/framecore-works-toolbox',
-                       'codex plugin add toolbox@framecore-works-toolbox', 'codex plugin add framecore-open-assets@framecore-works',
+                       'codex plugin add toolbox@framecore-works\n', 'codex plugin add framemotion@framecore-works\n',
+                       'codex plugin add framecut@framecore-works\n', 'codex plugin add framecore-open-assets@framecore-works',
                        'installation.json'):
             self.assertIn(phrase, codex)
         update = (ROOT / 'CODEX_UPDATE.md').read_text()
         for phrase in ('codex plugin marketplace upgrade framecore-works', 'codex plugin add framecore-work-creative-studio@framecore-works',
                        'installation.json'):
             self.assertIn(phrase, update)
+
+    def test_guides_install_companions_only_from_the_single_marketplace(self):
+        # Audits 2026-11-29 (Fable F-002, Gemini F-04): after 1.180.7 the guides still told users to add the companions'
+        # own marketplaces and install toolbox@framecore-works-toolbox, framemotion@framemotion and framecut@framecut,
+        # which installs a second copy next to Studio's dependency. Old names may appear only in removal steps.
+        files = ['CLAUDE_INSTALL.md', 'CODEX_INSTALL.md', 'CODEX_UPDATE.md', 'CHATGPT_INSTALL.md', 'UPDATE.md',
+                 'plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/extensions.md']
+        for name in files:
+            text = (ROOT / name).read_text()
+            for stale in ('plugin install toolbox@framecore-works-toolbox', 'plugin add toolbox@framecore-works-toolbox',
+                          'plugin install framemotion@framemotion', 'plugin add framemotion@framemotion',
+                          'plugin install framecut@framecut', 'plugin add framecut@framecut',
+                          'marketplace add FrameCoreWorks/framemotion', 'marketplace add FrameCoreWorks/framecut',
+                          'voice-narration@framecore-works', 'brand-kit@framecore-works', 'describes the older layout'):
+                self.assertFalse(stale in text, f'{name}: {stale}')
+        guide = (ROOT / 'CLAUDE_INSTALL.md').read_text()
+        for name in ('toolbox', 'framemotion', 'framecut', 'framecore-open-assets'):
+            self.assertIn(f'`{name}@framecore-works`', guide, name)
+
+    def test_companion_versions_agree_across_registries_and_readme(self):
+        # Audits 2026-11-29 (Fable F-003, Gemini F-10): the registries still described Toolbox 1.17.0, FrameMotion 0.4.0
+        # and FrameCut 0.1.4 and the README other versions again. One reviewed version per companion, stated everywhere.
+        companions = json.loads((PLUGIN / 'skills/pipeline-core/assets/companion-registry.json').read_text())['companions']
+        extensions = {e['id']: e for e in json.loads(
+            (PLUGIN / 'skills/workflow-orchestrator/assets/extensions/extensions.json').read_text())['extensions']}
+        readme = (ROOT / 'README.md').read_text()
+        for registry, extension, label in (('toolbox', 'framecore-works-toolbox', 'Toolbox'), ('framemotion', 'framemotion', 'FrameMotion'),
+                                           ('framecut', 'framecut', 'FrameCut'), ('framecore-open-assets', 'framecore-open-assets', 'Open Assets')):
+            reviewed = companions[registry]['reviewed']
+            self.assertEqual((extensions[extension]['package']['version'], extensions[extension]['reviewed_commit']),
+                             (reviewed['version'], reviewed['commit']), registry)
+            self.assertIn(f'{label} {reviewed["version"]}', readme, label)
+        # Without Toolbox, routing sends sound work to the Earshot copy bundled in FrameMotion (Gemini F-03).
+        self.assertEqual(companions['framemotion']['capabilities']['earshot']['operations'],
+                         companions['toolbox']['capabilities']['earshot']['operations'])
 
     def test_installation_ends_with_the_final_check_and_updates_with_the_update_check(self):
         for guide in ('CODEX_INSTALL.md', 'CHATGPT_INSTALL.md', 'CLAUDE_INSTALL.md'):

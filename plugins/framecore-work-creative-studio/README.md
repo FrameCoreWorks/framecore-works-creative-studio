@@ -1,6 +1,6 @@
 # FrameCore Works Creative Studio
 
-Version: 1.180.14.
+Version: 1.180.15.
 
 The first stable release of Studio's documented scope is described in [Release 1.0](docs/release-1.0.md). FrameCore Works code, instructions and documentation are licensed under [Apache-2.0](LICENSE); upstream licenses and attribution are preserved.
 
@@ -131,7 +131,7 @@ Historical `scripts/validate-package.mjs` and `tests/package.test.mjs` were reti
 
 The [module status](docs/migration-status.md) distinguishes implemented instructions from missing adapters and incomplete migration. The [release history](docs/release-history.md) preserves earlier checkpoints. This is not a complete migration of every original custom workflow; full transfer accounting requires their complete sources.
 
-The plugin contains no audio/video engine, Flow Music connector, hooks or credentials. It does not certify print or broadcast files without actual inspection. Requirements such as fps, LUFS, codec and color profile need a destination specification and measurements of the real file; they cannot be inferred from duration or aspect ratio.
+The plugin contains no audio/video engine, Flow Music connector or credentials. Its one hook is the delivery gate's Stop hook (`hooks/hooks.json`): at the end of a turn it checks recent final files in `export/` folders against their gate reports, never changes a project file and writes only a small block counter. It does not certify print or broadcast files without actual inspection. Requirements such as fps, LUFS, codec and color profile need a destination specification and measurements of the real file; they cannot be inferred from duration or aspect ratio.
 
 Root `plugin.json` is the portable manifest; `.codex-plugin/plugin.json` supplies the compatibility layer. Updates preserve plugin identity, interface metadata, starter text/order and existing sources. The update service response establishes publication status; a version string alone does not.
 

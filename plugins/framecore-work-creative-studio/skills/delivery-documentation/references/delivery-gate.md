@@ -26,6 +26,10 @@ report or a waiver the user asked for.
    last check is on the exact file delivered. `studio_gate.py status export/`
    lists what is still open.
 
+In Claude Code the plugin's Stop hook enforces this rule at the end of each turn. Without a Studio marker (reports in
+`export/.studio-gate/`, or `gate.json` in `export/` or next to it) it counts only media files (video, audio, images,
+GIF), so write `gate.json` first whenever text, PDF or other files are final deliverables.
+
 Report: `export/.studio-gate/<file name>.json` (verdict, each check with its
 result and detail, the spec used, the file hash). Exit codes: 0 PASS or WAIVED,
 1 FAIL, 2 BLOCKED or an input problem.

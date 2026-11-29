@@ -2,3 +2,7 @@
 numpy==2.5.3
 Pillow==13.0.0
 fonttools==4.66.1
+# PDF preflight tests (print_pdf_test.py); installed with --no-deps, so pikepdf's own requirements are listed too.
+pikepdf==10.18.3
+lxml==6.2.0
+packaging==26.4

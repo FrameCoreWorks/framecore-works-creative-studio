@@ -2,6 +2,10 @@
 
 Kept by every surface (Cloud Code, Codex, ChatGPT Work). The rules for writing are in [AGENTS.md](../AGENTS.md#current-rules-consolidated-2026-10-24); this file says which way to develop and why. Update the current part when the direction changes, and move what it replaces into the history below.
 
+## One marketplace and built-in add-ons, 2026-11-18 (Claude)
+
+Owner decisions 2026-11-18: Studio's marketplace `framecore-works` is the single marketplace for the product (1.180.7): Studio, and Toolbox, FrameMotion and FrameCut as `git-subdir` entries of their own repositories that follow each `main`, next to the pinned Open Assets; Studio's dependencies name the three in the same marketplace. Everything that is not such a companion is built into Studio (Voice And Narration and Brand Kit, 1.180.8). A new assisting plugin gets its own repository and is listed here the same way. The companions' own marketplaces stay only for use without Studio (and Toolbox's for its third-party catalog entries). The guides, routing text and registries were brought in line with this in 1.180.15 after the 2026-11-29 audits; the current state is in the newest `docs/handover-*.md`.
+
 ## Welcome with FrameMotion and FrameCut as main options, 2026-11-12 (Claude)
 
 Owner request 2026-11-12, after an evaluation found `workflow-orchestrator/SKILL.md` six bytes under its 32,000-byte budget. Studio 1.177.0 moves menu details to the startup reference, drops the Polish-cues column of the owner table and shortens the language policy (the file is about 30.7 KB), and reorders the welcome to six options: creative mode, FrameMotion, FrameCut, learning mode, skill finder, recommended repositories. FrameMotion is the name of the existing Motion Graphics owner and FrameCut of `opencut-video-studio`; both stay inside Studio. This prepares the menu for separate FrameMotion and FrameCut plugins, which remain planning only until the owner says "startujemy".
