@@ -54,6 +54,8 @@
         "open-assets": {
           "operations": [
             "status",
+            "domains",
+            "reach",
             "search",
             "verify",
             "download"
@@ -71,8 +73,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.10.0",
-        "commit": "1f2632f8ad44c78dfaa6c5481a04abe6cffdf503"
+        "version": "0.10.2",
+        "commit": "eec9555f9b7557f2178644ab079018b9e4a796f0"
       },
       "capabilities": {
         "framemotion": {
