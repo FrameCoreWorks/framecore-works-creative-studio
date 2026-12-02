@@ -65,8 +65,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 22991,
-      "sha256": "5ee255997e1b85c92e9b6516ade993980bea5b7b5c6ee08925d8dd0e5ca6e562"
+      "bytes": 22960,
+      "sha256": "32de0ec569f717fb6e2d02e5cbcf85a8f53187de1aeb910e14f7ed4188ac50a6"
     },
     {
       "path": "assets/logo.png",
@@ -125,8 +125,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 366735,
-      "sha256": "07c9ec27d0ca823fa8dd44e633cfc4a0a1c59ec3e1c109375e5702ae4dca4640"
+      "bytes": 366263,
+      "sha256": "f88ad05b3312312812f42b916bbe9067e758dcf1cfc9c2deda9dc33d51f46808"
     },
     {
       "path": "docs/research-ledger.json",
@@ -1385,8 +1385,8 @@
     },
     {
       "path": "skills/delivery-documentation/scripts/companion_intake.py",
-      "bytes": 9255,
-      "sha256": "206e26d1edc0147cbd6204d047f35a25905de9f1ce4eb414b5b9f54f1e8d835f"
+      "bytes": 9646,
+      "sha256": "5215aa5580f4fff2c8ca2f3496f403d541ec7a7e35f0ad7c078630925fa2dc66"
     },
     {
       "path": "skills/delivery-documentation/scripts/flash_check.py",
@@ -1815,8 +1815,8 @@
     },
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
-      "bytes": 3585,
-      "sha256": "3fdad85237a961a979c582f04940e8096e88d90bb600e96a96edb971163cae33"
+      "bytes": 3541,
+      "sha256": "bc4fa759d94d541b8c631963ed839e52d3d13270136f7e5f37242d77a8844c1d"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -2035,8 +2035,8 @@
     },
     {
       "path": "skills/pipeline-core/references/companion-routing.md",
-      "bytes": 19982,
-      "sha256": "11ef452589f39800f262ac402d3dc6af93a1c843893237942eba9fe5da657a2f"
+      "bytes": 20131,
+      "sha256": "8bca545114466e92fab16e76dcf67e7f596f8503a826e2cf89159f5944dc5354"
     },
     {
       "path": "skills/pipeline-core/references/craft-rules.md",
@@ -3556,7 +3556,7 @@
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.json",
       "bytes": 43753,
-      "sha256": "f0963fb8e0e4c72f9d725e5fd61c5df1210854f32b445c24bcd616246d741d66"
+      "sha256": "bf9e256cd2fd38f7eaf4207342b899733e3bcb885f7e5a072ddf3c02fbe91a8b"
     },
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.py",
@@ -3785,8 +3785,8 @@
     },
     {
       "path": "tests/companion_intake_test.py",
-      "bytes": 11426,
-      "sha256": "a2ec095acaccae559800b3b5dd8ab4cfa28ed3f085d384b652cc2e552f7279c1"
+      "bytes": 12246,
+      "sha256": "e297b3e797f229265c24ea0d0b3dded9c61d93c7f889fadc2d69549cd819c561"
     },
     {
       "path": "tests/craft_lint_test.py",

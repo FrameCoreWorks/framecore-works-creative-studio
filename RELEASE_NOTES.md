@@ -1,5 +1,3 @@
 # Creative Studio 1.181.1
 
-# Studio 1.181.1
-
-Companion records after a deep review: FrameMotion 0.10.2 in both registries and the README, the two missing Open Assets operations (`domains`, `reach`) in the companion registry, and a stale skill count in the package README. No new skill, no routing change. Untested in the Claude apps, ChatGPT Work and Codex.
+Studio's companion intake refuses a result that reports success over its own failed check (K-1), so a failed frame QA can no longer reach delivery as "succeeded". Details in CHANGELOG.md and docs/handover-2026-11-29.md.

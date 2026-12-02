@@ -4,7 +4,7 @@
   "baseline": "b1f2ff0b3a6fa33a713169b86a6285ba59361919",
   "change_id": "CC-20261202-01",
   "origin": "cloud-code",
-  "environment": "Development environment not reported",
+  "environment": "Claude Code cloud session",
   "checks": [
     {
       "command": "node plugins/framecore-work-creative-studio/scripts/validate-studio.mjs",
@@ -99,7 +99,7 @@
         },
         "suite 19": {
           "tests": 12,
-          "skipped": 0
+          "skipped": 12
         },
         "suite 20": {
           "tests": 8,
@@ -147,7 +147,7 @@
         },
         "suite 31": {
           "tests": 6,
-          "skipped": 0
+          "skipped": 6
         },
         "suite 32": {
           "tests": 6,
@@ -174,7 +174,7 @@
           "skipped": 0
         },
         "suite 38": {
-          "tests": 18,
+          "tests": 19,
           "skipped": 0
         },
         "suite 39": {
@@ -208,8 +208,8 @@
       "status": "PASS"
     }
   ],
-  "review": "Studio 1.181.1 records FrameMotion 0.10.2 (eec9555) in both registries and the README, lists the Open Assets operations domains and reach in the companion registry, and corrects the package README's canonical-root count (33). No new skill, no routing change. Hosted plugin pending; host behavior NOT_RUN.",
-  "source": "Release 1.181.1: FrameMotion 0.10.2 and Open Assets operations in the registries",
+  "review": "Studio 1.181.1 refuses a companion result that reports succeeded or partial while its own evidence shows a failed check (K-1, deep review 2026-12-02); FrameMotion 0.10.3 fixes the source. No new skill, no routing change.",
+  "source": "Release 1.181.1: companion intake refuses a success over a failed check (K-1)",
   "github_publication": "NOT_RUN",
   "host_behavior": "NOT_RUN"
 }
