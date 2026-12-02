@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.181.1, 2026-12-02
+
+Trigger: a deep review of 2026-12-02; each point was checked against the source and only confirmed items changed.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.10.2 (`eec9555`); they still said 0.10.0.
+- **Open Assets operations:** the companion registry lists all six operations Open Assets 0.9.1 declares in its `capabilities.json`; `domains` (the provider hosts for a network allowlist) and `reach` (which providers the environment can connect to) were missing. Both are read-only and write no envelope.
+- **Package README:** the Workflow Kit paragraph says 33 canonical roots and points to the kit repository at `55c8bf1` for the full originals (it said 37 roots and archived originals, stale since 1.178.0 to 1.181.0).
+- Not changed: the review's other counts were already correct (Open Assets 25 providers, Toolbox 13 entries), and its findings about missing tests, README or changelog files and `__pycache__` came from installed plugin copies, not the repositories. No new skill, no routing change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.0, 2026-11-29
 
 Owner decision 2026-11-29 (decision card "Tak, oba (osobny PR)") on two findings of the 2026-11-29 audit.

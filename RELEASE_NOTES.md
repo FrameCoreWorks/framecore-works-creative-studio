@@ -1,3 +1,5 @@
-# Creative Studio 1.181.0
+# Creative Studio 1.181.1
 
-Housekeeping release on the owner's decision of 2026-11-29: about 7.4 MB of unused workflow-kit source files are gone from the package (provenance stays in its source manifest), and changelog and ledger entries up to 1.169.1 moved to `docs/archive/`. No skill, routing or startup text changed in behavior.
+# Studio 1.181.1
+
+Companion records after a deep review: FrameMotion 0.10.2 in both registries and the README, the two missing Open Assets operations (`domains`, `reach`) in the companion registry, and a stale skill count in the package README. No new skill, no routing change. Untested in the Claude apps, ChatGPT Work and Codex.

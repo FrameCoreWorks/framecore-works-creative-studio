@@ -1,0 +1,28 @@
+{
+  "version": "1.181.1",
+  "baseline_tag": "v1.181.0",
+  "baseline": "b1f2ff0b3a6fa33a713169b86a6285ba59361919",
+  "change_id": "CC-20261202-01",
+  "origin": "cloud-code",
+  "files": 781,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json",
+    "tests/companion_intake_test.py"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 771,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.181.1 records FrameMotion 0.10.2 (eec9555) in both registries and the README, lists the Open Assets operations domains and reach in the companion registry, and corrects the package README's canonical-root count (33). No new skill, no routing change. Hosted plugin pending; host behavior NOT_RUN."
+}
