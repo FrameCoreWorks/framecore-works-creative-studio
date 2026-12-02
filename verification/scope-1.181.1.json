@@ -1,0 +1,28 @@
+{
+  "version": "1.181.1",
+  "baseline_tag": "v1.181.0",
+  "baseline": "b1f2ff0b3a6fa33a713169b86a6285ba59361919",
+  "change_id": "CC-20261202-01",
+  "origin": "cloud-code",
+  "files": 781,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/delivery-documentation/scripts/companion_intake.py",
+    "skills/pipeline-core/references/companion-routing.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "tests/companion_intake_test.py"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 771,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.181.1 refuses a companion result that reports succeeded or partial while its own evidence shows a failed check (K-1, deep review 2026-12-02); FrameMotion 0.10.3 fixes the source. No new skill, no routing change."
+}

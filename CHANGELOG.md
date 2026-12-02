@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.181.1, 2026-12-02
+
+Trigger: defect K-1 from a deep review assessed on 2026-12-02 (whoever builds does not grade).
+
+- **Companion intake:** a companion result that says `succeeded` or `partial` while its own `verification_evidence` holds a failed check is refused (`STATUS_CONTRADICTS_EVIDENCE`) and places nothing; an honest `failed` result is still recorded. Before: FrameMotion's envelope with a failed frame QA and `"status": "succeeded"` passed intake as placeable. After: exit 1. FrameMotion 0.10.3 stops writing such an envelope at the source. Companion routing reference updated; new test.
+- No new skill; `workflow-orchestrator/SKILL.md` changes only its version marker. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.0, 2026-11-29
 
 Owner decision 2026-11-29 (decision card "Tak, oba (osobny PR)") on two findings of the 2026-11-29 audit.
