@@ -96,6 +96,19 @@ class Intake(unittest.TestCase):
             self.assertEqual((code, report['status']), (0, 'PASS'), status)
             self.assertFalse(report['ledger_entry']['placeable'], status)
 
+    def test_a_success_over_a_failed_check_is_refused(self):
+        """K-1 (deep review 2026-12-02): whoever builds does not grade; a result that says succeeded or partial while
+        its own evidence shows a failed check is refused and places nothing."""
+        for status in ('succeeded', 'partial'):
+            path, _ = self.result(status=status, verification_evidence=[{'check': 'frame QA every 0.5 s', 'result': 'fail'}])
+            code, out, _ = run('check', str(path), '--json')
+            report = json.loads(out)
+            self.assertEqual((code, report['status']), (1, 'FAIL'), status)
+            self.assertEqual(report['errors'][0]['code'], 'STATUS_CONTRADICTS_EVIDENCE')
+            self.assertIsNone(report['ledger_entry'])
+        path, _ = self.result(status='failed', verification_evidence=[{'check': 'frame QA every 0.5 s', 'result': 'fail'}])
+        self.assertEqual(run('check', str(path), '--json')[0], 0, 'an honest failure is still recorded')
+
     def test_a_verified_success_is_placeable(self):
         path, _ = self.result()
         self.assertTrue(json.loads(run('check', str(path), '--json')[1])['ledger_entry']['placeable'])

@@ -109,6 +109,10 @@ def check(doc, base, request=None):
         fail('UNKNOWN_PROVIDER', f'{provider.get("operation")!r} is not a {provider["plugin"]}/{provider["capability"]} operation')
     for code, detail in request_mismatches(doc, request) if request else ():
         fail(code, detail)
+    # Whoever builds does not grade: a success over the result's own failed check is refused (K-1).
+    failed = [e.get('check') for e in doc.get('verification_evidence') or [] if e.get('result') == 'fail']
+    if failed and doc['status'] in ('succeeded', 'partial'):
+        fail('STATUS_CONTRADICTS_EVIDENCE', f"status {doc['status']!r} with failed checks: {', '.join(map(str, failed))}")
     notes = []
     reviewed = (companion or {}).get('reviewed', {}).get('version')
     if capability and reviewed and provider.get('version') != reviewed:
