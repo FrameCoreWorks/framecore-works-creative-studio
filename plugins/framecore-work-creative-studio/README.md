@@ -151,7 +151,7 @@ Extended existing skills with a creative-decision library, shot-bridge workshop,
 
 New templates cover creative decisions, shot plans, preferences, project pilots and execution plans. Optional `scripts/review-creative-plan.mjs` checks declared timing, transitions, missing references and preference structure; it does not evaluate pixels or sound. Explicit criticism leads to a correction; only unexplained rejection calls for clarification.
 
-Reference copies of Workflow Kit skills no longer contain active discovery metadata. Full originals remain archived, and active routing leads to 37 canonical roots. Local structural checks do not substitute for refreshing the host catalog.
+Reference copies of Workflow Kit skills no longer contain active discovery metadata. Full originals stay in the kit repository at commit `55c8bf1`, and active routing leads to 33 canonical roots. Local structural checks do not substitute for refreshing the host catalog.
 
 The [new-material map](docs/creative-upgrade.md) and [verification report](docs/creative-upgrade-verification.json) describe completed checks.
 
