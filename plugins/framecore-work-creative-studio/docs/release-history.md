@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.181.4, 2026-12-02
+
+Trigger: FrameMotion 0.11.1 (K-1: the task result follows the checks) and FrameCut 0.1.17 (2 GB input gate removed) reached their `main`.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.11.1 (`dac1d54`) and FrameCut 0.1.17 (`bd2d278`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.3, 2026-12-02
 
 Trigger: FrameMotion 0.11.0 (collage engine) reached its `main` while 1.181.2 was in review.
