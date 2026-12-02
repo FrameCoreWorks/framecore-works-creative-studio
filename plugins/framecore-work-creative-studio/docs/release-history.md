@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.181.3, 2026-12-02
+
+Trigger: FrameMotion 0.11.0 (collage engine) reached its `main` while 1.181.2 was in review.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.11.0 (`6134c50`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.2, 2026-12-02
 
 Trigger: a deep review of 2026-12-02; each point was checked against the source and only confirmed items changed.
