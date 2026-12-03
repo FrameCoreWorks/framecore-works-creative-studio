@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.181.6, 2026-12-03
+
+Trigger: the owner's 2026-12-03 go-ahead for the rest of audit F-009 (the 2026-11-29 audit) after 1.181.0 handled F-006 and the changelog and ledger archive.
+
+- **Entry headroom:** `workflow-orchestrator/SKILL.md` drops from 31,224 to about 30,550 bytes of its 32,000-byte budget. Three rare-path blocks moved to the references that own them, unchanged in substance: the reel plan (pictures, first second, big moment) to [routing boundaries](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/routing-boundaries.md#reel-plan-from-designed-graphics), FrameCut's order and resume rules to [startup menus](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/startup-and-creative-menus.md#framecut), and the learning domain map and progress card to [learning mode](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/learning-mode.md). A stale sentence about the old Motion Graphics sound engine now names FrameMotion. No skill, route or welcome change.
+- **Verification archive:** evidence for 1.169.1 and older moved from `VERIFICATION.md` (290 KB, now about 54 KB) to [docs/archive/verification-to-1.169.md](docs/archive/verification-to-1.169.md), unchanged except for relative links. The `verification/` records stay where they are because release tooling and tests read them.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.5, 2026-12-03
 
 Trigger: the last open items of the 2026-12-02 deep review.
