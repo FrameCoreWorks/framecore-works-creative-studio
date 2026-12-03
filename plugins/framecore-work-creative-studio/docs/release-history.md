@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.181.8, 2026-12-03
+
+Trigger: FrameMotion 0.12.0 (blind critic and verifier in the reel quality loop; owner's OK 2026-12-03) and FrameMotion 0.13.0 (lyric-sync engine) reached their `main`.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.13.0 (`f56d35a`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.7, 2026-12-03
 
 Trigger: FrameCut 0.1.20 (dense QA frames, back-timed music; owner's OK 2026-12-03), FrameCut 0.1.19 (loudnorm mode in the receipt) and Toolbox 1.19.0 (master audio gate) reached their `main`.
