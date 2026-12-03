@@ -132,7 +132,7 @@ class Manifests(unittest.TestCase):
         # Owner request 2026-10-30: one plain sentence for non-technical users; the guide carries the procedure.
         for phrase in ('https://github.com/FrameCoreWorks/framecore-works-creative-studio', 'installation guide', 'explain each step'):
             self.assertIn(phrase, prompt)
-        for phrase in ('claude plugin list', 'Synced from claude.ai', '33 skills', 'CLAUDE_CODE_REMOTE', 'Customize > Plugins',
+        for phrase in ('claude plugin list', 'Synced from claude.ai', '32 skills', 'CLAUDE_CODE_REMOTE', 'Customize > Plugins',
                        'command -v claude', 'framecore-work-creative-studio@synced', 'claude plugin disable framecore-work-creative-studio@synced',
                        'releases/latest', 'only in the terminal CLI'):
             self.assertIn(phrase, guide)

@@ -40,7 +40,7 @@ Source repository: <https://github.com/FrameCoreWorks/framecore-works-creative-s
 
 1. Resolve the requested release or, by default, `main` once to a full immutable Git commit. Use that same commit for this guide, all source files and the inventory; do not mix reads from moving refs.
 2. Read [config/install-sources.json](config/install-sources.json) at that commit. Fetch every declared file, including binary assets and pinned source archives. Verify SHA-256 hashes and the complete path set.
-3. Retain the canonical `plugins/framecore-work-creative-studio` structure. The full bundle contains all 33 skill roots, references, templates, shared resources, vendored upstream snapshots with their provenance, both manifests and the logo. Preserve relative references, identity, interface metadata and starter prompt values/order.
+3. Retain the canonical `plugins/framecore-work-creative-studio` structure. The full bundle contains all 32 skill roots, references, templates, shared resources, vendored upstream snapshots with their provenance, both manifests and the logo. Preserve relative references, identity, interface metadata and starter prompt values/order.
 4. If source access, hashing or required bytes are unavailable, report the specific limitation. Do not omit resources, reconstruct only skill text or describe an incomplete copy as verified.
 
 ## 3. Handle an existing installation

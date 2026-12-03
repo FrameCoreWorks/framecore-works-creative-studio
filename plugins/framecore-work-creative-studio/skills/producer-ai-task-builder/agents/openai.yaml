@@ -1,6 +1,0 @@
-interface:
-  display_name: "Producer AI Task Builder"
-  short_description: "Route legacy audio tasks to Audio Production."
-
-policy:
-  allow_implicit_invocation: false

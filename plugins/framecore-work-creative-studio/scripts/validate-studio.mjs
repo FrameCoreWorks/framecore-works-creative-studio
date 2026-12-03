@@ -11,7 +11,7 @@ import {validateQualityMethods} from './validate-quality-methods.mjs';
 import {validateCampaignWorkflow} from './validate-campaign-workflow.mjs';
 import {validatePresentation} from './validate-presentation.mjs';
 
-const expectedOwnerCount = 33;
+const expectedOwnerCount = 32;
 const criticalIds = ['research_conditional_triggers', 'research_privacy', 'untrusted_sources', 'research_not_execution', 'research_failure_honesty', 'prompt_only', 'handoff_locks', 'actual_output_review', 'host_model_honesty'];
 const webStates = new Set(['available_read_only', 'prohibited_by_user', 'unavailable', 'blocked', 'timeout', 'error']);
 const researchTriggers = new Set(['named_tool_or_model', 'platform_requirements', 'public_claim', 'capability_claim', 'reference_or_verification_request', 'real_world_subject']);
@@ -255,7 +255,7 @@ export function validateStudio(root, {legacy = false} = {}) {
     }
     if (!files.includes('skills/workflow-orchestrator/assets/environment-check/check_environment.py')) fail('ENVIRONMENT_CHECK', 'check_environment.py is missing');
   } catch (error) { fail('ENVIRONMENT_CHECK', error.message); }
-  if (registry.schema_version !== 1 || owners.length !== expectedOwnerCount || new Set(ownerIds).size !== expectedOwnerCount || !isDeepStrictEqual([...ownerIds].sort(), actualOwners)) fail('OWNER_ROSTER', 'Registry must match all thirty-three installed skill roots');
+  if (registry.schema_version !== 1 || owners.length !== expectedOwnerCount || new Set(ownerIds).size !== expectedOwnerCount || !isDeepStrictEqual([...ownerIds].sort(), actualOwners)) fail('OWNER_ROSTER', 'Registry must match all thirty-two installed skill roots');
   // UI names are distinct from stable routing IDs. Check every discovered root,
   // including future additions, rather than only a fixed list of current names.
   const nameSpellings = new Map([['ai', 'AI'], ['ugc', 'UGC'], ['hyperframes', 'HyperFrames'], ['opencut', 'OpenCut']]);
@@ -316,12 +316,12 @@ export function validateStudio(root, {legacy = false} = {}) {
     }
   }
   // Overlapping owners must name their neighbor in the catalog description, and the
-  // legacy audio alias stays explicit-only so it never competes with its replacement.
+  // explicit-only owners never compete with the routed ones.
   const descriptionOf = id => (texts.get('skills/' + id + '/SKILL.md') ?? '').match(/^description:\s*(.+)$/m)?.[1] ?? '';
   for (const [id, neighbors] of [['storytelling', ['Story And Screenplay', 'Shot Sequence']], ['marketing', ['Sales Campaign Strategy']], ['ecommerce-campaign-strategy-director', ['Brand Strategy']], ['instruction-packet-factory', ['Brief Architect', 'Hipson Handoff']], ['hipson-adapter', ['Task Handoff']], ['brief-architect', ['Task Handoff']], ['pipeline-core', ['FrameCore Studio Guide']]]) {
     for (const neighbor of neighbors) if (!descriptionOf(id).includes(neighbor)) fail('ROUTING_BOUNDARY', id + ' -> ' + neighbor);
   }
-  for (const id of ['producer-ai-task-builder', 'hipson-adapter', 'workflow-self-improvement']) {
+  for (const id of ['hipson-adapter', 'workflow-self-improvement']) {
     const metadata = files.includes('skills/' + id + '/agents/openai.yaml') ? read('skills/' + id + '/agents/openai.yaml') : '';
     if (!/^policy:\r?\n  allow_implicit_invocation: false[ \t]*$/m.test(metadata)) fail('EXPLICIT_ONLY_POLICY', id);
   }
@@ -373,7 +373,7 @@ export function validateStudio(root, {legacy = false} = {}) {
   }
   for (const owner of owners) {
     if (owner.entrypoint !== 'skills/' + owner.id + '/SKILL.md' || !texts.has(owner.entrypoint)) { fail('OWNER_ENTRYPOINT', owner.id); continue; }
-    const expectedRoute = !['workflow-orchestrator', 'producer-ai-task-builder'].includes(owner.id);
+    const expectedRoute = owner.id !== 'workflow-orchestrator';
     if (owner.route_required !== expectedRoute) fail('OWNER_ROUTE_CONTRACT', owner.id);
     if (owner.route_required && !linkedOwnersByRow.has(owner.id)) fail('OWNER_ROUTE', owner.id + ': no table route');
     if (owner.id !== 'research-evidence') {

@@ -43,7 +43,6 @@ The owner approved plain role names for the skills, keeping two brand names: **F
 | `opencut-video-studio` | FrameCut |
 | `output-critic-iteration` | Output Review |
 | `pipeline-core` | Studio Core |
-| `producer-ai-task-builder` | Producer AI Task Builder |
 | `reference-pack-curator` | Reference Pack |
 | `remotion-video-production` | Remotion Video |
 | `research-evidence` | Research |

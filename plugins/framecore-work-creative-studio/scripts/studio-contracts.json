@@ -98,11 +98,6 @@
       "route_required": true
     },
     {
-      "id": "producer-ai-task-builder",
-      "entrypoint": "skills/producer-ai-task-builder/SKILL.md",
-      "route_required": false
-    },
-    {
       "id": "reference-pack-curator",
       "entrypoint": "skills/reference-pack-curator/SKILL.md",
       "route_required": true
