@@ -1,0 +1,39 @@
+{
+  "version": "1.182.0",
+  "baseline_tag": "v1.181.8",
+  "baseline": "127a73f27fc58f92a1defd5258cf45333b5b18e8",
+  "change_id": "CC-20261203-05",
+  "origin": "cloud-code",
+  "files": 776,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "docs/skill-naming.md",
+    "plugin.json",
+    "scripts/studio-contracts.json",
+    "scripts/validate-studio.mjs",
+    "skills/audio-production-director/SKILL.md",
+    "skills/pipeline-core/references/presentation-and-interaction.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/references/compact-routing-and-pilot.md",
+    "tests/learning-mode.test.mjs",
+    "tests/studio.test.mjs"
+  ],
+  "added": [],
+  "removed": [
+    "skills/producer-ai-task-builder/SKILL.md",
+    "skills/producer-ai-task-builder/agents/openai.yaml",
+    "skills/producer-ai-task-builder/references/audio-arrangement-vo-and-mix-workbook.md",
+    "skills/producer-ai-task-builder/references/audio-evidence-and-av-handoff.md",
+    "skills/producer-ai-task-builder/references/production-task-packet.md"
+  ],
+  "unchanged_count": 761,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.182.0 removes the legacy alias skill producer-ai-task-builder (5 package paths) on the owner's 2026-12-03 decision (audit F-006); audio work routes to audio-production-director, Studio has 32 skills, and Audio Production links its own arrangement, VO and mix workbook. Hosted plugin pending; host behavior NOT_RUN."
+}
