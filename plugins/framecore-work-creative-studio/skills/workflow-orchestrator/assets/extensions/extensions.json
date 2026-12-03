@@ -323,10 +323,10 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "bd2d27868d0b462e2b7a565f9bb4581ec8c003e7",
+      "reviewed_commit": "c1bfa85aeb194b274efc417ec074b4c6a592eae8",
       "package": {
         "name": "framecut",
-        "version": "0.1.17"
+        "version": "0.1.18"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",

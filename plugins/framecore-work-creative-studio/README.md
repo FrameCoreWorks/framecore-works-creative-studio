@@ -77,7 +77,7 @@ The [provider setup guide](docs/provider-setup-guide.md) distinguishes available
 
 ## Skill names
 
-All 37 display names follow one standard: words separated by spaces, an uppercase first letter for each word and preserved acronyms/tool names such as AI, UGC, HyperFrames and OpenCut. The [naming standard](docs/skill-naming.md) also applies to new skills and is checked during release packaging.
+All 33 display names follow one standard: words separated by spaces, an uppercase first letter for each word and preserved acronyms/tool names such as AI, UGC, HyperFrames and OpenCut. The [naming standard](docs/skill-naming.md) also applies to new skills and is checked during release packaging.
 
 ## Work entrypoints
 
