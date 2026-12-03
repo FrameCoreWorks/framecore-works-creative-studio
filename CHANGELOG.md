@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.182.0, 2026-12-03
+
+Trigger: the owner's 2026-12-03 decision to remove the legacy alias ("Tak, usuń ten producer AI"), the last sentence of audit F-006 left open in 1.181.0 and 1.181.6.
+
+- **Removed:** the legacy alias skill `producer-ai-task-builder` (5 package paths: `skills/producer-ai-task-builder/SKILL.md`, `agents/openai.yaml` and the three pointer references `audio-arrangement-vo-and-mix-workbook.md`, `audio-evidence-and-av-handoff.md` and `production-task-packet.md`). Audio work goes to Audio Production, as it already did. Studio now has 32 skills. AGENTS.md rule 5 records the owner exception.
+- **Follow-ups:** the owner registry, the validator (owner count, explicit-only list, route contract), Node and Python tests, the presentation coverage and naming tables, the host-eval coverage note and the skill counts in the README files, `CHATGPT_INSTALL.md`, `CLAUDE_INSTALL.md`, `docs/features.md`, `migration-status.md` and the compact routing reference.
+- **Audio Production:** its `SKILL.md` now links its own arrangement, VO and mix workbook, which only the alias's pointer reached before.
+- Kept as provenance: the workflow-kit stub and source-manifest entries for the upstream name. Toolbox, Open Assets, FrameMotion and FrameCut never referenced the alias.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.8, 2026-12-03
 
 Trigger: FrameMotion 0.12.0 (blind critic and verifier in the reel quality loop; owner's OK 2026-12-03) and FrameMotion 0.13.0 (lyric-sync engine) reached their `main`.

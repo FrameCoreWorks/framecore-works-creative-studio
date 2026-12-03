@@ -1,6 +1,6 @@
 # FrameCore Works Creative Studio
 
-Version: 1.181.8.
+Version: 1.182.0.
 
 The first stable release of Studio's documented scope is described in [Release 1.0](docs/release-1.0.md). FrameCore Works code, instructions and documentation are licensed under [Apache-2.0](LICENSE); upstream licenses and attribution are preserved.
 
@@ -77,7 +77,7 @@ The [provider setup guide](docs/provider-setup-guide.md) distinguishes available
 
 ## Skill names
 
-All 33 display names follow one standard: words separated by spaces, an uppercase first letter for each word and preserved acronyms/tool names such as AI, UGC, HyperFrames and OpenCut. The [naming standard](docs/skill-naming.md) also applies to new skills and is checked during release packaging.
+All 32 display names follow one standard: words separated by spaces, an uppercase first letter for each word and preserved acronyms/tool names such as AI, UGC, HyperFrames and OpenCut. The [naming standard](docs/skill-naming.md) also applies to new skills and is checked during release packaging.
 
 ## Work entrypoints
 
@@ -151,7 +151,7 @@ Extended existing skills with a creative-decision library, shot-bridge workshop,
 
 New templates cover creative decisions, shot plans, preferences, project pilots and execution plans. Optional `scripts/review-creative-plan.mjs` checks declared timing, transitions, missing references and preference structure; it does not evaluate pixels or sound. Explicit criticism leads to a correction; only unexplained rejection calls for clarification.
 
-Reference copies of Workflow Kit skills no longer contain active discovery metadata. Full originals stay in the kit repository at commit `55c8bf1`, and active routing leads to 33 canonical roots. Local structural checks do not substitute for refreshing the host catalog.
+Reference copies of Workflow Kit skills no longer contain active discovery metadata. Full originals stay in the kit repository at commit `55c8bf1`, and active routing leads to 32 canonical roots. Local structural checks do not substitute for refreshing the host catalog.
 
 The [new-material map](docs/creative-upgrade.md) and [verification report](docs/creative-upgrade-verification.json) describe completed checks.
 

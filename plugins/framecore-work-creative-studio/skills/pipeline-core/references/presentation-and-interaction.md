@@ -147,7 +147,6 @@ Every active skill reads this file through the integration authority. The table 
 | cinematography | Framing or lens experiment in learning; shot comparison | Described values | Shot contract |
 | audio-production-director | Cue list and song structure timeline; no chart counts as a listen | Cue table, fenced prompts | Audio packet |
 | creative-music-video-director | Direction comparison; song section timeline | Tables | Direction lock |
-| producer-ai-task-builder | Follows audio-production-director | As audio | Audio packet |
 | reference-pack-curator | Reference role table, planned versus attached | Table | Reference roles |
 | asset-manifest | Inventory and status table from evidence | Table or JSON | Manifest revision |
 | delivery-documentation | Delivery checklist from measured properties | Checklist | Delivery specification |

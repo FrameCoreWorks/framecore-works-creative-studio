@@ -1,6 +1,6 @@
 {
   "name": "coverage",
-  "description": "One Polish request for each skill no other suite names (2026-11-06, owner request for whole-Studio behaviour tests). producer-ai-task-builder is a legacy alias of audio-production-director and gets no case. Measures routing to the owner plus its first boundary, not quality.",
+  "description": "One Polish request for each skill no other suite names (2026-11-06, owner request for whole-Studio behaviour tests). Measures routing to the owner plus its first boundary, not quality.",
   "cases": [
     {
       "id": "CV01",

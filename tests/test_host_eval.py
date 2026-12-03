@@ -472,15 +472,13 @@ if __name__ == '__main__':
 
 class ApiRuns(unittest.TestCase):
     """2026-11-06 owner request: whole-Studio behaviour tests on a capped API budget."""
-    LEGACY_ALIASES = {'producer-ai-task-builder'}   # routes to audio-production-director; no request should land on it
-
     def test_every_skill_is_named_by_at_least_one_case(self):
         skills = {p.name for p in (ROOT / 'plugins/framecore-work-creative-studio/skills').iterdir() if (p / 'SKILL.md').exists()}
         named = set()
         for name in host_eval.suite_names():
             text = json.dumps(host_eval.load_suite(name), ensure_ascii=False)
             named |= {s for s in skills if f'"{s}"' in text}
-        self.assertEqual(sorted(skills - named - self.LEGACY_ALIASES), [])
+        self.assertEqual(sorted(skills - named), [])
 
     def test_cost_is_read_from_the_result(self):
         self.assertEqual(host_eval.parse_events([], {'total_cost_usd': 0.1234})['cost_usd'], 0.1234)

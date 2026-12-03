@@ -17,7 +17,7 @@ Use the [working contract](studio-contract.md) and [integration authority](../..
 
 Carry a compact handoff: task/stage, selected mechanism, exact locks, available input aliases, source evidence relevant to the next decision, changed fact and next action. Link to existing project resources rather than copying every chapter. Reuse already-read evidence for an unchanged question. Do not drop required source truth merely to shorten context. A small requested correction should remain small.
 
-Keep 37 canonical skill entrypoints as the active registry. The workflow-kit reference mirror is not another installation. Its former SKILL.md files are inert pointers. For explicitly requested upstream installation/testing, download the pinned kit commit named in its source manifest to a separate workspace.
+Keep 32 canonical skill entrypoints as the active registry. The workflow-kit reference mirror is not another installation. Its former SKILL.md files are inert pointers. For explicitly requested upstream installation/testing, download the pinned kit commit named in its source manifest to a separate workspace.
 
 ## Optional project review, only when requested
 

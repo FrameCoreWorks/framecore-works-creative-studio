@@ -272,7 +272,7 @@ test('overlapping owners name their neighbors and explicit-only owners stay expl
     assert.ok(codes(validateStudio(root)).includes('ROUTING_BOUNDARY'));
   });
   withFixture(root => {
-    edit(root, 'skills/producer-ai-task-builder/agents/openai.yaml', text => text.replace('allow_implicit_invocation: false', 'allow_implicit_invocation: true'));
+    edit(root, 'skills/workflow-self-improvement/agents/openai.yaml', text => text.replace('allow_implicit_invocation: false', 'allow_implicit_invocation: true'));
     assert.ok(codes(validateStudio(root)).includes('EXPLICIT_ONLY_POLICY'));
   });
   withFixture(root => {
@@ -283,7 +283,7 @@ test('overlapping owners name their neighbors and explicit-only owners stay expl
 
 test('every routed specialist appears in at least one orchestrator table route', () => {
   const registry = JSON.parse(fs.readFileSync(path.join(source, 'scripts/studio-contracts.json'), 'utf8'));
-  assert.equal(registry.owners.length, 33);
+  assert.equal(registry.owners.length, 32);
   for (const owner of registry.owners.filter(item => item.route_required)) withFixture(root => {
     edit(root, 'skills/workflow-orchestrator/SKILL.md', text => text.split('\n').filter(line => !(line.startsWith('|') && line.includes('(../' + owner.id + '/SKILL.md)'))).join('\n'));
     assert.ok(codes(validateStudio(root)).includes('OWNER_ROUTE'), owner.id);
@@ -311,9 +311,10 @@ test('complete pinned Static Graphic Design Creator bundle is byte-verified', ()
     const bytes = fs.readFileSync(path.join(source, 'skills/static-graphic-design-creator', item.bundled_path));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256, item.bundled_path);
   }
-  const alias = JSON.parse(fs.readFileSync(path.join(source, 'scripts/studio-contracts.json'), 'utf8')).owners.find(item => item.id === 'producer-ai-task-builder');
-  assert.equal(alias.route_required, false);
-  assert.match(fs.readFileSync(path.join(source, 'skills/producer-ai-task-builder/SKILL.md'), 'utf8'), /Audio Production\b/);
+  // The legacy audio alias was removed in 1.182.0 (owner decision 2026-12-03); it must not come back.
+  const owners = JSON.parse(fs.readFileSync(path.join(source, 'scripts/studio-contracts.json'), 'utf8')).owners;
+  assert.equal(owners.some(item => item.id === 'producer-ai-task-builder'), false);
+  assert.equal(fs.existsSync(path.join(source, 'skills/producer-ai-task-builder')), false);
 });
 
 test('duplicate route and dropped registry owner cannot look valid', () => withFixture(root => {
