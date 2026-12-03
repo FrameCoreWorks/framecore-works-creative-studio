@@ -115,8 +115,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.1.17",
-        "commit": "bd2d27868d0b462e2b7a565f9bb4581ec8c003e7"
+        "version": "0.1.18",
+        "commit": "c1bfa85aeb194b274efc417ec074b4c6a592eae8"
       },
       "capabilities": {
         "framecut": {

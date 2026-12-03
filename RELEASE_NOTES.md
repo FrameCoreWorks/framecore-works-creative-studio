@@ -1,5 +1,3 @@
-# Creative Studio 1.181.4
+# Creative Studio 1.181.5
 
-# Studio 1.181.4
-
-FrameMotion 0.11.1 and FrameCut 0.1.17 in both registries and the README. No new skill, no routing change. Untested in the Claude apps, ChatGPT Work and Codex.
+FrameCut 0.1.18 in both registries and the README, and the skill counts corrected to 33. No new skill, no routing change. Untested in the Claude apps, ChatGPT Work and Codex.

@@ -1,5 +1,13 @@
 # Historical development notes
 
+## 1.181.5, 2026-12-03
+
+Trigger: the last open items of the 2026-12-02 deep review.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameCut 0.1.18 (`c1bfa85`), whose `capabilities.json` now carries the readiness command the shared contract requires. No routing or skill change.
+- **Stale counts:** the package README says 33 display names and `CHATGPT_INSTALL.md` says 33 skill roots (both said 37).
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.4, 2026-12-02
 
 Trigger: FrameMotion 0.11.1 (K-1: the task result follows the checks) and FrameCut 0.1.17 (2 GB input gate removed) reached their `main`.

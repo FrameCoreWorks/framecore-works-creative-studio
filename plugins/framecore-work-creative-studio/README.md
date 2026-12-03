@@ -1,6 +1,6 @@
 # FrameCore Works Creative Studio
 
-Version: 1.181.4.
+Version: 1.181.5.
 
 The first stable release of Studio's documented scope is described in [Release 1.0](docs/release-1.0.md). FrameCore Works code, instructions and documentation are licensed under [Apache-2.0](LICENSE); upstream licenses and attribution are preserved.
 
@@ -77,7 +77,7 @@ The [provider setup guide](docs/provider-setup-guide.md) distinguishes available
 
 ## Skill names
 
-All 37 display names follow one standard: words separated by spaces, an uppercase first letter for each word and preserved acronyms/tool names such as AI, UGC, HyperFrames and OpenCut. The [naming standard](docs/skill-naming.md) also applies to new skills and is checked during release packaging.
+All 33 display names follow one standard: words separated by spaces, an uppercase first letter for each word and preserved acronyms/tool names such as AI, UGC, HyperFrames and OpenCut. The [naming standard](docs/skill-naming.md) also applies to new skills and is checked during release packaging.
 
 ## Work entrypoints
 

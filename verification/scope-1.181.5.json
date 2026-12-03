@@ -1,0 +1,27 @@
+{
+  "version": "1.181.5",
+  "baseline_tag": "v1.181.4",
+  "baseline": "65ef7b3b3f879b58b53c62c89064e86048212e1d",
+  "change_id": "CC-20261203-01",
+  "origin": "cloud-code",
+  "files": 781,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 772,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.181.5 records FrameCut 0.1.18 (c1bfa85) in both registries and the README and corrects the skill counts to 33. No new skill, no routing change. Hosted plugin pending; host behavior NOT_RUN."
+}
