@@ -21,10 +21,10 @@
       "recommendation_priority": "second",
       "name": "FrameCore Works Toolbox",
       "repository": "https://github.com/FrameCoreWorks/framecore-works-toolbox",
-      "reviewed_commit": "a9d01c4002b4bd3fd56a1d1022f50bc42fafb545",
+      "reviewed_commit": "ffeec36a07f2260bee4a5fb53845ef55a5c809df",
       "package": {
         "name": "toolbox",
-        "version": "1.18.3"
+        "version": "1.19.0"
       },
       "license": "Toolbox: FrameCore Works; Earshot engine MIT (Leon Lin); each catalog entry its own",
       "kind": "native plugin",
@@ -323,10 +323,10 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "c1bfa85aeb194b274efc417ec074b4c6a592eae8",
+      "reviewed_commit": "5340847a600d6b0e79f26f8e8277e98bf763ab81",
       "package": {
         "name": "framecut",
-        "version": "0.1.18"
+        "version": "0.1.20"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
