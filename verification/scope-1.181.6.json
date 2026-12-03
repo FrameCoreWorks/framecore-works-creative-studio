@@ -1,0 +1,28 @@
+{
+  "version": "1.181.6",
+  "baseline_tag": "v1.181.5",
+  "baseline": "4504bd7cf1fe18ce26ecbe3f0ca45875eda9b1dc",
+  "change_id": "CC-20261203-02",
+  "origin": "cloud-code",
+  "files": 781,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/references/learning-mode.md",
+    "skills/workflow-orchestrator/references/routing-boundaries.md",
+    "skills/workflow-orchestrator/references/startup-and-creative-menus.md"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 771,
+  "welcome": "byte_identical",
+  "menus": "changed",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.181.6 finishes audit F-009: the entry skill regains headroom (three rare-path blocks moved to their references, a stale Motion Graphics sentence names FrameMotion) and verification evidence up to 1.169.1 moves to docs/archive/. No new skill, no routing change. Hosted plugin pending; host behavior NOT_RUN."
+}

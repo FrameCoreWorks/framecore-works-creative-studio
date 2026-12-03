@@ -1,3 +1,3 @@
-# Creative Studio 1.181.5
+# Creative Studio 1.181.6
 
-FrameCut 0.1.18 in both registries and the README, and the skill counts corrected to 33. No new skill, no routing change. Untested in the Claude apps, ChatGPT Work and Codex.
+Maintenance release for the rest of audit F-009: the Studio entry skill regains headroom under its size budget (three rare-path blocks moved to their references, a stale Motion Graphics sentence now names FrameMotion), and verification evidence for 1.169.1 and older moved to docs/archive/. No skill, routing or welcome change.
