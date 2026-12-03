@@ -42,6 +42,8 @@ Option `6` of the welcome is the list of GitHub repositories recommended by Fram
 
 Option `3` of the current welcome is FrameCut (owner decision 2026-11-12): editing the user's footage, owned since Studio 1.179.0 by the separate FrameCut plugin (skill `framecut`, in Claude Code `framecut:framecut`), which also owns captions and subtitles; when it is not readable here, offer it once ([FrameCut](extensions.md#framecut-for-video-editing)) instead of editing in Studio. Close the startup group, retain creation intent and enter its adaptive interview; ask only the missing outcome/materials, without another work-area menu. A complete edit brief proceeds immediately. FrameCut owns the revisioned edit and delegates local caption/motion/audio work while retaining one timeline. Direct FrameCut requests and resumed projects bypass welcome. It covers full films, highlights, visual/screen/mixed and motion-only jobs; no mandatory speech-first pipeline.
 
+FrameCut reuses decisions in this order: intake → full-film visual storyboard/contact sheets → feedback/revisions → current-board acceptance → final render/review. Samples only on request. It uses native edits, boards and effects, persists job IDs and resumes from actual status. It owns one timeline, delegates craft, skips extra menus and preserves displayed token mappings.
+
 A `3` in the work-area menu remains storyboards. A number from a startup menu displayed before 1.177.0 (five options, FrameCut at `5`) keeps the meaning displayed then while that menu is still pending; a `5` from an older four-option startup menu asks one clarification. Never reinterpret an old or resolved menu. Selection alone does not authorize paid providers or external uploads.
 
 ## FrameMotion
