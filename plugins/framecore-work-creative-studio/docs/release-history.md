@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.181.7, 2026-12-03
+
+Trigger: FrameCut 0.1.20 (dense QA frames, back-timed music; owner's OK 2026-12-03), FrameCut 0.1.19 (loudnorm mode in the receipt) and Toolbox 1.19.0 (master audio gate) reached their `main`.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameCut 0.1.20 (`5340847`) and Toolbox 1.19.0 (`ffeec36`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.181.6, 2026-12-03
 
 Trigger: the owner's 2026-12-03 go-ahead for the rest of audit F-009 (the 2026-11-29 audit) after 1.181.0 handled F-006 and the changelog and ledger archive.

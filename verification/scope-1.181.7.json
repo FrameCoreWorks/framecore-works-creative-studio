@@ -1,0 +1,27 @@
+{
+  "version": "1.181.7",
+  "baseline_tag": "v1.181.6",
+  "baseline": "2b20aedb2f316b19ce3a7eff10f548a659f33500",
+  "change_id": "CC-20261203-03",
+  "origin": "cloud-code",
+  "files": 781,
+  "skills": 33,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 772,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.181.7 names FrameCut 0.1.20 (5340847: dense QA frames, back-timed music; 0.1.19 loudnorm mode) and Toolbox 1.19.0 (ffeec36: master audio gate) in its companion and extensions registries and README. No skill or routing change. Hosted plugin pending; host behavior NOT_RUN."
+}
