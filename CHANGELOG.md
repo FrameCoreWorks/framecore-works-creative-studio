@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.182.1, 2026-12-04
+
+Trigger: FrameMotion 0.14.0 (make-the-film method in the reel workflow and `film_gate.py`; owner request 2026-12-04) reached its `main`.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.14.0 (`ee1477f`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.0, 2026-12-03
 
 Trigger: the owner's 2026-12-03 decision to remove the legacy alias ("Tak, usuń ten producer AI"), the last sentence of audit F-006 left open in 1.181.0 and 1.181.6.

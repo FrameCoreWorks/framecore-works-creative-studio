@@ -1,3 +1,3 @@
-# Creative Studio 1.182.0
+# Creative Studio 1.182.1
 
-Maintenance release: the legacy audio alias `producer-ai-task-builder` is removed on the owner's decision; audio work goes to Audio Production, as before. Studio has 32 skills. Audio Production now links its arrangement, VO and mix workbook directly. No welcome or routing change for users.
+Maintenance release: Studio now names FrameMotion 0.14.0 (the film in two sentences and the smallest test of the biggest doubt in the reel workflow, a workprint on the music's clock, and `film_gate.py` to check the delivered file) as the companion version it was checked with. No skill, routing or welcome change.
