@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.182.2, 2026-12-05
+
+Trigger: FrameMotion 0.15.0 (photoreal scenes in Blender, layer by layer, with a layered `bpy` template; owner request 2026-12-05) reached its `main`.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.15.0 (`bfa0851`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.1, 2026-12-04
 
 Trigger: FrameMotion 0.14.0 (make-the-film method in the reel workflow and `film_gate.py`; owner request 2026-12-04) reached its `main`.
