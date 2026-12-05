@@ -1,0 +1,27 @@
+{
+  "version": "1.182.3",
+  "baseline_tag": "v1.182.2",
+  "baseline": "9dcb06a04bf161ce33e00747cf17d5fdf97a48e5",
+  "change_id": "CC-20261205-02",
+  "origin": "cloud-code",
+  "files": 776,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 767,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.182.3 names FrameMotion 0.16.0 (4e2221e: Rapier physics impact starter, physics notes in the 3D workshop) in its companion and extensions registries and README. No skill or routing change. Hosted plugin pending; host behavior NOT_RUN."
+}
