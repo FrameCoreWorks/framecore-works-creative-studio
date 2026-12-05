@@ -1,0 +1,27 @@
+{
+  "version": "1.182.2",
+  "baseline_tag": "v1.182.1",
+  "baseline": "7383fa9da0cdb47601a479b3535247a21ff209c3",
+  "change_id": "CC-20261205-01",
+  "origin": "cloud-code",
+  "files": 776,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 767,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.182.2 names FrameMotion 0.15.0 (bfa0851: photoreal scenes in Blender, layer by layer) in its companion and extensions registries and README. No skill or routing change. Hosted plugin pending; host behavior NOT_RUN."
+}
