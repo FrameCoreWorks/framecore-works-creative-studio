@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.182.3, 2026-12-05
+
+Trigger: FrameMotion 0.16.0 (physics for three.js shots: a Rapier impact starter baked per frame and a physics paragraph in the 3D workshop; owner request 2026-12-05) reached its `main`.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.16.0 (`4e2221e`). No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.2, 2026-12-05
 
 Trigger: FrameMotion 0.15.0 (photoreal scenes in Blender, layer by layer, with a layered `bpy` template; owner request 2026-12-05) reached its `main`.
