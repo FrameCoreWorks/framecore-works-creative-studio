@@ -1,6 +1,6 @@
 {
   "registry": "framecore-companions/1",
-  "updated": "2026-11-29",
+  "updated": "2026-12-07",
   "contract_schema": "companion-contract.schema.json",
   "contract_sha256": "e7cc0f4e612395768e8c8c6cf2a033a555bc69b4c8ea5ca45c4db019a342897a",
   "companions": {
@@ -74,8 +74,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.16.0",
-        "commit": "4e2221e1e6dfb5fdbb725982c4ec8a2707e63537"
+        "version": "0.16.1",
+        "commit": "a8129953f8b230f668bd38cbe3c0f5b5126441a5"
       },
       "capabilities": {
         "framemotion": {
@@ -116,8 +116,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.1.20",
-        "commit": "5340847a600d6b0e79f26f8e8277e98bf763ab81"
+        "version": "0.1.21",
+        "commit": "50828952452c3c528176ace60b019af3ef25724d"
       },
       "capabilities": {
         "framecut": {
