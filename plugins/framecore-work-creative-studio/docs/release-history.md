@@ -1,5 +1,14 @@
 # Historical development notes
 
+## 1.182.5, 2026-12-07
+
+Trigger: owner request 2026-12-07 ("stwórz prawidłową orkiestrację między głównym pluginem, FrameMotion i FrameCut"): an audit of the Studio, FrameMotion and FrameCut handoffs on `main`, with FrameMotion 0.16.1 and FrameCut 0.1.21 released from it.
+
+- **Companion versions:** the companion registry, the extensions registry and the README name FrameMotion 0.16.1 (`a812995`: BT.709 export from the motion renderer, offers of other plugins install from the marketplace FrameMotion came from) and FrameCut 0.1.21 (`5082895`: renderer copy matching FrameMotion 0.16.1, the same one-marketplace install rule).
+- **Sound routing (`pipeline-core/references/companion-routing.md`):** the Earshot route table named the removed Motion Graphics owner and a Studio measurement fallback; it now names FrameMotion and FrameCut as the callers and FrameMotion's `listen.py` as the labelled fallback. Before: "Motion Graphics asks Toolbox…", "clearly labelled Studio measurement fallback"; after: the companions by skill name.
+- Checked, unchanged: routing of footage and captions to FrameCut, motion and logos to FrameMotion, sound to Toolbox (or FrameMotion's bundled Earshot); FrameCut's `motion-request`/`attach-motion` handoff with ProRes 4444 for straight alpha.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.4, 2026-12-07
 
 Trigger: Open Assets 0.10.0 (Button Sounds, 55 recorded MIT clicks and toggles, and `runtime.py slice`, which cuts a sprite file into single press and release samples; owner request 2026-12-07) reached its `main`.

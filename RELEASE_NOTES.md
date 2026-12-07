@@ -1,3 +1,3 @@
-# Creative Studio 1.182.4
+# Creative Studio 1.182.5
 
-Maintenance release: Studio now installs Open Assets 0.10.0, which adds Button Sounds (55 recorded keyboard, mouse, gamepad and switch clicks under MIT) and a command that cuts each sound file into single press and release samples. No skill or routing change. Hosted plugin pending; host behavior NOT_RUN.
+Maintenance release: Studio now names FrameMotion 0.16.1 and FrameCut 0.1.21 (correct BT.709 colours in rendered motion, and companion offers that never install a plugin twice) and its sound routing names the companions that do the work. Hosted plugin pending; host behavior NOT_RUN.
