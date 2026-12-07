@@ -1,3 +1,3 @@
-# Creative Studio 1.182.5
+# Creative Studio 1.182.6
 
-Maintenance release: Studio now names FrameMotion 0.16.1 and FrameCut 0.1.21 (correct BT.709 colours in rendered motion, and companion offers that never install a plugin twice) and its sound routing names the companions that do the work. Hosted plugin pending; host behavior NOT_RUN.
+Maintenance release: Studio and its motion and editing companions now point to each other in the text Claude reads first, so a sound effect, a motion piece or an edit is sent to the right plugin even when only one of them is installed. Hosted plugin pending; host behavior NOT_RUN.

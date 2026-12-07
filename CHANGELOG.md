@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.182.6, 2026-12-07
+
+Trigger: owner request 2026-12-07 (orchestration between Studio, FrameMotion and FrameCut): an isolated collaboration test in Claude (`claude -p`, account plugins off, plugins under test from `--plugin-dir`) found that a plugin used alone routes by its skill description before reading the skill.
+
+- **Audio Production description:** "Sound for a motion video Studio renders is made in Motion Graphics." named a removed owner; with Studio alone a whoosh request got only a prompt. Now "Sound effect files come from Toolbox (Earshot) or FrameMotion; offer them when missing."; the same request names both and what each adds. Descriptions total 6,789 of 7,800 characters.
+- **Companion versions:** FrameMotion 0.16.2 (`68f68a6`: its description sends editing footage to FrameCut; before, FrameMotion alone recommended a third-party cloud editor) and FrameCut 0.1.22 (`f88318a`: its description names FrameMotion for designed motion pieces).
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.5, 2026-12-07
 
 Trigger: owner request 2026-12-07 ("stwórz prawidłową orkiestrację między głównym pluginem, FrameMotion i FrameCut"): an audit of the Studio, FrameMotion and FrameCut handoffs on `main`, with FrameMotion 0.16.1 and FrameCut 0.1.21 released from it.
