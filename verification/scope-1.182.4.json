@@ -1,0 +1,27 @@
+{
+  "version": "1.182.4",
+  "baseline_tag": "v1.182.3",
+  "baseline": "4cbcf2776a8e857c2d807ba2e930aff83099ddc2",
+  "change_id": "CC-20261207-01",
+  "origin": "cloud-code",
+  "files": 776,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 767,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.182.4 pins and names Open Assets 0.10.0 (92aefa1: Button Sounds provider, sprite slicing) in its marketplace, companion and extensions registries and README. No skill or routing change. Hosted plugin pending; host behavior NOT_RUN."
+}
