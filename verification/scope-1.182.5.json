@@ -1,0 +1,28 @@
+{
+  "version": "1.182.5",
+  "baseline_tag": "v1.182.4",
+  "baseline": "16220e4bc6263782c0b49cedc9230572d2ba21fb",
+  "change_id": "CC-20261207-02",
+  "origin": "cloud-code",
+  "files": 776,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/pipeline-core/references/companion-routing.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 766,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.182.5 names FrameMotion 0.16.1 (a812995) and FrameCut 0.1.21 (5082895) in its companion and extensions registries and README after the 2026-12-07 orchestration audit, and its Earshot route table names FrameMotion and FrameCut instead of the removed Motion Graphics owner. Hosted plugin pending; host behavior NOT_RUN."
+}
