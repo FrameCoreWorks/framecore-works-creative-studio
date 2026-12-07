@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.182.4, 2026-12-07
+
+Trigger: Open Assets 0.10.0 (Button Sounds, 55 recorded MIT clicks and toggles, and `runtime.py slice`, which cuts a sprite file into single press and release samples; owner request 2026-12-07) reached its `main`.
+
+- **Companion versions:** the marketplace pin, the companion registry, the extensions registry and the README name Open Assets 0.10.0 (`92aefa1`); the companion registry lists the new `slice` operation. No routing or skill change.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.3, 2026-12-05
 
 Trigger: FrameMotion 0.16.0 (physics for three.js shots: a Rapier impact starter baked per frame and a physics paragraph in the 3D workshop; owner request 2026-12-05) reached its `main`.

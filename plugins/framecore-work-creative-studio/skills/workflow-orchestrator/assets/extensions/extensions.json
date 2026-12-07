@@ -198,10 +198,10 @@
       "id": "framecore-open-assets",
       "name": "FrameCore Open Assets",
       "repository": "https://github.com/FrameCoreWorks/framecore-open-assets",
-      "reviewed_commit": "d75fa88e68f9882d47588c643d08fa605e801cdc",
+      "reviewed_commit": "92aefa1d5d0fc459b3332e0a892684c9053ed0e9",
       "package": {
         "name": "framecore-open-assets",
-        "version": "0.9.1"
+        "version": "0.10.0"
       },
       "license": "Apache-2.0 (plugin); per-asset rights",
       "kind": "native plugin",
