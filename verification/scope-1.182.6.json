@@ -1,0 +1,28 @@
+{
+  "version": "1.182.6",
+  "baseline_tag": "v1.182.5",
+  "baseline": "bf724e40f31de68182595898f17f062a94d881f1",
+  "change_id": "CC-20261207-03",
+  "origin": "cloud-code",
+  "files": 776,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/audio-production-director/SKILL.md",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 766,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.182.6 names Toolbox (Earshot) and FrameMotion for sound effect files in the Audio Production description (it named the removed Motion Graphics owner) and FrameMotion 0.16.2 (68f68a6) and FrameCut 0.1.22 (f88318a), whose descriptions now name each other, after an isolated collaboration test in Claude. Hosted plugin pending; host behavior NOT_RUN."
+}
