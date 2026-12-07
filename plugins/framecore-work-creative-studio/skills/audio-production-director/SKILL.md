@@ -1,6 +1,6 @@
 ---
 name: audio-production-director
-description: "Music, sound and voice direction: soundtrack concepts, music-generator prompts, lyrics, voice-over, cue maps, supplied-audio review and licensed-track research. Sound for a motion video Studio renders is made in Motion Graphics."
+description: "Music, sound and voice direction: soundtrack concepts, music-generator prompts, lyrics, voice-over, cue maps, supplied-audio review and licensed-track research. Sound effect files come from Toolbox (Earshot) or FrameMotion; offer them when missing."
 ---
 
 # Audio Production
