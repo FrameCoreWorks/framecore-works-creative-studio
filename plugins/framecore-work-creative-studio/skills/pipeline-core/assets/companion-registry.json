@@ -47,8 +47,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.9.1",
-        "commit": "d75fa88e68f9882d47588c643d08fa605e801cdc"
+        "version": "0.10.0",
+        "commit": "92aefa1d5d0fc459b3332e0a892684c9053ed0e9"
       },
       "capabilities": {
         "open-assets": {
@@ -58,7 +58,8 @@
             "reach",
             "search",
             "verify",
-            "download"
+            "download",
+            "slice"
           ],
           "fallback_owner": "research-evidence"
         }

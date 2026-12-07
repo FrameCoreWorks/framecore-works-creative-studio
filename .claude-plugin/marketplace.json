@@ -39,10 +39,10 @@
         "source": "git-subdir",
         "url": "https://github.com/FrameCoreWorks/framecore-open-assets.git",
         "path": "plugins/framecore-open-assets",
-        "sha": "d75fa88e68f9882d47588c643d08fa605e801cdc"
+        "sha": "92aefa1d5d0fc459b3332e0a892684c9053ed0e9"
       },
       "description": "Search free media through official keyless APIs, inspect per-asset rights, and download verified files with provenance. Standalone companion from FrameCoreWorks/framecore-open-assets.",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "category": "productivity"
     },
     {
