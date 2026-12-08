@@ -1,5 +1,13 @@
 # Historical development notes
 
+## 1.184.0, 2026-12-08
+
+Trigger: owner request 2026-12-08 (Kamil: creators drop meme reaction clips into their edits and the FrameCore plugins had none; after a review of Vlipsy the owner chose on a decision card "Vlipsy przez MCP + własne wstawki"), a bounded task under maintenance mode. Before: a meme or reaction request had no route and no rule for famous reaction clips.
+
+- **Routing:** the workflow-orchestrator table sends a meme or reaction beat to FrameCut inside an edit and to FrameMotion for the drawn insert; `routing-boundaries.md` gains [Meme inserts and reaction clips](../skills/workflow-orchestrator/references/routing-boundaries.md#meme-inserts-and-reaction-clips): famous clips only from the user or through Vlipsy's official MCP, never downloaded from the website; the user hears about Vlipsy once at the moment of need, never at installation or in the welcome; a declined offer is not repeated; client and ad work gets one sentence on the missing licence.
+- **Companion versions:** FrameMotion 0.18.0 (`2ee6f99`: the `meme-inserts` engine with nine own reaction overlays and the same rule) and FrameCut 0.1.24 (`27f3bcc`: native reaction moves, drawn inserts as overlays, reaction clips recorded with their rights) in the companion registry, the extensions registry and the README. No new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.183.1, 2026-12-08
 
 Trigger: owner decision 2026-12-08 (card "Wzorce QA do FrameMotion") after a review of dmtrKovalenko/fframes: FrameMotion 0.17.0 takes its QA checks as patterns, and Studio names the released companion (AGENTS.md: Studio pins FrameMotion's released commit in its registries).
