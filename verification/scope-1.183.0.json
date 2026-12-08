@@ -1,0 +1,31 @@
+{
+  "version": "1.183.0",
+  "baseline_tag": "v1.182.6",
+  "baseline": "b201f0125f4a49432477a15e4085734192150dd9",
+  "change_id": "CC-20261208-01",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "NOTICE",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/creative-music-video-director/SKILL.md",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [
+    "skills/creative-music-video-director/references/music-video-editing.md"
+  ],
+  "removed": [],
+  "unchanged_count": 765,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.183.0 adds the music-video editing compendium as a reference of creative-music-video-director (byte-identical with FrameCut 0.1.23, which it now names), with Vidmoat Skills CC-BY-4.0 attribution for the rules in section 13b. No new skill. Hosted plugin pending; host behavior NOT_RUN."
+}
