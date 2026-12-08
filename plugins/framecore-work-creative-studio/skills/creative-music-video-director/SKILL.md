@@ -77,6 +77,8 @@ If a criterion fails, repair the direction at its source before handoff. For fol
 
 Before a handoff, use [rhythm, review and handoff](references/rhythm-references-handoff.md) for the musical and edit relationship, the proportionate direction contract, the handoff fields for the sequence and prompt owners and the focused revision loop.
 
+When the film is edited from AI clips or footage over the song, read [music-video editing](references/music-video-editing.md) for the cut plan and its review: beat grid, shot length per section, cuts and transitions, joins of frame-extended AI clips, colour continuity, sync, dance tempo set in the edit rather than the prompt, and the delivery checklist. The edit itself goes to FrameCut, which carries the same page.
+
 - For a primarily commercial video whose main job is to sell or promote a product, brand, service or campaign, route upstream to [commercial video campaign direction](../commercial-video-campaign-director/SKILL.md). A music-bearing ad is not automatically a music video; resolve a material mixed-goal ambiguity with one question.
 - For story premise, scene causality or dialogue, use [screenplay-story-architect](../screenplay-story-architect/SKILL.md). This owner may recommend a narrative mode but does not silently author or revise an approved screenplay.
 - For ordered beats, timing, shot cards or continuity carriers, hand off approved direction to [storyboard-sequence-architect](../storyboard-sequence-architect/SKILL.md). Do not present a direction treatment as a finished shot list.
