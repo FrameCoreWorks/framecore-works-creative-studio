@@ -1,3 +1,3 @@
-# Creative Studio 1.182.6
+# Creative Studio 1.183.0
 
-Maintenance release: Studio and its motion and editing companions now point to each other in the text Claude reads first, so a sound effect, a motion piece or an edit is sent to the right plugin even when only one of them is installed. Hosted plugin pending; host behavior NOT_RUN.
+Music-video editing knowledge: the music-video director now carries a compendium for editing a music video from AI clips over a song (beat grid, cutting by section, joining AI clips, colour, sync and a delivery checklist), shared with FrameCut 0.1.23. Rules adapted from Vidmoat Skills are credited under CC-BY-4.0. Hosted plugin pending; host behavior NOT_RUN.

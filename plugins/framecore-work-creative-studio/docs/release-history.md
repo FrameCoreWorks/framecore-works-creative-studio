@@ -1,5 +1,15 @@
 # Historical development notes
 
+## 1.183.0, 2026-12-08
+
+Trigger: owner request 2026-12-08 ("Wprowadź to kompendium do repo i wtyczki Creative Studio (creative-music-video-director i FrameCut). Zachowaj atrybucję vidmoat (CC-BY-4.0) z nagłówka."), a bounded task under maintenance mode.
+
+- **New reference `creative-music-video-director/references/music-video-editing.md`:** the owner's music-video editing compendium (v2, 2026-12-08) in English: beat grid by formula, shot length per section, cut placement, transitions, joins of frame-extended AI clips at the matched frame, colour and grain continuity, sync limits, dance tempo set in the edit rather than the prompt, beginner mistakes, a delivery checklist, research findings and 39 graded sources, with [F]/[P]/[W] evidence markers. Client-specific details removed. Byte-identical with FrameCut 0.1.23's copy, so each plugin works alone.
+- **`creative-music-video-director/SKILL.md`:** one paragraph sends the cut plan and its review to the new page and the edit itself to FrameCut. No new skill.
+- **Attribution:** section 13b restates rules from Vidmoat Skills (Vidmoat Skills contributors, https://github.com/vidmoat/skills, commit `ec2c2a9`, CC-BY-4.0) in our own words; credited in the file, both `NOTICE` files, `LICENSE_STATUS.md` and the README. No Vidmoat text or code copied; nothing from the reviewed repositories installed.
+- **Companion versions:** FrameCut 0.1.23 in the companion registry, the extensions registry and the README.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.182.6, 2026-12-07
 
 Trigger: owner request 2026-12-07 (orchestration between Studio, FrameMotion and FrameCut): an isolated collaboration test in Claude (`claude -p`, account plugins off, plugins under test from `--plugin-dir`) found that a plugin used alone routes by its skill description before reading the skill.
