@@ -155,6 +155,7 @@ Route first: load the owner with the Skill tool before any answer, question or f
 | Video-generator prompt, shot-card compilation or generated-clip repair prompt | [video-prompt-architect](../video-prompt-architect/SKILL.md) |
 | FrameCut: analysis, highlights, full edits, mixed footage/motion and edit revisions | the FrameCut plugin (`framecut`) |
 | Subtitles, word timing, caption layout or caption QA | the captions guide of the FrameCut plugin (`framecut`) |
+| Meme or reaction beat in a video, or a famous reaction clip | FrameCut (`framecut`) in an edit, FrameMotion (`framemotion`) for drawn inserts ([meme inserts](references/routing-boundaries.md#meme-inserts-and-reaction-clips)) |
 | Music video from a song, artist or lyrics | [creative-music-video-director](../creative-music-video-director/SKILL.md) |
 | Song, lyrics, jingle, music prompt, sound or voice-over direction, supplied audio, effects or ambience to find | [audio-production-director](../audio-production-director/SKILL.md) (text only; no provider runs) |
 | Creator-style ad or script with a truthful speaker | [ugc](../ugc/SKILL.md) |
