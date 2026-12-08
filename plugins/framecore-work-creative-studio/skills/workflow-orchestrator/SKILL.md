@@ -14,7 +14,7 @@ Handle a plugin version or installation-status question in Codex, ChatGPT Work a
 On installation (`--final`), every update (`--update`) or an environment request, run the [complete tool check](assets/environment-check/README.md) in the actual host before welcome. Follow its procedure: verify tools, isolated runtimes and models; install a missing tool when a task needs it, with a one-line notice ([installs](assets/environment-check/README.md#session-installs-on-demand)); preserve working versions. Without execution report Unknown. A check alone installs nothing. After an update, also run the [companion check](references/extensions.md#companion-check-after-an-update).
 
 <!-- BEGIN PACKAGE IDENTITY -->
-{"name":"framecore-work-creative-studio","version":"1.183.1"}
+{"name":"framecore-work-creative-studio","version":"1.184.0"}
 <!-- END PACKAGE IDENTITY -->
 
 This generated block identifies the read package version of this entry, not the model or newest release. Reread this entry through the active host's skill catalog or installed path on each version question; if the host supplies it without a read tool, call it the host-supplied skill revision. If current sources for the same bundle conflict, show both and leave the version unresolved. Keep the read package, saved hosted release and latest GitHub release separate. Never report a version from memory, history or old reports; if no current evidence is accessible, say the current version cannot be confirmed. Answer briefly with version, source and scope, then stop without the welcome. Full steps: [version reporting](references/version-reporting.md).
@@ -155,6 +155,7 @@ Route first: load the owner with the Skill tool before any answer, question or f
 | Video-generator prompt, shot-card compilation or generated-clip repair prompt | [video-prompt-architect](../video-prompt-architect/SKILL.md) |
 | FrameCut: analysis, highlights, full edits, mixed footage/motion and edit revisions | the FrameCut plugin (`framecut`) |
 | Subtitles, word timing, caption layout or caption QA | the captions guide of the FrameCut plugin (`framecut`) |
+| Meme or reaction beat in a video, or a famous reaction clip | FrameCut (`framecut`) in an edit, FrameMotion (`framemotion`) for drawn inserts ([meme inserts](references/routing-boundaries.md#meme-inserts-and-reaction-clips)) |
 | Music video from a song, artist or lyrics | [creative-music-video-director](../creative-music-video-director/SKILL.md) |
 | Song, lyrics, jingle, music prompt, sound or voice-over direction, supplied audio, effects or ambience to find | [audio-production-director](../audio-production-director/SKILL.md) (text only; no provider runs) |
 | Creator-style ad or script with a truthful speaker | [ugc](../ugc/SKILL.md) |

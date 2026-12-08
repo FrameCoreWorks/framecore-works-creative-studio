@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "867d9b6a773b05161db6227321d54086e31cf0e1",
+      "reviewed_commit": "2ee6f99a123de70499cd936491b15e80d97b3dff",
       "package": {
         "name": "framemotion",
-        "version": "0.17.0"
+        "version": "0.18.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -323,10 +323,10 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "d814609c82aa4cff0cd7d99568d386095d7bab93",
+      "reviewed_commit": "27f3bcc94d81bd7b318aff4825f99dfb7d22e98c",
       "package": {
         "name": "framecut",
-        "version": "0.1.23"
+        "version": "0.1.24"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",

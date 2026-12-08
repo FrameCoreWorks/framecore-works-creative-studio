@@ -1,0 +1,28 @@
+{
+  "version": "1.184.0",
+  "baseline_tag": "v1.183.1",
+  "baseline": "1be6ab2d7855c46d12c5485f80acd0484e999a57",
+  "change_id": "CC-20261208-03",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json",
+    "skills/workflow-orchestrator/references/routing-boundaries.md"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 767,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.184.0 routes meme and reaction beats to FrameCut and FrameMotion's new meme-inserts engine, adds one rule for famous reaction clips (only from the user or Vlipsy's official MCP, offered once at the moment of need, never at installation, one licence sentence for client work), and names FrameMotion 0.18.0 (2ee6f99) and FrameCut 0.1.24 (27f3bcc). No new skill. Hosted plugin pending; host behavior NOT_RUN."
+}

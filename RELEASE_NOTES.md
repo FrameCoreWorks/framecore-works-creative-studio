@@ -1,3 +1,3 @@
-# Creative Studio 1.183.1
+# Creative Studio 1.184.0
 
-Companion update: Studio now names FrameMotion 0.17.0, whose frame checks catch letters a font cannot draw and pictures that did not load, and which measures the sound of each scene separately. Hosted plugin pending; host behavior NOT_RUN.
+Meme inserts: Studio now sends a meme or reaction moment to FrameMotion's nine own reaction overlays (slammed words, a caption meme, a "3 hours later" card, pixel sunglasses and more) and to FrameCut for the edit. Famous reaction clips come only from you or from Vlipsy, which Studio mentions once, when such a clip is wanted. Hosted plugin pending; host behavior NOT_RUN.
