@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.183.1, 2026-12-08
+
+Trigger: owner decision 2026-12-08 (card "Wzorce QA do FrameMotion") after a review of dmtrKovalenko/fframes: FrameMotion 0.17.0 takes its QA checks as patterns, and Studio names the released companion (AGENTS.md: Studio pins FrameMotion's released commit in its registries).
+
+- **Companion versions:** FrameMotion 0.17.0 (`867d9b6`: the visible-text audit reports characters a web font lacks and pictures or clips that did not load; `film_gate.py sound` measures loudness, peaks, clipping and silence per scene) in the companion registry, the extensions registry and the README. No Studio skill text changed.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.183.0, 2026-12-08
 
 Trigger: owner request 2026-12-08 ("Wprowadź to kompendium do repo i wtyczki Creative Studio (creative-music-video-director i FrameCut). Zachowaj atrybucję vidmoat (CC-BY-4.0) z nagłówka."), a bounded task under maintenance mode.

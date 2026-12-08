@@ -1,0 +1,27 @@
+{
+  "version": "1.183.1",
+  "baseline_tag": "v1.183.0",
+  "baseline": "63f91bb883bc994091e709a063379a2454468852",
+  "change_id": "CC-20261208-02",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.183.1 names FrameMotion 0.17.0 (867d9b6), whose visible-text audit reports missing glyphs and media and whose film_gate.py measures sound per scene, in the companion and extensions registries and the README. No skill text changed. Hosted plugin pending; host behavior NOT_RUN."
+}
