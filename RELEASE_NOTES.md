@@ -1,3 +1,3 @@
-# Creative Studio 1.183.0
+# Creative Studio 1.183.1
 
-Music-video editing knowledge: the music-video director now carries a compendium for editing a music video from AI clips over a song (beat grid, cutting by section, joining AI clips, colour, sync and a delivery checklist), shared with FrameCut 0.1.23. Rules adapted from Vidmoat Skills are credited under CC-BY-4.0. Hosted plugin pending; host behavior NOT_RUN.
+Companion update: Studio now names FrameMotion 0.17.0, whose frame checks catch letters a font cannot draw and pictures that did not load, and which measures the sound of each scene separately. Hosted plugin pending; host behavior NOT_RUN.
