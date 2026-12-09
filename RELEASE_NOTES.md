@@ -1,3 +1,3 @@
-# Creative Studio 1.184.0
+# Creative Studio 1.185.0
 
-Meme inserts: Studio now sends a meme or reaction moment to FrameMotion's nine own reaction overlays (slammed words, a caption meme, a "3 hours later" card, pixel sunglasses and more) and to FrameCut for the edit. Famous reaction clips come only from you or from Vlipsy, which Studio mentions once, when such a clip is wanted. Hosted plugin pending; host behavior NOT_RUN.
+Filmed three.js scenes: a request for a three.js scene or trailer that should look filmed (a landscape, sky and clouds, golden hour) now goes straight to FrameMotion 0.19.0, which bundles the three.js cinematic scenes skill by Michael Heina (MIT) with its 64-second reference trailer. Hosted plugin pending; host behavior NOT_RUN.
