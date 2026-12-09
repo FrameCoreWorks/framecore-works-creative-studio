@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.185.0, 2026-12-09
+
+Trigger: owner decision 2026-12-09 (card "Kopia 1:1 + wywołanie + test") after a review of michaelheina/threejs-cinematic-skill-for-agents (MIT): FrameMotion 0.19.0 bundles the skill, and a three.js request for a filmed-looking scene should reach it at once. Before: the FrameMotion row of the entry table named HTML, SVG, Canvas, GSAP and HyperFrames but not three.js.
+
+- **Routing:** the workflow-orchestrator table's FrameMotion row names three.js, including a filmed-looking three.js scene or trailer (landscape, sky and clouds, golden hour).
+- **Companion versions:** FrameMotion 0.19.0 (`acd636c`: the three.js cinematic scenes skill with its 64-second reference trailer as source, byte for byte, in its motion library) in the companion registry, the extensions registry and the README. No new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.184.0, 2026-12-08
 
 Trigger: owner request 2026-12-08 (Kamil: creators drop meme reaction clips into their edits and the FrameCore plugins had none; after a review of Vlipsy the owner chose on a decision card "Vlipsy przez MCP + własne wstawki"), a bounded task under maintenance mode. Before: a meme or reaction request had no route and no rule for famous reaction clips.
