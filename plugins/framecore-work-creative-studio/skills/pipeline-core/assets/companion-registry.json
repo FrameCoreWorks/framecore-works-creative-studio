@@ -74,8 +74,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.20.0",
-        "commit": "875d8177255e27173e2dab18cc49261c1c310427"
+        "version": "0.20.1",
+        "commit": "98b1d088d57040b00e8272572d1216e6a1b0db22"
       },
       "capabilities": {
         "framemotion": {
