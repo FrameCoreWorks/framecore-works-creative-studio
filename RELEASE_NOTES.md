@@ -1,3 +1,3 @@
-# Creative Studio 1.186.1
+# Creative Studio 1.187.0
 
-Lighter FrameMotion: Studio now names FrameMotion 0.20.1, which keeps one copy of its launch engine's shared files instead of thirteen. The motion plugin drops from 4,996 to 4,848 files, so it stays under Claude's 5,000-file limit with room for the next engine. Films are unchanged. Hosted plugin pending; host behavior NOT_RUN.
+Mascots with eyes: a request for an agent's face, a talking object or a site bot now goes straight to FrameMotion 0.21.0, whose new Bot Avatar engine (built on open-bot-avatar, MIT) animates eye-only faces as films, with states, moods, a mouth on a voice track and a transparent background, and as a ready bot for a website. Hosted plugin pending; host behavior NOT_RUN.

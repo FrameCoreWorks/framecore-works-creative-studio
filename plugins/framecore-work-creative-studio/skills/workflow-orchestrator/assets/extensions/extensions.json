@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "98b1d088d57040b00e8272572d1216e6a1b0db22",
+      "reviewed_commit": "2628f0f7be58ed175fe2da7f874f9c6671245ec1",
       "package": {
         "name": "framemotion",
-        "version": "0.20.1"
+        "version": "0.21.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",

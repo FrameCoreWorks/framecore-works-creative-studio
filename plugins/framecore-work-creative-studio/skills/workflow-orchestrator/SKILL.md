@@ -14,7 +14,7 @@ Handle a plugin version or installation-status question in Codex, ChatGPT Work a
 On installation (`--final`), every update (`--update`) or an environment request, run the [complete tool check](assets/environment-check/README.md) in the actual host before welcome. Follow its procedure: verify tools, isolated runtimes and models; install a missing tool when a task needs it, with a one-line notice ([installs](assets/environment-check/README.md#session-installs-on-demand)); preserve working versions. Without execution report Unknown. A check alone installs nothing. After an update, also run the [companion check](references/extensions.md#companion-check-after-an-update).
 
 <!-- BEGIN PACKAGE IDENTITY -->
-{"name":"framecore-work-creative-studio","version":"1.186.1"}
+{"name":"framecore-work-creative-studio","version":"1.187.0"}
 <!-- END PACKAGE IDENTITY -->
 
 This generated block identifies the read package version of this entry, not the model or newest release. Reread this entry through the active host's skill catalog or installed path on each version question; if the host supplies it without a read tool, call it the host-supplied skill revision. If current sources for the same bundle conflict, show both and leave the version unresolved. Keep the read package, saved hosted release and latest GitHub release separate. Never report a version from memory, history or old reports; if no current evidence is accessible, say the current version cannot be confirmed. Answer briefly with version, source and scope, then stop without the welcome. Full steps: [version reporting](references/version-reporting.md).
@@ -150,7 +150,7 @@ Route first: load the owner with the Skill tool before any answer, question or f
 | Messy notes into a brief; client intake, quote or offer | [brief-architect](../brief-architect/SKILL.md) |
 | Commercial video idea, motion thesis or film family for a product, brand or service | [commercial-video-campaign-director](../commercial-video-campaign-director/SKILL.md) |
 | Video project spanning several stages (cutdowns of supplied footage: FrameCut) | [creative-video-producer](../creative-video-producer/SKILL.md) |
-| Animation built from text, logos, screenshots, data or product photos, rendered to MP4 with sound; HTML, SVG, Canvas, GSAP, three.js or HyperFrames, including a filmed-looking three.js scene or trailer (landscape, sky and clouds, golden hour), anime hit effects on the beat, ink, smoke or fluid looks and turning pixel objects; examples or templates for one (its library first) | the FrameMotion plugin (`framemotion`) |
+| Animation built from text, logos, screenshots, data or product photos, rendered to MP4 with sound; HTML, SVG, Canvas, GSAP, three.js or HyperFrames, including a filmed-looking three.js scene or trailer (landscape, sky and clouds, golden hour), anime hit effects on the beat, ink, smoke or fluid looks, turning pixel objects and mascots or agent faces with eyes (also a site bot); examples or templates for one (its library first) | the FrameMotion plugin (`framemotion`) |
 | User-selected React/TypeScript video | the FrameMotion plugin (`framemotion`, its Remotion route) |
 | Video-generator prompt, shot-card compilation or generated-clip repair prompt | [video-prompt-architect](../video-prompt-architect/SKILL.md) |
 | FrameCut: analysis, highlights, full edits, mixed footage/motion and edit revisions | the FrameCut plugin (`framecut`) |
