@@ -1,3 +1,3 @@
-# Creative Studio 1.185.0
+# Creative Studio 1.186.0
 
-Filmed three.js scenes: a request for a three.js scene or trailer that should look filmed (a landscape, sky and clouds, golden hour) now goes straight to FrameMotion 0.19.0, which bundles the three.js cinematic scenes skill by Michael Heina (MIT) with its 64-second reference trailer. Hosted plugin pending; host behavior NOT_RUN.
+Anime hits and fluid looks: a request for anime hit effects on the beat (impact stars, slashes, speed lines, sound words), ink in water, smoke or glowing fluid, or a pixel object that turns like 3D now goes straight to FrameMotion 0.20.0, which brings three new engines built on sakuga-vfx, sprite-stacking and WebGL Fluid Simulation, plus cinetic 2 (all MIT). Hosted plugin pending; host behavior NOT_RUN.

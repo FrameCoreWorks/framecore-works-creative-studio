@@ -1,0 +1,27 @@
+{
+  "version": "1.186.0",
+  "baseline_tag": "v1.185.0",
+  "baseline": "49dfa0e6a799bbeb3dc3f63ad33216fc88c7dd83",
+  "change_id": "CC-20261211-01",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.186.0 routes anime hit effects, fluid looks and turning pixel objects to FrameMotion and names FrameMotion 0.20.0 (875d817), which bundles the Sakuga, Sprite-stack and Fluid engines and cinetic 2 (MIT). No new skill. Hosted plugin pending; host behavior NOT_RUN."
+}

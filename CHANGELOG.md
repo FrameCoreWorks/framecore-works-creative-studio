@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.186.0, 2026-12-11
+
+Trigger: owner decision 2026-12-11 (card "Wszystkie 4 (z WebGL Fluid)") after a source review of 14 motion repositories: FrameMotion 0.20.0 bundles sakuga-vfx, sprite-stacking, a fluid engine adapted from WebGL Fluid Simulation and cinetic 2 (all MIT), and such requests should reach it at once. Before: the FrameMotion row of the entry table named no anime hit effects, fluid looks or sprite-stacked objects.
+
+- **Routing:** the workflow-orchestrator table's FrameMotion row names anime hit effects on the beat, ink, smoke or fluid looks and turning pixel objects.
+- **Companion versions:** FrameMotion 0.20.0 (`875d817`: the Sakuga, Sprite-stack and Fluid engines and cinetic 2.0.0) in the companion registry, the extensions registry and the README. No new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.185.0, 2026-12-09
 
 Trigger: owner decision 2026-12-09 (card "Kopia 1:1 + wywołanie + test") after a review of michaelheina/threejs-cinematic-skill-for-agents (MIT): FrameMotion 0.19.0 bundles the skill, and a three.js request for a filmed-looking scene should reach it at once. Before: the FrameMotion row of the entry table named HTML, SVG, Canvas, GSAP and HyperFrames but not three.js.
