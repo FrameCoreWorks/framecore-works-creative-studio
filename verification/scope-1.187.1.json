@@ -1,0 +1,27 @@
+{
+  "version": "1.187.1",
+  "baseline_tag": "v1.187.0",
+  "baseline": "7e443eed8131be9afeea6f2008c8a4bd353ef508",
+  "change_id": "CC-20261211-04",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.187.1 names FrameMotion 0.22.0 (fa8f99f) and FrameCut 0.1.25 (9482eb0), which add CTC forced alignment of word times (adapted from WhisperX, BSD-2-Clause, without pyannote). No routing change and no new skill. Hosted plugin pending; host behavior NOT_RUN."
+}

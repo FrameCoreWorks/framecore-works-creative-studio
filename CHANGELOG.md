@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.187.1, 2026-12-11
+
+Trigger: owner decision 2026-12-11 (decision card "Tak, adaptacja + test" after a review of WhisperX and librosa). FrameCut 0.1.25 adds `align-words` and FrameMotion 0.22.0 adds `lyric_timing.py --align-model`: CTC forced alignment adapted from WhisperX (BSD-2-Clause) without its pyannote dependency, whose telemetry is on by default. On synthetic test speech and songs the median word-start error fell from 240 to 580 ms to about 40 to 100 ms. Before: Studio named FrameMotion 0.21.0 (`2628f0f`) and FrameCut 0.1.24 (`27f3bcc`).
+
+- **Companion versions:** FrameMotion 0.22.0 (`fa8f99f`) and FrameCut 0.1.25 (`9482eb0`) in the companion registry, the extensions registry and the README. No routing change and no new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.187.0, 2026-12-11
 
 Trigger: owner decision 2026-12-11 (card "Tak, wideo + bot WWW" after a source review of Open Bot Avatar). FrameMotion 0.21.0 adds the Bot Avatar engine: eye-only mascot faces from open-bot-avatar (MIT, exact npm pin) as films with states, moods, a mouth on a voice track and glass or fluffy material, and as a self-contained website bot. Before: Studio named FrameMotion 0.20.1 (`98b1d08`) and had no route for an agent face or mascot with eyes.

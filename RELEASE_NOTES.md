@@ -1,3 +1,3 @@
-# Creative Studio 1.187.0
+# Creative Studio 1.187.1
 
-Mascots with eyes: a request for an agent's face, a talking object or a site bot now goes straight to FrameMotion 0.21.0, whose new Bot Avatar engine (built on open-bot-avatar, MIT) animates eye-only faces as films, with states, moods, a mouth on a voice track and a transparent background, and as a ready bot for a website. Hosted plugin pending; host behavior NOT_RUN.
+Precise word times: Studio now names FrameCut 0.1.25 and FrameMotion 0.22.0. Captions timed to the word and lyric videos can place every word on its actual sound (forced alignment with a local model the user installs on request), instead of the recogniser's estimate. Hosted plugin pending; host behavior NOT_RUN.
