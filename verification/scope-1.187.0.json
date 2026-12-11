@@ -1,0 +1,27 @@
+{
+  "version": "1.187.0",
+  "baseline_tag": "v1.186.1",
+  "baseline": "31a662e6fede0ad35de9992cb0cd007cbbbed856",
+  "change_id": "CC-20261211-03",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.187.0 routes mascots and agent faces with eyes (also a site bot) to FrameMotion and names FrameMotion 0.21.0 (2628f0f), which adds the Bot Avatar engine built on open-bot-avatar (MIT). No new skill. Hosted plugin pending; host behavior NOT_RUN."
+}

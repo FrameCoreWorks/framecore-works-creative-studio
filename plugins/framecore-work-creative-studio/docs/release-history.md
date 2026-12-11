@@ -1,5 +1,13 @@
 # Historical development notes
 
+## 1.187.0, 2026-12-11
+
+Trigger: owner decision 2026-12-11 (card "Tak, wideo + bot WWW" after a source review of Open Bot Avatar). FrameMotion 0.21.0 adds the Bot Avatar engine: eye-only mascot faces from open-bot-avatar (MIT, exact npm pin) as films with states, moods, a mouth on a voice track and glass or fluffy material, and as a self-contained website bot. Before: Studio named FrameMotion 0.20.1 (`98b1d08`) and had no route for an agent face or mascot with eyes.
+
+- **Routing:** `workflow-orchestrator` sends mascots or agent faces with eyes (also a site bot) to FrameMotion. No new skill.
+- **Companion versions:** FrameMotion 0.21.0 (`2628f0f`) in the companion registry, the extensions registry and the README.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.186.1, 2026-12-11
 
 Trigger: owner request 2026-12-11 (Kamil: clean up FrameMotion's duplicate files; its archive was at 4,996 of Claude's 5,000-file limit). FrameMotion 0.20.1 keeps one copy of the launch engine's shared files instead of thirteen (148 byte-identical synced copies left out, listed in its source manifest). Before: Studio named FrameMotion 0.20.0 (`875d817`).
