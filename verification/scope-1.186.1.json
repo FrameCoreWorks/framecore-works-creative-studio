@@ -1,0 +1,27 @@
+{
+  "version": "1.186.1",
+  "baseline_tag": "v1.186.0",
+  "baseline": "46d54a6cfc50239bfe841cefcc98c3e168879f51",
+  "change_id": "CC-20261211-02",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.186.1 names FrameMotion 0.20.1 (98b1d08), which keeps one copy of the launch engine's shared files (148 byte-identical synced copies left out; 4,996 to 4,848 files, under Claude's 5,000-file limit). No routing change and no new skill. Hosted plugin pending; host behavior NOT_RUN."
+}

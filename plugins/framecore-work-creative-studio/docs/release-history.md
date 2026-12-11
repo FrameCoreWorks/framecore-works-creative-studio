@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.186.1, 2026-12-11
+
+Trigger: owner request 2026-12-11 (Kamil: clean up FrameMotion's duplicate files; its archive was at 4,996 of Claude's 5,000-file limit). FrameMotion 0.20.1 keeps one copy of the launch engine's shared files instead of thirteen (148 byte-identical synced copies left out, listed in its source manifest). Before: Studio named FrameMotion 0.20.0 (`875d817`).
+
+- **Companion versions:** FrameMotion 0.20.1 (`98b1d08`) in the companion registry, the extensions registry and the README. No routing change and no new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.186.0, 2026-12-11
 
 Trigger: owner decision 2026-12-11 (card "Wszystkie 4 (z WebGL Fluid)") after a source review of 14 motion repositories: FrameMotion 0.20.0 bundles sakuga-vfx, sprite-stacking, a fluid engine adapted from WebGL Fluid Simulation and cinetic 2 (all MIT), and such requests should reach it at once. Before: the FrameMotion row of the entry table named no anime hit effects, fluid looks or sprite-stacked objects.
