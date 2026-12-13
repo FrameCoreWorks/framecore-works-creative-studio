@@ -1,0 +1,27 @@
+{
+  "version": "1.187.2",
+  "baseline_tag": "v1.187.1",
+  "baseline": "32ce3e6a9ced45e5ec54385d3be854642d21a9dd",
+  "change_id": "CC-20261213-01",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.187.2 names FrameMotion 0.24.0 (13f5437), which adds Takumi still plates (0.23.0) and the iart motion skills with a sync check (0.24.0). No routing change and no new skill. Hosted plugin pending; host behavior NOT_RUN."
+}
