@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.187.2, 2026-12-13
+
+Trigger: owner decision 2026-12-13. FrameMotion 0.23.0 added Takumi plates (a still from a JSON spec with no browser) and 0.24.0 added the iart motion skills (lower thirds with real alpha, b-roll plans over a talking head, text-message videos, audiograms, a refreshed explainer pack, and a sync check of cuts against sound).
+
+- **Companion versions:** FrameMotion 0.24.0 (`13f5437`) in the companion registry, the extensions registry and the README. No routing change and no new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.187.1, 2026-12-11
 
 Trigger: owner decision 2026-12-11 (decision card "Tak, adaptacja + test" after a review of WhisperX and librosa). FrameCut 0.1.25 adds `align-words` and FrameMotion 0.22.0 adds `lyric_timing.py --align-model`: CTC forced alignment adapted from WhisperX (BSD-2-Clause) without its pyannote dependency, whose telemetry is on by default. On synthetic test speech and songs the median word-start error fell from 240 to 580 ms to about 40 to 100 ms. Before: Studio named FrameMotion 0.21.0 (`2628f0f`) and FrameCut 0.1.24 (`27f3bcc`).
