@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.187.3, 2026-12-13
+
+Trigger: owner decision 2026-12-13 (option A after the review of petergpt/cpp-3d-styles). FrameMotion 0.25.0 adds a style finder: one sentence in, three directions out, from 630 C++ 3D styles (MIT, index only, pinned 839fc73) and FrameMotion's own engines, each with a control frame; code and finished films are downloaded only on request, size first and hash-checked, and heavy renders run on the user's own computer.
+
+- **Companion versions:** FrameMotion 0.25.0 (`b80a429`) in the companion registry, the extensions registry and the README. No routing change and no new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.187.2, 2026-12-13
 
 Trigger: owner decision 2026-12-13. FrameMotion 0.23.0 added Takumi plates (a still from a JSON spec with no browser) and 0.24.0 added the iart motion skills (lower thirds with real alpha, b-roll plans over a talking head, text-message videos, audiograms, a refreshed explainer pack, and a sync check of cuts against sound).

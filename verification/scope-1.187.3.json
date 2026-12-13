@@ -1,0 +1,27 @@
+{
+  "version": "1.187.3",
+  "baseline_tag": "v1.187.2",
+  "baseline": "69e5c9f3072fcc9e7d05cf39cc5deae1b1781068",
+  "change_id": "CC-20261213-04",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.187.3 names FrameMotion 0.25.0 (b80a429), which adds the style finder (630 C++ 3D styles and FrameMotion's engines, three directions with control frames). No routing change and no new skill. Hosted plugin pending; host behavior NOT_RUN."
+}
