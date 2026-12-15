@@ -35,7 +35,7 @@ For Seedance 2.0 and for agent-built HyperFrames compositions, the [prompt examp
 
 ## Prompt pack and clip review
 
-Before any credits are spent, export the prompt pack with `scripts/prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/`: each prompt in its own copy block, CSV and JSONL for bulk tools, and findings for missing references, short clips or planned shots without a prompt. When the clips come back, `scripts/clip_review.py clips/*.mp4 --plan shot-plan.json --aspect 9:16 --fps 30 --out-dir review/` puts first, middle and last frames of every clip on one sheet with measured duration, size, frame rate and audio, and flags clips that cannot fill their shot. Look at the sheet; the tool makes no quality verdict.
+Before any credits are spent, export the prompt pack with `scripts/prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/`: each prompt in its own copy block, CSV and JSONL for bulk tools, and findings for missing references, short clips or planned shots without a prompt. When the clips come back, `scripts/clip_review.py clips/*.mp4 --plan shot-plan.json --aspect 9:16 --fps 30 --out-dir review/` puts first, middle and last frames of every clip on one sheet with measured duration, size, frame rate and audio, and flags clips that cannot fill their shot, a hazy or dark start to trim, generator sound with `--expect-silent` and a first frame unlike the shot's approved `start_frame`. Look at the sheet; the tool makes no quality verdict.
 
 ## Clip length
 

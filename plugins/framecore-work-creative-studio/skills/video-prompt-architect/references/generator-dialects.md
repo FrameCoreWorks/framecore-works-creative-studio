@@ -76,3 +76,20 @@ A model reached through another surface follows that surface's controls and limi
 - **On-screen text.** No generator is the place for exact copy: generate the picture without words and set supers, prices and logos afterwards, each on its [exact layer](exact-layers-in-video.md).
 - **Brand and people.** Only approved references; no real person's likeness or voice without consent; no competitor's ad as a reference.
 - **Report honestly.** A prompt is untested until its output was generated and inspected; say which generator, surface and settings the prompt was written for.
+
+## Practitioner notes from music-video productions (2026-12)
+
+Observed by the owner on two music-video productions made from generated frames and clips (Seedream 5.x stills, MiniMax H3 Max and H3 Turbo, Meta Muse Video, Topaz upscaling, RIFE interpolation). They are [W] lessons, not documentation: test them on the first shot with any newer model. The full production method is in [generative music-video production](../../creative-music-video-director/references/generative-production.md).
+
+| Model | Good for | Weak points seen |
+|---|---|---|
+| Seedream 5.x (image and edit) | character and prop cards, start frames, detail edits, many references | ignores "neon off", enlarges referenced props, duplicates lettering, keeps poses when editing |
+| MiniMax H3 Max (image to video) | props, mechanics, cars, a still camera through an end frame | weak dancing (standing or a uniform mass), lights things up despite "no glow", always adds sound, first frames darker and about 1.5% zoomed in, no character references beyond the frames |
+| H3 Turbo | cheap previews | dancing too weak |
+| Meta Muse Video (cards as references) | dancing, crowds, body motion, dolly | 10 s at 1248×704 and 24 fps (below 1080p), the first 6–8 frames hazy, adds turn signals to cars, once returned another file; 25 fps in some modes |
+| Topaz upscaling | 704p clips to 1080p | cost: upscale only the ranges used in the edit |
+| RIFE (local interpolation) | slow motion and tempo changes | melts hands on large jumps, slow on CPU |
+| Motion transfer from a reference video | an exact motion pattern | changed the character's face; dropped |
+
+- Dancing and crowds go to a model that takes character cards as references; props and mechanics to a first-and-last-frame model. "static camera" alone did not hold the camera still in H3: an end frame did.
+- Strip generator sound at intake and trim hazy first frames (`scripts/clip_review.py --expect-silent` reports both).

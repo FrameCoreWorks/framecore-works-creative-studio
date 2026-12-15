@@ -178,7 +178,19 @@ def check_format(info, spec, kind):
             problems.append(f'ratio {w}:{h}, spec {spec["aspect"]}')
         if spec.get('fps') and abs(fps - float(spec['fps'])) > 0.01:
             problems.append(f'{fps:.3f} fps, spec {spec["fps"]}')
-        detail = f'{w}x{h}, {fps:.3f} fps, {duration:.2f} s, audio streams {len(audio)}'
+        # H.264/HEVC in 4:4:4 or 4:2:2 (ffmpeg's xfade can produce it) plays as a black picture in QuickTime and some cloud
+        # previews; a master in another codec (ProRes) or a spec that names its pix_fmt is left alone.
+        pix = video.get('pix_fmt') or ''
+        if spec.get('pix_fmt'):
+            if pix != spec['pix_fmt']:
+                problems.append(f'pixel format {pix}, spec {spec["pix_fmt"]}')
+        elif video.get('codec_name') in ('h264', 'hevc') and pix and pix not in ('yuv420p', 'yuvj420p', 'yuv420p10le'):
+            problems.append(f'pixel format {pix}: many players show a black picture; re-encode to yuv420p')
+        if audio and video.get('duration') and audio[0].get('duration'):
+            gap = abs(float(audio[0]['duration']) - float(video['duration']))
+            if gap > max(0.1, 2 / fps if fps else 0.1):
+                problems.append(f'audio {float(audio[0]["duration"]):.2f} s and picture {float(video["duration"]):.2f} s differ by {gap:.2f} s')
+        detail = f'{w}x{h}, {fps:.3f} fps, {pix}, {duration:.2f} s, audio streams {len(audio)}'
     else:
         problems, detail = [], f'{duration:.2f} s'
     if duration <= 0:

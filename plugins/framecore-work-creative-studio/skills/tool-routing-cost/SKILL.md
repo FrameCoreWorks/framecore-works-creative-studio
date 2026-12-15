@@ -108,6 +108,8 @@ approved route notes to `delivery-documentation` when execution is complete.
 
 Use the [execution adapter contract](references/execution-adapter-contract.md) and its template to bind a selected exposed operation to real inputs, existing authorisation, cost limits, retry handling and observed output review. This does not install or activate a provider.
 
+For a music video made from generated frames and clips, follow the generator choice and cost rules in [generative music-video production](../creative-music-video-director/references/generative-production.md#5-choosing-generators): a frame before every clip, upscale only the ranges used, compare the price per second across providers, never retry a failed queue job without approval.
+
 ## Reference-dependent model decisions
 
 Use [reference capability routing](references/reference-capability-routing.md) to match identity, multi-source and board-to-video needs to documented operations and actual host bindings. Keep documented support, observed quality, user preference and execution authorization separate.

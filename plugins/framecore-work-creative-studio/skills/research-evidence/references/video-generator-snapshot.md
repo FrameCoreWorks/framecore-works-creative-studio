@@ -31,6 +31,7 @@ Operation labels:
 | ByteDance Seedance | Seedance 2.0 (12 February 2026; BytePlus `dreamina-seedance-2-0-260128`, Fast and Mini variants), Dreamina Seedance 2.5 (BytePlus, 6 August 2026) | documented | documented | unknown | documented | documented | documented (2.0) | documented (2.0) |
 | Alibaba Wan | `wan3.0-video`, `wan3.0-video-prime` (Model Studio) | documented | documented | documented | documented | unknown | unknown | docs via search |
 | MiniMax | `MiniMax-H3`, `MiniMax-H3-Max` | documented | documented | documented | documented: images, videos, audio | documented (H3) | unknown | documented (H3) |
+| Meta Muse Video | announced with Muse Image; no official model ID, limits or API published (checked 2026-12-15) | secondary | secondary | unknown | secondary: up to 9 images at one reseller | unknown | unknown | secondary |
 | Runway | `gen4.5`, `aleph2` (Aleph 2.0), `gen4_turbo`, `act_two` | documented | documented | unknown | unknown | documented (Aleph 2.0) | unknown | unknown |
 | Luma | Ray3.2 | documented | documented | documented, up to 16 keyframes | unknown | documented (Modify Video, Reframe) | unknown | documented: none for T2V and I2V |
 | xAI Grok Imagine | `grok-imagine-video-1.5`; `grok-imagine-video` for edits | documented | documented | documented (first, last, mid frames) | documented: up to 14 images, 3 voice samples | documented | documented | secondary |
@@ -63,6 +64,12 @@ Seedance 2.0, launched 12 February 2026: joint audio and video generation with t
 ### MiniMax
 
 `MiniMax-H3`: T2V, I2V with first and/or last frame, reference generation from images, videos and audio, and editing; 4 to 15 s; 768p, with 2K by regeneration. `MiniMax-H3-Max`: faster, 5 to 15 s, 480p or 768p ([API guide](https://platform.minimax.io/docs/guides/video-generation)). The open-source post of 3 August 2026 lists 24 fps, native 32 kHz stereo audio, up to 9 images, 3 videos and 3 audio clips as references, and weights on Hugging Face (`MiniMaxAI/MiniMax-H3`) under the MiniMax H3 Community License ([MiniMax News](https://www.minimax.io/news/minimax-h3-open-source)). The consumer app is Hailuo AI. Read 2026-10-09.
+
+Update 2026-12-15: several providers list `MiniMax-H3-Max` at 1080p as well (RunComfy at about USD 0.178 per second, Picsart up to 15 s at 1080p), while Runware's guide still names 480p and 768p only: resolution depends on the provider, so check the one in use ([RunComfy](https://www.runcomfy.com/models/minimax/minimax-h3-max/image-to-video), [Runware](https://runware.ai/docs/models/minimax-h3-max/guides/generating-video), read 2026-12-15). Practitioner notes from two music-video productions are in the [generator dialects card](../../video-prompt-architect/references/generator-dialects.md#practitioner-notes-from-music-video-productions-2026-12).
+
+### Meta Muse Video
+
+Announced by Meta with Muse Image ([Meta AI blog](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/)). On 2026-12-15 no official model ID, duration, resolution, pricing or API was published by Meta; a reseller lists clips of about 10 s at 720p with sound always on and up to nine reference images ([APIMart](https://apimart.ai/model/muse-video), secondary), which fits the owner's observation of 10 s clips at 1248×704 and 24 fps. In the name "Muse" do not confuse the generator with other products or agents called Muse. Treat every figure as secondary until Meta documents it.
 
 ### Runway
 
