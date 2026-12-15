@@ -2,9 +2,9 @@
 
 Read this when a music video, lyric-led montage or beat-cut film is edited from generated (AI) clips, stock or camera footage over a fixed song. It is the editing half of a music video: the beat grid, shot length per section, cut placement, transitions, joins between AI clips, colour continuity, sync and the delivery checklist. Direction (concept, song-to-image logic, persona, motifs) stays with the music-video director; this page starts once a direction and a song master exist.
 
-This file is shared byte-for-byte by FrameCut (`skills/framecut/references/music-video-editing.md`) and Creative Studio (`skills/creative-music-video-director/references/music-video-editing.md`), so each plugin works alone. Paths below are written as text with the owning plugin's name.
+This file is shared byte-for-byte by FrameCut (`skills/framecut/references/music-video-editing.md`) and Creative Studio (`skills/creative-music-video-director/references/music-video-editing.md`), so each plugin works alone. Paths below are written as text with the owning plugin's name. Both plugins' checks pin its SHA-256, so a change goes into both copies in the same release.
 
-Version: 2 (2026-12-08). Research access date for all sources: 2026-12-08.
+Version: 3 (2026-12-15). Research access date for all sources: 2026-12-08. Version 3 adds the owner's lessons from two complete music-video and lyric-video productions made from AI clips (2026-11 and 2026-12): the precise grid and its drift test, the bass-accent map, measured dance tempo, carry-over moves, joins and repairs of AI clips, colour and grain lessons, the edit built in code, client notes and the file checks. The pre-production half of the same lessons (character cards, start and end frames, motion prompts, clip intake) lives with the owners of those stages in Creative Studio. Lessons from two productions are marked [W]: they are reliable for those generators and that style, so with a new generator test them on the first shot.
 
 **Attribution.** Section 13b restates, in our own words, editing rules from Vidmoat Skills (`music-video-editor`, `music-montage`, `music-performance`) by Vidmoat Skills contributors, https://github.com/vidmoat/skills (reviewed at commit `ec2c2a944a2d4524d4b3affc6af315511946d6b5`), licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: translated, condensed, renumbered and merged with other sources; no Vidmoat text or code is copied. The Vidmoat name is used for attribution only and implies no endorsement. Everything else here is FrameCore Works' own synthesis of the sources listed in section 14.
 
@@ -30,6 +30,10 @@ Sources are numbered S1, S2… and graded in section 14. Treat [P] as a strong d
 8. An AI clip extended from a frame: find the frame where the next clip really starts and cut exactly there (section 8.2). [W]
 9. Colour: first match the clips to each other, then one look over everything, grain last. [F] S14, S15 / [P] S16
 10. Before delivery, watch the exported file, not the timeline (checklist in section 12). [P] FrameCut
+11. Measure the tempo on the WHOLE song and test the drift: 0.1% of tempo error is about 0.2 s off the beat after three minutes, and it shows only in the second half. [W]
+12. The bar grid is the skeleton, the accents are the muscles: where a strong bass hit or a drum accent falls off the downbeat, cut on the accent (section 1.2). [W]
+13. Dance tempo is measured and set in the edit, never guessed by eye (section 10.1). [W]
+14. Every manual fix lives in the script that builds the edit; after each rebuild compare frames with the previous version: only what you fixed may change (section 10.4). [W]
 
 ---
 
@@ -43,9 +47,29 @@ Sources are numbered S1, S2… and graded in section 14. Treat [P] as a strong d
 
 **Arithmetic** [F]
 - 1 beat = 60 / BPM seconds; 1 bar = 4 beats.
-- Compute each cut time WITH THE FORMULA for that bar, for example `bar n start = offset + (n − 1) × bar length`, then round to a frame. Do not add "47 frames, 48 frames…" by hand: the rounding error accumulates (at 126 BPM and 25 fps a bar is 47.56 frames; after 20 bars the drift is about 0.4 s, clearly off the beat). [F/W]
+- Compute each cut time WITH THE FORMULA for that bar, for example `bar n start = offset + (n − 1) × bar length`, then round to a frame. Do not add "47 frames, 48 frames…" by hand: the rounding error accumulates (at 126 BPM and 25 fps a bar is 47.62 frames; adding 48 frames per bar drifts about 0.3 s after 20 bars, clearly off the beat). At 24 fps a beat of 126 BPM is 11.43 frames, so beats alternate between 11 and 12 frames: compute, then round once. [F/W]
 
-FrameCut: the `beats` operation gives the grid; check its downbeat and tempo as above before cutting to it.
+### 1.1 Measuring the tempo precisely (the most important 15 minutes of the project) [W]
+
+Lesson: a first measurement gave 126.15 BPM for a song that was exactly 126.00. A 0.12% error put the cuts about 0.2 s off the beat near the end, and the client wrote "from 2:20 the cuts are not on the beat". The error appeared only in the second half, so checking the opening proves nothing.
+
+1. Take the final master. Record its checksum and length; this file stays to the end.
+2. Compute an onset (hit-strength) curve from the percussive part of the signal (for example harmonic/percussive separation, then onset strength of the percussive part).
+3. Search tempo in steps of 0.005 BPM together with the phase (the time of the first beat) and keep the pair that best fits the hits over the whole song.
+4. Test the drift: in windows of about 20 s, average how far the hits sit from the grid. Every window must stay under about 5 ms.
+5. Check the downbeat by ear: a metronome with a strong click on beat 1 must hit the kick from the first bar to the last.
+6. Write the formula down: `beat k = offset + k × 60/BPM`, `bar m = offset + m × 240/BPM` (4/4). Every cut comes from it.
+
+A song with a live drummer, rubato or tempo changes has no single formula: use a beat-by-beat tempo map (each beat snapped to its real hit) and check each section separately. Without a reliable grid, cut on action (13b, rule 2).
+
+FrameCut: the `beats` operation gives the grid; check its tempo, its drift and its downbeat as above before cutting to it.
+
+### 1.2 Accent map [W]
+
+The bar grid is not everything. In the breakdown of one song a strong bass hit fell every 8 beats, but half a bar beside the cut grid; the client caught it.
+- Measure low-frequency energy (about 30–120 Hz) on every beat and mark beats clearly stronger than their neighbours.
+- In sections with such accents, cut ON the accents, even when they fall off beat 1.
+- Measure the chorus entry (its first kick) on its own. A character who must "come in with the chorus" enters on that measured moment, not on the planned bar (in one edit the difference was 0.33 s and the client saw it at once).
 
 ---
 
@@ -80,6 +104,9 @@ Sources: S1 (section table), S3 and S4 (tempo tables), S5 (bar formula). All [P]
 - **1–3 frames early.** Many editors place the cut 1–2 frames before the beat, because late picture reads as sloppy and slightly early picture reads as punch. A practitioners' rule, not a study result; check by eye (one measured example in section 13a). [P] S2, S5
 - **Movement inside the frame is rhythm too.** A hand strike, a head turn or a light switching on at the downbeat reads like a cut without one. It lets long shots keep the pulse. [P] S8
 - Big changes (new place, time of day, new character, palette change) only at a section boundary. [P] S3, S7, S12
+- **Cut on accents** (section 1.2) where the section has them: the grid sets the default, the measured accent wins. [W]
+- **A repeated gesture keeps one length.** A finger pressing PLAY reaches the key before the beat, touches exactly on the beat and holds. The same gesture in later scenes keeps the same length (0.83 s in one film), because the viewer learns the rhythm; the finger never moves backwards. [W]
+- **A carry-over move.** The last clear movement of a shot (a shoulder move on the last beat of the phrase) acts as a transition: the viewer "enters" the next scene with it. Look for such moves in the clips and place them on the last beat before a scene change; the first frame of the new scene starts in motion, never from a dead start. [W]
 
 ---
 
@@ -153,6 +180,7 @@ Sources: FrameCut: `references/editor-craft.md` (lengths), S10/S13 (meaning of d
   4. 2–4 frames of dissolve on the seam.
   5. Colour must match across the join (section 9).
 - Do not trim heads and tails of chained clips by eye: every trim must hit the matched frame. [W] (same lesson, first cut of that edit)
+- Some generators return the first frame slightly zoomed in (about 1.5%, shifted by a dozen pixels), softer and about two levels darker. A dissolve then shows a ghost. What worked [W]: align the geometry of A's last frame to B's first (an ECC homography), ease the last ~16 frames of A towards B's geometry, sharpness and colour, then a hard cut.
 - Other tools generate an overlap at the join: stack the clips and choose the transition point (for example from the 3rd frame). [P] S19
 - Chains inherit errors: every few shots return to the approved start frame instead of extending forever. [P] S12
 
@@ -168,6 +196,15 @@ None of the reviewed music-video skills or repositories (13c) covers joining fra
 ### 8.4 When not to rescue in the edit
 - A changed face, costume or prop, or impossible anatomy: regenerate (with the cost approved by the user), do not mask. [P] S20
 - [W] A delivered generated clip is not repaired with patches and masks; code only ADDS on top (titles, grain, overlays); a defect that cannot be fixed is shown to the user and named.
+- [W] Tracking a costume detail (a patch, a logo) into a finished clip looked "terrible" to the owner: keep the clip or regenerate it from the character card.
+- [W] Small living details the generator cannot control (cigarette smoke, an ember, a flame) are added in code on top of the finished clip from the start, not regenerated.
+- **Repairs only with the user's consent** [W]. When the user accepts an exception, these methods worked:
+  - Background stabilisation: ONE smooth motion field (a polynomial fitted robustly on the background) scaled by one factor per frame. A field computed per frame gives a "lens" wobble. Use a stable frame from the middle of the clip as the reference, not the last one (some generators shift the background by a few pixels in the last frames).
+  - Measure background motion by tracking templates (lettering, windows, a lamp), not by averaging optical flow (steam and occlusions distort it). Measure an object narrowing with bands across it, not one template.
+  - A glow the generator added despite the prompt: map the brightness and warmth difference against a clean frame and correct with a smooth field computed on the background only. A glow is brightening plus warmth, not hue alone.
+  - Threshold masks with cropping leave straight seams and black rectangles; pixel-for-pixel copies from another frame smear. Track the object with a homography from a clean frame and use smooth fields.
+  - Turn signals painted out in code did not disappear cleanly: trim the frames that contain them.
+  - After every repair: a script that compares the stages (number of seams = 0) and frames at 100%.
 
 ### 8.5 Retiming
 - Slowing AI clips down "to fill time" amplifies deformation; trim a shorter range instead. [P] FrameCut: `references/mixed-source-footage.md`
@@ -175,6 +212,7 @@ None of the reviewed music-video skills or repositories (13c) covers joining fra
 - When needed, optical flow gives the smoothest motion but can melt hands and edges; check frames at 100%. [F] S23 (Adobe), [P] S20
 - 60 fps smoothness: interpolate (for example RIFE) per shot, never across cuts. [W]
 - 24 fps clips on a 25 or 30 fps timeline judder; run the timeline at the clips' rate and confirm it with `ffprobe` on the first clip. [P] FrameCut, S24
+- A generator that returns 25 fps in some modes: conform frame for frame to 24 fps (×0.96 speed), do not interpolate (it looks "stretched"). Slow motion through RIFE (for example ×0.5), not ffmpeg `minterpolate` (artefacts). [W] Toolbox's `rife-interpolate` runs RIFE locally.
 
 ---
 
@@ -192,6 +230,18 @@ Order (most important first):
 - Grain should be "barely visible": set it, then pull back about 10%. [P] S25. Animated grain (new in every frame). [F] S15
 - Grain and VHS as ONE layer over the whole film, never per clip, or the grain jumps at cuts. After AI upscaling, add it again. [W/P]
 
+**Lessons from two productions** [W]
+- **Test the look before the clips** on one or two approved frames; a look changed at the end forces new comparisons and new review rounds.
+- **Match from the first preview, not at the end.** Shots from different generators differ in hue and saturation; the owner kept catching shots "too saturated" or "a different colour" in the assembled edit.
+- **A colour sheet before every preview:** one frame from every shot on one image. An outlier shows at once.
+- **Transfer colour from the neighbouring shot** of the same scene (LAB statistics, with a brightness adjustment) to join two clips of one action.
+- **Grain:** moving and barely visible. At 1080p generate it at a lower resolution and scale it up so it has a filmic size: grain generated at full 1080p was invisible, a strong one looked dirty.
+- **Tape damage** (head-switching bars, tracking tears, flicker, dropouts) looked fake in a 1980s-style film; carefully tuned grain plus period colour carried the era. Use damage only when the brief asks for it.
+- **The original look often wins.** After many tests (1980s cinema, cool shadows, a 35 mm scan) the best result was the generators' own lively colour plus tuned grain. Test on frames before grading the film.
+- **Compare looks as two frames one above the other** (top clean, bottom with the look); a 2×2 mosaic was hard to read.
+- **Halo** around bright objects on a dark sky (a moon) under a glow look: reduce the glow on those shots.
+- **ffmpeg:** a blend or screen on YUV gives a pink cast; convert with `format=gbrp` before the blend.
+
 **1980s VHS look** [P] S26, S27, S28
 - Chroma bleed: blur only the colour (U/V channels in YUV), not the detail. Blurring everything looks out of focus, not like tape.
 - Lower the resolution / soften first, then add damage. Scan lines on a sharp image look fake.
@@ -206,9 +256,41 @@ Order (most important first):
 
 - In a music video the soundtrack is the song: no sound from the AI clips (muted or replaced). [W], [P] FrameCut
 - Perception limits for offset: viewers detect sound about 45 ms early or 125 ms late, and accept up to about 90 ms early / 185 ms late. [F] ITU-R BT.1359 (cited in FrameCut: `references/mixed-source-footage.md`). At 25 fps one frame = 40 ms: keep lip movement, a dance step or a drum hit within ±1 frame.
-- **Studio rule (2026-12-08): dance tempo is set in the edit, not in the prompts.** For every clip with dancing: measure the rhythm of the movement (bounces, steps), speed the clip up or slow it down so it matches the song's tempo, and put the movement accent (bottom of the bounce, the step) on the beat. It must look as if the character hears this music. [W] Example: a dance at about 104 BPM cut to 126 BPM = a speed-up of ×1.208. After retiming, check hands and feet at 100%.
+- **Studio rule (2026-12-08): dance tempo is set in the edit, not in the prompts.** For every clip with dancing: measure the rhythm of the movement (bounces, steps), speed the clip up or slow it down so it matches the song's tempo, and put the movement accent (bottom of the bounce, the step) on the beat. It must look as if the character hears this music. [W] Example: a dance at 104 BPM cut to 126 BPM = a speed-up of ×1.2115 (126 ÷ 104). After retiming, check hands and feet at 100%. The procedure is in 10.1.
+- **Singing in frame:** lips within ±1 frame of the vocal; never cut inside a sung word while the singer is visible. [P] S7, [F] S32
 - The music never fades out mid-phrase: the end of the song lands on the last frame. [P] FrameCut: the `backtime-music` operation
-- Delivery loudness for online platforms: −14 LUFS integrated, true peak below −1 dBTP, unless the brief or platform says otherwise. [W]
+- **The song is the artist's master.** Strip every generator's sound at once (some generators always add it). Keep the master untouched by default; when the brief asks for a loudness target or the true peak is above −1 dBTP, change it with one constant gain measured once, never with a limiter or a `loudnorm` pass. [W] (`loudnorm` in a chain with `-t` once cut the last seconds of audio.) Platforms normalise loud masters down themselves.
+- For a film without a finished music master, deliver −14 LUFS integrated, true peak below −1 dBTP, unless the brief or platform says otherwise. [W]
+- Audio length equals video length (check with `ffprobe`); fade the audio with the picture only when the song does not end on the last frame.
+
+### 10.1 Measuring dance tempo [W]
+
+An estimate "by eye" ("about 120") was not precise enough and the client caught it. Measure every time:
+1. In the frame of the dancing character, compute optical flow (vertical motion of the torso).
+2. Find the bottoms of the bounces (at least 15 events).
+3. Fit a line through time against bounce number: the slope is the movement's period, so its BPM.
+4. Factor = song BPM ÷ dance BPM.
+5. Retime the clip (speed-up without interpolation; slow-down through RIFE).
+6. Set the phase: the bottom of the bounce on the beat (error under 0.05 beat).
+7. Check hands and feet at 100%.
+
+- Speeding up is safer than slowing down. A character enters the shot already in full motion: trim the clip start so the dance is under way on the first frame.
+- A dance the client praised stays as it is: do not replace a good shot with a "better" one.
+
+### 10.2 Start and end of the film [W]
+- A title on black before the song comes in: static, fade in only. A gentle zoom in the lettering shimmers.
+- End: hold the closing frame, fade out only once the closing frame is fully visible. The film never stops on a bright frame mid-motion. [P] The music ends with the picture.
+
+### 10.3 Flashes
+- No more than 3 flashes per second (photosensitive safety). [F] WCAG 2.3.1
+
+### 10.4 An edit built in code: hygiene [W]
+- Every shot and EVERY manual fix (a speed change, a colour fix, an interpolation) is written in the script that builds the edit, never only in an intermediate file. In one edit a full rebuild overwrote hand-made segments and brought back an old repeat the client had already rejected.
+- Copy the script before every change.
+- After a rebuild, compare frames (for example every 0.5 s) with the previous version: only what you fixed may change.
+- Check every new file by its frames, not its name: once a folder held a different clip under the right name, and once a file name suggested another action than the picture. Compare a clip's first frame with its approved start frame.
+- A network drive can change a file's metadata: check identity with frame checksums (`ffmpeg -f framemd5`), not by comparing bytes.
+- At the end, export the timeline (OTIO or FCPXML) for manual changes in an editing application.
 
 ---
 
@@ -228,6 +310,22 @@ Order (most important first):
 12. Effects instead of good shots. [P] S6
 13. A new mix of the song in the middle of the edit. [P] S1
 14. Judging on the timeline instead of the exported file. [P]
+15. Measuring the tempo on the opening only (drift shows in the second half). [W]
+16. Cutting only on the bar where the section has off-beat accents. [W]
+17. Dance tempo guessed by eye. [W]
+18. Hand-made fixes kept outside the build script, lost in the next rebuild. [W]
+19. Generator sound left in the mix. [W]
+20. A file encoded as yuv444p (ffmpeg's `xfade` can output it): QuickTime and some cloud previews show a black picture. Deliver yuv420p and check with `ffprobe`. [W]
+
+### 11.1 Client notes [W]
+- Before changing anything, say in one sentence how you understand the note. If it is unclear, ask before any paid step.
+- Turn a note into a time window and one variable (13b, rule 15): "not on the beat" → measure the grid on the whole song and the accents in that passage; "dances too slowly" → measure the dance tempo; "the colour breaks" → last frame of the previous shot, middle, first frame of the next.
+- Change only what the note points at, and check that you did not confuse a character or a place. Everything else stays.
+- Voice notes: transcribe them, pair them with frames, and confirm the list of points.
+- Anything the client approved in words is frozen: do not touch it during other fixes.
+- When the client wants to see more of something (one character's dance), take the time from a less important shot of the same section; the bar count must balance. When a shot is cut, spread its bars over the neighbours (a bar each) instead of slowing one shot. Slowing a shot to fill a gap: at most about ×0.85, with a smoothness check.
+- The same note a second time is a process error: add a test to the checklist. After a third attempt at the same element, stop and show options (another shot, another generator, another situation) instead of generating again.
+- To show a fix, send a short excerpt with a few seconds of context before and after, not the whole film.
 
 ---
 
@@ -235,10 +333,11 @@ Order (most important first):
 
 **Music and rhythm**
 - [ ] The same song master from start to end.
-- [ ] Grid checked with a metronome on the downbeat.
+- [ ] Grid checked with a metronome on the downbeat; drift under about 5 ms in every 20 s window over the whole song.
+- [ ] Accents mapped; sections with off-beat accents cut on them; the chorus entry on its measured kick.
 - [ ] Scene changes on phrase boundaries; the drop on the first downbeat of the drop.
 - [ ] Cutting rate changes with the section.
-- [ ] Dance steps and hits within ±1 frame of the beat.
+- [ ] Dance tempo measured; steps and hits within ±1 frame of the beat.
 - [ ] Every cut within ±1 frame of its grid mark (or deliberately off the beat), and the number of cuts per chorus matches the plan (13b, rule 16).
 
 **Joins**
@@ -249,20 +348,24 @@ Order (most important first):
 - [ ] No dissolve across face drift.
 
 **Characters and world**
-- [ ] Face, costume and props match the character cards.
+- [ ] Face, costume and props match the character cards, including every control point (side, count, colour of each detail).
 - [ ] The same time of day and light direction within a scene.
 
 **Colour**
 - [ ] No colour jump at any cut (compare the frames on both sides).
-- [ ] One look over the whole film; grain/VHS as a single, final layer.
+- [ ] Colour sheet (one frame per shot) reviewed; no outlier shot.
+- [ ] One look over the whole film; grain/VHS as a single, final layer, after any upscale.
 
 **File** (the exported file, not the timeline)
 - [ ] Resolution and aspect ratio as the brief says (for example 1920×1080, 16:9).
-- [ ] Constant frame rate, no dropped frames.
+- [ ] Constant frame rate, no dropped frames; `yuv420p`, H.264 High, `+faststart`; audio length equals video length.
+- [ ] Frames compared with the previous version: only the fixed passages changed.
+- [ ] Title static with a fade; the closing frame held, then faded.
 - [ ] Frame sheets every 0.5 s plus every frame within ±0.5 s of a cut reviewed (FrameCut: the `qa-frames` operation): black, frozen, flash frames, jumps.
 - [ ] No more than 3 flashes per second.
 - [ ] Sound: −14 LUFS, true peak below −1 dBTP (or the brief's target), no clip sound, the song ends with the picture.
 - [ ] Watched in full at normal speed, on headphones. Say plainly what was not watched or heard.
+- [ ] Thumbnail: a frame from the graded master WITHOUT grain, full resolution PNG, two candidate frames side by side (1/12 s apart can change a gesture).
 
 ---
 
@@ -363,6 +466,8 @@ Scale: A = research or manufacturer documentation; B = recognised practitioner o
 | S39 | chanlyccc, VibeFilming `vf2-mv-revision` — https://github.com/chanlyccc/VibeFilming/blob/main/skills/vf2-mv-revision/SKILL.md | C/D (very new) |
 | — | Tim J. Smith, "An Attentional Theory of Continuity Editing" (2006) — https://era.ed.ac.uk/bitstream/handle/1842/1076/smith_ATOCE_0506.pdf | A (background to section 5) |
 | — | FrameCut: `references/editor-craft.md`, `references/mixed-source-footage.md` (with links to ITU-R BT.1359) | B |
+| — | W3C, WCAG 2.2 success criterion 2.3.1 "Three Flashes or Below Threshold" — https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html | A |
+| — | FrameCore Works, generative music-video compendium v3 (owner's notes from two productions, 2026-11 and 2026-12; not public) | [W] |
 
 **Limits of this research**
 - Rules on shot length are mostly practice (C). Some now rest on research (A): downbeat cuts are liked more (S29), cut density changes with the section (S31), late sound is tolerated better than early sound (S33). "1–2 frames before the beat" has only one measured example (S31), so still check it by eye.
