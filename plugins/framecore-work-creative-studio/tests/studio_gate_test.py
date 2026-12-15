@@ -94,6 +94,14 @@ class VideoAudio(Base):
             self.assertIn(part, detail)
         self.assertEqual(report['spec'], str((self.root / 'gate.json').resolve()))
 
+    def test_a_444_h264_file_and_a_short_soundtrack_fail(self):
+        film = self.export / 'xfade.mp4'
+        ffmpeg('-f', 'lavfi', '-i', 'testsrc2=s=540x960:r=30:d=4', '-f', 'lavfi', '-i', 'sine=f=440:d=3,volume=-12dB',
+               '-c:v', 'libx264', '-pix_fmt', 'yuv444p', '-c:a', 'aac', str(film))
+        detail = next(c['detail'] for c in gate.gate(film)['checks'] if c['id'] == 'format')
+        self.assertIn('pixel format yuv444p', detail)
+        self.assertIn('differ by', detail)
+
     def test_spec_skip_needs_a_reason_and_is_recorded(self):
         film = self.export / 'bad.mp4'
         ffmpeg('-f', 'lavfi', '-i', "testsrc2=s=540x960:r=30:d=5,drawbox=c=black:t=fill:enable='between(t,1.5,3.5)'",

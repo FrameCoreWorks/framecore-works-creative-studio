@@ -63,6 +63,35 @@ class Review(unittest.TestCase):
             self.assertEqual(again.returncode, 2)
             self.assertIn('output folder exists', again.stderr)
 
+    def test_a_hazy_start_sound_and_a_wrong_first_frame_are_found(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = clip(temp, 'raw.mp4', '320x180', 2, 25, audio=True)
+            # The first 6 frames blurred and darkened, as a generator "spinning up" from a still.
+            hazy = pathlib.Path(temp, 'S01.mp4')
+            subprocess.run(['ffmpeg', '-v', 'error', '-i', str(source), '-vf', "gblur=sigma=12:enable='lt(n,6)',eq=brightness=-0.15:enable='lt(n,6)'",
+                            '-c:a', 'copy', '-pix_fmt', 'yuv420p', str(hazy)], check=True)
+            approved = pathlib.Path(temp, 'approved.png')
+            subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=red:size=320x180', '-frames:v', '1', str(approved)], check=True)
+            same = pathlib.Path(temp, 'same.png')
+            subprocess.run(['ffmpeg', '-v', 'error', '-i', str(source), '-frames:v', '1', str(same)], check=True)
+            plan = pathlib.Path(temp, 'plan.json')
+            plan.write_text(json.dumps({'shots': [{'id': 'S01', 'start_s': 0, 'end_s': 2, 'start_frame': 'approved.png'},
+                                                  {'id': 'S02', 'start_s': 2, 'end_s': 4, 'start_frame': 'same.png'}]}), encoding='utf-8')
+            clean = pathlib.Path(temp, 'S02.mp4')
+            subprocess.run(['ffmpeg', '-v', 'error', '-i', str(source), '-an', '-c:v', 'copy', str(clean)], check=True)
+            done = subprocess.run([sys.executable, '-B', str(TOOL), str(hazy), str(clean), '--plan', str(plan), '--expect-silent', '--out-dir', str(pathlib.Path(temp, 'r'))],
+                                  capture_output=True, text=True, timeout=300)
+            self.assertEqual(done.returncode, 1, done.stderr)
+            first, second = json.loads(pathlib.Path(temp, 'r', 'review.json').read_text(encoding='utf-8'))['clips']
+            self.assertIn('sound track present: strip the generator sound before the edit', first['findings'])
+            self.assertEqual(first['start']['trim_frames'], 6)
+            self.assertIn('hazy or dark start: trim the first 6 frames', first['findings'])
+            self.assertTrue(any(f.startswith('first frame differs from the approved start frame') for f in first['findings']))
+            self.assertEqual(second['findings'], [])
+            self.assertEqual(second['start']['trim_frames'], 0)
+            self.assertLessEqual(second['start_frame_difference'], 12)
+            self.assertEqual(second['measured']['pix_fmt'], 'yuv420p')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)

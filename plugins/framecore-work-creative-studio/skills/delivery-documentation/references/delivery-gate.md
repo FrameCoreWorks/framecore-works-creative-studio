@@ -39,6 +39,7 @@ result and detail, the spec used, the file hash). Exit codes: 0 PASS or WAIVED,
 | Kind | Checks |
 |---|---|
 | Video (mp4, mov, webm, mkv, m4v) | size, ratio, frame rate and duration against the spec; required or forbidden sound; a black stretch of 1 s or more inside the film (fades at the edges pass) or a film half black; undeclared still time (`motion_activity.py`, declare holds); photosensitive flashes (`flash_check.py`); near-silent sound, loudness against the spec and true peak (default at most -1 dBTP) |
+| Video, also | an H.264 or HEVC file not in 4:2:0 (a 4:4:4 file from `xfade` plays black in QuickTime and some cloud previews) and audio and picture lengths that differ, unless the spec names `pix_fmt` |
 | Audio (wav, mp3, m4a, aac, flac, ogg, opus) | duration, near-silence, loudness and true peak |
 | Image (png, jpg, webp) | blank, flat-colour or fully transparent image; size, ratio and print checks (`image_probe.py`); transparency when required |
 | Text (txt, md, srt, vtt) | empty text; machine-made writing clusters (`ai_writing_check.py`); for Polish, unapplied safe typography fixes and channel hard limits (`pl_copy_check.py`); `max_chars` |
