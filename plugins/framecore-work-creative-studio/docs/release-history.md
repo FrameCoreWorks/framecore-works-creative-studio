@@ -1,5 +1,14 @@
 # Historical development notes
 
+## 1.190.0, 2026-12-15
+
+Trigger: real-use defects from two music-video productions made from generated clips (owner's generative music-video compendium v3; owner decision 2026-12-15, "Tak, wszystkie 4 PR-y"). Before: clips came into the edit with the generator's sound, hazy or dark first frames and first frames that had drifted from the approved start frame; a 4:4:4 H.264 file and a soundtrack shorter than the picture passed the delivery gate; the generator snapshots lacked Meta Muse Video, MiniMax H3 Max at 1080p and Seedream 5.5.
+
+- **Clip intake (`video-prompt-architect/scripts/clip_review.py`):** the sheet shows the pixel format; `--expect-silent` flags a sound track to strip; the first ten frames are compared with the next ten for a hazy or dark start (frames to trim); a shot's `start_frame` in the plan is compared with the clip's first frame.
+- **Delivery gate (`studio_gate.py`):** H.264 and HEVC outside 4:2:0 fail, and so does an audio stream that ends more than two frames (at least 0.1 s) before or after the picture.
+- **Generator facts (2026-12-15):** Meta Muse Video (no official specification or API; reseller limits only), MiniMax H3 Max 1080p at some providers, Seedream 5.5; practitioner notes from music-video productions in the generator dialects, with pointers from Tool Routing, Video Prompt and the delivery gate.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.189.0, 2026-12-15
 
 Trigger: real-use lessons from two music-video productions made from generated stills and clips (owner's generative music-video compendium v3; owner decision 2026-12-15). Before: Studio routed a music video to its director but had no production method for generated footage, so the costly mistakes of those productions (details swapped sides and caught only at the end, clips from unapproved frames, crowd clones, drill-like or swaying dances, end frames guessed five times) had no stage that prevented them.
