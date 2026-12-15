@@ -330,6 +330,8 @@ The image prompt controls one visible instant. It may establish a readable start
 
 When the user requests an I2V-ready still, define only the visual facts the still can show: starting pose/action phase, visible gaze, hands/joints/silhouette, travel-space direction, stable identity/wardrobe, simple enough occlusion, and a light/environment setup that can plausibly continue. Do not draw a contradictory midpoint and call it a start frame. Keep mouth/jaw/eyes readable for a talking-head source; do not put dialogue on the image. For walking/turning, preserve balance, limb separation, footwear/floor contact when relevant, and open motion space. For product demonstration, keep the correct state, plausible grip, feature visibility, and action path.
 
+For start and end frames of a generated music video or film (a stable state from which the motion is simple, nobody standing still, changing lights in their initial state, continuity with the previous frame, crowds described person by person, an end frame stated as from where, to where and which side), follow [generative music-video production](../../creative-music-video-director/references/generative-production.md#4-start-and-end-frames).
+
 Record a compact motion hypothesis only as a planning handoff when useful: visible start state, likely first action, subject/camera direction, moving secondary elements, expected end-state idea, continuity locks, and highest drift risk. Label it as a hypothesis, not a guarantee. The returned image prompt remains a prompt for a single still. Dynamic model instructions must be researched and routed separately by the video-prompt skill.
 
 ## 9. Observable anti-artifact and acceptance checks

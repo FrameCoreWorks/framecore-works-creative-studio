@@ -9,6 +9,7 @@ Record the source clock first: delivered-file timecode, source clip time, sequen
 - **Picture-first:** examine the real video and audible track if the host has a suitable authorized inspection path. Note coverage and uninspected intervals. If only a board/shot list is available, map that plan and label it as a plan.
 - **Music-first:** examine the actual selected song or supplied pulse landmarks. If no song/inspection exists, use the user's BPM, bar/timecode notes, or propose rhythmic ranges marked as estimates. Design the shots to the musical changes rather than pretending they are already synchronized.
 - Do not infer BPM from clip length, file name, waveform peaks alone, shot duration, or genre.
+- For a music video cut to the beat, measure the tempo over the whole song in 0.005 BPM steps with its phase, test the drift in 20 s windows (under about 5 ms), check the downbeat with a metronome click, map the bass accents and the chorus entry, and keep the artist's master untouched: Music Video's [music-video editing](../../creative-music-video-director/references/music-video-editing.md#11-measuring-the-tempo-precisely-the-most-important-15-minutes-of-the-project-w) sections 1.1 and 1.2; FrameCut's `beats` runs the measurement.
 
 ## Build one useful synchronization map
 

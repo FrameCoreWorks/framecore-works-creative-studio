@@ -29,5 +29,6 @@ Thank you for your enquiry. A few answers will let me prepare an accurate offer.
 
 12. What budget do you have in mind (a range is enough)?
 13. Do you need the copyright transferred, or is a licence enough? For which uses (print, web, advertising), where and for how long?
+14. For a music video made from generated clips: can you send the final song master, and what dance and realism level, look, number of revision rounds, preview resolution and watermark, and generation budget do you expect?
 
 Thank you. I will reply with an offer covering scope, timing and price.

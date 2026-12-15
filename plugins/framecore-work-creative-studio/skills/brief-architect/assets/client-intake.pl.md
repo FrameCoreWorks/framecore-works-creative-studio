@@ -29,5 +29,6 @@ Dziękuję za zapytanie. Kilka odpowiedzi pozwoli mi przygotować dokładną ofe
 
 12. Jaki budżet przewidujesz (przedział wystarczy)?
 13. Czy potrzebujesz przeniesienia praw autorskich, czy wystarczy licencja? Na jakich polach (druk, internet, reklama), na jakim terytorium i jak długo?
+14. Przy teledysku z klipów generowanych: czy możesz przesłać finalny master utworu i jakiego oczekujesz poziomu tańca i realizmu, looku, liczby rund poprawek, rozdzielczości i znaku wodnego podglądu oraz budżetu generacji?
 
 Dziękuję! Odpowiem ofertą z zakresem, terminem i ceną.

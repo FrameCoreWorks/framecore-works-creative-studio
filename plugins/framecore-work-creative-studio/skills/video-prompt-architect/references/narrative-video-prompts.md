@@ -20,6 +20,9 @@ Present tense; one paragraph for a single shot (LTX explicit). Length: LTX four 
 
 **Settings stay settings:** duration, size, resolution and character IDs are parameters ("make it longer" does nothing; Sora).
 
+
+**Dance and crowds.** Dance and crowd motion are asynchronous by default (each person in their own tempo and phase; sync with the music is set in the edit), steps are described physically instead of a style name, motion starts in the first half second, the tempo sentence comes last, and a crowd is described person by person. Words that gave swaying or standing, working wording, camera and physics locks: [generative music-video production](../../creative-music-video-director/references/generative-production.md#6-motion-prompts).
+
 ## Per model
 
 | Generator | Order and length | Camera and action | Dialogue and sound | Several shots in prose | Exclusions | Rewriter | Source (read 2026-10-25) |
