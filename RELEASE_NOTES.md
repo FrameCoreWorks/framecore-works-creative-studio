@@ -1,3 +1,3 @@
-# Creative Studio 1.187.3
+# Creative Studio 1.188.0
 
-New in FrameMotion: describe the effect in one sentence and get three directions, from 630 C++ 3D styles and FrameMotion's own engines, each with a control frame before any render. A finished style film can be watched instead of rebuilt. Studio now names FrameMotion 0.25.0. No new skill.
+Music videos from AI clips: the editing page now carries the lessons of two real productions. Measure the tempo on the whole song and test its drift, map the bass accents, measure the dance tempo instead of guessing it, join and repair AI clips safely, keep one colour look, keep every fix in the build script and check the file before each preview. The same page ships in FrameCut 0.1.30. No new skill.

@@ -1,0 +1,27 @@
+{
+  "version": "1.188.0",
+  "baseline_tag": "v1.187.3",
+  "baseline": "95d5e56b1ea4a7ab7372bde6b943b1126673be67",
+  "change_id": "CC-20261215-02",
+  "origin": "cloud-code",
+  "files": 777,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/creative-music-video-director/references/music-video-editing.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "tests/knowledge_wiring_test.py"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.188.0 publishes version 3 of the music-video editing page (shared with FrameCut 0.1.30) from the owner's production lessons: precise tempo with a drift test, accent map, measured dance tempo, AI-clip joins and repairs, colour lessons, client notes and file checks; the page's hash is pinned in both repositories. No routing change and no new skill. Hosted plugin pending; host behavior NOT_RUN."
+}

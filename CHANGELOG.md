@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.188.0, 2026-12-15
+
+Trigger: real-use defects from two music-video productions made from AI clips, gathered in the owner's generative music-video compendium v3 (owner decision 2026-12-15, "Tak, wszystkie 4 PR-y"). The client caught cuts about 0.2 s off the beat from 2:20 after a 126.15 instead of 126.00 BPM measurement, cuts half a bar beside a bass hit, a character entering 0.33 s after the chorus kick, a dance tempo guessed by eye and an old repeat brought back by a rebuild.
+
+- **[Music-video editing](plugins/framecore-work-creative-studio/skills/creative-music-video-director/references/music-video-editing.md) version 3**, shared byte for byte with FrameCut 0.1.30: precise tempo with a drift test and a tempo map for live songs, the bass-accent map and the measured chorus entry, cutting on accents, a repeated gesture of fixed length, the carry-over move, the ECC join of a zoomed first frame, repairs only with consent, 25 to 24 fps conform, colour and grain lessons, singing in frame, the artist's master kept with one constant gain, measured dance tempo, title and closing frame, flashes, an edit built in code, client notes and a longer delivery checklist.
+- **Corrected:** 47.62 frames per bar at 126 BPM and 25 fps (was 47.56), about 0.3 s drift after 20 bars (was 0.4 s), 104 to 126 BPM is ×1.2115 (was ×1.208).
+- **Copy pin:** `knowledge_wiring_test.py` pins the page's SHA-256, the same hash FrameCut's `tools/check.py` pins. No routing change and no new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.187.3, 2026-12-13
 
 Trigger: owner decision 2026-12-13 (option A after the review of petergpt/cpp-3d-styles). FrameMotion 0.25.0 adds a style finder: one sentence in, three directions out, from 630 C++ 3D styles (MIT, index only, pinned 839fc73) and FrameMotion's own engines, each with a control frame; code and finished films are downloaded only on request, size first and hash-checked, and heavy renders run on the user's own computer.
