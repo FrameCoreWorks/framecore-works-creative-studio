@@ -99,6 +99,7 @@ Hand off with:
 - Prompt handoff notes avoid vague adjectives.
 - Strict identity requests identify actual reusable carriers rather than only repeated description.
 - The system supports the requested formats without executing generation.
+- For generated video, each card lists its control points (which detail, which side from the character's view, how many, which colour), checked in every frame and clip; the face reference is a separate close-up and a prop has its own white-background card from real photographs ([generative music-video production](../creative-music-video-director/references/generative-production.md#3-character-prop-and-location-cards)).
 
 ## Human reference capture
 

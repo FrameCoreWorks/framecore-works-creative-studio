@@ -35,6 +35,7 @@ WIRING = {
     'pipeline-core/references/craft-rules.md#frame-empty-space-and-pictures': ['static-graphic-design-creator/SKILL.md', 'output-critic-iteration/references/review-and-repair.md'],
     'output-critic-iteration/references/review-and-repair.md#authored-design-review': ['static-graphic-design-creator/SKILL.md'],
     'research-evidence/assets/web-reach/README.md': ['research-evidence/SKILL.md'],
+    'creative-music-video-director/references/generative-production.md': ['creative-music-video-director/SKILL.md', 'pipeline-core/references/workflow-blueprints.md', 'workflow-orchestrator/references/routing-boundaries.md', 'character-design/SKILL.md', 'image-prompt-architect/references/visual-subject-craft.md', 'output-critic-iteration/references/review-and-repair.md', 'video-prompt-architect/references/narrative-video-prompts.md', 'storyboard-sequence-architect/references/sequence-contract-and-continuity.md', 'creative-video-producer/references/production-worksheets.md'],
 }
 
 

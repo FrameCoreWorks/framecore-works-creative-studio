@@ -88,6 +88,8 @@ Question: which colours are locked by brand or product truth, and which are free
 
 Test: locked colours match the references in neutral light, and adjacent shots cut together without a visible grade jump unless one is intended.
 
+**Generated worlds.** For locations made by a generator (one light source and one time of day in a night scene, a natural moon matched to the exposure, an approved location reused as a crop of its approved frame, the opposite side described in words, period realism from real photographs, a clean foreground) and the look test on one or two frames before any clip, see [generative music-video production](../../creative-music-video-director/references/generative-production.md#3-character-prop-and-location-cards).
+
 ## 7. Readability check before handoff
 
 - Every beat has one job, one primary camera behaviour and one readable action.

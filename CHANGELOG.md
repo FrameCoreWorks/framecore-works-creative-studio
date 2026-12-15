@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.189.0, 2026-12-15
+
+Trigger: real-use lessons from two music-video productions made from generated stills and clips (owner's generative music-video compendium v3; owner decision 2026-12-15). Before: Studio routed a music video to its director but had no production method for generated footage, so the costly mistakes of those productions (details swapped sides and caught only at the end, clips from unapproved frames, crowd clones, drill-like or swaying dances, end frames guessed five times) had no stage that prevented them.
+
+- **New reference [generative music-video production](plugins/framecore-work-creative-studio/skills/creative-music-video-director/references/generative-production.md):** stages 0–9 with owners and approvals, the song measured first, story and shots on bars, character, prop and location cards with control points, start and end frames, generator choice and cost rules, asynchronous dance and crowd prompts, performance and lip-sync, clip intake, notes and organisation, checklists and the table of mistakes that already cost us. User-specific values (rounds, preview resolution, dance level) are inputs.
+- **Orchestration:** a generative branch in the Artist-led Music Video blueprint, one sentence in the routing boundaries, extra gates in the producer's worksheet, question 14 in the client intake (English and Polish).
+- **Stage owners link their section:** Character Design (control points in the QA list), Image Prompt (start and end frames), Output Review (start-frame review before any clip), Cinematography (generated worlds and the look test), Shot Sequence (bars, action on the downbeat, generator and cost on the card), Audio Production (tempo, drift, accents, the artist's master), Music Video handoff (copy around the film through Copy Voice and Humanizer), Video Prompt (dance and crowds). The knowledge wiring test keeps these links. No new skill; `workflow-orchestrator/SKILL.md` unchanged.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.188.0, 2026-12-15
 
 Trigger: real-use defects from two music-video productions made from AI clips, gathered in the owner's generative music-video compendium v3 (owner decision 2026-12-15, "Tak, wszystkie 4 PR-y"). The client caught cuts about 0.2 s off the beat from 2:20 after a 126.15 instead of 126.00 BPM measurement, cuts half a bar beside a bass hit, a character entering 0.33 s after the chorus kick, a dance tempo guessed by eye and an old repeat brought back by a rebuild.

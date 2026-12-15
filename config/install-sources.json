@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.188.0",
+  "version": "1.189.0",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 971,
-      "sha256": "ef689c66ae31d97c8146441aeb6ce2295e8ee7e591225979afc5f8511a19f001"
+      "sha256": "8272e934e2affbee54b9dc283d7609ac459a020f761136f798692d33eeda1002"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2365,
-      "sha256": "144a02955f2dd374116b3b28e2b3e7fefda40893cd4f77c136581433dfb5d0c6"
+      "sha256": "12f70d167339cb852359e8b2c841130c54d2839a6a1e912d20f549b2b93f7571"
     },
     {
       "path": "LICENSE",
@@ -65,7 +65,7 @@
     {
       "path": "README.md",
       "bytes": 22991,
-      "sha256": "7ed8d651d5acc4523480c53a354b362266fb04c77307f953060cbfb0ef28e1d3"
+      "sha256": "3fdfbebc88e8f4eb406911baa1a2eec0420f7a591a31c2e3b04b04ba1eb6d858"
     },
     {
       "path": "assets/logo.png",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "7e6b4ac7172e0186266b5b4f1cdeb5246723f094ffec8b123a2615e53f1cc7c0"
+      "sha256": "48e3712d35fa8724b9a990161da36346f86fd59de0daf27632a857bd9d6b15d5"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 388389,
-      "sha256": "8f7ae4b755df9308493c274c8a74b9c0bc1fa097fa93baecdd8c1126aab8bb06"
+      "bytes": 390425,
+      "sha256": "288fe553883af4c7ef5ec5674eb72bbdc36ba8b2b9a9b7de00d9f4fe26e4f610"
     },
     {
       "path": "docs/research-ledger.json",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2476,
-      "sha256": "ae3829b91267b4f7d6eb3cef85b36fd0c92d8adbb599ef97db0fd50ca95d74fa"
+      "sha256": "cdee84f98d8c4901557edde0d4524462a730994d7a9f0cc984699ab21b516091"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -909,8 +909,8 @@
     },
     {
       "path": "skills/audio-production-director/references/audio-to-picture-and-tempo-workbook.md",
-      "bytes": 3900,
-      "sha256": "660a0281fafca39a6f21dd633685b83bec8adcf37a043c89f3df18e384aef9c8"
+      "bytes": 4437,
+      "sha256": "92ca46c3b19391c6bab5bb70249341fd57bdecdee0509d6a45cb8e811f631732"
     },
     {
       "path": "skills/audio-production-director/references/local-tts-engines.md",
@@ -944,13 +944,13 @@
     },
     {
       "path": "skills/brief-architect/assets/client-intake.en.md",
-      "bytes": 1315,
-      "sha256": "cb2c4cbe1418d6a0c6c07a884438a1cabae18a8111b494c52af0edbace0645d7"
+      "bytes": 1538,
+      "sha256": "aad1a1a555a570483551e4fe197dae457f2de7e6720375240f3db2aee0f3a391"
     },
     {
       "path": "skills/brief-architect/assets/client-intake.pl.md",
-      "bytes": 1399,
-      "sha256": "b2d5b706cf6fb94172b62e20165e18d815738e670b75ac87837f756f010b3649"
+      "bytes": 1631,
+      "sha256": "9f0a0fc14b30267b54df99066dc6b9899e7de4fc51eef71eabfadd876ba753d2"
     },
     {
       "path": "skills/brief-architect/references/client-offer-and-quote.md",
@@ -964,8 +964,8 @@
     },
     {
       "path": "skills/character-design/SKILL.md",
-      "bytes": 6477,
-      "sha256": "d8d25fccd5e3e94ab5a83fc44eb919a8898a5c058eda0b50d1b98a5d75e0313d"
+      "bytes": 6900,
+      "sha256": "a93e10d33301ebab82c19a340c9ce441140173a00d383b33bdd4638c7b3ae7a5"
     },
     {
       "path": "skills/character-design/agents/openai.yaml",
@@ -1009,8 +1009,8 @@
     },
     {
       "path": "skills/cinematography/references/camera-light-decision-cards.md",
-      "bytes": 7802,
-      "sha256": "87301d360b1d3653776ca9593bd929fd9ce3c83ef582b0760b39e6fb9546ec1e"
+      "bytes": 8318,
+      "sha256": "df3eac8f437cc91155d7d05c80eab3f3fb5e13bf9d727edf924691aba2eee05f"
     },
     {
       "path": "skills/commercial-video-campaign-director/SKILL.md",
@@ -1239,8 +1239,8 @@
     },
     {
       "path": "skills/creative-music-video-director/SKILL.md",
-      "bytes": 13706,
-      "sha256": "89a2f88507786fe2250590ffc3405737d5b3a8f164316836bbcdf5c5337797c8"
+      "bytes": 14246,
+      "sha256": "a2dcaadd452450680bd57eababbc010a1493146f52834e1d2a3f4f1e62961fd4"
     },
     {
       "path": "skills/creative-music-video-director/agents/openai.yaml",
@@ -1263,6 +1263,11 @@
       "sha256": "d8280139584bafe57a98ec7eafc20d2d0f472e88012c3889eef7ac97fbf89647"
     },
     {
+      "path": "skills/creative-music-video-director/references/generative-production.md",
+      "bytes": 24407,
+      "sha256": "99a4eded79226d5ae2c9862586807ec647545d3cea16b0ef7225cf2b094f432f"
+    },
+    {
       "path": "skills/creative-music-video-director/references/music-video-editing.md",
       "bytes": 48202,
       "sha256": "a6173ed5da81024871194ae22a76130cc6314c7113f8209b7cbc9fc11333ec1d"
@@ -1279,8 +1284,8 @@
     },
     {
       "path": "skills/creative-music-video-director/references/rhythm-references-handoff.md",
-      "bytes": 6753,
-      "sha256": "49745d620a4fa350a4255c8b4cd5b54de7f5d3fea0da62ef64516d033320ced2"
+      "bytes": 7122,
+      "sha256": "c90a8c31d2b4b536b4b356e641c654e7d5ffce24b456c64f8ff4ca1d9773c1f1"
     },
     {
       "path": "skills/creative-video-producer/SKILL.md",
@@ -1294,8 +1299,8 @@
     },
     {
       "path": "skills/creative-video-producer/references/production-worksheets.md",
-      "bytes": 5671,
-      "sha256": "f9c2191e9eb88d6b5fbe91d66dafdcf3996eac9dab1619899ef9e4c94ad6aafa"
+      "bytes": 6055,
+      "sha256": "a27f417d370709f17702b3bda5f125c505044a63ef0280793214402fbc3e33df"
     },
     {
       "path": "skills/creative-video-producer/templates/creative-video-production-pack.md",
@@ -1614,8 +1619,8 @@
     },
     {
       "path": "skills/image-prompt-architect/references/visual-subject-craft.md",
-      "bytes": 45738,
-      "sha256": "a59f090f45422620b0cc3db456c50bb719fd2d36d74ff40d81e5152e3a26d8b9"
+      "bytes": 46183,
+      "sha256": "d067026f824ee90b7f043dfa8c471dbc51c2c1ba353ba557023b874750ca956e"
     },
     {
       "path": "skills/instruction-packet-factory/SKILL.md",
@@ -1784,8 +1789,8 @@
     },
     {
       "path": "skills/output-critic-iteration/references/review-and-repair.md",
-      "bytes": 14084,
-      "sha256": "81fc54621be8d4c539a163814414f2e2fa2cbc891fdb3d46d68e28a511711745"
+      "bytes": 14695,
+      "sha256": "7085db86c3c749a796403027e2c98fed06fd4ae8d7bb062f97e62ccfa0c0ccc9"
     },
     {
       "path": "skills/output-critic-iteration/scripts/image_probe.py",
@@ -2159,8 +2164,8 @@
     },
     {
       "path": "skills/pipeline-core/references/workflow-blueprints.md",
-      "bytes": 13339,
-      "sha256": "21ce898185cb44d9f7d6b678e7f8f2b7038dc9239dd04a58e9d9560b6f5bb888"
+      "bytes": 14479,
+      "sha256": "e819186cca302632f57e60484595d910e34f6316a59116cd55863da08a29daa3"
     },
     {
       "path": "skills/pipeline-core/references/workflow-operating-model.md",
@@ -3289,8 +3294,8 @@
     },
     {
       "path": "skills/storyboard-sequence-architect/references/sequence-contract-and-continuity.md",
-      "bytes": 11682,
-      "sha256": "c25aac04e49e5b89f87bb9770e14c3f1183880a5362ef286f478245151765276"
+      "bytes": 12086,
+      "sha256": "206ce774918b597d2ca99f340f416eafa311bed61086b34b0e1da62d540f320f"
     },
     {
       "path": "skills/storyboard-sequence-architect/references/shot-adjacency-workbook.md",
@@ -3459,8 +3464,8 @@
     },
     {
       "path": "skills/video-prompt-architect/references/narrative-video-prompts.md",
-      "bytes": 10179,
-      "sha256": "d1299fdeafdcaedf17eaba96e176cc0b79f005e56fcd25583d2c674686b40756"
+      "bytes": 10715,
+      "sha256": "ad6f317b141e04ddbe22f477d571f52f153ec57f722c3be66db2fc6de6779c42"
     },
     {
       "path": "skills/video-prompt-architect/references/structured-video-prompts.md",
@@ -3485,7 +3490,7 @@
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 31022,
-      "sha256": "1d05aabacbf5c0af75b431e6237b8cdcb50069a715e671c819122fc06a264912"
+      "sha256": "83bfb03d666a62935e13163311edb4462b6ad4aba283a1b776460ebd81bc7aa7"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -3664,8 +3669,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/references/routing-boundaries.md",
-      "bytes": 17592,
-      "sha256": "cdfd33f550bc809a61eb4a7701b3b24d4f3f208725dd2d8fc624acbbdbd5bf4e"
+      "bytes": 17889,
+      "sha256": "575f834591008c829d98874d0ab545c501f36bdd1b18993929566f059dade8d4"
     },
     {
       "path": "skills/workflow-orchestrator/references/skill-finder.md",
@@ -3814,8 +3819,8 @@
     },
     {
       "path": "tests/knowledge_wiring_test.py",
-      "bytes": 5938,
-      "sha256": "7421c5e42a4a76e03fad2d64920bd330c53d6374eae47cbeb9dd0f35a3ffebfd"
+      "bytes": 6520,
+      "sha256": "2bc8744e9195ef5a579104b10f789f363539c5a2774dc46315ee9a516784b384"
     },
     {
       "path": "tests/learning-mode.test.mjs",

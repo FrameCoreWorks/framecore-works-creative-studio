@@ -115,6 +115,8 @@ or page comprehension. If board order intentionally differs, label it and
 retain original shot IDs. Do not silently renumber accepted shots just to fill
 a grid.
 
+For a music video over a measured song, a shot card also carries its bars from–to with the time from the grid, the action on the downbeat, the generator and the estimated cost; vary the shot type from the previous scene and plan to use 2–4 s of a generated clip ([generative music-video production](../../creative-music-video-director/references/generative-production.md#2-story-and-plan-on-bars)).
+
 ## 5. Timing as a budget, not a decoration
 
 The audience needs time to parse setup, action, cause, consequence, dialogue,

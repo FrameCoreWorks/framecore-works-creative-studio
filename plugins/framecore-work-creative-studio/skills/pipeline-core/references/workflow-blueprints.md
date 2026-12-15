@@ -136,6 +136,8 @@ Required gates:
 
 Boundary: the music-video owner develops song/persona image logic; screenplay authorship, timed shot cards, audio planning, prompt compilation, execution and media review remain with their mapped owners.
 
+**Generative branch** (the film is made from generated stills and clips over the song). Follow the stages of [generative music-video production](../../creative-music-video-director/references/generative-production.md#who-does-what), each closed by an approval: agreements (`brief-architect`, dance and realism level, budget) → song measured (`audio-production`, FrameCut `beats`) → direction and shots on bars (`music-video-direction`, `storyboard-architect`) → character, prop and location cards (`character-design`, `reference-curator`) → look test on one or two frames (`cinematography`, image prompt) → start and end frames (image prompt, `qa-iteration`) → clips after approved frames only (`video-prompting`, cost approval) → edit preview, revisions and final in FrameCut, then `delivery-documentation`. Gates: `brief_completeness`, `evidence_fit` for the song, `direction_fit`, `structure_fit`, `reference_authority_fit` for the cards, `promptability_fit` and `post_execution_fit` for every frame and clip, `delivery_fit`. A note on a frame or clip returns to that stage's owner and the later stages are checked again.
+
 ## Standalone Audio Planning Or Review
 
 Use for an audio task packet, music/sound/VO/lyrics planning, track-rights research, or review of supplied audio when no larger visual route owns the task.

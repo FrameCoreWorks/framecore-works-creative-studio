@@ -78,6 +78,10 @@ Fix in this order, because a later fix cannot rescue an earlier failure: idea, h
 
 For type-led work, test the word/form relationship rather than removing the word and demanding an image. For information-led work, clear retrieval can be the authorial achievement. Novelty is not mandatory for every functional item.
 
+## Start frames for generated video
+
+A start or end frame for a generated clip is reviewed before any clip is paid for: the face beside its card close-up, every control point of the character card (side, count, colour), hands, prop scale, side and lettering, continuity with the previous frame, the planned action visible, no real brand logos, no crowd clones, and nothing changed that was not asked for. At most two attempts, then show the result and ask. The checklist is in [generative music-video production](../../creative-music-video-director/references/generative-production.md#4-start-and-end-frames).
+
 ## Name observable failures
 
 Useful: “The bright decorative ribbon interrupts the venue line and becomes the first read.”

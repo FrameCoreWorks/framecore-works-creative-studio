@@ -47,6 +47,8 @@ Each gate has an owner, a decision and what it locks. Work after a gate does not
 | G5 First cut | the edit works | structure and pacing | the first cut at full size and phone scale |
 | G6 Final | ready to deliver | everything | accepted versions with QA results |
 
+A music video made from generated stills and clips adds gates between G4 and G5: character and prop cards, a look test on one or two frames, approved start frames before any clip, and clip intake before the edit (stages 3–6 of [generative music-video production](../../creative-music-video-director/references/generative-production.md#who-does-what)), each with its cost approved.
+
 A request that changes something a gate locked goes through change control: describe the change, its effect on schedule and budget, and get a yes before doing it; record it with the date and the approver.
 
 ## 4. Risk register

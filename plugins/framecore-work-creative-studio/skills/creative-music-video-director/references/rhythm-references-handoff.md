@@ -44,6 +44,10 @@ Pass the selected thesis, supplied/verified song structure, emotional and perfor
 
 If the direction locks a sustained composition or fixed camera, preserve it through shot cards and board panels. Distinct time samples may legitimately share framing; vary only approved performance, light or object state. Pass source/version and the actual basis of music timing so a conceptual section map does not become measured timecode downstream.
 
+### Copy in a music video
+
+Lyrics stay locked. The words around the film go through Copy Voice and then Humanizer: the title card and end credits, the video title and description for the platform, captions of teasers and cutdowns, a plain description of the production stages for the client, and the one-sentence restatement of each client note before it is acted on.
+
 ### Handoff to `video-prompt-architect`
 
 Pass generator-neutral world, observable actions, performer/camera relationship, motion/edit intention, exact approved dialogue/copy if any, style/identity locks, reference assets and roles, scope, acceptance test, and what may simplify. The prompt owner checks the named current generator/model/surface and compiles a feasible prompt. Do not include unverified native syntax or claim that prose creates strict continuity without a bound carrier.
