@@ -60,5 +60,17 @@ class KnowledgeWiring(unittest.TestCase):
             self.assertIn(tool, card)
 
 
+# The music-video editing page is shared byte for byte with FrameCut (skills/framecut/references/music-video-editing.md),
+# whose tools/check.py pins the same hash: change both copies and both pins in the same release.
+MUSIC_VIDEO_EDITING_SHA256 = 'a6173ed5da81024871194ae22a76130cc6314c7113f8209b7cbc9fc11333ec1d'
+
+
+class SharedPagesTest(unittest.TestCase):
+    def test_music_video_editing_matches_the_framecut_pin(self):
+        import hashlib
+        data = (PLUGIN / S / 'creative-music-video-director/references/music-video-editing.md').read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), MUSIC_VIDEO_EDITING_SHA256)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
