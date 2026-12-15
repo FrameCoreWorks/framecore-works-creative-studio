@@ -1,0 +1,42 @@
+{
+  "version": "1.189.0",
+  "baseline_tag": "v1.188.0",
+  "baseline": "b56a866ce754cff7111acf27f770470a222a0b77",
+  "change_id": "CC-20261215-04",
+  "origin": "cloud-code",
+  "files": 778,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/audio-production-director/references/audio-to-picture-and-tempo-workbook.md",
+    "skills/brief-architect/assets/client-intake.en.md",
+    "skills/brief-architect/assets/client-intake.pl.md",
+    "skills/character-design/SKILL.md",
+    "skills/cinematography/references/camera-light-decision-cards.md",
+    "skills/creative-music-video-director/SKILL.md",
+    "skills/creative-music-video-director/references/rhythm-references-handoff.md",
+    "skills/creative-video-producer/references/production-worksheets.md",
+    "skills/image-prompt-architect/references/visual-subject-craft.md",
+    "skills/output-critic-iteration/references/review-and-repair.md",
+    "skills/pipeline-core/references/workflow-blueprints.md",
+    "skills/storyboard-sequence-architect/references/sequence-contract-and-continuity.md",
+    "skills/video-prompt-architect/references/narrative-video-prompts.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/references/routing-boundaries.md",
+    "tests/knowledge_wiring_test.py"
+  ],
+  "added": [
+    "skills/creative-music-video-director/references/generative-production.md"
+  ],
+  "removed": [],
+  "unchanged_count": 755,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.189.0 adds the generative music-video production method (stages 0-9 with approvals, song measured first, shots on bars, cards with control points, look test, start and end frames, asynchronous dance and crowd prompts, clip intake, checklists) as a reference of the music-video owner, a generative branch in the Artist-led Music Video blueprint, a routing sentence, producer gates, an intake question and links from every stage owner kept by the knowledge wiring test. No new skill; orchestrator SKILL.md unchanged. Hosted plugin pending; host behavior NOT_RUN."
+}

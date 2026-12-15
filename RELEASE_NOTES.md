@@ -1,3 +1,3 @@
-# Creative Studio 1.188.0
+# Creative Studio 1.189.0
 
-Music videos from AI clips: the editing page now carries the lessons of two real productions. Measure the tempo on the whole song and test its drift, map the bass accents, measure the dance tempo instead of guessing it, join and repair AI clips safely, keep one colour look, keep every fix in the build script and check the file before each preview. The same page ships in FrameCut 0.1.30. No new skill.
+Music videos from generated clips now have a full production path: agree the dance level and budget, measure the song, place shots on bars, build character and prop cards with control points, test the look, approve start frames before any paid clip, prompt dance and crowds that look real, and check every clip before the edit. Each Studio specialist knows its part, and the edit goes to FrameCut. No new skill.
