@@ -39,7 +39,7 @@ function yamlScalarSafe(value) {
   return !/: |\s#/.test(value) && !/^[-?:,\[\]{}#&*!|>%@`]/.test(value);
 }
 
-export function validateStudio(root, {legacy = false} = {}) {
+export function validateStudio(root, {legacy = false, today = new Date()} = {}) {
   const base = path.resolve(root), errors = [], warnings = [], files = [], texts = new Map();
   let descriptionTotal = 0;
   const fail = (code, detail) => errors.push({code, detail});
@@ -192,6 +192,16 @@ export function validateStudio(root, {legacy = false} = {}) {
     const at = entry.indexOf('(references/' + name + ')');
     if (!date) fail('SNAPSHOT_DATE', relative + ': state "Snapshot date: YYYY-MM-DD." in its first lines');
     else if (at < 0 || !entry.slice(at, at + 160).includes(date)) fail('SNAPSHOT_DATE', relative + ': Research must link it with its date ' + date);
+  }
+  // Dated generator cards go stale: warn (never fail) when a snapshot or dialect card is older than 60 days.
+  const staleAfterDays = 60, todayDay = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const datedCards = files.filter(file => /^skills\/research-evidence\/references\/[a-z-]+-snapshot\.md$/.test(file)
+    || ['skills/video-prompt-architect/references/generator-dialects.md', 'skills/image-prompt-architect/references/gpt-image-2-6.md'].includes(file));
+  for (const relative of datedCards) {
+    const stamp = read(relative).split('\n').slice(0, 5).join('\n').match(/(?:Snapshot date:|Checked:?|Read on) (\d{4})-(\d{2})-(\d{2})/);
+    if (!stamp) { warnings.push(relative + ': no check date in its first lines'); continue; }
+    const age = Math.floor((todayDay - Date.UTC(+stamp[1], +stamp[2] - 1, +stamp[3])) / 86400000);
+    if (age > staleAfterDays) warnings.push(`STALE_CARD ${relative}: checked ${stamp[1]}-${stamp[2]}-${stamp[3]}, ${age} days ago; recheck it (limit ${staleAfterDays} days)`);
   }
   // The capability card states what Studio executes; every tool it names must exist and every owner must be real.
   try {
@@ -478,5 +488,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2), root = args.find(arg => !arg.startsWith('--')) ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const result = validateStudio(root, {legacy: args.includes('--legacy')});
   console.log(JSON.stringify(result, null, 2));
+  for (const warning of result.canonical?.warnings ?? []) console.error('WARNING ' + warning);
   if (result.status !== 'PASS') process.exitCode = 1;
 }

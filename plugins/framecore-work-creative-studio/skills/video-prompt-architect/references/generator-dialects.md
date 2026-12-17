@@ -5,6 +5,7 @@ How to phrase a prompt for the generators users name most, so one approved shot 
 ## How to use the card
 
 - **Fresh check first.** With browsing, reread the named model's guide before a final prompt and note any difference here as a proposed card update. Without browsing, use the card provisionally, say once that the phrasing was last checked on 2026-10-11, and keep the prompt to the parts every model reads the same way (subject, action, setting, camera, light, sound).
+- **Releases to December 2026.** The [section below](#releases-to-december-2026) was added on 2026-12-17 from an owner-supplied research report, with names and releases rechecked that day; the older sections keep their 2026-10-11 date.
 - **Refresh cadence.** Recheck a card every 60 days, at a new major version, or when a user's output contradicts it; keep the old line until the new one is confirmed.
 - **The user's tool.** The user names the generator and the surface (the maker's app, its API, or a multi-model surface such as Runway, Firefly, Freepik or an aggregator). A hosted model can expose fewer controls than its maker documents; write for the surface the user will paste into.
 - **One shot card, many dialects.** Keep the approved shot card neutral (subject, action, camera, light, sound, duration, aspect) and translate it per tool below; [`prompt_pack.py`](../scripts/prompt_pack.py) exports the result and checks it before credits are spent.
@@ -18,6 +19,10 @@ How to phrase a prompt for the generators users name most, so one approved shot 
 | Seedance 2.x | Dreamina | BytePlus ModelArk, Runway |
 | MiniMax H3 | Hailuo AI | MiniMax API, open weights |
 | Runway Gen-4.5, Aleph | Runway app | Runway API |
+| Muse Video 2 | Muse app, Meta apps | Meta Model API |
+| Kling 4.5 Preview | Kling app and web | Kling API for selected enterprises |
+| FLUX 3.1 Video | BFL playground | BFL API, fal |
+| Vidu Q4 Preview | Vidu app | Vidu API, aggregators |
 
 A model reached through another surface follows that surface's controls and limits; check them there.
 
@@ -70,6 +75,46 @@ A model reached through another surface follows that surface's controls and limi
 - **Shots and sound.** Multi-shot output up to 15 s (2.0) or 30 s (2.5) with joint audio; describe the cut order in sentences and the sound per shot.
 - **Real faces.** Media with real faces are restricted on BytePlus; use approved, non-identifying references or the user's own consented material.
 - Sources: [Seed blog](https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0) and [BytePlus blog](https://www.byteplus.com/en/blog/dreamina-seedance2-5), via the snapshot.
+
+## Releases to December 2026
+
+Read on 2026-12-17; identities and dates are in the [video-generator snapshot](../../research-evidence/references/video-generator-snapshot.md#update-2026-12-17-new-releases). No Polish dialogue was tested on any of them.
+
+### Muse Video 2 (Meta)
+
+Four blocks in this order (Meta's example, cited by the research report; reread Meta's page before a final):
+
+1. Numbered shots with times: `(3) 8.0-11.0 s: Close-up of Claire: she looks from the dress form back to Margaret and agrees, with a small polite smile.`
+2. `SCRIPT - the ONLY words spoken aloud, in order (audio only, never shown as text, subtitles or captions):` then each line with its time span, the SPEAKER IN CAPITALS, delivery in brackets and the quoted words, for example `9.0-10.2 s: CLAIRE (small polite smile, Leeds accent): "I'll do it."`; close with `After the last line nobody says another word.`
+3. `SOUND:` what is heard, then what is not: `no music, no drone, no sighs, no breathing sounds`.
+4. The look, then a clean frame: `Full frame edge to edge, no borders; no text, subtitles, captions or letters anywhere in the frame, including the bottom edge.`
+
+Without the closing clauses the clip risks burned-in subtitles at the bottom edge, background music, sighs and extra words.
+
+### Kling 4.5 Preview
+
+- Draft each shot idea at 480p and render 1080p only for the approved one.
+- For a long take (up to 45 s), write the shots in order with their times; Kuaishou names shot order, perspective changes, pacing, tracking shots, orbits and fly-throughs as strengths (press release).
+- For storyboard-exact narration through the API, ask about Precision Mode, which the report says keeps the prompt in control: *secondary*, test first.
+
+### FLUX 3.1 Video (BFL API)
+
+- Settings outside the prompt (BFL docs, cited by the report): `references` with 1 to 8 images, clips or audio in any mix; `start_frame`; `mode` `fast` or `quality` (default); `duration`, where `"auto"` reserves credits for up to 20 s and bills the actual length; resolution class `hd`, `fhd`, `qhd` or `uhd`; eight aspect ratios from 21:9 to 9:21; 24 fps.
+- In the prompt, say what each reference is for (the hero, the choreography, the voice, the music bed).
+- To edit, pass the clip as a `video` reference and name one change (swap a subject, change in-scene text, reframe the camera move, relight) and what stays. Iterate in `fast`, finish in `quality`.
+
+### Vidu Q4 Preview
+
+Guides cited by the report (*secondary*): clear references with the face turned towards the dialogue; one clear camera move, since several in a short clip read as rushed; short concrete action verbs; with two people, describe each separately so a look or gesture has an owner; dialogue in quotes plus the sound effects, for example `The woman turns to the camera and says, "We leave at dawn." Slow push-in, wind in the trees.`; name the style. Check whether the surface accepts text alone, and its minimum clip length (1 s and 3 s are both reported).
+
+### Others released in this window
+
+- **Seedance 2.5:** write the whole piece (up to 30 s) as one ordered sequence; fix one element by local edit rather than regenerating.
+- **Gemini Omni 1.2 Flash:** edit by conversation, one change per turn, naming what stays; 15 s clips.
+- **PixVerse V7:** first frame only at launch; plan first-and-last-frame shots on another model.
+- **LTX-2.5:** for multi-shot, write the shots in order and name the character, light and voice that carry across the cuts (test first).
+- **OmniHuman 2.0:** the audio drives timing and lip movement; use the text only for gestures and camera; for Polish speech, supply a Polish recording or synthesized track and check sync.
+- **HeyGen Video 1, MiniMax H3 Max, Pika H3 Flex, Agnes Video 3.0:** built on MiniMax H3; start from the [MiniMax H3](#minimax-h3-hailuo) rules and check each surface's limits.
 
 ## Every generator
 
