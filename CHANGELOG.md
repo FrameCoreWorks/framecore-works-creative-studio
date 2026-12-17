@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.190.1, 2026-12-17
+
+Trigger: owner decision 2026-12-17 ("daj go, ale żeby był instalowany od razu w pakiecie"). FrameMotion 0.26.0 adds the fast native 2D renderer (Rust Motion 1.3.0, MIT OR Apache-2.0) to its first setup as a pre-selected question: one program of about 12 MB, downloaded from its author's release only after the user's yes and checked against a fixed SHA-256. It is part of FrameMotion, not a separate plugin, so Studio's marketplace is unchanged.
+
+- **Companion versions:** FrameMotion 0.26.0 (`3cc00b3`) in the companion registry, the extensions registry and the README. No routing change and no new skill.
+- Checks: canonical validator and `scripts/check_all.sh` pass. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.190.0, 2026-12-15
 
 Trigger: real-use defects from two music-video productions made from generated clips (owner's generative music-video compendium v3; owner decision 2026-12-15, "Tak, wszystkie 4 PR-y"). Before: clips came into the edit with the generator's sound, hazy or dark first frames and first frames that had drifted from the approved start frame; a 4:4:4 H.264 file and a soundtrack shorter than the picture passed the delivery gate; the generator snapshots lacked Meta Muse Video, MiniMax H3 Max at 1080p and Seedream 5.5.

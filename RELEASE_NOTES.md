@@ -1,3 +1,3 @@
-# Creative Studio 1.190.0
+# Creative Studio 1.190.1
 
-Generated clips are checked before the edit: Studio flags generator sound, hazy or dark first frames and a first frame that drifted from the approved start frame. The delivery gate now catches files that some phones and players show wrongly (4:4:4 colour) and a soundtrack shorter than the picture. Generator notes add Meta Muse Video, MiniMax H3 Max and Seedream 5.5, with lessons from real music-video work.
+New in FrameMotion: a fast 2D renderer for generative line art, data cards and typographic films, offered once in FrameMotion's first setup (about 12 MB, only after your yes). Studio now names FrameMotion 0.26.0. No new skill.
