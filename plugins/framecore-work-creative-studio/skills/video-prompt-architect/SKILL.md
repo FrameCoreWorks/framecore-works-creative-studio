@@ -137,7 +137,11 @@ For a broad question about which video generator to use, or to identify a named
 one and its surface, start from the dated
 [video-generator snapshot](../research-evidence/references/video-generator-snapshot.md)
 and refresh the exact target before writing its prompt; a retired model such as
-Sora gets an explanation and a current alternative.
+Sora gets an explanation and a current alternative. For releases to December 2026
+(Muse Video 2, Kling 4.5 Preview, FLUX 3.1 Video, Vidu Q4 and others) use the
+[releases section](references/generator-dialects.md#releases-to-december-2026) of the dialects card,
+and reuse or save checks through the
+[generator notes cache](../research-evidence/references/generator-notes-cache.md).
 
 ## Build a feasible prompt
 

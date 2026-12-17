@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.191.0, 2026-12-17
+
+Trigger: owner-opened bounded task 2026-12-17: a research report on image and video prompting (releases from mid-June to mid-December 2026), with the owner's direction to merge it into the existing knowledge rather than add it as a separate file, together with saved generator notes. Before: the generator snapshots stopped at 2026-09-24 (image) and 2026-10-09 (video), and every generator check started from zero.
+
+- **Image-generator snapshot:** cards marked "Update 2026-12-17" for Nano Banana 3 and 2.1, GPT Image, FLUX 3.1 and Klein, Seedream 5.5, Qwen, Midjourney V9 and Niji 8, Ideogram 4.6, Muse Image 2, MAI Image 2.7 and Grok Image 2.0; new families Kling Image and NovelAI Diffusion (21 in all); four cross-model principles (closed text list, HEX colours, no negative field with draft-then-final, Polish diacritics untested). Names and releases were rechecked at the maker's page; unfound names stay on the watchlist.
+- **Video-generator snapshot and dialects card:** Muse Video 2, Kling 4.5 Preview, FLUX 3.1 Video, Vidu Q4 Preview, Seedance 2.5, Wan 3.0 and HappyWan, Gemini Omni 1.2 Flash, PixVerse V7, LTX-2.5, MAGI-2, OmniHuman 2.0, Grok Imagine Video 1.5 Lite and the models built on MiniMax H3; Muse Video 2's four-block prompt and phrasing for Kling 4.5, FLUX 3.1 Video and Vidu Q4 in a new dialects section.
+- **[Generator notes cache](plugins/framecore-work-creative-studio/skills/research-evidence/references/generator-notes-cache.md):** a check under 30 days old is reused without searching, an older one gets one quick maker-page check, and each check is saved in `~/.framecore/generator-notes.json` where the host can write a file (the user is told once and can opt out); without file access, research each time.
+- **Validator:** a warning (never an error) for a dated generator card older than 60 days; test added.
+- No new skill; `workflow-orchestrator/SKILL.md` unchanged. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.190.0, 2026-12-15
 
 Trigger: real-use defects from two music-video productions made from generated clips (owner's generative music-video compendium v3; owner decision 2026-12-15, "Tak, wszystkie 4 PR-y"). Before: clips came into the edit with the generator's sound, hazy or dark first frames and first frames that had drifted from the approved start frame; a 4:4:4 H.264 file and a soundtrack shorter than the picture passed the delivery gate; the generator snapshots lacked Meta Muse Video, MiniMax H3 Max at 1080p and Seedream 5.5.
