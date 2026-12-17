@@ -1,3 +1,3 @@
-# Creative Studio 1.190.0
+# Creative Studio 1.191.0
 
-Generated clips are checked before the edit: Studio flags generator sound, hazy or dark first frames and a first frame that drifted from the approved start frame. The delivery gate now catches files that some phones and players show wrongly (4:4:4 colour) and a soundtrack shorter than the picture. Generator notes add Meta Muse Video, MiniMax H3 Max and Seedream 5.5, with lessons from real music-video work.
+Studio knows the image and video generators released up to mid-December 2026, including Muse Video 2, Kling 4.5 Preview, FLUX 3.1 Video, Midjourney V9 and Nano Banana 3, and how to write prompts for them. A model check is now saved on the user's computer and reused for 30 days, so Studio does not search the web for the same model every time.

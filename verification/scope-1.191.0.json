@@ -1,0 +1,35 @@
+{
+  "version": "1.191.0",
+  "baseline_tag": "v1.190.0",
+  "baseline": "fed48e3171009617268f175988db583e0f685e3d",
+  "change_id": "CC-20261217-02",
+  "origin": "cloud-code",
+  "files": 779,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "scripts/validate-studio.mjs",
+    "skills/image-prompt-architect/SKILL.md",
+    "skills/research-evidence/SKILL.md",
+    "skills/research-evidence/references/image-generator-snapshot.md",
+    "skills/research-evidence/references/video-generator-snapshot.md",
+    "skills/video-prompt-architect/SKILL.md",
+    "skills/video-prompt-architect/references/generator-dialects.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "tests/studio.test.mjs"
+  ],
+  "added": [
+    "skills/research-evidence/references/generator-notes-cache.md"
+  ],
+  "removed": [],
+  "unchanged_count": 763,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.191.0 merges image and video generator releases to mid-December 2026 into the snapshots and the dialects card (names and releases rechecked 2026-12-17), adds the generator notes cache (30-day reuse, saved where the host can write a file) and a validator warning for generator cards older than 60 days. No new skill; orchestrator SKILL.md unchanged. Hosted plugin pending; host behavior NOT_RUN."
+}
