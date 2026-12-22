@@ -1974,3 +1974,23 @@ Cross-host state:
 - GitHub: pending (release commit, tag workflow and readback follow)
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261222-06
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-vb0q2r`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `bb66826` (main, package 1.191.4); full SHA in the commit trailer
+- Result: the commit carrying this entry; repository instructions only, no release
+- Package version: 1.191.4 (unchanged)
+- Scope: the owner asked for an audit of the agent instructions and approved its edits. The force-push hook no longer recommends a push to `main`; `AGENTS.md` names FrameMotion as the motion graphics owner, drops the superseded extension-registry rule and asks for the newest records instead of the complete ledger and changelog before writing.
+- Shared package changed: no
+
+Verification:
+
+- `scripts/check_all.sh`: result in the pull request
+
+Cross-host state:
+
+- GitHub: pull request to `main`
+- ChatGPT Work: not affected (shared package unchanged)
+- Codex: not_run
