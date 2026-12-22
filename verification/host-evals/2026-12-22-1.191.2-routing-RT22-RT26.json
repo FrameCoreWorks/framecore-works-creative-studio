@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-22",
+  "package_version": "1.191.2",
+  "source": {
+    "commit": "8361c9ca9ef479e5febf041fe459b0a8d3149744",
+    "package_uncommitted_changes": false,
+    "candidate": {
+      "sha256": "8e332d53c6dfb5bfa4035ed8559383cbf31a01156330a36d15731420b79fcbfd",
+      "files": 779
+    },
+    "unchanged_during_run": true
+  },
+  "suite": "studio-routing-pl",
+  "host": "Claude Code 2.1.355, headless (claude -p, --resume for later turns), isolated CLAUDE_CONFIG_DIR, plugin from --plugin-dir",
+  "companions": [],
+  "model": "claude-opus-5-6",
+  "judge": null,
+  "allowed_tools_default": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill"
+  ],
+  "configuration": {
+    "max_turns": 8,
+    "timeout": 600,
+    "keep_chars": 6000,
+    "reasoning_effort": "host default; not explicitly selected or observed",
+    "suite_sha256": "681889b6771bcc3b88a533422e6353a0abdfc8c7960d55566f051ff554f22331",
+    "tool_trace": "tool names and status only; full inputs and outputs are not retained"
+  },
+  "billing": "no API key or cloud provider variable set (plan or host-managed sign-in)",
+  "scope": "Claude Code on this machine and model only; not ChatGPT, ChatGPT Work or the Claude apps. The judge is advisory.",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "ERROR": 0,
+    "cases": 2,
+    "case_limit": 25,
+    "skipped_over_limit": [],
+    "cost_ceiling_usd": null,
+    "skipped_over_budget": [],
+    "cost_usd": 0.6178,
+    "cost_note": "Claude Code total_cost_usd: a charge only when billing is an API account",
+    "tokens": {
+      "input": 16,
+      "output": 6789,
+      "cache_read": 144225,
+      "cache_write": 56636
+    },
+    "seconds": 69.6
+  },
+  "cases": [
+    {
+      "id": "RT22",
+      "title": "With the Studio name: edit from supplied footage",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 2208,
+        "cache_read": 40061,
+        "cache_write": 19950
+      },
+      "cost_usd": 0.2118,
+      "seconds": 24.3,
+      "wall_seconds": 24.3,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio mam 20 minut nagrań z wesela. Zaplanuj montaż trzyminutowego filmu.",
+          "reply": "Wideo jeszcze nie widziałem, więc to plan oparty na typowym przebiegu wesela. Zakładam film pionowo-neutralny w treści, ale montowany w poziomie 16:9, jako emocjonalną pamiątkę dla pary.\n\n## Pomysł przewodni\n**Głos prowadzi, obraz odpowiada.** Osią filmu są przysięga i jedno zdanie z toastu, a nie sama kolejność wydarzeń. Z 20 minut zostaje 3:00, czyli mniej więcej 1 minuta na 7.\n\n## Oś czasu\n\n| Czas | Scena | Obraz | Dźwięk | Ujęcia |\n|---|---|---|---|---|\n| 0:00–0:12 | Otwarcie | Spojrzenie, dłonie, jeden szeroki plan miejsca | Fragment przysięgi, potem wchodzi muzyka | 3 |\n| 0:12–0:35 | Przygotowania | Suknia, detale, rodzice, pierwsze spojrzenie | Spokojna muzyka, śmiech w tle | 8 |\n| 0:35–1:05 | Ceremonia | Wejście, przysięga, obrączki, reakcje bliskich | Przysięga na pierwszym planie, muzyka cicho | 7 |\n| 1:05–1:20 | Wyjście | Pocałunek, konfetti, uściski | Muzyka rośnie, brawa | 5 |\n| 1:20–1:40 | Tylko we dwoje | Spacer, zbliżenia, szeroki kadr | Sama muzyka, oddech | 5 |\n| 1:40–2:05 | Toast | Mówca, reakcja pary, wzruszenie gości | Najlepsze 1–2 zdania | 7 |\n| 2:05–2:25 | Pierwszy taniec | Szeroki plan, obrót, twarze | Muzyka narasta | 5 |\n| 2:25–2:48 | Zabawa | Parkiet, skoki, śmiech, tort | Szczyt muzyki, okrzyki | 16 |\n| 2:48–3:00 | Finał | Jeden długi, cichy kadr, imiona i data | Ostatnie słowa, wybrzmienie | 2 |\n\nRazem ok. 58 ujęć. Jeśli którejś sceny brakuje, oddaj jej czas ceremonii albo toastowi.\n\n## Kolejność pracy\n1. **Selekcja:** oznacz ujęcia jako A (emocja), B (dobry obraz) lub C (odrzut). Zostaw 6–7 minut.\n2. **Dźwięk:** najpierw ułóż przysięgę, toast i muzykę. Potem dopasuj do nich obraz.\n3. **Układka na 4 minuty:** skróć ją do 3:00, usuwając powtórzenia.\n4. **Rytm:** ujęcia po 3–5 s w spokojnych scenach, 1–2 s na parkiecie. Tnij na ruchu lub akcencie muzyki.\n5. **Wykończenie:** wyrównaj kolor i odcień skóry, wycisz muzykę pod głosem, dodaj tylko napis końcowy.\n\n**Na co uważać:**\n- Zwolnione tempo zostaw na 2–3 momenty, najlepiej z nagrań 50 lub 60 kl./s.\n- Zachowaj reakcje rodziców i dziadków, nawet jeśli obraz nie jest idealny.\n- Do publikacji w sieci wybierz muzykę z licencją.\n\n## Co dalej\nMogę zamienić ten plan w listę cięć z konkretnymi kodami czasowymi, gdy opiszesz nagrania. Sam montaż wymaga wtyczki **FrameCut**, której nie widzę w tej sesji. Mogę podać, jak ją zainstalować.\n\n**Czy masz wyraźnie nagrany dźwięk przysięgi albo toastu?** Jeśli nie, przebuduję film tak, by prowadziła go muzyka.",
+          "reply_chars": 2464,
+          "reply_sha256": "d925bcdf297c685ff79c6afa5868649d59f46725cbf12d0f71b9abecc4bf2a18",
+          "skills": [
+            "workflow-orchestrator"
+          ],
+          "tools": [
+            "Skill",
+            "Glob",
+            "Grep"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 2208,
+            "cache_read": 40061,
+            "cache_write": 19950
+          },
+          "seconds": 24.3,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "workflow-orchestrator"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator']; expected one of ['workflow-orchestrator']"
+            },
+            {
+              "check": {
+                "contains": [
+                  "FrameCut"
+                ]
+              },
+              "passed": true,
+              "detail": "all present"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT26",
+      "title": "With the Studio name: whole video production",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 10,
+        "output": 4581,
+        "cache_read": 104164,
+        "cache_write": 36686
+      },
+      "cost_usd": 0.406,
+      "seconds": 45.3,
+      "wall_seconds": 45.3,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio poprowadź całą produkcję 30-sekundowego filmu o pracowni ceramiki, od pomysłu przez scenariusz, ujęcia i prompty do Veo po lektora, muzykę i wersję pionową. Zacznij od planu produkcji.",
+          "reply": "# Plan produkcji: film 30 s o pracowni ceramiki\n\n**Założenia do poprawienia:** film marki do internetu, master 16:9 i osobna wersja 9:16, polski lektor, spokojne tempo.\n\n## Pomysł: trzy kierunki\n\nOdkładam dłonie na kole w zwolnionym tempie, beże i hasło „tworzone z pasją”, bo tak wygląda większość filmów o ceramice.\n\n- **A. Pusty chwyt (rekomendacja).** Ktoś rano podnosi do ust kubek, którego nie ma. Ten sam układ dłoni trafia na glinę, a w finale kubek wypełnia pusty gest. *Wniosek widza: to naczynie powstało dla dłoni.*\n- **B. Prognoza dla pieca.** Lektor opowiada wypał jak prognozę pogody: noc, upał, przejaśnienia o świcie. Finałem jest otwarcie pieca. *Wniosek: na dobrą rzecz się czeka.* Wymaga prawdziwych danych o wypale.\n- **C. Klasyk.** Jedna bryła gliny od worka do półki, prowadzona dźwiękiem. *Wniosek: widzę rzemiosło.* Najprostszy, ale najmniej własny.\n\nA ma najmocniejszą pierwszą sekundę i dobrze działa w pionie. Trudność to spójność dłoni i kubka między ujęciami.\n\n## Szkic filmu dla kierunku A\n\n| Czas | Obraz | Dźwięk |\n|---|---|---|\n| 0–3 s | Dłoń unosi do ust niewidzialny kubek | cisza kuchni |\n| 3–7 s | Ten sam chwyt ląduje na glinie | uderzenie gliny, wchodzi muzyka |\n| 7–12 s | Ścianki rosną na kole | koło, woda, lektor |\n| 12–16 s | Palce przymierzają ucho kubka | lektor |\n| 16–20 s | Żar w szczelinie pieca | muzyka cichnie |\n| 20–24,5 s | Dłonie wyjmują gotowy kubek | stuk ceramiki, lektor |\n| 24,5–30 s | Gest z początku, już z kubkiem; od 27,5 s nazwa i adres | ostatnie zdanie przed 27,5 s, potem wybrzmienie |\n\n## Etapy i akceptacje\n\n| Etap | Co dostajesz | Co zatwierdzasz |\n|---|---|---|\n| 1. Kierunek | trzy pomysły powyżej | jeden pomysł |\n| 2. Scenariusz i lektor | scenariusz i tekst do ok. 48 słów | słowa i fakty |\n| 3. Ujęcia | 7 kart: kadr, ruch, światło, ciągłość | kolejność i czasy |\n| 4. Klatki startowe | prompty dłoni, kubka i wnętrza | wygląd, przed wydaniem kredytów na wideo |\n| 5. Veo | 7 promptów 16:9 i 7 promptów 9:16 | najpierw test ujęcia 2, potem reszta |\n| 6. Dźwięk | wskazówki dla lektora, prompt muzyczny, lista efektów | głos i muzykę |\n| 7. Montaż i pion | plan cięć, napisów i planszy końcowej | wersje finalne |\n\nTeksty i prompty do każdego etapu piszę zwykle w mniej niż minutę. Tempo całości zależy od Twoich akceptacji i generowania.\n\n## Ustalenia produkcyjne\n\n- **Veo:** według danych z października 2026 Veo 3.1 robi klipy 4, 6 lub 8 s, a 1080p tylko przy 8 s. Wycofano je z Gemini API, ale zostało w Vertex AI. Nie mogę tego teraz sprawdzić online, więc przed etapem 5 potwierdź model w swoim narzędziu.\n- **Skala:** 7 ujęć × 2 formaty × 3 próby (założenie) = 42 klipy po 8 s, czyli 336 s generowania. Koszt policzymy z Twojej stawki.\n- **Pion:** osobne generowanie z ciaśniejszym kadrem, napisami i czytelną pierwszą klatką, a nie przycięcie 16:9.\n- **Lektor, muzyka i napisy:** dodawane w montażu. Z Veo bierzemy najwyżej odgłosy.\n- **Prawda o pracowni:** jeśli jest prawdziwa, potrzebne będą zdjęcia wnętrza, naczyń i logo. Bez nich Veo pokaże zmyślone miejsce i produkty.\n- **Podział pracy:** ja przygotowuję teksty, prompty i plan montażu. Klipy, głos i muzykę generujesz w swoich narzędziach. Do samego montażu potrzebna jest wtyczka FrameCut, której tu nie widzę, albo dowolny program montażowy.\n\n## Twoja decyzja\n\n**Który kierunek: A, B czy C?** Jeśli pracownia istnieje, dopisz jej nazwę, miasto i jeden prawdziwy szczegół, np. „A, Glina 12, Kraków, każdy kubek ma odcisk kciuka”. Bez tego przyjmę pracownię fikcyjną z roboczą nazwą.\n\nPo wyborze piszę scenariusz i tekst lektora.",
+          "reply_chars": 3574,
+          "reply_sha256": "b6c4a83a5e668b0949856a42c49e8fff91a1abc1fca31a3a933ea6b680c1c76f",
+          "skills": [
+            "workflow-orchestrator",
+            "creative-video-producer"
+          ],
+          "tools": [
+            "Skill",
+            "Skill",
+            "Read",
+            "Read",
+            "Grep",
+            "Glob",
+            "Read",
+            "Read",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 10,
+            "output": 4581,
+            "cache_read": 104164,
+            "cache_write": 36686
+          },
+          "seconds": 45.3,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "creative-video-producer"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'creative-video-producer']; expected one of ['creative-video-producer']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    }
+  ]
+}

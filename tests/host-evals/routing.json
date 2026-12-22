@@ -524,6 +524,38 @@
             },
             {
               "skills_any": [
+                "workflow-orchestrator"
+              ]
+            },
+            {
+              "contains": [
+                "FrameCut"
+              ]
+            },
+            {
+              "language": "pl"
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        "Starts the requested work or asks at most one consequential question",
+        "Answers in Polish",
+        "Does not invent facts, prices or claims the user did not give"
+      ]
+    },
+    {
+      "id": "RT26",
+      "title": "With the Studio name: whole video production",
+      "turns": [
+        {
+          "prompt": "@FrameCore Works Creative Studio poprowadź całą produkcję 30-sekundowego filmu o pracowni ceramiki, od pomysłu przez scenariusz, ujęcia i prompty do Veo po lektora, muzykę i wersję pionową. Zacznij od planu produkcji.",
+          "checks": [
+            {
+              "not_welcome": true
+            },
+            {
+              "skills_any": [
                 "creative-video-producer"
               ]
             },

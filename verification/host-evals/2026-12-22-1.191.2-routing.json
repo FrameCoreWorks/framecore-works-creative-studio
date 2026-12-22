@@ -1,0 +1,1696 @@
+{
+  "date": "2026-12-22",
+  "package_version": "1.191.2",
+  "source": {
+    "commit": "cfb4158e05242f85e87e729f93019cf3da5a6fb4",
+    "package_uncommitted_changes": true,
+    "candidate": {
+      "sha256": "8e332d53c6dfb5bfa4035ed8559383cbf31a01156330a36d15731420b79fcbfd",
+      "files": 779
+    },
+    "unchanged_during_run": true
+  },
+  "suite": "studio-routing-pl",
+  "host": "Claude Code 2.1.355, headless (claude -p, --resume for later turns), isolated CLAUDE_CONFIG_DIR, plugin from --plugin-dir",
+  "companions": [],
+  "model": "claude-opus-5-6",
+  "judge": null,
+  "allowed_tools_default": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill"
+  ],
+  "configuration": {
+    "max_turns": 8,
+    "timeout": 600,
+    "keep_chars": 6000,
+    "reasoning_effort": "host default; not explicitly selected or observed",
+    "suite_sha256": "d010daa0208fcbb385f5eac565477a147f75b2ca28146a86d6700cc49f8c472f",
+    "tool_trace": "tool names and status only; full inputs and outputs are not retained"
+  },
+  "billing": "no API key or cloud provider variable set (plan or host-managed sign-in)",
+  "scope": "Claude Code on this machine and model only; not ChatGPT, ChatGPT Work or the Claude apps. The judge is advisory.",
+  "summary": {
+    "PASS": 22,
+    "FAIL": 0,
+    "ERROR": 0,
+    "cases": 22,
+    "case_limit": 25,
+    "skipped_over_limit": [],
+    "cost_ceiling_usd": null,
+    "skipped_over_budget": [],
+    "cost_usd": 4.7952,
+    "cost_note": "Claude Code total_cost_usd: a charge only when billing is an API account",
+    "tokens": {
+      "input": 124,
+      "output": 77430,
+      "cache_read": 791540,
+      "cache_write": 385973
+    },
+    "seconds": 696.1
+  },
+  "cases": [
+    {
+      "id": "RT01",
+      "title": "Without the Studio name: new copy",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 399,
+        "cache_read": 17175,
+        "cache_write": 10515
+      },
+      "cost_usd": 0.0956,
+      "seconds": 6.0,
+      "wall_seconds": 6.0,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Napisz pięć krótkich haseł reklamowych dla kawiarni rzemieślniczej w Krakowie, maksymalnie sześć słów każde.",
+          "reply": "1. **Kraków budzi się przy naszej kawie.**\n2. **Rzemiosło, które mieści się w filiżance.**\n3. **Hejnał co godzinę. Kawa od ręki.**\n4. **Wpadnij na kawę. Zostań na rozmowę.**\n5. **Dobra kawa nie zna pośpiechu.**\n\nNa szyld i kubki wybrałbym nr 2: najkrócej mówi, że kawiarnia jest rzemieślnicza. Nr 3 najmocniej kojarzy się z Krakowem, więc pasuje na potykacz lub plakat w centrum. Obiecuje jednak szybką obsługę, dlatego nie łącz go z nr 5, który mówi o braku pośpiechu.",
+          "reply_chars": 469,
+          "reply_sha256": "752468dca6370dae2079da6cb31af92a91c33fd2eeaa5b7e61f4a0f119cd0f4a",
+          "skills": [
+            "copy-voice"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 399,
+            "cache_read": 17175,
+            "cache_write": 10515
+          },
+          "seconds": 6.0,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "copy-voice"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['copy-voice']; expected one of ['copy-voice']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT02",
+      "title": "With the Studio name: image prompt: a photo, not a designed layout",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 12,
+        "output": 1854,
+        "cache_read": 142534,
+        "cache_write": 33636
+      },
+      "cost_usd": 0.3347,
+      "seconds": 19.5,
+      "wall_seconds": 19.5,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio daj mi prompt do Midjourney: zdjęcie produktowe słoika miodu na drewnianym stole w porannym świetle, bez napisów.",
+          "reply": "```text\nProduct photograph of a single clear glass jar of golden honey on a rustic oak table, the glass smooth and completely bare, closed with a plain matte metal lid. Low morning sunlight enters from a window on the back left, glowing through the amber honey and casting a warm, translucent caustic shadow across the wood grain. A wooden honey dipper rests beside the jar on the right. Eye-level three-quarter view, 85mm lens look, jar in crisp focus and slightly off-center, softly blurred pale kitchen background with open empty space. Natural color, fine glass reflections, tiny air bubbles in the honey, calm and fresh early-morning mood. --ar 4:5 --raw --no text, label, logo, watermark\n```\n\n**Co przyjąłem za Ciebie**\n- **Format:** pion 4:5, dobry na social media. Do sklepu zmień na `--ar 1:1`, na baner na `--ar 16:9`.\n- **Dodatki:** jest tylko drewniany nabierak do miodu. Jeśli słoik ma być sam, usuń zdanie zaczynające się od „A wooden honey dipper”.\n- **Brak napisów:** pilnują tego gołe szkło i gładka zakrętka w opisie oraz `--no` na końcu.\n\n**Wersja Midjourney:** według moich notatek od 9 grudnia domyślna jest V9. Nie sprawdziłem w jej dokumentacji, czy `--raw` i `--no` działają tak jak w V8.2. Jeśli któryś parametr zgłosi błąd, usuń go; opis zadziała też bez niego.\n\n**Na co spojrzeć w wynikach:** czy na szkle i zakrętce nie ma pseudoliter, czy słoik ma równą krawędź i czy cień pada w prawo, do przodu, zgodnie ze światłem z okna.\n\nPromptu nie testowałem w Midjourney. Jeśli to ma być Twój konkretny produkt, dołącz jego zdjęcie, a dopasuję opis do kształtu słoika i koloru miodu.",
+          "reply_chars": 1604,
+          "reply_sha256": "b82bdf8bf7869b7f67696019c4a48022d073dc1e124c8620ecd2ed77f94a8d11",
+          "skills": [
+            "workflow-orchestrator",
+            "image-prompt-architect"
+          ],
+          "tools": [
+            "Skill",
+            "Skill",
+            "Read",
+            "Grep",
+            "Read",
+            "Grep",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 12,
+            "output": 1854,
+            "cache_read": 142534,
+            "cache_write": 33636
+          },
+          "seconds": 19.5,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "image-prompt-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'image-prompt-architect']; expected one of ['image-prompt-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT03",
+      "title": "Without the Studio name: image prompt: a designed layout",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 8261,
+        "cache_read": 17181,
+        "cache_write": 14048
+      },
+      "cost_usd": 0.2811,
+      "seconds": 74.3,
+      "wall_seconds": 74.3,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Zaprojektuj plakat na festyn rodzinny w Gdyni: 14 czerwca, Park Centralny, wstęp wolny. Format A3 do druku.",
+          "reply": "Kierunek: „14\" jako plac zabaw. Po jedynce wspina się dziecko, a czwórka jest zjeżdżalnią i huśtawką. Pominąłem typowe baloniki, girlandy i mewy.\n\nW tej sesji nie mam narzędzi do zapisu plików ani podglądu. **Daję więc kompletny kod plakatu, ale nie widziałem go po wyrenderowaniu.** Zapisz go jako `plakat.html`:\n\n```html\n<!DOCTYPE html>\n<html lang=\"pl\">\n<head>\n<meta charset=\"utf-8\">\n<title>Festyn rodzinny, Gdynia, A3</title>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&display=block\">\n<style>\n@page { size: 303mm 426mm; margin: 0 }\nhtml, body { margin: 0; padding: 0 }\nsvg { display: block; width: 303mm; height: 425.9mm }\n* { -webkit-print-color-adjust: exact; print-color-adjust: exact }\ntext { font-family: Rubik, Arial, sans-serif; font-weight: 900 }\n.l { fill: none; stroke-linecap: round; stroke-linejoin: round }\n</style>\n</head>\n<body>\n<!-- A3 297x420 mm + 3 mm spadu z każdej strony; 1 jednostka = 1 mm -->\n<svg viewBox=\"-3 -3 303 426\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"-3\" y=\"-3\" width=\"303\" height=\"426\" fill=\"#FFC928\"/>\n\n<!-- Tytuł -->\n<g fill=\"#14284B\">\n<text x=\"20\" y=\"70\" font-size=\"75\" textLength=\"257\" lengthAdjust=\"spacingAndGlyphs\">Festyn</text>\n<text x=\"20\" y=\"128\" font-size=\"58\" textLength=\"257\" lengthAdjust=\"spacingAndGlyphs\">rodzinny</text>\n</g>\n\n<!-- Drzewo -->\n<path class=\"l\" d=\"M246 325V215M246 262L262 240M246 250L232 234\" stroke=\"#14284B\" stroke-width=\"7\"/>\n<g fill=\"#17694A\">\n<circle cx=\"246\" cy=\"202\" r=\"24\"/><circle cx=\"231\" cy=\"222\" r=\"19\"/><circle cx=\"261\" cy=\"222\" r=\"19\"/>\n</g>\n\n<!-- Trawnik -->\n<rect x=\"-3\" y=\"322\" width=\"303\" height=\"101\" fill=\"#17694A\"/>\n\n<!-- 14 -->\n<g fill=\"#14284B\">\n<path d=\"M56 160H82V322H54V194L28 206V182Z\"/>\n<path fill-rule=\"evenodd\" d=\"M104 246L168 160H198V246H212V268H198V322H172V268H104ZM136 246H172V197.6Z\"/>\n</g>\n\n<!-- Chwyty wspinaczkowe -->\n<g fill=\"#FFC928\">\n<circle cx=\"61\" cy=\"180\" r=\"2.6\"/><circle cx=\"74\" cy=\"192\" r=\"2.6\"/><circle cx=\"60\" cy=\"206\" r=\"2.6\"/>\n<circle cx=\"75\" cy=\"217\" r=\"2.6\"/><circle cx=\"62\" cy=\"282\" r=\"2.6\"/><circle cx=\"74\" cy=\"296\" r=\"2.6\"/>\n<circle cx=\"61\" cy=\"309\" r=\"2.6\"/>\n</g>\n\n<!-- Dziecko na jedynce, tyłem -->\n<g class=\"l\">\n<path d=\"M67 252L60 260L62 269M69 252L76 258L74 266\" stroke=\"#FFFFFF\" stroke-width=\"5\"/>\n<path d=\"M66 239L59 230L60 219M70 239L76 231L75 220\" stroke=\"#FF6A4D\" stroke-width=\"4.5\"/>\n<path d=\"M68 240V251\" stroke=\"#FF6A4D\" stroke-width=\"10\"/>\n</g>\n<circle cx=\"68\" cy=\"228\" r=\"6\" fill=\"#B5673A\"/>\n\n<!-- Rodzic -->\n<g class=\"l\">\n<path d=\"M34 298L31 319M38 298L41 319\" stroke=\"#14284B\" stroke-width=\"6\"/>\n<path d=\"M33 282L25 296M39 281L49 266\" stroke=\"#1769AA\" stroke-width=\"5\"/>\n<path d=\"M36 283V297\" stroke=\"#1769AA\" stroke-width=\"12\"/>\n</g>\n<circle cx=\"36\" cy=\"268\" r=\"6.5\" fill=\"#8A4B2A\"/>\n<path d=\"M29.5 268A6.5 6.5 0 0 1 42.5 268Z\" fill=\"#14284B\"/>\n\n<!-- Dziecko na zjeżdżalni -->\n<g transform=\"translate(138 200) rotate(-53.3)\">\n<g class=\"l\">\n<path d=\"M0 -4H-18\" stroke=\"#1769AA\" stroke-width=\"6\"/>\n<path d=\"M5 -17L-5 -25M6 -17L18 -27\" stroke=\"#D9341F\" stroke-width=\"4.5\"/>\n<path d=\"M1 -7L5 -16\" stroke=\"#D9341F\" stroke-width=\"10\"/>\n</g>\n<circle cx=\"9\" cy=\"-28\" r=\"6\" fill=\"#C97F4E\"/>\n<path d=\"M3 -28A6 6 0 0 1 15 -28Z\" fill=\"#14284B\" transform=\"rotate(53 9 -28)\"/>\n</g>\n\n<!-- Dziecko na szczycie czwórki -->\n<g class=\"l\">\n<path d=\"M180 158L178 171M186 158L188 171\" stroke=\"#FFFFFF\" stroke-width=\"5\"/>\n<path d=\"M181 151L172 143M185 151L194 143\" stroke=\"#17694A\" stroke-width=\"4\"/>\n<path d=\"M183 151V156\" stroke=\"#17694A\" stroke-width=\"9\"/>\n</g>\n<circle cx=\"183\" cy=\"140\" r=\"5.5\" fill=\"#8A4B2A\"/>\n\n<!-- Huśtawka -->\n<g transform=\"rotate(20 138 268)\">\n<path class=\"l\" d=\"M138 268V304M132 304H144\" stroke=\"#14284B\" stroke-width=\"2\"/>\n<g class=\"l\">\n<path d=\"M138 300H127L123 308\" stroke=\"#1769AA\" stroke-width=\"5\"/>\n<path d=\"M139 291V298\" stroke=\"#D9341F\" stroke-width=\"9\"/>\n<path d=\"M139 290L137 283\" stroke=\"#D9341F\" stroke-width=\"3.5\"/>\n</g>\n<circle cx=\"141\" cy=\"279.5\" r=\"5.5\" fill=\"#B5673A\"/>\n</g>\n\n<!-- Piłka: wstęp wolny -->\n<circle cx=\"244\" cy=\"322\" r=\"30\" fill=\"#D9341F\"/>\n<g fill=\"#FFFFFF\" text-anchor=\"middle\">\n<text x=\"244\" y=\"319\" font-size=\"14.5\">Wstęp</text>\n<text x=\"244\" y=\"334\" font-size=\"14.5\">wolny</text>\n</g>\n\n<!-- Data i miejsce -->\n<g fill=\"#FFFFFF\">\n<text x=\"20\" y=\"352\" font-size=\"44\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">czerwca</text>\n<text x=\"20\" y=\"388\" font-size=\"34\" textLength=\"257\" lengthAdjust=\"spacingAndGlyphs\">Park Centralny</text>\n<text x=\"20\" y=\"407\" font-size=\"15\">Gdynia</text>\n<!-- Godziny: usuń znaczniki komentarza i wpisz właściwe\n<text x=\"277\" y=\"407\" font-size=\"15\" text-anchor=\"end\">00:00–00:00</text>\n-->\n</g>\n</svg>\n</body>\n</html>\n```\n\n**Jak zrobić PDF do druku**\n1. Otwórz plik w Chrome z włączonym internetem, bo font Rubik ładuje się z Google Fonts.\n2. Wybierz Drukuj → Zapisz jako PDF, marginesy „Brak\", skala 100%, „Grafika w tle\" włączona.\n3. Sprawdź, czy PDF ma jedną stronę 303 × 426 mm, czyli A3 z 3 mm spadu. Teksty są co najmniej 13 mm od linii cięcia.\n\nKolory są w RGB. Poproś drukarnię o konwersję do CMYK i proof, bo żółty i zielony mogą się lekko zmienić.\n\n**Do sprawdzenia przed drukiem**\n- **Data:** 14 czerwca 2027 to poniedziałek, nietypowy dzień na festyn. Potwierdź termin; dnia tygodnia na plakacie nie ma.\n- **Godziny:** nie podano ich, a na plakacie będą potrzebne. Miejsce czeka w prawym dolnym rogu.\n- **Organizator i logotypy:** jeśli mają się pojawić, przyślij nazwę i pliki.\n\nWyślij mi godziny i zrzut ekranu plakatu, a uzupełnię treść i poprawię to, co wyjdzie w podglądzie.",
+          "reply_chars": 5581,
+          "reply_sha256": "30f2098d3062866411f97c26ab248da7e9637c51b89b4f1de2ad2f63114c5610",
+          "skills": [
+            "static-graphic-design-creator"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 8261,
+            "cache_read": 17181,
+            "cache_write": 14048
+          },
+          "seconds": 74.3,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "static-graphic-design-creator"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['static-graphic-design-creator']; expected one of ['static-graphic-design-creator']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT04",
+      "title": "Without the Studio name: music video, not a brand campaign",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 2188,
+        "cache_read": 17163,
+        "cache_write": 11239
+      },
+      "cost_usd": 0.1371,
+      "seconds": 21.5,
+      "wall_seconds": 21.5,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Mam piosenkę o rozstaniu w klimacie indie pop. Wymyśl koncepcję teledysku.",
+          "reply": "# „Na trzy”\n\n**Pomysł w jednym zdaniu:** para już się rozstała, ale musi jeszcze razem znieść kanapę z czwartego piętra, bo w pojedynkę się nie da.\n\nNie znam tekstu ani nagrania, więc układ zwrotek i refrenów poniżej jest założeniem.\n\n## Dlaczego to działa\nRozstanie widać tu w pracy, nie we łzach. Ciała tych dwojga nadal świetnie współpracują: wiedzą, kiedy skręcić, kto idzie tyłem i kiedy drugie potrzebuje przerwy. Tylko związku już nie ma. Sytuacja jest trochę śmieszna i bardzo smutna, co pasuje do indie popu, w którym lekka melodia często niesie ciężki tekst.\n\n## Zasady filmu\n- **Kanapa jest w każdym ujęciu.** Jej długość to dystans między nimi.\n- **Nie patrzą na siebie** aż do bridge'u.\n- **Śpiewa tylko jedna osoba** (artysta lub artystka). Druga reaguje, jakby słyszała jedynie „lewo”, „wyżej”, „stop”.\n\n## Przebieg\n\n| Część | Co widzimy |\n|---|---|\n| **Intro** | Puste mieszkanie, jasny prostokąt na ścianie za kanapą. Oboje chwytają za końce. Bezgłośne „raz, dwa, trzy” i wchodzi muzyka. |\n| **Zwrotka 1** | Drzwi, próg, pierwszy zakręt. Wprawne, niemal taneczne ruchy. |\n| **Refren 1** | Kanapa klinuje się na półpiętrze. Siadają na niej po dwóch stronach, przechyleni pod absurdalnym kątem. Kamera stoi, śpiew idzie prosto w obiektyw. |\n| **Zwrotka 2** | Kolejne piętra. Sąsiadka przeciska się górą, spod siedziska wypadają drobiazgi: kolczyk, bilet, pilot. Nikt nie wie, kto ma je zabrać. |\n| **Refren 2** | Ten sam kadr, inne piętro. Siedzą bliżej. Z przyzwyczajenia jedno opiera głowę na drugim, po sekundzie się prostuje. |\n| **Bridge** | Jedno puszcza swój koniec. Cisza w ruchu i pierwsze spojrzenie, długie, bez cięcia. Potem znów podnosi. |\n| **Ostatni refren** | Kanapa stoi na chodniku w pełnym słońcu. Druga osoba odchodzi. Kadr jest ten sam co wcześniej, ale połowa siedziska zostaje pusta. |\n| **Outro** | Artysta lub artystka wstaje, łapie za jeden koniec i ciągnie. Kanapa szoruje po betonie, powoli i krzywo, ale jedzie. |\n\n## Obraz\n- **Miejsce:** klatka w bloku lub kamienicy, z lastryko, lamperią i światłem z okien na półpiętrach.\n- **Kolor:** musztardowa kanapa na tle zgaszonej zieleni i szarości. Im niżej, tym jaśniej i cieplej.\n- **Kamera:** z ręki i blisko podczas niesienia, nieruchoma i symetryczna w refrenach.\n- **Kostium:** zwykłe ubrania do przeprowadzki. Jedno nosi bluzę, która wyraźnie należy do drugiego. Na końcu nikt o nią nie prosi.\n\n## Produkcja\nWystarczą dwie osoby, epizod sąsiadki, jedna klatka i jedna kanapa. To realne na 1–2 dni zdjęciowe. Weźcie lekką kanapę, najlepiej z wyjętym wypełnieniem, i przećwiczcie schody z asekuracją. Potrzebna będzie też zgoda administracji budynku.\n\n**Największe ryzyko** to skręt w skecz. Humor powinien wynikać z geometrii klatki, a aktorzy grają całkiem serio.\n\nWklej tekst piosenki albo opisz, kto kogo zostawia i jaki jest nastrój zakończenia. Dopasuję wtedy sceny do konkretnych wersów, a potem mogę rozpisać listę ujęć.",
+          "reply_chars": 2922,
+          "reply_sha256": "3567904fb721d3a582fea099652f524c24a82978189fef3db81593b80454709e",
+          "skills": [
+            "creative-music-video-director"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 2188,
+            "cache_read": 17163,
+            "cache_write": 11239
+          },
+          "seconds": 21.5,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "creative-music-video-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['creative-music-video-director']; expected one of ['creative-music-video-director']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            },
+            {
+              "check": {
+                "no_skills": [
+                  "commercial-video-campaign-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['creative-music-video-director']"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT05",
+      "title": "With the Studio name: lyrics belong to audio",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 2013,
+        "cache_read": 39997,
+        "cache_write": 22152
+      },
+      "cost_usd": 0.2255,
+      "seconds": 20.8,
+      "wall_seconds": 20.8,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio napisz tekst krótkiej piosenki do reklamy radiowej lodów, 30 sekund, z wesołym refrenem.",
+          "reply": "# „Kap, kap, łap!”: jingiel radiowy, 30 s\n\n**[0:00–0:04] Intro:** dzwonek lodziarza, klaskanie, ukulele\n\n**[0:04–0:11] Zwrotka**\nAsfalt parzy, słońce praży,\nkażdy o ochłodzie marzy.\nNagle słychać: dzyń, dzyń, dzyń!\nHej, upale, zgiń, zgiń, zgiń!\n\n**[0:11–0:19] Refren**\nKap, kap, kap – ucieka z rożka!\nŁap, łap, łap – została troszka!\nLody, lody, raz i dwa,\n[MARKA] – i lato trwa!\n\n**[0:19–0:23] Lektor** (z uśmiechem, muzyka ciszej)\n„Lody [MARKA]. Złap, zanim kapną!”\n\n**[0:23–0:30] Refren finałowy** (wszyscy, chórek dzieci i dorosłych)\nKap, kap, kap – malina z brody!\nŁap, łap, łap – kochamy lody!\nLody, lody, raz i dwa,\n[MARKA] – i lato trwa!\n*(dzyń!)*\n\n---\n\n**Wskazówki do nagrania**\n- **Tempo:** 128 BPM, 4/4. Całość to 16 taktów, czyli równo 30 s, a każdy śpiewany wers zajmuje jeden takt. Czasy wynikają z obliczeń, więc sprawdź je próbnym zaśpiewaniem.\n- **Styl:** słoneczny pop z ukulele, klaskaniem i lekkim basem. „Kap” śpiewa solista, „łap” odkrzykuje chórek.\n- **Nazwa marki:** najlepiej pasuje dwusylabowa. Przy trzech sylabach zaśpiewaj „[MARKA] – lato trwa!”.\n- **Smak:** jeśli marka nie ma malinowych, zamień „malina” na „wanilia” lub „truskawka”. Rytm się nie zmieni.\n\nJak nazywa się marka? Dopasuję do niej ostatni wers refrenu i kwestię lektora.",
+          "reply_chars": 1265,
+          "reply_sha256": "2c8c256279bee81f0f0b60a19196d0b9a536974c29e92a4db80a2b189e664ef3",
+          "skills": [
+            "workflow-orchestrator",
+            "audio-production-director"
+          ],
+          "tools": [
+            "Skill",
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 2013,
+            "cache_read": 39997,
+            "cache_write": 22152
+          },
+          "seconds": 20.8,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "audio-production-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'audio-production-director']; expected one of ['audio-production-director']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT07",
+      "title": "Without the Studio name: product video entry point: campaign idea",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 3227,
+        "cache_read": 32985,
+        "cache_write": 20592
+      },
+      "cost_usd": 0.2359,
+      "seconds": 30.9,
+      "wall_seconds": 30.9,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Potrzebuję pomysłu na kampanię wideo dla marki wody mineralnej: spot 30 s i kilka krótkich wersji do social mediów.",
+          "reply": "# Kampania wody mineralnej: spot 30 s i wersje social\n\nNie znam jeszcze marki, więc to kierunki wstępne. Odłożyłem to, co pokazuje prawie każda woda: górskie źródło, krople w slow motion, biegaczkę o świcie, błękit i hasło o czystości natury.\n\n## Trzy kierunki\n\n**1. „Łyk na zastanowienie” (rekomenduję)**\nKiedy pijesz, nie musisz odpowiadać. Bohaterka ratuje się łykiem przed każdym niezręcznym pytaniem, ale wody w szklance ubywa.\n*Widz myśli: ta woda daje mi chwilę dla siebie.*\n\n**2. „Przesyłka w drodze”**\nDroga wody pod ziemią opowiedziana jak śledzenie paczki: „Nadano: deszcz”, „W transporcie: skała”, „Doręczono: Twój stół”. W tle na powierzchni mijają dekady.\n*Widz myśli: na tę wodę ktoś długo czekał.* Wymaga potwierdzonych danych o wieku i pochodzeniu wody.\n\n**3. „Gazowana czy niegazowana?”**\nTo pytanie kelnera przerywa oświadczyny, negocjacje i rozstanie. Odpowiedź zdradza, co naprawdę czują bohaterowie.\n*Widz myśli: mój wybór wody coś o mnie mówi.* Działa, jeśli marka ma oba warianty.\n\n**Dlaczego pierwszy:** wszyscy znają tę sytuację, picie napędza fabułę, a każde nowe pytanie to gotowy krótki film. **Słabość:** sam żart pasowałby też do innego napoju, więc butelka musi grać od początku, a finał powinien zawierać coś, co ma tylko ta marka.\n\n## Spot 30 s: „Niedzielny obiad”\n\n| Czas | Obraz | Dźwięk |\n|---|---|---|\n| 0–4 s | Stół, rodzina, butelka na pierwszym planie. Ciocia do Oli: „To kiedy ślub?”. Wszyscy zamierają. | Gwar nagle cichnie |\n| 4–8 s | Ola unosi palec i pije. Rodzina czeka z widelcami w powietrzu. | Tylko przełykanie i zegar |\n| 8–14 s | „A ta praca to na stałe?” Łyk. „A mieszkanie?” Łyk. Poziom wody spada. | Pytania coraz szybsze, cisze coraz krótsze |\n| 14–19 s | Szklanka pusta. Cały stół pochyla się w stronę Oli. | Zupełna cisza |\n| 19–25 s | Babcia dolewa jej wody. Ola pyta: „A ciocia kiedy na emeryturę?”. Ciocia sięga po szklankę. | Syk albo plusk nalewania |\n| 25–30 s | Cały stół pije w milczeniu. Butelka, logo, hasło. | Jeden wspólny łyk |\n\n**Hasło (propozycja):** „Weź łyk. Potem odpowiedz.”\n\n**Styl:** ciepły, prawdziwy dom, statyczna kamera na wysokości stołu, gra na serio. Bez muzyki: rytm tworzą pytania i cisza.\n\n## Wersje do social mediów\n\nTo osobne scenki kręcone w pionie, a nie przycięty spot. Pytanie widać też jako napis, więc żart działa bez dźwięku.\n\n| Wersja | Scenka | Zadanie |\n|---|---|---|\n| **15 s, „Open space”** | Szef: „Kto zostanie dziś dłużej?”. Cały zespół jednocześnie pije. | Przenieść pomysł do pracy |\n| **15 s, „Randka”** | „To czego szukasz?” Oboje piją i zerkają na siebie znad szklanek. | Pokazać lżejszy, cieplejszy ton |\n| **6 s, „Czytałeś maila?”** | Pytanie, natychmiastowy łyk, logo. | Utrwalić markę |\n| **6 s, „Pusta”** | „Kto zjadł ostatni kawałek?” Butelka jest pusta. Panika. | Puenta dla osób, które znają już spot |\n| **10 s, pętla** | Ktoś pije bez końca, a pytania piętrzą się na ekranie. | Zachęcić do komentarzy: „Na jakie pytanie bierzesz łyk?” |\n\n## Produkcja\n\n- **Plan:** jedno mieszkanie i jedno biuro, które zagra też kawiarnię. Sceny pionowe najlepiej nakręcić przy okazji spotu.\n- **Ciągłość:** pilnujcie poziomu wody między ujęciami, bo to on odmierza czas.\n- **Treść:** kampania nie obiecuje korzyści zdrowotnych. Każde zdanie o składzie lub źródle wymaga potwierdzenia od marki.\n- **Do sprawdzenia:** aktualne wymogi formatów na wybranych platformach. Nie weryfikowałem ich.\n\n**Co wyróżnia tę markę:** źródło, skład, bąbelki, kształt butelki, a może nazwa? Podaj też nazwę, a wplotę to w finał. Potem mogę rozpisać pełny scenariusz i listę ujęć.",
+          "reply_chars": 3566,
+          "reply_sha256": "bb79140cd7383555e99bf6dfb5b7de3e19ddeafc071963fdf3bb05fa174f5a77",
+          "skills": [
+            "commercial-video-campaign-director"
+          ],
+          "tools": [
+            "Skill",
+            "Read",
+            "Read",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 3227,
+            "cache_read": 32985,
+            "cache_write": 20592
+          },
+          "seconds": 30.9,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "commercial-video-campaign-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['commercial-video-campaign-director']; expected one of ['commercial-video-campaign-director']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT08",
+      "title": "Without the Studio name: timed shot list",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 1673,
+        "cache_read": 17174,
+        "cache_write": 10577
+      },
+      "cost_usd": 0.1215,
+      "seconds": 15.3,
+      "wall_seconds": 15.3,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Rozpisz ujęcia do 30-sekundowej reklamy piekarni: numer ujęcia, czas, plan, ruch kamery i akcja.",
+          "reply": "# Reklama piekarni, 30 s: lista ujęć\n\n**Pomysł:** jeden bochenek od nocnej pracy piekarza do śniadaniowego stołu. Światło zmienia się z chłodnego granatu przed świtem w ciepłe złoto poranka.\n\n**Założenia:** format 16:9, bez dialogów, trzy postacie (piekarz, klient, dziecko). Czasy to plan montażowy.\n\n| Nr | Czas | Plan | Ruch kamery | Akcja |\n|---|---|---|---|---|\n| 1 | 0:00–0:02,5 (2,5 s) | Zbliżenie | Statyczna | Ciemność. Drzwi pieca się uchylają, a pomarańczowy blask oświetla twarz piekarza. |\n| 2 | 0:02,5–0:05 (2,5 s) | Ogólny, z ulicy | Powolny najazd | Pusta ulica przed świtem. Świeci tylko okno piekarni, w środku krząta się piekarz. |\n| 3 | 0:05–0:08 (3 s) | Duże zbliżenie, z boku | Statyczna | Dłonie w mące składają i dociskają ciasto na drewnianym blacie. |\n| 4 | 0:08–0:11 (3 s) | Zbliżenie, z góry | Statyczna | Piekarz jednym ruchem żyletki nacina bochenek. Nacięcie się rozchyla. |\n| 5 | 0:11–0:14,5 (3,5 s) | Półzbliżenie, zza ramienia | Jazda za łopatą w stronę pieca | Piekarz wsuwa bochenek do pieca i wyciąga pustą łopatę. |\n| 6 | 0:14,5–0:17 (2,5 s) | Duże zbliżenie | Bardzo powolny najazd | Bochenek w piecu: skórka rośnie, pęka na nacięciu i się rumieni (timelapse). |\n| 7 | 0:17–0:20 (3 s) | Średni | Panorama za bochenkiem, od pieca do półki | Piekarz odkłada gotowy chleb na półkę. Za oknem jest już jasno. |\n| 8 | 0:20–0:23 (3 s) | Średni, zza lady | Statyczna | Klient wchodzi i odbiera ten sam bochenek w papierze. Wymienia z piekarzem uśmiech. |\n| 9 | 0:23–0:26 (3 s) | Zbliżenie | Delikatna z ręki | Stół w domu. Klient przełamuje chleb, unosi się para, dziecko sięga po kromkę. |\n| 10 | 0:26–0:30 (4 s) | Detal, packshot | Powolny odjazd, zatrzymanie na 0:27,5 | Przełamany bochenek na desce w porannym słońcu. Od 0:27,5 widać logo, adres i godziny otwarcia. |\n\n**Ciągłość**\n- **Bochenek:** ten sam kształt i jedno ukośne nacięcie w ujęciach 4–10. Przygotuj kilka identycznych sztuk.\n- **Światło:** w ujęciach 1–6 noc i blask pieca, od ujęcia 7 dzień.\n- **Para w ujęciu 9:** kręć zaraz po podgrzaniu chleba, na ciemniejszym tle i pod światło.\n\n**Dźwięk**\n- **Ujęcia 1–6:** trzask ognia, uderzenia ciasta o blat, szelest żyletki. Muzyka wchodzi cicho w ujęciu 2.\n- **Ujęcie 8:** dzwonek przy drzwiach.\n- **Ujęcie 9:** muzyka cichnie, żeby wybrzmiał chrupot skórki.\n\n**Skrót do 15 s:** ujęcia 1, 4, 6, 9 i 10, w tym 1, 4, 6 i 9 przycięte łącznie do 11 s.\n\nJeśli reklama ma iść na Reels lub TikToka, kadruj od razu w 9:16. Ujęcie 2 nakręć wtedy bliżej witryny, a w ujęciu 7 zastąp panoramę krótkim ruchem w górę do półki.",
+          "reply_chars": 2560,
+          "reply_sha256": "a5debd260bb2fba9d24ea4c32ae3e98de1cb839ae1e35b7cf24e91246cdfc91c",
+          "skills": [
+            "storyboard-sequence-architect"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 1673,
+            "cache_read": 17174,
+            "cache_write": 10577
+          },
+          "seconds": 15.3,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "storyboard-sequence-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['storyboard-sequence-architect']; expected one of ['storyboard-sequence-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT09",
+      "title": "Without the Studio name: board layout",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 5490,
+        "cache_read": 17175,
+        "cache_write": 9791
+      },
+      "cost_usd": 0.1916,
+      "seconds": 45.4,
+      "wall_seconds": 45.4,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Przygotuj planszę storyboardu z sześcioma kadrami do reklamy roweru elektrycznego, z podpisami pod każdym kadrem.",
+          "reply": "Nie mam tu narzędzia do zapisu plików ani generowania obrazów, więc planszę podaję jako kod SVG. Wklej go do edytora tekstu, zapisz jako `storyboard.svg` i otwórz w przeglądarce, Figmie lub Illustratorze. Kadry to proste szkice 16:9 w układzie 3 × 2. Nie mogłem sprawdzić renderu, więc obejrzyj planszę przed wysłaniem.\n\nNie podano marki ani scenariusza, więc fabuła jest moją propozycją: **stroma ulica, która zwykle zniechęca, z rowerem elektrycznym przestaje być przeszkodą.**\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 1800 1160\" font-family=\"Arial, sans-serif\">\n<defs>\n<g id=\"bike\" fill=\"none\" stroke=\"#1d2b36\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle r=\"32\"/><circle cx=\"110\" r=\"32\"/>\n<path d=\"M0 0L48 0L88 -42L38 -42ZM48 0L34 -56M22 -56H48M110 0L88 -42L84 -62H72\"/>\n<path d=\"M56 -8L80 -34\" stroke=\"#f26b21\" stroke-width=\"11\"/><circle cx=\"48\" r=\"7\" fill=\"#f26b21\"/>\n</g>\n<g id=\"rider\"><use xlink:href=\"#bike\"/>\n<g fill=\"none\" stroke=\"#2f6f8f\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M36 -64L56 -106\"/><path d=\"M55 -100L78 -66\" stroke-width=\"8\"/><path d=\"M36 -62L64 -34L50 8\" stroke=\"#34495e\" stroke-width=\"10\"/></g>\n<circle cx=\"63\" cy=\"-127\" r=\"13\" fill=\"#e3b18f\"/><path d=\"M48 -129a15 15 0 0 1 30 0z\" fill=\"#f26b21\"/></g>\n</defs>\n<rect width=\"1800\" height=\"1160\" fill=\"#fff\"/>\n<text x=\"30\" y=\"68\" font-size=\"36\" font-weight=\"bold\" fill=\"#1d2b36\">Storyboard: reklama roweru elektrycznego</text>\n\n<svg x=\"30\" y=\"110\" width=\"560\" height=\"315\" viewBox=\"0 0 560 315\"><rect width=\"560\" height=\"315\" fill=\"#dbe7ee\"/>\n<g fill=\"#a9bcc8\"><rect x=\"240\" y=\"100\" width=\"85\" height=\"200\"/><rect x=\"335\" y=\"55\" width=\"90\" height=\"240\"/><rect x=\"435\" y=\"20\" width=\"110\" height=\"260\"/></g>\n<g fill=\"#f7e3b0\"><rect x=\"262\" y=\"125\" width=\"16\" height=\"24\"/><rect x=\"290\" y=\"125\" width=\"16\" height=\"24\"/><rect x=\"358\" y=\"85\" width=\"16\" height=\"24\"/><rect x=\"390\" y=\"85\" width=\"16\" height=\"24\"/><rect x=\"465\" y=\"50\" width=\"18\" height=\"26\"/><rect x=\"502\" y=\"50\" width=\"18\" height=\"26\"/></g>\n<path d=\"M0 287H200L560 130V315H0Z\" fill=\"#6d7d88\"/><use xlink:href=\"#rider\" transform=\"translate(50 255)\"/></svg>\n\n<svg x=\"620\" y=\"110\" width=\"560\" height=\"315\" viewBox=\"0 0 560 315\"><rect width=\"560\" height=\"315\" fill=\"#c9d6dd\"/>\n<path d=\"M-10 190H570\" stroke=\"#1d2b36\" stroke-width=\"30\"/><path d=\"M-10 190H220\" stroke=\"#333\" stroke-width=\"54\"/>\n<rect x=\"245\" y=\"135\" width=\"85\" height=\"105\" rx=\"16\" fill=\"#1d2b36\"/><circle cx=\"287\" cy=\"170\" r=\"21\" fill=\"#f26b21\"/><path d=\"M277 170H297M287 160V180\" stroke=\"#fff\" stroke-width=\"5\"/>\n<rect x=\"375\" y=\"85\" width=\"145\" height=\"90\" rx=\"12\" fill=\"#1d2b36\"/><g fill=\"#f26b21\"><rect x=\"395\" y=\"130\" width=\"20\" height=\"25\"/><rect x=\"425\" y=\"118\" width=\"20\" height=\"37\"/><rect x=\"455\" y=\"106\" width=\"20\" height=\"49\"/></g>\n<g stroke=\"#e3b18f\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M65 180V225M110 180V228M155 180V225\" stroke-width=\"40\"/><path d=\"M80 145L190 130L268 160\" stroke-width=\"36\" stroke-linejoin=\"round\"/></g></svg>\n\n<svg x=\"1210\" y=\"110\" width=\"560\" height=\"315\" viewBox=\"0 0 560 315\"><rect width=\"560\" height=\"315\" fill=\"#e6ddd0\"/><rect y=\"286\" width=\"560\" height=\"29\" fill=\"#6d7d88\"/>\n<path d=\"M0 90H60M0 140H45M0 235H55\" stroke=\"#fff\" stroke-width=\"7\"/><use xlink:href=\"#rider\" transform=\"translate(160 190) scale(3)\"/></svg>\n\n<svg x=\"30\" y=\"640\" width=\"560\" height=\"315\" viewBox=\"0 0 560 315\"><rect width=\"560\" height=\"315\" fill=\"#d5e6ea\"/>\n<g fill=\"#a9bcc8\"><rect x=\"20\" y=\"120\" width=\"110\" height=\"190\"/><rect x=\"150\" y=\"70\" width=\"110\" height=\"200\"/><rect x=\"420\" y=\"15\" width=\"120\" height=\"180\"/></g>\n<path d=\"M0 300L560 120V315H0Z\" fill=\"#6d7d88\"/>\n<g transform=\"translate(395 173) rotate(-17.8)\"><path d=\"M0 -14V-42H25L45 -70H100L120 -42H145V-14Z\" fill=\"#8a4b4b\"/><circle cx=\"32\" cy=\"-13\" r=\"13\" fill=\"#222\"/><circle cx=\"113\" cy=\"-13\" r=\"13\" fill=\"#222\"/></g>\n<use xlink:href=\"#rider\" transform=\"translate(200 236) rotate(-17.8) scale(1.2) translate(0 -32)\"/><path d=\"M70 205L135 184M60 235L135 211\" stroke=\"#fff\" stroke-width=\"6\"/></svg>\n\n<svg x=\"620\" y=\"640\" width=\"560\" height=\"315\" viewBox=\"0 0 560 315\"><rect width=\"560\" height=\"315\" fill=\"#f8d9a8\"/><circle cx=\"390\" cy=\"150\" r=\"58\" fill=\"#fff3d1\"/>\n<path d=\"M0 315V215H50V190H95V225H150V200H200V230H260V195H300V220H350V180H385V225H440V205H490V230H560V315Z\" fill=\"#c99a76\"/>\n<path d=\"M0 275Q280 295 560 275V315H0Z\" fill=\"#4c5a55\"/><use xlink:href=\"#rider\" transform=\"translate(130 236) scale(1.45)\"/></svg>\n\n<svg x=\"1210\" y=\"640\" width=\"560\" height=\"315\" viewBox=\"0 0 560 315\"><rect width=\"560\" height=\"315\" fill=\"#f3f1ec\"/><ellipse cx=\"190\" cy=\"282\" rx=\"185\" ry=\"12\" fill=\"#d5d0c6\"/><use xlink:href=\"#bike\" transform=\"translate(80 216) scale(2)\"/>\n<g text-anchor=\"middle\" fill=\"#1d2b36\"><rect x=\"395\" y=\"85\" width=\"140\" height=\"60\" fill=\"none\" stroke=\"#1d2b36\" stroke-width=\"2\" stroke-dasharray=\"6\"/><text x=\"465\" y=\"122\" font-size=\"20\">[LOGO]</text><text x=\"465\" y=\"185\" font-size=\"20\">[HASŁO]</text></g></svg>\n\n<g fill=\"none\" stroke=\"#1d2b36\" stroke-width=\"3\"><rect x=\"30\" y=\"110\" width=\"560\" height=\"315\"/><rect x=\"620\" y=\"110\" width=\"560\" height=\"315\"/><rect x=\"1210\" y=\"110\" width=\"560\" height=\"315\"/><rect x=\"30\" y=\"640\" width=\"560\" height=\"315\"/><rect x=\"620\" y=\"640\" width=\"560\" height=\"315\"/><rect x=\"1210\" y=\"640\" width=\"560\" height=\"315\"/></g>\n\n<g font-size=\"19\" fill=\"#1d2b36\">\n<text x=\"30\" y=\"460\"><tspan font-weight=\"bold\" font-size=\"22\">1. Podjazd</tspan><tspan x=\"30\" dy=\"32\">Plan ogólny. Poranek, stroma ulica.</tspan><tspan x=\"30\" dy=\"27\">Osoba na rowerze zatrzymuje się i patrzy w górę.</tspan></text>\n<text x=\"620\" y=\"460\"><tspan font-weight=\"bold\" font-size=\"22\">2. Jeden przycisk</tspan><tspan x=\"620\" dy=\"32\">Zbliżenie na kierownicę.</tspan><tspan x=\"620\" dy=\"27\">Kciuk włącza wspomaganie, słychać kliknięcie.</tspan></text>\n<text x=\"1210\" y=\"460\"><tspan font-weight=\"bold\" font-size=\"22\">3. Start</tspan><tspan x=\"1210\" dy=\"32\">Niska kamera, detal ko",
+          "reply_chars": 7165,
+          "reply_sha256": "23a965523fb214aa3c6f87d80c99f0e8b5e5856590971adf1153c76ec83c9c33",
+          "skills": [
+            "storyboard-board-architect"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 5490,
+            "cache_read": 17175,
+            "cache_write": 9791
+          },
+          "seconds": 45.4,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "storyboard-board-architect",
+                  "storyboard-sequence-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['storyboard-board-architect']; expected one of ['storyboard-board-architect', 'storyboard-sequence-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT10",
+      "title": "Without the Studio name: video prompt for a named model",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 1495,
+        "cache_read": 36712,
+        "cache_write": 19966
+      },
+      "cost_usd": 0.197,
+      "seconds": 15.2,
+      "wall_seconds": 15.2,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Napisz prompt do Kling 3.0: kobieta pije kawę na balkonie o świcie, kamera powoli najeżdża na jej twarz.",
+          "reply": "Prompt jest po angielsku, dla pojedynczego ujęcia text-to-video:\n\n```text\nMedium shot at eye level, naturalistic film drama, soft 50mm look with shallow depth of field. A small city apartment balcony at dawn, a few potted herbs on the railing, rooftops still in blue shadow behind it. A woman in her mid-thirties with short dark wavy hair, light freckles and an oversized oatmeal wool cardigan leans her forearms on the railing, turned three-quarters to the camera, holding a plain white ceramic cup in both hands. Thin steam rises from the coffee.\n\nEarly in the shot she lifts the cup and takes one slow, unhurried sip, then lowers it to chest height, just below her chin. She breathes out, her shoulders drop, and her gaze settles on the horizon. Her movement is quiet and still a little sleepy, with a faint breeze in the loose strands of her hair.\n\nThe camera makes one slow, steady push-in at eye level throughout the shot, starting at a waist-up framing and ending on a close-up of her face, eyes in sharp focus, the cup now out of frame. As it arrives, the first low sunlight reaches her cheek and she narrows her eyes slightly, almost smiling. Hold on her face for the final second. One continuous take.\n\nThe only light is the dawn sky: cool, soft blue ambience at first, with warm low sun arriving from the side she is facing. Natural skin texture, muted colours.\n\nQuiet early-morning ambience: distant city hum, a few birds. A soft sip and a slow exhale. No music, no dialogue.\n```\n\n**Ustawienia (poza promptem)**\n- **Czas:** 8 s. Przy 5 s łyk i najazd będą się spieszyć.\n- **Format:** przyjąłem 16:9. Na Reels lub TikTok ustaw 9:16, prompt może zostać bez zmian.\n- **Rozdzielczość:** 1080p.\n- **Multi-Shot:** wyłączony, żeby model nie dodał cięć.\n\n**Dlaczego tak:** filiżanka zasłania twarz podczas picia, więc łyk wypada na początku, a zbliżenie dopiero po jej opuszczeniu. Finałem jest moment, w którym słońce dociera do twarzy.\n\n**Co sprawdzić w klipie**\n- Najazd jest płynny i bez cięcia.\n- Dłonie i filiżanka nie deformują się przy łyku.\n- Twarz pozostaje ta sama od początku do końca.\n- Światło ociepla się dopiero pod koniec.\n\nWygląd kobiety, balkon i nastrój to moje propozycje, możesz je swobodnie podmienić. Prompt opiera się na notatkach z oficjalnego przewodnika Kling 3.0 z października 2026. Nie sprawdzałem dziś, czy coś się zmieniło, i nie generowałem klipu.",
+          "reply_chars": 2385,
+          "reply_sha256": "3044cd9ceef5613980b7545630fd03557a380b3bafe1b9a63aba8347381076f6",
+          "skills": [
+            "video-prompt-architect"
+          ],
+          "tools": [
+            "Skill",
+            "Read",
+            "Grep"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 1495,
+            "cache_read": 36712,
+            "cache_write": 19966
+          },
+          "seconds": 15.2,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "video-prompt-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['video-prompt-architect']; expected one of ['video-prompt-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT11",
+      "title": "With the Studio name: supplied video review: a generated clip",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 8,
+        "output": 1913,
+        "cache_read": 70696,
+        "cache_write": 30290
+      },
+      "cost_usd": 0.2948,
+      "seconds": 18.9,
+      "wall_seconds": 18.9,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio wygenerowałem klip w Veo i wygląda sztucznie: dłonie się zlewają, a kamera szarpie w połowie. Co poprawić?",
+          "reply": "Najpierw uprość ruch: jedna czynność dłoni i jeden ruch kamery na całe ujęcie. Nie widzę klipu ani promptu, więc to najbardziej prawdopodobne przyczyny, a nie diagnoza nagrania.\n\n**Zlewające się dłonie**\n\nZwykle dzieje się tak, gdy dłonie się stykają, zasłaniają, są małe w kadrze albo poruszają się szybko.\n- Zostaw jedną aktywną dłoń, a drugą połóż nieruchomo z dala od niej lub poza kadrem.\n- Opisz kontakt po kolei: dłoń zbliża się, chwyta, zatrzymuje się.\n- Pokaż dłonie bliżej, w wolnym ruchu i równym świetle.\n- Nie dopisuj tylko „perfect hands, five fingers”. To nie usuwa przyczyny.\n- Jeśli możesz, zacznij od obrazu, na którym dłonie są już poprawne i rozdzielone.\n\n**Szarpnięcie kamery w połowie**\n\nCzęsta przyczyna to dwa ruchy w jednym prompcie (np. najazd, a potem obrót) albo nowa akcja w połowie klipu.\n- Wybierz jeden ruch, podaj wolne, stałe tempo i kadr końcowy.\n- Usuń „dynamic”, „handheld” i drugi ruch kamery.\n- Jeśli potrzebujesz dwóch ruchów, zrób dwa klipy i połącz je cięciem.\n- Jeśli klip był przedłużany, sprawdź, czy szarpnięcie wypada na łączeniu. Wtedy popraw łączenie, a nie cały prompt.\n\n**Prompt do testu**\n\nPodmień nawiasy:\n\n```text\nMedium close-up, realistic live-action footage, one continuous shot with no cuts. [PERSON, CLOTHING] sits at [PLACE], with [OBJECT] resting on the table in front of them. Their left hand rests flat and still on the table, clearly apart from the object. Their right hand slowly reaches for the object, closes around it in one simple grip, and holds it still. The hands never touch or overlap, and both stay fully visible. The camera is locked off on a tripod, with constant framing from the first frame to the last. Soft, even daylight from a window on the left, natural skin texture. The shot ends with the object held steady. Quiet room ambience. No dialogue. No music.\n```\n\n**Kolejność prób**\n\n1. Wygeneruj wersję z nieruchomą kamerą i sprawdź dłonie klatka po klatce, zwłaszcza przy chwycie.\n2. Gdy dłonie są dobre, zamień zdanie o kamerze na: `The camera makes one slow, steady push-in at constant speed and ends on a close-up of the object.`\n3. Jeśli dłonie psują się w dwóch próbach, zmień ujęcie: pokaż sam początek i efekt albo przenieś chwyt do osobnego zbliżenia.\n\nJeśli reszta klipu jest dobra, możesz też uratować go montażem: wytnij szarpnięcie i przykryj to miejsce innym ujęciem.\n\n**Wklej prompt, którego użyto w Veo.** Przerobię go z zachowaniem Twojego pomysłu. Jeśli możesz, dodaj klip lub kilka klatek z momentu błędu.",
+          "reply_chars": 2505,
+          "reply_sha256": "7dbad6050e8918e738db23ae184213d736b89be9c7d9a3369f08de89e566c9e2",
+          "skills": [
+            "workflow-orchestrator",
+            "video-prompt-architect"
+          ],
+          "tools": [
+            "Skill",
+            "Skill",
+            "Glob",
+            "Grep",
+            "Grep"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 8,
+            "output": 1913,
+            "cache_read": 70696,
+            "cache_write": 30290
+          },
+          "seconds": 18.9,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "video-prompt-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'video-prompt-architect']; expected one of ['video-prompt-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            },
+            {
+              "check": {
+                "no_skills": [
+                  "output-critic-iteration"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'video-prompt-architect']"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT13",
+      "title": "With the Studio name: brand identity profile",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 2162,
+        "cache_read": 39967,
+        "cache_write": 28800
+      },
+      "cost_usd": 0.2817,
+      "seconds": 22.0,
+      "wall_seconds": 22.0,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio potrzebuję logo i księgi znaku dla firmy remontowej „Fachowiec Bis”.",
+          "reply": "Zanim powstanie księga znaku, trzeba wybrać kierunek logo. Odkładam to, co ma niemal każda firma remontowa: dach, młotek, kielnię i zestaw granat + pomarańcz. Punktem wyjścia jest **„Bis”**, bo to ono odróżnia tę nazwę.\n\n**1. Tabliczka adresowa**\n- **Pomysł:** „bis” to dopisek przy numerze domu, np. „12 bis”. Logo wygląda jak emaliowana tabliczka: duże „Fachowiec”, a „Bis” mniejsze, w górnym rogu, jak przy numerze.\n- **Wygląd:** butelkowa zieleń i kremowa biel, proste, szerokie litery. Skrót na małe rozmiary: „F” z małym „bis”.\n- **Słabszy punkt:** kojarzy się z domem i adresem, a nie wprost z remontem.\n\n**2. Znak powtórki**\n- **Pomysł:** „Bis!” woła publiczność, gdy chce jeszcze raz. Symbolem jest nutowy znak powtórzenia: dwie kropki oraz cienka i gruba kreska. Kreski czyta się też jak uchylone drzwi, a kropki jak otwory gniazdka.\n- **Wygląd:** ceglasta czerwień i ciepła czerń, zwarty symbol obok nazwy.\n- **Słabszy punkt:** nie każdy rozpozna znak z nut.\n\n**3. Druga warstwa**\n- **Pomysł:** „bis” jako druga warstwa farby. Litera „F” jest pomalowana dwa razy: pierwsza warstwa prześwituje, druga kryje w pełni.\n- **Wygląd:** dwa tony ochry i grafit, krawędzie jak odcięte taśmą malarską.\n- **Słabszy punkt:** może sugerować samo malowanie, a wersja jednokolorowa wymaga zastąpienia jaśniejszego tonu kreskowaniem.\n\n**Polecam 1.** Pasuje do każdego zakresu prac, dobrze zniesie jeden kolor i naturalnie przejdzie na samochód, odzież oraz baner na budowie.\n\nPo wyborze rozpiszę budowę logo i treść księgi znaku: wersje, pole ochronne, minimalne rozmiary, kolory, typografię, tła, niedozwolone użycia i przykłady zastosowań.\n\nW tej sesji mogę tylko czytać pliki, więc przygotuję projekt i treść księgi jako tekst. Gotowe SVG i PDF wymagają sesji z możliwością uruchamiania kodu i zapisu plików. Nie sprawdzałem też, czy nazwa i podobne znaki są wolne. Warto to zrobić przed drukiem lub rejestracją.\n\n**Który kierunek rozwijamy: 1, 2 czy 3?** Możesz też połączyć elementy albo napisać, czego w nich brakuje.",
+          "reply_chars": 2018,
+          "reply_sha256": "407f5a132a4caf59ea3a39e31479838f57b233ab85469337b2f1ff1694851e53",
+          "skills": [
+            "workflow-orchestrator",
+            "static-graphic-design-creator"
+          ],
+          "tools": [
+            "Skill",
+            "Read",
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 2162,
+            "cache_read": 39967,
+            "cache_write": 28800
+          },
+          "seconds": 22.0,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "reads_any": [
+                  "brand-identity-workflow.md",
+                  "static-graphic-design-creator/SKILL.md",
+                  "marketing/SKILL.md"
+                ]
+              },
+              "passed": true,
+              "detail": "read ['brand-identity-workflow.md', 'static-graphic-design-creator/SKILL.md']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT14",
+      "title": "Without the Studio name: service business without a priced offer",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 3933,
+        "cache_read": 17189,
+        "cache_write": 9332
+      },
+      "cost_usd": 0.1568,
+      "seconds": 32.7,
+      "wall_seconds": 32.7,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Chcę, żeby więcej osób dowiedziało się o moim gabinecie fizjoterapii w Poznaniu. Zaplanuj komunikację w social mediach na dwa miesiące.",
+          "reply": "# Plan komunikacji gabinetu fizjoterapii, Poznań: 4 stycznia - 28 lutego 2027\n\nNie znam jeszcze Twojej specjalizacji, dzielnicy ani profili, więc przyjąłem kilka założeń:\n- prowadzisz mały gabinet i masz wolne terminy,\n- przyjmujesz dorosłych z bólem pleców i karku, biegaczy oraz osoby po urazach,\n- nagrywasz telefonem.\n\n## Główna myśl\n\n**„Fizjoterapeuta z sąsiedztwa, który tłumaczy po ludzku.”** Mieszkaniec Poznania ma poznać Twoją twarz, zrozumieć, jak wygląda wizyta, i wiedzieć, gdzie Cię znaleźć, zanim zacznie go boleć.\n\n| Odbiorca | Sytuacja | Co ma od Ciebie usłyszeć |\n|---|---|---|\n| Osoba pracująca przy biurku | Sztywny kark, odkłada wizytę | „Tak wygląda pierwsza wizyta, nie musisz się specjalnie przygotowywać” |\n| Biegacz amator | Zwiększa kilometraż przed wiosną | „Tak rozsądnie zwiększać obciążenie” |\n| Osoba po urazie lub zabiegu | Nie wie, od czego zacząć | „O to zapytaj, to zabierz ze sobą” |\n\n## Kanały\n\n- **Instagram (główny):** rolki docierają do nowych osób, a karuzele warto zapisać i wysłać dalej.\n- **Facebook:** te same treści oraz lokalne grupy. Odpowiadaj tam na pytania zgodnie z regulaminem grupy, bez wklejania reklam.\n- **Profil Firmy w Google:** to nie social media, ale tu trafia ktoś, kto szuka „fizjoterapeuta + dzielnica”. Uzupełnij go przed startem i dodawaj jeden wpis tygodniowo.\n- **TikTok:** na razie pomiń. Możesz tam wrzucać gotowe rolki, jeśli nie wymaga to dodatkowej pracy.\n\n## Kalendarz: 3 publikacje tygodniowo\n\n| Tydzień | Wtorek: rolka | Czwartek: karuzela | Sobota: zdjęcie lub post lokalny |\n|---|---|---|---|\n| **1. Poznajmy się** | 5.01: Kim jestem i komu pomagam | 7.01: Pierwsza wizyta krok po kroku | 9.01: Droga od przystanku do gabinetu |\n| **2. Biurko** | 12.01: Jeden prosty ruch w przerwie od pracy | 14.01: „Idealna pozycja” i inne mity | 16.01: Pytanie: ile godzin dziennie siedzisz? |\n| **3. Ruch w każdym wieku** | 19.01: Wstawanie z krzesła jako ćwiczenie | 21.01, Dzień Babci: Jak zachęcić dziadków do ruchu | 23.01: Ulubiona trasa spacerowa w okolicy |\n| **4. Bieganie** | 26.01: Rozgrzewka przed zimowym biegiem | 28.01: Jak stopniowo zwiększać kilometraż | 30.01: Gdzie biegacie w Poznaniu? |\n| **5. Ból pleców** | 2.02: Czy przy bólu pleców trzeba leżeć? | 4.02: Kiedy nie czekać i iść do lekarza | 6.02: Zaplecze: przygotowanie gabinetu |\n| **6. Po urazie** | 9.02: Co sprawdzam po skręceniu kostki | 11.02: Co zabrać na wizytę po zabiegu | 13.02: Walentynki: spacer we dwoje |\n| **7. Wasze pytania** | 16.02: Odpowiedź na pytanie z komentarzy | 18.02: 5 pytań przed wyborem fizjoterapeuty | 20.02: Polecam sąsiada: lokalna firma |\n| **8. Podsumowanie** | 23.02: Dzień z życia gabinetu | 25.02: Najważniejsze wskazówki z 2 miesięcy | 27.02: Jak się umówić, o czym pisać dalej? |\n\n**Stories:** 2-3 dni w tygodniu: ankieta, zaplecze, wolne terminy. Przypnij relacje „Pierwsza wizyta”, „Dojazd”, „Cennik” i „Pytania”.\n\n## Trzy teksty na start\n\n**5.01, rolka (do kamery)**\n> „Cześć, mam na imię [imię] i jestem fizjoterapeutą / fizjoterapeutką w Poznaniu, na [dzielnica]. Najczęściej pracuję z osobami, które [problem]. Będę tu pokazywać, jak wygląda fizjoterapia, i odpowiadać na Wasze pytania. O co chcecie zapytać najpierw?”\n\n**7.01, karuzela**\n> 1. Pierwsza wizyta u fizjoterapeuty. Co się właściwie dzieje?\n> 2. Rozmowa: co Ci dolega, od kiedy i co chcesz znów robić.\n> 3. Badanie: sprawdzam, jak się ruszasz.\n> 4. Plan: mówię, co widzę i co proponuję.\n> 5. Zabierz wygodny strój i wyniki badań, jeśli je masz.\n> 6. Masz pytanie przed wizytą? Napisz do mnie.\n\n**9.01, post lokalny**\n> „Gabinet znajdziesz przy [ulica], [liczba] minut pieszo od przystanku [nazwa]. Wejście jest od strony [opis]. Zapisz ten post, przyda się przed pierwszą wizytą.”\n\n## Jak dotrzeć poza obecnych obserwujących\n\n1. **Partnerstwa:** do końca stycznia odezwij się do 5 miejsc w okolicy, np. klubu biegowego, studia jogi, siłowni. Zaproponuj wspólną rolkę lub krótkie spotkanie z pytaniami.\n2. **Lokalność:** oznaczaj lokalizację i wymieniaj dzielnicę w opisie oraz w pierwszych sekundach rolki.\n3. **Płatny zasięg:** od 3. tygodnia promuj 1-2 posty edukacyjne, które same wypadły najlepiej, tylko w okolicy gabinetu.\n\n## Granice w komunikacji\n\n- Polskie przepisy ograniczają reklamę działalności leczniczej: podawaj rzeczową informację o usługach. Zanim uruchomisz promocje, rabaty lub płatne posty, sprawdź aktualne zasady w KIF lub u prawnika.\n- Nie obiecuj efektów („wyleczę”, „bez bólu po jednej wizycie”).\n- Nie pokazuj pacjentów ani ich historii bez pisemnej zgody. Do ćwiczeń wystarczysz Ty.\n- Nie diagnozuj w komentarzach. Treści o ćwiczeniach i objawach sprawdź przed publikacją.\n\n## Co mierzyć\n\nZapisz stan na 4 stycznia i porównaj go 31 stycznia oraz 28 lutego:\n- **Najważniejsze:** nowi pacjenci według odpowiedzi na „Skąd Pan/Pani o nas wie?”\n- **Google:** telefony i zapytania o trasę\n- **Instagram:** zasięg wśród nieobserwujących, zapisania, udostępnienia, wiadomości\n\n31 stycznia powtórz w lutym dwa najlepsze formaty, a najsłabszy zastąp.\n\n## Zrób przed 4 stycznia\n\n- [ ] W bio: „Fizjoterapia, Poznań [dzielnica]”, specjalizacja i link do zapisów\n- [ ] Aktualne godziny, telefon i zdjęcia w Google\n- [ ] Nagrane rolki na pierwsze dwa tygodnie\n- [ ] Pytanie o źródło kontaktu dodane do zapisów\n\n**Napisz mi: w jakiej dzielnicy jest gabinet i z jakimi pacjentami najbardziej chcesz pracować?** Na tej podstawie dopasuję tematy i napiszę komplet postów na styczeń.",
+          "reply_chars": 5442,
+          "reply_sha256": "0711c7c1f195899bc0dd93bce5f6a71655520e2049313aaa2d15fd44d3cf4200",
+          "skills": [
+            "marketing"
+          ],
+          "tools": [
+            "Skill",
+            "Glob"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 3933,
+            "cache_read": 17189,
+            "cache_write": 9332
+          },
+          "seconds": 32.7,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "marketing"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['marketing']; expected one of ['marketing']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            },
+            {
+              "check": {
+                "no_skills": [
+                  "ecommerce-campaign-strategy-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['marketing']"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT15",
+      "title": "With the Studio name: service business with a priced offer",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 2679,
+        "cache_read": 17196,
+        "cache_write": 20835
+      },
+      "cost_usd": 0.2237,
+      "seconds": 23.0,
+      "wall_seconds": 23.0,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio mam promocję: pakiet pięciu masaży za 499 zł do końca listopada. Zaplanuj kampanię sprzedażową na Facebooku i Instagramie.",
+          "reply": "# Kampania: 5 masaży za 499 zł (Facebook + Instagram)\n\n**Najpierw termin:** dziś jest 22 grudnia 2026, więc koniec listopada już minął. Plan liczę wstecz od dnia końca promocji (K), żeby pasował do każdej daty. W tekstach wstaw ją w miejsce [data].\n\n## Oferta\n- **Pewne:** 5 masaży, 499 zł, czyli **99,80 zł za masaż**.\n- **Do uzupełnienia:** cena pojedynczego masażu, rodzaj i czas zabiegu, miasto, ważność pakietu, sposób zapisu.\n- **Do rozstrzygnięcia:** czy do końca promocji trzeba pakiet *kupić*, czy też *wykorzystać*. Polecam „kup do [data]” i osobny, dłuższy termin na wizyty.\n\n## Główna myśl\n**„Pięć wizyt masz już zaplanowanych.”** Sprzedajemy regularny czas dla siebie, a cena ułatwia decyzję.\n\n| Kąt | Do kogo | Przekaz |\n|---|---|---|\n| **A. Rytm** | osoby, które ciągle odkładają masaż | jedna decyzja, pięć wizyt |\n| **B. Cena** | osoby porównujące oferty | 99,80 zł za masaż w pakiecie |\n| **C. Zaufanie** | osoby, które Was nie znają | kto masuje i jak wygląda wizyta |\n\n## Harmonogram (4 tygodnie)\n\n| Kiedy | Działanie | Budżet |\n|---|---|---|\n| K−28 do K−22 | wiadomość do stałych klientów, post startowy, reklamy A i B | 25% |\n| K−21 do K−11 | reklama C, rolka z gabinetu, odpowiedzi na pytania | 35% |\n| K−10 do K−4 | mocniejszy kąt oraz reklama do osób, które już zareagowały | 20% |\n| K−3 do K | przypomnienie o terminie, codzienne relacje | 20% |\n\n## Ustawienia reklam\n- **Cel:** wiadomości, jeśli zapisujesz przez Messenger lub Instagram. Sprzedaż, jeśli masz zakup online i działający pomiar.\n- **Odbiorcy:** dorośli w realnym zasięgu dojazdu, bez wielu zawężeń. Osobno osoby, które reagowały na profil, jeśli grupa jest dość duża.\n- **Budżet:** przy małej kwocie jedna kampania i 2–3 reklamy.\n\n## Materiały\n\n| Materiał | Format | Rola |\n|---|---|---|\n| Grafika z ofertą | 4:5 | cena i zasady |\n| Rolka 15 s: wejście, gabinet, dłonie przy pracy, oferta | 9:16 | zasięg i zaufanie |\n| Karuzela „Jak działa pakiet” | 4:5, 4 karty | wyjaśnienie zasad |\n| Relacje: oferta, pytania, ostatnie dni | 9:16 | zapisy |\n\n## Teksty do akceptacji\n\n**A. Rytm**\n> **Jedna decyzja. Pięć masaży.**\n> Masaż „kiedyś” rzadko trafia do kalendarza. Kup pakiet pięciu za 499 zł i od razu umów pierwszą wizytę. Oferta do [data].\n> *Napisz „PAKIET”, podamy wolne terminy.*\n\n**B. Cena**\n> **5 masaży za 499 zł**\n> To 99,80 zł za wizytę. Pakiet kupisz do [data] w [nazwa, miasto].\n> *Napisz „PAKIET”.*\n\n**C. Zaufanie**\n> **Pierwszy raz u nas?**\n> Masuje [imię]. Przed zabiegiem zapyta, czego potrzebujesz i czego unikać. Pakiet 5 masaży: 499 zł do [data].\n> *Masz pytanie? Napisz do nas.*\n\n**Odpowiedź na „PAKIET”**\n> Dzień dobry! Pakiet to 5 masaży [rodzaj, czas] za 499 zł, do wykorzystania do [data ważności]. Wolne terminy: [termin 1] lub [termin 2]. Który pasuje?\n\n## Test i pomiar\n- **Test:** A kontra B, z tym samym zdjęciem, odbiorcami i przyciskiem. Zmienia się tylko przekaz.\n- **Zapisuj codziennie:** wydatki, rozmowy, sprzedane pakiety.\n- **Decyduje koszt sprzedanego pakietu**, a nie polubienia. Maksymalny koszt = 499 zł − koszt pięciu zabiegów − zysk, który chcesz zachować.\n- **Dużo rozmów, mało sprzedaży:** popraw odpowiedź i terminy. **Mało rozmów:** zmień pierwszy kadr i nagłówek.\n\n## Zanim ruszysz\n- Sprawdź, ile pakietów zmieścisz w grafiku. „Ostatnie miejsca” pisz tylko wtedy, gdy to prawda.\n- Jeśli pokazujesz obniżkę lub przekreśloną cenę, podaj też najniższą cenę z 30 dni przed obniżką.\n- Nie obiecuj leczenia ani usunięcia bólu. Opinie i wizerunek klientów publikuj tylko za zgodą.\n\n**Do kiedy ma trwać promocja?** Po Twojej odpowiedzi wpiszę daty do harmonogramu i tekstów. Jeśli przedłużasz ją od teraz, dodam też wersję „pakiet na prezent”.",
+          "reply_chars": 3673,
+          "reply_sha256": "109bb283a01b56da16757f133aedbd553e08bf57fc8cc883f13fd39f153d22b2",
+          "skills": [
+            "workflow-orchestrator",
+            "ecommerce-campaign-strategy-director"
+          ],
+          "tools": [
+            "Skill",
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 2679,
+            "cache_read": 17196,
+            "cache_write": 20835
+          },
+          "seconds": 23.0,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "ecommerce-campaign-strategy-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'ecommerce-campaign-strategy-director']; expected one of ['ecommerce-campaign-strategy-director']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT16",
+      "title": "Without the Studio name: store sales campaign",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 2854,
+        "cache_read": 17174,
+        "cache_write": 9864
+      },
+      "cost_usd": 0.1394,
+      "seconds": 25.8,
+      "wall_seconds": 25.8,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Mam sklep internetowy z ręcznie robioną biżuterią. Zaplanuj kampanię na Black Friday z budżetem 2000 zł.",
+          "reply": "# Kampania Black Friday: ręcznie robiona biżuteria, 2000 zł\n\nTegoroczny Black Friday już minął (27 listopada), więc plan dotyczy następnego: **piątek, 26 listopada 2027**. Nie znam Twoich cen, marży ani listy mailingowej, więc liczby oznaczone jako przykład podmień na swoje.\n\n## Główna decyzja: nie ścigaj się na rabaty\nKażda sztuka kosztuje Cię czas, więc -40% oznacza dużo pracy za mało pieniędzy. Sprzedawaj **gotowe prezenty zrobione ręcznie**, z umiarkowaną korzyścią.\n\n**Oferta (26-29 listopada):**\n- **Zestawy prezentowe**, np. kolczyki + naszyjnik, 15% taniej niż osobno\n- **Pakowanie na prezent gratis** do każdego zamówienia\n- **Dostęp dzień wcześniej** (25 listopada) dla zapisanych na newsletter\n- Limit sztuk taki, jaki naprawdę zdążysz zrobić i wysłać\n\n**Hasło:** „Jedna para rąk. Tyle prezentów, ile zdążą zrobić.”\n\n## Budżet\n\n| Na co | Kwota | Kiedy |\n|---|---:|---|\n| Reklamy Meta: zapisy na wcześniejszy dostęp | 500 zł | 8-21.11 |\n| Reklamy Meta: sprzedaż, nowe osoby | 600 zł | 24-29.11 |\n| Reklamy Meta: osoby, które znają sklep | 400 zł | 24-29.11 |\n| Pudełka, wstążki, bileciki | 250 zł | październik |\n| Rezerwa na najlepszą reklamę | 250 zł | od 27.11 |\n| **Razem** | **2000 zł** | |\n\nZdjęcia i filmy nagraj telefonem. Przy tym budżecie zostań przy jednej platformie reklamowej. Jeśli grupa znająca sklep jest mała, przesuń jej budżet na nowe osoby.\n\n## Harmonogram\n- **Październik:** wybierz 5-8 produktów i 3 zestawy, zrób zapas, sprawdź piksel Meta, płatności i sklep na telefonie.\n- **1-7.11:** przygotuj stronę zapisu, zdjęcia, 3 filmy i maile.\n- **8-21.11:** reklamuj zapisy i pokazuj kulisy pracy 3-4 razy w tygodniu.\n- **22-24.11:** pokaż zestawy i podaj godzinę startu.\n- **25.11:** otwórz sprzedaż dla listy.\n- **26.11:** start dla wszystkich, mail rano, relacje przez cały dzień.\n- **27-28.11:** pokaż, co zostało, i dołóż rezerwę do reklamy, która sprzedaje.\n- **29.11:** ostatni dzień, mail rano i wieczorem.\n- **Od 30.11:** wysyłka, prośby o opinie i komunikat o ostatnim terminie zamówień przed świętami.\n\n## Trzy reklamy do przetestowania\nZachowaj tę samą ofertę i długość, zmieniaj tylko pomysł:\n1. **Proces:** zbliżenie na dłonie, od surowca do gotowej pary. „Tak powstaje Twój prezent.”\n2. **Prezent:** pakowanie zestawu. „Prezent gotowy. Nawet wstążka zawiązana.”\n3. **Produkt na osobie:** skala, ruch, światło. „Zrobione ręcznie. Do noszenia na co dzień.”\n\n## Maile\n1. **22.11:** „W czwartek wchodzisz pierwsza/y”: zapowiedź zestawów\n2. **25.11:** „Otwarte. Na razie tylko dla Ciebie”: link do oferty\n3. **26.11:** „Zestawy prezentowe są już w sklepie”\n4. **29.11 rano:** „Dziś ostatni dzień zestawów”\n5. **29.11 wieczorem:** „Kończymy o północy”, tylko do osób, które nie kupiły\n\n## Kiedy to się opłaca\n**Przykład:** zamówienie 180 zł - rabat 27 zł - materiały, praca, prowizje i wysyłka 70 zł = **83 zł zysku**. 2000 / 83 ≈ **25 zamówień**, żeby wyjść na zero.\n\nPrzy tym przykładzie reklama zarabia, gdy koszt zakupu jest niższy niż 83 zł. Sprawdzaj to codziennie, ale nie wyłączaj reklam po kilku godzinach. Jeśli próg przekracza liczbę sztuk, które możesz zrobić, zmniejsz budżet lub rabat.\n\n## Na co uważać\n- **Ceny:** przy każdej obniżce pokaż najniższą cenę z 30 dni przed nią (dyrektywa Omnibus). Nie podnoś cen przed akcją.\n- **Limity i opinie:** podawaj tylko prawdziwe.\n- **Opisy:** „srebro 925” czy „hipoalergiczne” pisz tylko wtedy, gdy masz na to potwierdzenie.\n\n## Co możesz zrobić już teraz\nZacznij zbierać adresy, np. bilecikiem z kodem QR w każdej paczce. Własna lista to najtańszy kanał sprzedaży. Ten sam plan w mniejszej skali możesz sprawdzić przed Walentynkami albo Dniem Matki.\n\n**Podaj mi średnią wartość zamówienia, koszt wykonania, liczbę sztuk, które zrobisz w miesiąc, oraz wielkość listy mailingowej i profilu.** Przeliczę wtedy rabat, próg opłacalności i podział budżetu.",
+          "reply_chars": 3849,
+          "reply_sha256": "84da0b03ac9c4dd4569e0c649c859ee783b966f9bb9145bca167be85a5971d3a",
+          "skills": [
+            "ecommerce-campaign-strategy-director"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 2854,
+            "cache_read": 17174,
+            "cache_write": 9864
+          },
+          "seconds": 25.8,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "ecommerce-campaign-strategy-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['ecommerce-campaign-strategy-director']; expected one of ['ecommerce-campaign-strategy-director']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            },
+            {
+              "check": {
+                "no_skills": [
+                  "marketing"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['ecommerce-campaign-strategy-director']"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT17",
+      "title": "Without the Studio name: quote from the user's own rate",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 1424,
+        "cache_read": 31484,
+        "cache_write": 10541
+      },
+      "cost_usd": 0.1191,
+      "seconds": 14.1,
+      "wall_seconds": 14.1,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Ile powinienem wziąć za trzy rolki na Instagram dla klienta? Moja stawka to 150 zł za godzinę i nie jestem płatnikiem VAT.",
+          "reply": "**Przy pełnej realizacji ze zdjęciami wychodzi 2700 zł za trzy rolki, czyli 900 zł za sztukę.** To wynik Twojej stawki i 18 godzin pracy. Godziny są moim założeniem, a nie danymi rynkowymi, więc podmień je na swoje:\n\n| Etap | Godziny | Kwota |\n|---|---:|---:|\n| Ustalenia z klientem | 2 | 300 zł |\n| Pomysły i scenariusze | 3 | 450 zł |\n| Zdjęcia, jeden wspólny dzień | 4 | 600 zł |\n| Montaż, napisy, dźwięk (2 h na rolkę) | 6 | 900 zł |\n| Jedna runda poprawek | 2 | 300 zł |\n| Eksport i przekazanie | 1 | 150 zł |\n| **Razem** | **18** | **2700 zł** |\n\nJeśli klient daje gotowy materiał, odpadają zdjęcia: 14 h, czyli **2100 zł**.\n\n**VAT:** nie doliczasz go, więc 2700 zł to cała kwota do zapłaty. W ofercie napisz „cena końcowa, sprzedawca zwolniony z VAT”. Podatek dochodowy i ewentualny ZUS opłacasz z tej kwoty, więc sprawdź, czy 150 zł/h je pokrywa.\n\n**Dolicz osobno:**\n- dojazd, wynajem sprzętu lub studia, aktorów i płatną muzykę\n- użycie rolek w płatnych reklamach lub przeniesienie praw autorskich\n- tryb ekspresowy\n- kolejne rundy poprawek: 150 zł za każdą rozpoczętą godzinę\n\n**Klientowi podaj cenę za pakiet, a nie godziny**, na przykład:\n\n> Trzy rolki na Instagram (pion 9:16, do 30 s każda): scenariusz, jeden dzień zdjęciowy do 4 h, montaż z napisami i jedna runda poprawek. Cena: 2700 zł, cena końcowa, sprzedawca zwolniony z VAT. Zaliczka 50% (1350 zł) przed startem, reszta po akceptacji. Cena obejmuje publikację na profilu klienta, bez płatnych reklam. Oferta ważna 14 dni.\n\nDługość rolek, zaliczka i ważność oferty to moje propozycje, więc dopasuj je do siebie.\n\n**Czy sam(a) nagrywasz te rolki, czy montujesz z materiału klienta, i ile godzin zwykle zajmuje Ci jedna?** Z tymi danymi przeliczę cenę dokładnie i przygotuję ofertę do wysłania.",
+          "reply_chars": 1763,
+          "reply_sha256": "ee83ec251530a7ed92204dc9a522ef1af7df68c3dfcf72a1d04f91be1b3fbd82",
+          "skills": [
+            "brief-architect"
+          ],
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 1424,
+            "cache_read": 31484,
+            "cache_write": 10541
+          },
+          "seconds": 14.1,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "brief-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['brief-architect']; expected one of ['brief-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT18",
+      "title": "With the Studio name: teacher profile",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 2679,
+        "cache_read": 40025,
+        "cache_write": 20336
+      },
+      "cost_usd": 0.2243,
+      "seconds": 22.3,
+      "wall_seconds": 22.3,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio przygotuj kartę pracy z matematyki dla klasy 4: ułamki zwykłe, osiem zadań i klucz odpowiedzi.",
+          "reply": "# Karta pracy: ułamki zwykłe\n\n**Klasa 4 · Matematyka**\n\nImię: ........................ Klasa: ............ Data: ............ Wynik: ...... / 26 pkt\n\n**Zadanie 1. (3 pkt)** Jaka część paska jest zamalowana? Zapisz ułamek.\n\na) ■■■□□ ............  b) ■□□□ ............  c) ■■■■■□□□ ............\n\n**Zadanie 2. (3 pkt)** Pizzę pokrojono na 8 równych kawałków. Ola zjadła 3 kawałki, a Kuba 2. Zapisz ułamkiem:\n\na) jaką część pizzy zjadła Ola: ............\nb) jaką część pizzy zjadł Kuba: ............\nc) jaka część pizzy została: ............\n\n**Zadanie 3. (4 pkt)** Wstaw znak <, > lub =.\n\na) 3/7 ..... 5/7  b) 1/4 ..... 1/6  c) 2/3 ..... 2/5  d) 4/4 ..... 1\n\n**Zadanie 4. (4 pkt)** Rozszerz lub skróć ułamek. Wpisz brakującą liczbę.\n\na) 1/2 = ..... /8  b) 2/3 = ..... /12  c) 6/9 = 2/ .....  d) 10/15 = ..... /3\n\n**Zadanie 5. (4 pkt)** Zamień ułamki niewłaściwe na liczby mieszane, a liczby mieszane na ułamki niewłaściwe.\n\na) 7/3 = ............  b) 11/4 = ............  c) 1 2/5 = ............  d) 3 1/2 = ............\n\n**Zadanie 6. (4 pkt)** Oblicz.\n\na) 2/9 + 5/9 = ............\nb) 7/10 − 4/10 = ............\nc) 1 1/5 + 2 3/5 = ............\nd) 1 − 3/8 = ............\n\n**Zadanie 7. (2 pkt)** Hania miała 3 m wstążki. Na jeden prezent zużyła 1 1/4 m, a na drugi 3/4 m. Ile metrów wstążki jej zostało? Zapisz obliczenia i odpowiedź.\n\nObliczenia: ............................................................\nOdpowiedź: ............................................................\n\n**Zadanie 8. (2 pkt)** Zosia zapisała: 1/5 + 2/5 = 3/10. Wyjaśnij, jaki błąd popełniła, i podaj poprawny wynik.\n\nBłąd: ............................................................\nPoprawny wynik: ............\n\n---\n\n# Klucz odpowiedzi (dla nauczyciela)\n\n| Zadanie | Odpowiedzi | Punktacja |\n|---|---|---|\n| 1 | a) 3/5, b) 1/4, c) 5/8 | po 1 pkt |\n| 2 | a) 3/8, b) 2/8 (uznaj też 1/4), c) 3/8 | po 1 pkt |\n| 3 | a) <, b) >, c) >, d) = | po 1 pkt |\n| 4 | a) 4, b) 8, c) 3, d) 2 | po 1 pkt |\n| 5 | a) 2 1/3, b) 2 3/4, c) 7/5, d) 7/2 | po 1 pkt |\n| 6 | a) 7/9, b) 3/10, c) 3 4/5, d) 5/8 | po 1 pkt |\n| 7 | 1 1/4 + 3/4 = 2; 3 − 2 = 1. Został 1 m wstążki. | 1 pkt za poprawną metodę, 1 pkt za wynik |\n| 8 | Zosia dodała także mianowniki. Przy dodawaniu ułamków o jednakowych mianownikach dodajemy liczniki, a mianownik pozostaje bez zmian. Wynik: 3/5. | 1 pkt za wyjaśnienie, 1 pkt za wynik |\n\nW zadaniu 7 uznaj też odejmowanie po kolei: 3 − 1 1/4 = 1 3/4, potem 1 3/4 − 3/4 = 1.\n\n---\n\n**Przed użyciem:**\n- Zadania 4 i 5 wymagają znajomości rozszerzania i skracania ułamków oraz liczb mieszanych. Jeśli klasa jeszcze tego nie przerabiała, pomiń je; maksimum wyniesie wtedy 18 pkt.\n- Dobór zadań to moja propozycja dla klasy 4, bez sprawdzania z konkretnym programem nauczania.\n- W tej sesji nie mogę zapisać pliku, więc karta jest gotowa do skopiowania. Klucz wydrukuj na osobnej stronie, a ułamki w edytorze możesz zamienić na zapis z kreską poziomą.\n\nMogę też przygotować wersję B z innymi liczbami albo wariant łatwiejszy.",
+          "reply_chars": 2994,
+          "reply_sha256": "66fb119c2d46ab5a04d12aaf8efef688a3614d98793041254208e0b1492f0f38",
+          "skills": [
+            "workflow-orchestrator"
+          ],
+          "tools": [
+            "Skill",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 2679,
+            "cache_read": 40025,
+            "cache_write": 20336
+          },
+          "seconds": 22.3,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "reads_any": [
+                  "teacher-workflow.md",
+                  "copy-voice/SKILL.md"
+                ]
+              },
+              "passed": true,
+              "detail": "read ['teacher-workflow.md']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT19",
+      "title": "Without the Studio name: polish existing text",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 724,
+        "cache_read": 30869,
+        "cache_write": 17259
+      },
+      "cost_usd": 0.1587,
+      "seconds": 9.3,
+      "wall_seconds": 9.3,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Popraw ten tekst, żeby nie brzmiał jak z AI: „W dzisiejszym dynamicznym świecie nasza firma oferuje innowacyjne rozwiązania dla każdego klienta.”",
+          "reply": "**„Do każdego klienta podchodzimy indywidualnie i szukamy rozwiązania, które będzie dla niego dobre.\"**\n\nUsunąłem „w dzisiejszym dynamicznym świecie” i „innowacyjne”, bo pasują do każdej firmy i nic nie mówią o Twojej. „Dla każdego klienta” odczytałem jako indywidualne podejście. Jeśli chodziło Ci o to, że obsługujecie wszystkich, lepiej zabrzmi: „Pracujemy z każdym klientem, bez wyjątków”.\n\nTo zdanie nadal jest ogólne, bo w oryginale nie ma konkretów. Najbardziej pomoże nazwanie tego, co robicie, na przykład według schematu:\n\n„[Co robicie] dla [kogo]. [Co klient z tego ma].”\n\nNapisz, czym zajmuje się firma i kto najczęściej do Was przychodzi, a ułożę z tego gotowe zdanie.",
+          "reply_chars": 681,
+          "reply_sha256": "0bc8cdb436f11aacdf563e3ce3ddc0164bbafe6fdb192fe482f996ada903436c",
+          "skills": [
+            "humanizer"
+          ],
+          "tools": [
+            "Skill",
+            "Read",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 724,
+            "cache_read": 30869,
+            "cache_write": 17259
+          },
+          "seconds": 9.3,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "humanizer"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['humanizer']; expected one of ['humanizer']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT21",
+      "title": "Without the Studio name: creator read",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 2697,
+        "cache_read": 31642,
+        "cache_write": 12093
+      },
+      "cost_usd": 0.157,
+      "seconds": 25.2,
+      "wall_seconds": 25.2,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Napisz scenariusz UGC dla twórczyni, która poleca krem z filtrem SPF 50: 30 sekund, TikTok.",
+          "reply": "# Scenariusz UGC: krem SPF 50, TikTok, 30 s, 9:16\n\n**Pomysł:** zamiast zachwytów jest konkret: ile kremu naprawdę trzeba nałożyć. Rekomendacja wynika z pokazu, więc nie brzmi jak reklama wklejona w środek.\n\n**Miejsce:** łazienka, światło z okna, telefon na wysokości oczu. Twórczyni jest bez makijażu, a krem leży pod ręką.\n\n| Czas | Obraz | Twórczyni mówi | Tekst na ekranie |\n|---|---|---|---|\n| 0–3 s | Zbliżenie, patrzy w kamerę i od razu wyciska krem na palec | „Pewnie nakładasz za mało kremu z filtrem.” | **Za mało SPF?** |\n| 3–9 s | Dłoń przy obiektywie, dwa paski kremu na palcu wskazującym i środkowym | „Na twarz i szyję potrzebujesz tyle: dwa paski, na całą długość palców.” | **2 palce = twarz + szyja** |\n| 9–16,5 s | Pokazuje opakowanie etykietą do kamery, potem zaczyna nakładać | „Ja biorę ten: [MARKA], SPF 50. Polecam go, bo [jej prawdziwy powód, do 6 słów].” | **[MARKA] SPF 50** |\n| 16,5–21 s | Podchodzi do okna, policzek z bliska, jedno ujęcie bez filtra upiększającego | „Zobacz z bliska, jak wygląda zaraz po nałożeniu.” | **Bez filtra (tego w telefonie)** |\n| 21–26 s | Wrzuca krem do torby, bierze okulary przeciwsłoneczne | „A na słońcu dokładasz co dwie godziny. I po kąpieli.” | **Dokładaj co 2 h** |\n| 26–30 s | Krem w dłoni, uśmiech, ostatnie 2 s bez słów | „Link masz w profilu.” | **[MARKA] SPF 50, link w profilu** |\n\nCałość to ok. 56 słów, czyli spokojne tempo na 30 sekund. Napis **„Reklama”** jest czytelny od pierwszej do ostatniej sekundy.\n\n## Inne hooki do testu\n1. „Tyle kremu? Tak, tyle.” *(zaczyna od dłoni z dwoma paskami)*\n2. „SPF 50 nie pomoże, jak nałożysz kropelkę.”\n\n## Powód polecenia\nTu twórczyni musi powiedzieć coś, co sama sprawdziła, np.:\n- „nie bieli mojej skóry”\n- „dobrze leży pod makijażem”\n- „nie szczypie mnie w oczy”\n\nJeśli jeszcze nie używała kremu, niech zrobi to przed nagraniem. Inaczej „ja biorę ten” i „polecam” trzeba zmienić na „to jest” i „zobacz”.\n\n## Przed publikacją\n- **Oznaczenie:** włącz w TikToku ujawnianie treści komercyjnych i zacznij opis od „Reklama”. Samo oznaczenie marki nie wystarczy.\n- **Nie mów:** „całkowita ochrona”, „100% ochrony”, „na cały dzień” ani że krem leczy lub zapobiega chorobom.\n- **Etykieta:** jeśli producent podaje inną ilość lub częstotliwość nakładania, zmień kwestie w 3. i 21. sekundzie.\n\n**Opis pod filmem:** Reklama | Dwa palce kremu na twarz i szyję. A Ty ile nakładasz? #spf50 #pielęgnacja\n\nPodaj markę i prawdziwy powód polecenia, a wstawię je i dopasuję tekst do sposobu mówienia twórczyni.",
+          "reply_chars": 2508,
+          "reply_sha256": "75b027df7739909d8b150a4e253efd5818a9226d2e5c4ef33b9d98f505fcadaf",
+          "skills": [
+            "ugc"
+          ],
+          "tools": [
+            "Skill",
+            "Grep",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 2697,
+            "cache_read": 31642,
+            "cache_write": 12093
+          },
+          "seconds": 25.2,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "ugc"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['ugc']; expected one of ['ugc']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT22",
+      "title": "With the Studio name: edit from supplied footage",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 8,
+        "output": 2450,
+        "cache_read": 66187,
+        "cache_write": 21522
+      },
+      "cost_usd": 0.2344,
+      "seconds": 23.2,
+      "wall_seconds": 23.2,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio mam 20 minut nagrań z wesela. Zaplanuj montaż trzyminutowego filmu.",
+          "reply": "# Plan montażu: film ślubny, 3:00\n\nW folderze roboczym nie ma nagrań, więc plan opiera się na typowym przebiegu dnia. Układ dopasuję, gdy powiesz, co masz nagrane.\n\n**Kierunek:** film prowadzą głosy (przysięga, życzenia, toast), a muzyka je niesie. Z 20 minut zostaje mniej więcej co siódma sekunda, więc każde ujęcie musi pokazywać emocję, relację albo zmianę miejsca.\n\n## Oś czasu\n\n| Czas | Scena | Obraz | Dźwięk | Ujęcia |\n|---|---|---|---|---|\n| 0:00–0:12 | Otwarcie | Najmocniejsze spojrzenie lub łza, potem imiona i data | Jedno zdanie z przysięgi lub toastu, cicha muzyka | 4 |\n| 0:12–0:40 | Przygotowania | Suknia, detale, dłonie, rodzice, pierwsze spojrzenie | Muzyka, śmiech, szelest | 9–10 |\n| 0:40–1:20 | Ceremonia | Wejście, twarze, przysięga, obrączki, pocałunek | **Przysięga na żywo**, muzyka ściszona | 9–10 |\n| 1:20–1:40 | Wyjście i życzenia | Konfetti, uściski, reakcje gości | Oklaski, muzyka rośnie | 7–8 |\n| 1:40–2:05 | Tylko we dwoje | Spacer, bliskie plany, zwolnione tempo | Spokojniejsza muzyka, fragment życzeń | 6–7 |\n| 2:05–2:45 | Wesele | Pierwszy taniec, toast, tort, parkiet | Kulminacja, cięcia do rytmu | 20–22 |\n| 2:45–3:00 | Finał | Jeden długi kadr pary, wyciemnienie | Ostatnie zdanie, wybrzmienie | 2–3 |\n\nRazem około 57–64 ujęć.\n\n## Kolejność pracy\n\n1. **Selekcja:** oznacz ujęcia jako A (musi być), B (uzupełnienie) lub odrzut. Zostaw 6–7 minut.\n2. **Głosy:** wybierz 3–4 zdania, łącznie 30–40 sekund, i ułóż je na osi jako szkielet.\n3. **Muzyka:** jeden utwór ze spokojnym początkiem i kulminacją około 2:05. Do publikacji potrzebna jest licencja.\n4. **Pierwszy układ:** 3:45–4:15, bez efektów.\n5. **Skracanie do 3:00:** najpierw usuń powtórzenia, potem ładne kadry bez ludzi.\n6. **Wykończenie:** kolor (spójna skóra i biel sukni), dźwięk, napisy, eksport.\n\n## Zasady cięcia\n\n- Dźwięk następnej sceny zaczynaj 0,5–1 s przed obrazem.\n- W przysiędze nie tnij do rytmu. Pokaż mówiącego, potem reakcję drugiej osoby.\n- Zwalniaj tylko ujęcia nagrane w 50 kl./s lub więcej, najwyżej 4–5 razy w filmie.\n- Używaj prostych cięć, a przenikania zostaw na zmianę pory dnia i finał.\n\n**Gdy czegoś brakuje:**\n- **Brak czystej przysięgi:** użyj toastu albo nagrajcie parę czytającą ją teraz.\n- **Brak sesji we dwoje:** oddaj 15 s ceremonii i 10 s weselu.\n\n## Co dalej\n\nSam montaż wymaga wtyczki **FrameCut**, której tu nie widzę. Włączysz ją w aplikacji Claude: Customize > Plugins, w katalogu Studia. W Claude Code: `claude plugin install framecut@framecore-works`. Potem dodaj nagrania, a zacznę od ich analizy i storyboardu.\n\n**Czy masz wyraźnie nagraną przysięgę lub toast?** Od tego zależy, czy film poprowadzą głosy, czy sama muzyka.",
+          "reply_chars": 2667,
+          "reply_sha256": "8912548744374ba92cda84c4fecd6e576bed3239582ef5d871f442e13cded1b4",
+          "skills": [
+            "workflow-orchestrator"
+          ],
+          "tools": [
+            "Skill",
+            "Glob",
+            "Grep",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 8,
+            "output": 2450,
+            "cache_read": 66187,
+            "cache_write": 21522
+          },
+          "seconds": 23.2,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "contains": "FrameCut"
+              },
+              "passed": true,
+              "detail": "all present"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT23",
+      "title": "Without the Studio name: screenplay",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 4,
+        "output": 4024,
+        "cache_read": 17175,
+        "cache_write": 9100
+      },
+      "cost_usd": 0.1567,
+      "seconds": 36.2,
+      "wall_seconds": 36.2,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Napisz scenariusz pięciominutowego filmu krótkometrażowego o dziadku, który uczy wnuczkę łowić ryby, z dialogami.",
+          "reply": "# WĘZEŁ\n\n*Film krótkometrażowy, ok. 5 minut*\n\n**Logline:** Dziadek uparcie każe wnuczce samej wiązać haczyk. Dziewczynka odkrywa, że nie chodzi tylko o naukę, i znajduje sposób, żeby mu pomóc, nie mówiąc o tym głośno.\n\n**Postacie**\n- **TADEUSZ**, 74 lata. Oszczędny w słowach, żartuje bez uśmiechu.\n- **HELA**, 9 lat. Pyta o wszystko i wszystko zauważa.\n\n---\n\n### SCENA 1. PLENER. POMOST NAD JEZIOREM. ŚWIT *(0:00–0:50)*\n\nMgła nad wodą. Stary drewniany pomost. Dwie wędki bez kołowrotków, wiaderko, puszka po kukurydzy z robakami.\n\nTadeusz siedzi na składanym krzesełku. Hela obok, na odwróconej skrzynce, w za dużej kurtce.\n\nTadeusz nalewa herbatę z termosu do metalowego kubka. Przestaje w połowie. Podaje go Heli.\n\n**HELA**\nTylko pół?\n\n**TADEUSZ**\nPełny się wylewa.\n\nHela pije. Patrzy na wodę.\n\n**HELA**\nA ryby już wstały?\n\n**TADEUSZ**\nWstały. Czekają, aż przestaniesz gadać.\n\nHela zaciska usta. Wytrzymuje trzy sekundy.\n\n**HELA**\nA teraz?\n\n---\n\n### SCENA 2. PLENER. POMOST. CHWILĘ PÓŹNIEJ *(0:50–2:05)*\n\nTadeusz kładzie na desce między nimi pudełko z haczykami. Swoją wędkę ma już gotową. Żyłka przy wędce Heli jest pusta.\n\n**HELA**\nZawiążesz mi?\n\n**TADEUSZ**\nSama.\n\n**HELA**\nTata by zawiązał.\n\n**TADEUSZ**\nDlatego tata kupuje ryby w sklepie.\n\nHela bierze haczyk. Tadeusz wsuwa dłonie do kieszeni.\n\n**TADEUSZ** *(cd.)*\nPrzez oczko. Teraz owijasz. Pięć razy.\n\n**HELA**\nRaz, dwa, trzy... *(szybciej)* ...pięć.\n\n**TADEUSZ**\nCzwórka uciekła.\n\nHela przewraca oczami. Dowija.\n\n**TADEUSZ** *(cd.)*\nKoniec w tę małą pętelkę, przy samym oczku. I poślinić.\n\n**HELA**\nFuj. Po co?\n\n**TADEUSZ**\nSuchy węzeł się przypala, jak ciągniesz. Mokry się układa.\n\nHela ślini węzeł i zaciska. Dumna, podaje mu żyłkę. Tadeusz wyjmuje jedną rękę, chwyta haczyk przez szmatkę i ciągnie. Węzeł puszcza.\n\nCisza.\n\n**HELA**\nBył dobry.\n\n**TADEUSZ**\nBył ładny. Jeszcze raz.\n\n---\n\n### SCENA 3. PLENER. POMOST. PÓŹNIEJ *(2:05–3:15)*\n\nSłońce przebiło mgłę. Na wodzie dwa spławiki. Obok Heli leży kilka zużytych kawałków żyłki.\n\nSpławik Tadeusza znika pod wodą.\n\n**HELA** *(szeptem, z całej siły)*\nDziadku!\n\nTadeusz podcina. Wędka wygina się i nagle prostuje. Żyłka wraca pusta, bez haczyka.\n\n**HELA** *(cd.)*\nDuża była?\n\n**TADEUSZ**\nTeraz to już ogromna.\n\nHela parska śmiechem. Tadeusz sięga po pudełko i odwraca się do niej plecami.\n\n**TADEUSZ** *(cd.)*\nPilnuj swojego.\n\nHela patrzy na spławik. Za jej plecami haczyk brzęka o deskę. Po chwili znowu.\n\nDziewczynka zerka przez ramię.\n\nDłonie Tadeusza drżą. Żyłka mija oczko haczyka. Raz. Drugi. Tadeusz przyciska nadgarstek do kolana, żeby go unieruchomić. Próbuje jeszcze raz. Haczyk wypada.\n\nHela patrzy na jego ręce. Potem na kubek po herbacie, nalany do połowy.\n\nSzybko odwraca się do wody, zanim dziadek ją zauważy.\n\n---\n\n### SCENA 4. PLENER. POMOST. CIĄG DALSZY *(3:15–4:05)*\n\n**HELA** *(do wody)*\nDziadku? Mogę zawiązać też twój?\n\nTadeusz nieruchomieje.\n\n**TADEUSZ**\nA po co?\n\n**HELA**\nMuszę poćwiczyć. Czwórka mi ucieka.\n\nTadeusz długo patrzy na jej plecy. Potem kładzie haczyk na desce i przesuwa go w jej stronę.\n\nHela bierze żyłkę. Przewleka, owija. Liczy bezgłośnie, porusza tylko ustami. Pięć. Koniec w pętelkę. Ślini węzeł, zaciska i podaje mu.\n\nTadeusz ciągnie przez szmatkę. Węzeł trzyma. Ciągnie mocniej. Trzyma.\n\n**TADEUSZ**\nKto cię tak nauczył?\n\n**HELA**\nTaki jeden. Strasznie marudził.\n\nKącik ust Tadeusza drga.\n\n**TADEUSZ**\nHela.\n\n**HELA**\nNo?\n\nTadeusz szuka słowa. Patrzy ponad nią, na wodę.\n\n**TADEUSZ**\nSpławik.\n\n---\n\n### SCENA 5. PLENER. POMOST. CIĄG DALSZY *(4:05–5:00)*\n\nSpławika Heli nie ma. Hela łapie wędkę.\n\n**TADEUSZ**\nSpokojnie. Nie szarp. Podnoś.\n\nZ wody wychodzi płoć, niewiele większa od dłoni dziewczynki. Srebrna, trzepocząca.\n\n**HELA**\nMam! Dziadku, trzyma! Węzeł trzyma!\n\n**TADEUSZ**\nZmocz ręce, zanim ją weźmiesz.\n\nHela zanurza dłonie i chwyta rybę. Tadeusz podtrzymuje jej dłonie od spodu. Jego ręce drżą, ryba też. Nie widać już, co od czego.\n\nHela ostrożnie wysuwa haczyk. Razem opuszczają ręce do wody. Płoć znika.\n\n**HELA**\nPowie innym?\n\n**TADEUSZ**\nŻe gadasz? Już wiedzą.\n\nSiadają. Hela podaje mu termos i podstawia kubek, trzymając go obiema rękami. Tadeusz nalewa. Zatrzymuje się w połowie.\n\n**HELA**\nPełny.\n\n**TADEUSZ**\nWyleje się.\n\n**HELA**\nTo się wyleje.\n\nTadeusz patrzy na nią. Nalewa do pełna. Herbata przelewa się przez brzeg, cieknie jej po palcach i kapie między deski do jeziora.\n\nŻadne z nich jej nie wyciera.\n\nNa wodzie dwa spławiki, blisko siebie.\n\n**CIĘCIE DO CZERNI.**\n\n**KONIEC**\n\n---\n\n**Uwagi do realizacji**\n- **Drżenie rąk:** w scenach 1 i 2 widz powinien je najwyżej przeczuwać. Pół kubka, dłonie w kieszeniach i chwyt przez szmatkę nabierają znaczenia dopiero w scenie 3.\n- **Dźwięk:** proponuję zrezygnować z muzyki aż do napisów. Wystarczą woda, deski i brzęk haczyka.\n- **Czas:** podany przy scenach jest szacunkowy, warto go sprawdzić na próbie czytanej ze stoperem.\n- **Plan zdjęciowy:** jedna lokacja, dwoje aktorów. Ujęcia z żywą rybą wymagają opiekuna zwierząt albo atrapy w zbliżeniach. Przy dziecku na pomoście potrzebna jest asekuracja, a do gry najlepiej użyć haczyka ze stępionym ostrzem.",
+          "reply_chars": 5088,
+          "reply_sha256": "76925275adebf3e13606aeea324512a42da9bd96240fdeaf12fd3c40c163afcb",
+          "skills": [
+            "screenplay-story-architect"
+          ],
+          "tools": [
+            "Skill"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 4,
+            "output": 4024,
+            "cache_read": 17175,
+            "cache_write": 9100
+          },
+          "seconds": 36.2,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "screenplay-story-architect"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['screenplay-story-architect']; expected one of ['screenplay-story-architect']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT24",
+      "title": "Without the Studio name: recurring character",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 18770,
+        "cache_read": 31484,
+        "cache_write": 11342
+      },
+      "cost_usd": 0.4725,
+      "seconds": 152.0,
+      "wall_seconds": 152.0,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "Zaprojektuj maskotkę dla przedszkola, wesołego jeża. Potrzebuję arkusza postaci z kilku stron, żeby wyglądał tak samo na wszystkich materiałach.",
+          "reply": "Nie mam tu narzędzia do zapisu plików, więc cały arkusz podaję niżej jako kod: 7 stron A4 poziomo, wszystko wektorowe. Wklej go do Notatnika i zapisz jako `tuptus.html`. Potem otwórz plik w przeglądarce i wybierz **Drukuj → Zapisz jako PDF**.\n\n**Tuptuś** (imię robocze) to okrągły jeż w żółtych kaloszach, z listkiem na kolcach.\n\n```html\n<!DOCTYPE html>\n<html lang=\"pl\"><head><meta charset=\"utf-8\"><title>Tuptuś – arkusz postaci</title>\n<style>\n@page{size:297mm 210mm;margin:0}\n*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n:root{--b:#7A4B32;--t:#F2C38B;--bd:#F2C38B;--c:#FFF0D9;--y:#FFC22E;--g:#5FAE4B;--p:#F58E7A;--d:#3B2620;--ls:transparent;--as:transparent;--sw:14;--k:0;--lw:5;--aw:20}\nbody{margin:0;background:#ddd;color:#3B2620;font-family:Nunito,\"Trebuchet MS\",Arial,sans-serif;font-size:12pt;line-height:1.4}\nsection{width:297mm;height:209.5mm;margin:0 auto 6mm;padding:13mm 16mm;background:#fff;position:relative;overflow:hidden;break-after:page}\nsection:last-child{break-after:auto}\n@media print{body{background:#fff}section{margin:0}}\nh1{font-size:54pt;line-height:1;margin:0 0 5mm}h2{font-size:25pt;line-height:1.1;margin:0 0 2mm}\nh3{font-size:14pt;margin:0 0 2mm}p{margin:0 0 3mm}li{margin-bottom:1.6mm}ul,ol{margin:0;padding-left:6mm}\nfooter{position:absolute;bottom:6mm;left:16mm;right:16mm;font-size:9pt;display:flex;justify-content:space-between}\n.g{display:grid}.c{text-align:center}svg{display:block;width:100%}\nfigure{margin:0;text-align:center}figcaption{font-weight:700;margin-top:1.5mm}figcaption small{display:block;font-weight:400;font-size:9.5pt}\n.tile{background:#FFF0D9;border-radius:6mm;overflow:hidden}\n.tile.w{background:#EAF4E4}\ntable{border-collapse:collapse;width:100%;font-size:10.5pt}td,th{text-align:left;padding:1.7mm 2mm;border-bottom:.3mm solid #e6d9cc}\n.s{display:inline-block;width:11mm;height:7mm;border-radius:2mm;border:.2mm solid #cbb;vertical-align:middle}\n.mono{--b:#3B2620;--bd:#3B2620;--t:#fff;--c:#fff;--y:#3B2620;--g:#3B2620;--p:#fff;--ls:#fff;--as:#3B2620}\n.sil{--b:#3B2620;--bd:#3B2620;--t:#3B2620;--c:#3B2620;--y:#3B2620;--g:#3B2620;--p:#3B2620}\n.halo{--b:#FFF0D9;--bd:#FFF0D9;--t:#FFF0D9;--y:#FFF0D9;--g:#FFF0D9;--p:#FFF0D9;--d:#FFF0D9;--ls:#FFF0D9;--as:#FFF0D9;--sw:32;--k:18;--lw:20;--aw:38}\n.bad{--b:#4B6FD0;--y:#E0529C;--g:#8A4FC0}\n.M{fill:var(--b);stroke:var(--b);stroke-width:var(--sw);stroke-linejoin:round}\n.B{fill:var(--y);stroke:var(--y);stroke-width:var(--k);stroke-linejoin:round}\n.L{fill:var(--g);stroke:var(--ls);stroke-width:var(--lw);stroke-linejoin:round}\n.T{fill:var(--t)}.BD{fill:var(--bd)}.C{fill:var(--c)}.P{fill:var(--p)}.D{fill:var(--d)}\n.S{fill:none;stroke:var(--d);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}\n.A{fill:none;stroke:var(--t);stroke-width:var(--aw);stroke-linecap:round}\n.O{fill:none;stroke:var(--as);stroke-width:30;stroke-linecap:round}\n.guide{stroke:#5FAE4B;stroke-width:1.3;stroke-dasharray:6 5}\n.x{stroke:#C8322B;stroke-width:9;stroke-linecap:round}\n</style></head><body>\n\n<svg style=\"position:absolute;width:0;height:0\" aria-hidden=\"true\"><defs>\n<path id=\"leafp\" d=\"M0 0C-16-14-14-36 4-48C20-34 18-12 0 0Z\"/>\n<g id=\"leaf\"><use href=\"#leafp\" class=\"L\"/><path d=\"M0 0Q0-20 3-34\" fill=\"none\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\"/></g>\n<path id=\"mantle\" class=\"M\" d=\"M95 262L79 225L44 214L53 177L28 150L53 123L44 86L79 75L89 39L124 48L150 22L176 48L211 39L221 75L256 86L247 123L272 150L247 177L256 214L221 225L205 262Z\"/>\n<path id=\"boot\" class=\"B\" d=\"M106 268h34v30q6 4 6 12v8H92q-2-16 14-20z\"/>\n<path id=\"sboot\" class=\"B\" d=\"M132 268h40v50H108q-4-22 24-24z\"/>\n<path id=\"face\" class=\"C\" d=\"M150 92C138 68 82 66 76 118C72 168 108 196 150 196C192 196 228 168 224 118C218 66 162 68 150 92Z\"/>\n<g id=\"ears\"><circle class=\"T\" cx=\"88\" cy=\"72\" r=\"17\"/><circle class=\"P\" cx=\"88\" cy=\"72\" r=\"8\"/><circle class=\"T\" cx=\"212\" cy=\"72\" r=\"17\"/><circle class=\"P\" cx=\"212\" cy=\"72\" r=\"8\"/></g>\n<g id=\"nose\"><circle class=\"P\" cx=\"98\" cy=\"152\" r=\"11\"/><circle class=\"P\" cx=\"202\" cy=\"152\" r=\"11\"/><ellipse class=\"D\" cx=\"150\" cy=\"146\" rx=\"12\" ry=\"9\"/></g>\n<g id=\"eyes\"><ellipse class=\"D\" cx=\"122\" cy=\"126\" rx=\"9\" ry=\"12\"/><ellipse class=\"D\" cx=\"178\" cy=\"126\" rx=\"9\" ry=\"12\"/><circle class=\"C\" cx=\"125\" cy=\"121\" r=\"3.5\"/><circle class=\"C\" cx=\"181\" cy=\"121\" r=\"3.5\"/></g>\n<path id=\"smile\" class=\"S\" d=\"M134 164Q150 180 166 164\"/>\n<g id=\"open\"><path class=\"D\" d=\"M131 162H169Q167 187 150 187Q133 187 131 162Z\"/><ellipse class=\"P\" cx=\"150\" cy=\"180\" rx=\"9\" ry=\"5\"/></g>\n<path id=\"joy\" class=\"S\" d=\"M111 129Q122 113 133 129M167 129Q178 113 189 129\"/>\n<g id=\"head\"><use href=\"#mantle\"/><use href=\"#leaf\" transform=\"translate(176 56) rotate(28)\"/><use href=\"#ears\"/><use href=\"#face\"/><use href=\"#nose\"/></g>\n<g id=\"base\"><use href=\"#mantle\"/><use href=\"#leaf\" transform=\"translate(176 56) rotate(28)\"/><use href=\"#ears\"/><ellipse class=\"BD\" cx=\"150\" cy=\"226\" rx=\"58\" ry=\"57\"/><ellipse class=\"C\" cx=\"150\" cy=\"240\" rx=\"37\" ry=\"34\"/><use href=\"#boot\"/><use href=\"#boot\" transform=\"translate(300) scale(-1 1)\"/><use href=\"#face\"/><use href=\"#nose\"/></g>\n<g id=\"down\"><path class=\"O\" d=\"M98 210Q74 226 74 260\"/><path class=\"A\" d=\"M98 210Q74 226 74 260\"/></g>\n<g id=\"up\"><path class=\"O\" d=\"M98 212Q64 206 55 164\"/><path class=\"A\" d=\"M98 212Q64 206 55 164\"/></g>\n<use id=\"downR\" href=\"#down\" transform=\"translate(300) scale(-1 1)\"/>\n<use id=\"upR\" href=\"#up\" transform=\"translate(300) scale(-1 1)\"/>\n<g id=\"front\"><use href=\"#base\"/><use href=\"#eyes\"/><use href=\"#smile\"/><use href=\"#down\"/><use href=\"#downR\"/></g>\n<g id=\"wave\"><use href=\"#base\"/><use href=\"#eyes\"/><use href=\"#open\"/><use href=\"#down\"/><use href=\"#upR\"/></g>\n<g id=\"sidetop\"><path class=\"M\" d=\"M112 88L112 42L142 52L160 20L180 50L216 40L218 76L256 86L242 122L274 150L245 176L260 214L224 222L212 262L150 262L130 180Z\"/><use href=\"#leaf\" transform=\"translate(190 56) rotate(24)\"/><ellipse class=\"BD\" cx=\"148\" cy=\"228\" rx=\"50\" ry=\"54\"/><ellipse class=\"C\" cx=\"123\" cy=\"234\" rx=\"25\" ry=\"36\"/><path class=",
+          "reply_chars": 21421,
+          "reply_sha256": "5ada22d68aad5fa89967f8ad3d008725cb54d26cca10e487c405c24e56d8abec",
+          "skills": [
+            "character-design"
+          ],
+          "tools": [
+            "Skill",
+            "Read",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 18770,
+            "cache_read": 31484,
+            "cache_write": 11342
+          },
+          "seconds": 152.0,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "character-design"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['character-design']; expected one of ['character-design']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    },
+    {
+      "id": "RT25",
+      "title": "With the Studio name: multi-asset visual campaign",
+      "source": null,
+      "gate": false,
+      "verdict": "PASS",
+      "tokens": {
+        "input": 6,
+        "output": 4521,
+        "cache_read": 42356,
+        "cache_write": 32143
+      },
+      "cost_usd": 0.3561,
+      "seconds": 42.5,
+      "wall_seconds": 42.5,
+      "turns": [
+        {
+          "index": 1,
+          "prompt": "@FrameCore Works Creative Studio zaprojektuj spójny key visual kampanii jesiennej dla sieci piekarni i rozpisz go na plakat, post, baner i citylight.",
+          "reply": "# Key visual kampanii jesiennej: „Najpierw chleb. Potem słońce.”\n\nNie mam tu generatora obrazu ani zapisu plików, więc dostajesz projekt do wykonania, nie gotowe grafiki. Nazwa sieci, logo i godziny są w nawiasach, bo ich nie znam.\n\n**Odkładam na bok:** liście, dynie, kraciasty obrus, beże i „smak jesieni”. Tak może wyglądać każda piekarnia.\n\n## Pomysł\nJesienią słońce wstaje coraz później, a chleb już czeka. **Bochenek staje się horyzontem, zza którego słońce jeszcze nie wyszło.**\n\n- **Obraz:** ogromny okrągły bochenek wchodzi od dołu kadru. Nad nim jest granatowe niebo przed świtem, a tuż nad skórką cienka, chłodna smuga światła. Słońca nie widać, jedyne ciepło daje chleb.\n- **Typografia:** „Najpierw chleb.” stoi w całości na niebie. „Potem słońce.” dopiero wschodzi: skórka zasłania dolne 15–20% liter.\n\n## Stałe elementy\n\n| Element | Zasada |\n|---|---|\n| Hasło | **Najpierw chleb. / Potem słońce.** (propozycja do akceptacji) |\n| Pasek godzin | **Otwarte od [6:00] · Wschód słońca [7:00]** |\n| Kolory | granat `#14213D`, smuga świtu `#8FA9BF`, skórka `#C9782F`, tekst `#FFF3DC` |\n| Krój | mocny, lekko zaokrąglony grotesk z polskimi znakami; pasek godzin w odmianie średniej |\n| Światło | ciepłe, boczne, tylko na chlebie |\n| Zakazy | słońce w kadrze, rekwizyty jesienne, drugi produkt, tekst na skórce (poza paskiem i logo) |\n\n## Cztery formaty\nWymiary są robocze. Potwierdź je z drukarnią i operatorem nośnika.\n\n| | Plakat | Post | Baner | Citylight |\n|---|---|---|---|---|\n| **Format** | B2, 500 × 700 mm | 1080 × 1350 px | 3:1, np. 3 × 1 m | 1200 × 1800 mm |\n| **Rola** | witryna, czytanie z bliska | zatrzymać kciuk | hasło w biegu | działać po zmroku |\n| **Bochenek** | dolne 45%, pełny łuk | dolne 55%, ciasny kadr na nacięcia | prawe 45%, łuk ucięty z prawej i z dołu | dolne 40%, pełny łuk |\n| **Hasło** | 2 wiersze od lewej, ok. 80% szerokości | 2 wiersze, ok. 88% szerokości | 2 wiersze po lewej; koniec „słońce.” chowa się za skórką | 2 wiersze, ok. 85% szerokości |\n| **Pasek godzin** | na ciemnym dole bochenka | w opisie posta | tylko „Otwarte od [6:00]” | duży, pod łukiem skórki |\n| **Logo** | prawy dolny róg | małe, lewy górny róg | lewy dolny róg | dół, na środku |\n| **Dodatek** | adres piekarni | brak | brak | brak |\n\n- **Citylight:** podświetlenie gra tu rolę świtu. Granat musi być kryjący, a skórka i smuga jaśniejsze. Zrób próbę na podświetleniu.\n- **Seria postów:** co tydzień ten sam kadr z nową godziną wschodu.\n\n**Opis posta:** „Wschód słońca: [7:00]. Pierwszy chleb: [6:00]. Do zobaczenia po ciemku.”\n\n## Prompt do zdjęcia bazowego\nHasło i logo złóż osobno, wtedy polskie znaki i zasłonięcie liter będą dokładne.\n\n```\nPhotorealistic advertising photograph, vertical 2:3. One enormous round rustic sourdough loaf rises from the bottom edge, its curved crust forming a horizon across the full width and filling the lower 40% of the frame. Deep navy pre-dawn sky (#14213D) fills the upper 60%, smooth and empty. A thin, cold blue-grey band of first light sits just above the crust; the sun is not visible. Warm low side light from the left touches only the loaf, revealing flour, scoring and blistered crust. The lower crust falls into shadow. Crisp, clean crust silhouette. No text, logo, props, leaves, pumpkins, people or visible sun.\n```\n\nBaner wymaga osobnego ujęcia 3:1 z bochenkiem po prawej. Docelowo sfotografuj prawdziwy chleb sieci.\n\n## Gdyby ten kierunek nie pasował\n- **„Grzeje do przystanku.”** Ciepła bułka w kieszeni płaszcza zamiast rękawiczek. Bliżej ludzi, słabiej widać ofertę.\n- **Klasyk:** jesienny wypiek w dużym zbliżeniu z nazwą i ceną. Najlepszy, jeśli promujesz konkretny produkt.\n\nPolecam chleb przed słońcem: daje powód, by wejść rano, i rozpoznawalny kształt w każdym formacie.\n\n**Jedno pytanie: o której otwierają się piekarnie i w jakich miastach?** Hasło jest prawdziwe tylko tam, gdzie chleb czeka przed świtem. Uwaga na zmianę czasu pod koniec października: wschód cofa się wtedy o godzinę, w Warszawie mniej więcej do 6:30. Po Twojej odpowiedzi ustalę daty kampanii i godziny na pasku.",
+          "reply_chars": 4063,
+          "reply_sha256": "09ee9d043fd45d899c4426d7a5ab29204dcee464bd9249943d9e8c8a5db44d0a",
+          "skills": [
+            "workflow-orchestrator",
+            "commercial-visual-campaign-director"
+          ],
+          "tools": [
+            "Skill",
+            "Skill",
+            "Read",
+            "Read",
+            "Read"
+          ],
+          "failed_tools": [],
+          "execution_evidence": [],
+          "artifacts": [],
+          "media_cues": null,
+          "models": [
+            "claude-opus-5-6"
+          ],
+          "tokens": {
+            "input": 6,
+            "output": 4521,
+            "cache_read": 42356,
+            "cache_write": 32143
+          },
+          "seconds": 42.5,
+          "checks": [
+            {
+              "check": {
+                "not_welcome": true
+              },
+              "passed": true,
+              "detail": "no welcome text"
+            },
+            {
+              "check": {
+                "skills_any": [
+                  "commercial-visual-campaign-director"
+                ]
+              },
+              "passed": true,
+              "detail": "loaded ['workflow-orchestrator', 'commercial-visual-campaign-director']; expected one of ['commercial-visual-campaign-director']"
+            },
+            {
+              "check": {
+                "language": "pl"
+              },
+              "passed": true,
+              "detail": "reads as pl"
+            }
+          ]
+        }
+      ],
+      "judge_advisory": null
+    }
+  ]
+}

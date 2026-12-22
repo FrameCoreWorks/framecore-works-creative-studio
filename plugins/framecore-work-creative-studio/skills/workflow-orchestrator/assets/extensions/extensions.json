@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "3cc00b3d510a9c4649280c679a5a06519cb73c86",
+      "reviewed_commit": "084e2ea61bfb5725152dd9cd5cddfbbd16add096",
       "package": {
         "name": "framemotion",
-        "version": "0.26.0"
+        "version": "0.28.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -323,16 +323,16 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "9482eb0ba66486563d931ae30e0fa3a28f9a03e4",
+      "reviewed_commit": "4e600d59366287b4d7c924a0832f7d93ff016924",
       "package": {
         "name": "framecut",
-        "version": "0.1.25"
+        "version": "0.4.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
       "category": "video-editing",
       "role": "video editing companion",
-      "gives": "Video editing from the user's own footage: analysis, transcription, highlights and full films, cuts, captions and subtitles, mix, storyboard, render, review and EDL/OTIO handoff.",
+      "gives": "Video editing from the user's own footage: analysis (shot list, reading of what is said, music map with bars and beats), transcription, highlights and full films, cuts, captions and subtitles, mix, storyboard, render, review and EDL/OTIO handoff.",
       "studio_uses": "Owner decisions 2026-11-12: FrameCut is a complete standalone plugin and Studio's editing companion; Studio carries no editing or captions module since 1.179.0. The FrameCore Studio Guide routes welcome option 3, supplied footage and caption work to framecut:framecut; Studio keeps the brief, idea, copy locks and delivery when both are installed, and edits nothing without it.",
       "not_for": "Generated video from prompts (Video Prompt), motion graphics from code (FrameMotion), still graphics.",
       "requires": [
