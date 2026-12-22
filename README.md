@@ -2,7 +2,7 @@
 
 [![FrameCore Works Creative Studio: Motion Graphics, FrameCut Editing, Storyboards, UGC Ads, Ad Graphics, Copywriting, Music & Sound, Brand Identity, Learning Mode, Open Assets](assets/banner/creative-studio-banner.gif)](assets/banner/creative-studio-banner.mp4)
 
-Creative Studio is a plugin for ChatGPT Work, Codex and Claude that works with you on creative projects: ideas, ads, videos, motion graphics, graphics, writing, music and sound. You choose and direct; Studio plans the work with you, and where your assistant can run code it also makes the finished file.
+Creative Studio is a plugin for Claude, Codex and ChatGPT that works with you on creative projects: ideas, ads, videos, motion graphics, graphics, writing, music and sound. You choose and direct; Studio plans the work with you, and where your assistant can run code it also makes the finished file.
 
 **Install:** paste this repository's link into your assistant and ask it to install Studio; see [Install](#install) for each host's guide.
 
