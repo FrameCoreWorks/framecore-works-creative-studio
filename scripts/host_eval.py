@@ -104,6 +104,10 @@ def load_suite(name='suite'):
 API_BILLING = ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY')
 
 
+# A cloud session sets these, and claude then copies the account's plugins and skills into any config directory.
+ACCOUNT_SYNC = ('CLAUDE_CODE_SYNC_PLUGINS', 'CLAUDE_CODE_SYNC_SKILLS')
+
+
 def billing_variables(environ=None):
     """Names (never values) of variables that make Claude Code bill an API account instead of the user's plan."""
     environ = os.environ if environ is None else environ
@@ -113,7 +117,16 @@ def billing_variables(environ=None):
 def claude_env(config):
     env = dict(os.environ)
     env.update({'CLAUDE_CONFIG_DIR': str(config), 'DO_NOT_TRACK': '1', 'DISABLE_AUTOUPDATER': '1'})
+    for name in ACCOUNT_SYNC:
+        env.pop(name, None)
     return env
+
+
+def foreign_plugins(events):
+    """Plugins of the session that are neither Claude Code's own nor passed with --plugin-dir."""
+    init = next((e for e in events if e.get('subtype') == 'init'), {})
+    sources = [str(p.get('source') or p.get('name')) for p in init.get('plugins') or []]
+    return [s for s in sources if not s.endswith(('@inline', '@builtin'))]
 
 
 def tokens_of(result):
@@ -159,6 +172,9 @@ def run_turn(prompt, workspace, config, args, tools, session=None, max_turns=Non
     result = next((e for e in reversed(events) if e.get('type') == 'result'), None)
     if result is None:
         raise EvalError(f'no result from claude (exit {done.returncode}): {(done.stderr or done.stdout)[-800:]}')
+    foreign = foreign_plugins(events)
+    if foreign:
+        raise EvalError(f'the isolated session also loaded {", ".join(foreign)}: the result would not be about Studio alone')
     return {**parse_events(events, result), 'seconds': round(time.time() - started, 1)}
 
 

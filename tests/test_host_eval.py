@@ -335,6 +335,27 @@ class Checks(unittest.TestCase):
         self.assertEqual(command[command.index('--plugin-dir'):command.index('--plugin-dir') + 4],
                          ['--plugin-dir', str(host_eval.PLUGIN), '--plugin-dir', '/x/superpowers'])
 
+    def test_the_account_plugins_and_skills_stay_out_of_the_isolated_config(self):
+        # 2026-12-22: a cloud session exports these two, and claude then synced the account's plugins into the fresh
+        # config: Studio's routing cases ran next to FrameCut, Superpowers and nine more, and one case was scored on them.
+        with mock.patch.dict(host_eval.os.environ, {'CLAUDE_CODE_SYNC_PLUGINS': '1', 'CLAUDE_CODE_SYNC_SKILLS': '1', 'KEPT': 'x'}):
+            env = host_eval.claude_env('/c')
+        self.assertNotIn('CLAUDE_CODE_SYNC_PLUGINS', env)
+        self.assertNotIn('CLAUDE_CODE_SYNC_SKILLS', env)
+        self.assertEqual((env['CLAUDE_CONFIG_DIR'], env['KEPT']), ('/c', 'x'))
+
+    def test_a_turn_with_a_plugin_nobody_passed_is_an_error(self):
+        def turn(*plugins):
+            events = [{'type': 'system', 'subtype': 'init', 'plugins': [{'name': s.split('@')[0], 'source': s} for s in plugins]},
+                      {'type': 'result', 'result': 'ok', 'session_id': 's'}]
+            done = types.SimpleNamespace(stdout='\n'.join(map(json.dumps, events)), stderr='', returncode=0)
+            args = types.SimpleNamespace(model='m', max_turns=1, turn_budget_usd=0.1, timeout=5, with_plugin=None)
+            with mock.patch.object(host_eval.subprocess, 'run', return_value=done):
+                return host_eval.run_turn('hi', '/w', '/c', args, ['Skill'])
+        self.assertEqual(turn('framecore-work-creative-studio@inline', 'cc-plugin-privacy@builtin')['reply'], 'ok')
+        with self.assertRaisesRegex(host_eval.EvalError, 'framecut@synced'):
+            turn('framecore-work-creative-studio@inline', 'framecut@synced')
+
     def test_a_relative_companion_path_is_made_absolute(self):
         # 2026-10-23: claude runs in the case's temporary workspace, so a relative --plugin-dir silently loaded nothing.
         done = types.SimpleNamespace(stdout=json.dumps({'type': 'result', 'result': 'ok', 'session_id': 's'}), stderr='', returncode=0)
