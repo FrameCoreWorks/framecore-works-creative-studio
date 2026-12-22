@@ -1,3 +1,7 @@
-# Creative Studio 1.191.0
+# Creative Studio 1.191.1
 
-Studio knows the image and video generators released up to mid-December 2026, including Muse Video 2, Kling 4.5 Preview, FLUX 3.1 Video, Midjourney V9 and Nano Banana 3, and how to write prompts for them. A model check is now saved on the user's computer and reused for 30 days, so Studio does not search the web for the same model every time.
+Trigger: owner-opened bounded task 2026-12-22 (GitHub housekeeping, package 1 of the five-repository evaluation). Before: PR #43 (1.190.1) was stale and conflicting, so Studio still recorded FrameMotion 0.25.0 while 0.26.0 was released.
+
+- **Companion versions:** FrameMotion 0.26.0 (`3cc00b3`, fast native 2D renderer offered at its first setup) in the companion registry, the extensions registry and the README. No routing change and no new skill.
+- **Repository only:** contributing guide, code of conduct, pull request template, handover 2026-12-22, one `actions/checkout` version.
+- Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
