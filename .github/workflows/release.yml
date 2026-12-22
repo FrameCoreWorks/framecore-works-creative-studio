@@ -22,7 +22,7 @@ jobs:
     # The apt mirror took 20 to 25 minutes on 2026-10-22 (1.123.1 and 1.123.2); the checks need their own room.
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0 (Node 24)
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       # An edit to plugin.json that is not a version bump (a description, say) would otherwise end in a red

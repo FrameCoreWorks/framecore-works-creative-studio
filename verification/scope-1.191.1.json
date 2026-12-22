@@ -1,0 +1,27 @@
+{
+  "version": "1.191.1",
+  "baseline_tag": "v1.191.0",
+  "baseline": "578cde16e0ef484d7c04a6f1edb8333ae5f5c6a9",
+  "change_id": "CC-20261222-02",
+  "origin": "cloud-code",
+  "files": 779,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 770,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.191.1 names FrameMotion 0.26.0 (3cc00b3) and replaces the stale PR #43. Repository community files, handover and CI action versions are tidied. No new skill. Hosted plugin pending; host behavior NOT_RUN."
+}
