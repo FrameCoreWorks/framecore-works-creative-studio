@@ -1994,3 +1994,23 @@ Cross-host state:
 - GitHub: pull request to `main`
 - ChatGPT Work: not affected (shared package unchanged)
 - Codex: not_run
+
+## CC-20261222-07
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-vb0q2r`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `78ded4c` (main, package 1.191.4); full SHA in the commit trailer
+- Result: the commit carrying this entry; repository instructions only, no release
+- Package version: 1.191.4 (unchanged)
+- Scope: the owner approved the audit's remaining notes. `AGENTS.md` rule 3 says that the owner updates the hosted ChatGPT plugin from `main`, without update prompts or client tests unless asked; rule 5 keeps the path ban and points to the records of past exceptions instead of retelling them; Claude Code has its right name.
+- Shared package changed: no
+
+Verification:
+
+- `scripts/check_all.sh`: result in the pull request
+
+Cross-host state:
+
+- GitHub: pull request to `main`
+- ChatGPT Work: not affected (shared package unchanged)
+- Codex: not_run
