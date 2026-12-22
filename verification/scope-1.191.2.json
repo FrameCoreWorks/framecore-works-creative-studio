@@ -1,0 +1,27 @@
+{
+  "version": "1.191.2",
+  "baseline_tag": "v1.191.1",
+  "baseline": "23e5c7d9951c746044c44db622d752b0ce75f373",
+  "change_id": "CC-20261222-03",
+  "origin": "cloud-code",
+  "files": 779,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 770,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.191.2 pins and names Open Assets 0.11.0 (6f439cb: USC, National Park Service and VCSL sound sources). No skill or routing change."
+}
