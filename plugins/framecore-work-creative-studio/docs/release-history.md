@@ -1,5 +1,12 @@
 # Historical development notes
 
+## 1.191.2, 2026-12-22
+
+Trigger: Open Assets 0.11.0 (three new sound sources; owner request 2026-12-22) reached its `main`.
+
+- **Companion versions:** the marketplace pin, the companion registry, the extensions registry and the README name Open Assets 0.11.0 (`6f439cb`): USC vintage sound effects, National Park Service recordings and VCSL samples; one failing provider no longer discards a search of all providers; NASA SVS is on hold.
+- Checks: canonical validator and `scripts/check_all.sh`. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.191.1, 2026-12-22
 
 Trigger: owner-opened bounded task 2026-12-22 (GitHub housekeeping, package 1 of the five-repository evaluation). Before: PR #43 (1.190.1) was stale and conflicting, so Studio still recorded FrameMotion 0.25.0 while 0.26.0 was released.
