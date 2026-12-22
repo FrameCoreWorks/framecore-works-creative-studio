@@ -11,7 +11,7 @@
       "displayName": "FrameCore Works Creative Studio",
       "source": "./plugins/framecore-work-creative-studio",
       "description": "Creative direction and production planning for graphics, video, sound, stories, campaigns, copy, and prompts.",
-      "version": "1.191.3",
+      "version": "1.191.4",
       "category": "productivity",
       "dependencies": [
         "toolbox",
@@ -39,10 +39,10 @@
         "source": "git-subdir",
         "url": "https://github.com/FrameCoreWorks/framecore-open-assets.git",
         "path": "plugins/framecore-open-assets",
-        "sha": "6f439cba8861f028ced7e400b3f8b26789a2166b"
+        "sha": "a7bce222ec1758092a75b0c71d0a5af01806d656"
       },
       "description": "Search free media through official keyless APIs, inspect per-asset rights, and download verified files with provenance. Standalone companion from FrameCoreWorks/framecore-open-assets.",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "category": "productivity"
     },
     {

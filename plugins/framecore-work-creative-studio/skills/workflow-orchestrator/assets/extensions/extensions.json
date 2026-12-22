@@ -21,10 +21,10 @@
       "recommendation_priority": "second",
       "name": "FrameCore Works Toolbox",
       "repository": "https://github.com/FrameCoreWorks/framecore-works-toolbox",
-      "reviewed_commit": "ffeec36a07f2260bee4a5fb53845ef55a5c809df",
+      "reviewed_commit": "ddf3394ca7cd3a338f002e461321ecbca9f7b3f6",
       "package": {
         "name": "toolbox",
-        "version": "1.19.0"
+        "version": "1.22.0"
       },
       "license": "Toolbox: FrameCore Works; Earshot engine MIT (Leon Lin); each catalog entry its own",
       "kind": "native plugin",
@@ -198,10 +198,10 @@
       "id": "framecore-open-assets",
       "name": "FrameCore Open Assets",
       "repository": "https://github.com/FrameCoreWorks/framecore-open-assets",
-      "reviewed_commit": "6f439cba8861f028ced7e400b3f8b26789a2166b",
+      "reviewed_commit": "a7bce222ec1758092a75b0c71d0a5af01806d656",
       "package": {
         "name": "framecore-open-assets",
-        "version": "0.11.0"
+        "version": "0.12.0"
       },
       "license": "Apache-2.0 (plugin); per-asset rights",
       "kind": "native plugin",
@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "084e2ea61bfb5725152dd9cd5cddfbbd16add096",
+      "reviewed_commit": "1b91c9bb10015dd5c81912af363fd7bf104b3b8d",
       "package": {
         "name": "framemotion",
-        "version": "0.28.0"
+        "version": "0.33.2"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -323,10 +323,10 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "4e600d59366287b4d7c924a0832f7d93ff016924",
+      "reviewed_commit": "7b6e1210ed5d6fd6f81e9e0a2740fdbc10b15967",
       "package": {
         "name": "framecut",
-        "version": "0.4.0"
+        "version": "0.4.3"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",

@@ -1,8 +1,7 @@
-# Creative Studio 1.191.3
+# Creative Studio 1.191.4
 
-Trigger: owner request 2026-12-22 (Studio must know that Claude can use its own engine) and the five-repository evaluation on Claude Opus 5.6. Before: Studio sent footage-like coded films to a generator and its text named only ready engines.
+Trigger: owner-opened evaluation of the five repositories on Claude Opus 5.6 (2026-12-22); the companions' releases reached their `main`. Before: Studio named FrameMotion 0.28.0, FrameCut 0.4.0 and Toolbox 1.19.0, pinned Open Assets 0.11.0, and its audio skill did not know that FrameMotion can write music and effects in code.
 
-- **An engine for one film:** a coded film no ready engine draws is still possible. Claude can use a ready engine, find an open one and rebuild it, or write one for a single film ([routing boundaries](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/routing-boundaries.md#an-engine-for-one-film)). FrameMotion owns the choice and the build; Studio builds no engine itself.
-- **Companion versions:** FrameMotion 0.28.0 (`084e2ea`: settings for all 110 engines, music map) and FrameCut 0.4.0 (`4e600d5`: shot list, reading of speech, cuts counted in bars and beats) in both registries and the README.
-- **Repository only:** `scripts/host_eval.py` keeps the signed-in account's plugins and skills out of its isolated configuration and stops when one gets in; routing case RT22 asks for the FrameCut offer and the new RT26 for a whole production by Video Producer. Claude Opus 5.6 passes 22 of 22 routing cases ([host evals](docs/host-evals.md#results)).
+- **Companion versions** in the marketplace, both registries and the README: FrameMotion 0.33.2 (`1b91c9b`: all 110 engines reviewed, music and effects written in code, films keep the colours of the page), FrameCut 0.4.3 (`7b6e121`: sound map, captions keep the film's colours), Toolbox 1.22.0 (`ddf3394`: sound map, designed PDFs) and Open Assets 0.12.0 (`a7bce22`: modern photographs from the Library of Congress, a provider that refuses is paused).
+- **Handwritten sound:** Audio Production names FrameMotion's own-sound guide for music and effects written in code for one film.
 - No new skill. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).

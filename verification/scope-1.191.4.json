@@ -1,0 +1,28 @@
+{
+  "version": "1.191.4",
+  "baseline_tag": "v1.191.3",
+  "baseline": "b639df479a49e34dd3a32e9bc2874e5b4bc8836c",
+  "change_id": "CC-20261222-05",
+  "origin": "cloud-code",
+  "files": 779,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/audio-production-director/SKILL.md",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 769,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.191.4 names FrameMotion 0.33.2, FrameCut 0.4.3 and Toolbox 1.22.0, pins Open Assets 0.12.0, and its audio skill points to FrameMotion's guide for music and effects written in code. No new skill. Hosted plugin pending; the Claude apps, ChatGPT Work and Codex NOT_RUN."
+}
