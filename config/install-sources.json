@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.195.3",
+  "version": "1.195.4",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 1071,
-      "sha256": "b3fa55fcda9e056da263cd27b1cc0c7e3a3f685fc2ccc5d866b19ecb40cac63c"
+      "sha256": "d006284bffdbbfa4fbb64aa73bb69c4b4324af0ccac44240cf8075ab46486e5f"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2465,
-      "sha256": "7e59c1207baea2d22dc303ab5ccbf87e39de29ffdcda9e7802da1811a748b332"
+      "sha256": "0b15805ac282df263cad130597dfc55fd91275424493ce0a305f8407761bcb19"
     },
     {
       "path": "LICENSE",
@@ -65,7 +65,7 @@
     {
       "path": "README.md",
       "bytes": 7530,
-      "sha256": "d93e1d081e70d40c6381c2f074c12fd6107dfdf79211721e9294ad64eb66212c"
+      "sha256": "8203859f2742fc8beb17ba583719b8f7a43e723e825dfd4679de9f46098cbb52"
     },
     {
       "path": "assets/logo.png",
@@ -94,8 +94,8 @@
     },
     {
       "path": "docs/knowledge-map.md",
-      "bytes": 18386,
-      "sha256": "f347289b140e07f65439909c505786e2c801c52d6b449f79ce4e22d768831cf7"
+      "bytes": 18947,
+      "sha256": "82df86f0e4ecde7638310db984a8b6410eafda4221fe404a8cf201f9b90a3957"
     },
     {
       "path": "docs/learning-mode.md",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "95442d254cad0cc00e9f1e2e5f2be2bbd3ca27508be55ae2d7c2b910fe8a6c38"
+      "sha256": "031012928ee57d397e024eddea087e181cee472fa843649d33d0fa6df889774b"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,13 +124,13 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 410376,
-      "sha256": "8804d0089194b1db19c0b3539979de0706956b7357699f5049922783f4eaefa2"
+      "bytes": 412171,
+      "sha256": "a655d7a762c3058427398367191072dbd46349b817dc0fff0e9f386a9cd44547"
     },
     {
       "path": "docs/research-ledger.json",
-      "bytes": 14163,
-      "sha256": "6734148c1cf3fcc0ccb18045a6de1a2ade46379cfd6c5b82df8ff46474cb9669"
+      "bytes": 15872,
+      "sha256": "8b6015eb6ff113e56a8ac0ff14080fb7f7df4230332661d3e2c22f9acb40e94c"
     },
     {
       "path": "docs/skill-naming.md",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2576,
-      "sha256": "f404ef4b8cb4b67670b405e9b96444ab8d83a8c68c7011d6bf33728987bac998"
+      "sha256": "4211c86b0803a1257905842cab193120b03a97fb34dc37ab6fd39b702ccec330"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -779,8 +779,8 @@
     },
     {
       "path": "scripts/validate-studio.mjs",
-      "bytes": 47782,
-      "sha256": "db03ab3b59c583fb372710e48dc42a4ebead4e3c94d7c4f265c1bc7a71ddf46c"
+      "bytes": 47872,
+      "sha256": "d9392cda8bf6235eb38dc8985902307d0057434fed1f6270bbe0181a432e201b"
     },
     {
       "path": "scripts/validate-workflow-kit.mjs",
@@ -814,8 +814,8 @@
     },
     {
       "path": "skills/audio-production-director/SKILL.md",
-      "bytes": 14327,
-      "sha256": "6cea40fc784e3dc2bfe11221c2e7e5087067ff1f25320e60172590353ad584cd"
+      "bytes": 14406,
+      "sha256": "0383dd4ced3371ff314af632228da2184e65e053fff398e25239b0456862d510"
     },
     {
       "path": "skills/audio-production-director/agents/openai.yaml",
@@ -854,8 +854,8 @@
     },
     {
       "path": "skills/audio-production-director/narration/references/elevenlabs-connector.md",
-      "bytes": 2281,
-      "sha256": "f9fa11b64725644a61db4b3c054b8ded2447c5044e6cbe2e8daae87ff7929fa9"
+      "bytes": 3772,
+      "sha256": "79d796ac2d7ca9118b8f46bf11641bdce193661d54712617cd869d7133ffa044"
     },
     {
       "path": "skills/audio-production-director/narration/references/formats.md",
@@ -899,8 +899,8 @@
     },
     {
       "path": "skills/audio-production-director/references/audio-edit-and-prompt-workbench.md",
-      "bytes": 6315,
-      "sha256": "f6bd72b39e3dda60a3207c0bbe322a8113faa3f4c625719fe846cff6ae1109a4"
+      "bytes": 7790,
+      "sha256": "dd89ce2e78a5d23611db3cc12487009143b725bf59c9ee2aaffac040e2c880f0"
     },
     {
       "path": "skills/audio-production-director/references/audio-evidence-and-av-handoff.md",
@@ -919,18 +919,18 @@
     },
     {
       "path": "skills/audio-production-director/references/music-provider-routing-and-rights.md",
-      "bytes": 6814,
-      "sha256": "fd6f4ef6e71887d0b628fbcf92dd658de6d1c36f071a27d306fe47d32ee63831"
+      "bytes": 10077,
+      "sha256": "c62083a1af42fd186228b7e570b561f48afd921f1cc74468aa35eb8176b9c96a"
     },
     {
       "path": "skills/audio-production-director/references/production-task-packet.md",
-      "bytes": 24233,
-      "sha256": "e83ee3e5de8e44a36b2d981b36227636a6b69bf29d9942c1b11dbc7b0e04aff8"
+      "bytes": 23435,
+      "sha256": "a06843ba8e84f9601e2cd54dce9fd4baef6a6dba60e3b6a621443ea38d62e6c4"
     },
     {
       "path": "skills/audio-production-director/references/voice-narration.md",
-      "bytes": 6062,
-      "sha256": "bf8a5debdab60ffe45769926dff897c08400613b8987f4ab6cf42b15387840e6"
+      "bytes": 7582,
+      "sha256": "5237f2d90ddb5144e4e4ee838f210152fda59fbb5743444dcbafe6a417e83b8a"
     },
     {
       "path": "skills/brief-architect/SKILL.md",
@@ -3454,8 +3454,8 @@
     },
     {
       "path": "skills/tool-routing-cost/references/provider-sources.md",
-      "bytes": 5572,
-      "sha256": "277f5ff1cf7eab433b96406fabcebf05917699571736797d9c14880f0e0fe8a7"
+      "bytes": 5722,
+      "sha256": "4d777fc4aaf83706d898339e5180ed7caa19b12332bc61cb32c57006be9fad9e"
     },
     {
       "path": "skills/tool-routing-cost/references/reference-capability-routing.md",
@@ -3550,7 +3550,7 @@
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 31921,
-      "sha256": "88a3d7dccc68faba3052f91a0835d5f87e78be73c0d57c9659a67b25b6b8ac02"
+      "sha256": "9018fb16ca6f99fb35b7f02d39ebdd850b7c19cdb03efd4cc0aa3f6c590fc9d8"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -3564,8 +3564,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/assets/capability-card.json",
-      "bytes": 24048,
-      "sha256": "9a2f8fc2c1e2d1685c1fd9d75d025c2382d70bc154d4c3fc50f5f98b915a1534"
+      "bytes": 24077,
+      "sha256": "b546ff2bc4af723522f12aceb33f8ff323df2f18cc1572a2d781be813a7f5f0e"
     },
     {
       "path": "skills/workflow-orchestrator/assets/cross-host-handoff.template.md",
@@ -3989,8 +3989,8 @@
     },
     {
       "path": "tests/studio.test.mjs",
-      "bytes": 33724,
-      "sha256": "cffe0c2a4c42d7067a58104a9f13b6e8cb24a88b190a8a036207a7aa2ad84fd9"
+      "bytes": 33836,
+      "sha256": "222d7b6c9f9929aa63e076232289cee84614750847786cdd2dc65cd3db1ff7bd"
     },
     {
       "path": "tests/studio_gate_test.py",
