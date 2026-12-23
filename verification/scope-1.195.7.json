@@ -1,0 +1,27 @@
+{
+  "version": "1.195.7",
+  "baseline_tag": "v1.195.6",
+  "baseline": "c8ca14ca1766cca8c01dbee616af50acd4c7538e",
+  "change_id": "CC-20261223-12",
+  "origin": "cloud-code",
+  "files": 796,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 787,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.195.7 says what FrameCut does with interviews and people talking to the camera, and names FrameMotion 0.42.0 and FrameCut 0.17.2."
+}

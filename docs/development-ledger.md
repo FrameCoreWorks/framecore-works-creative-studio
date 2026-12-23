@@ -2245,3 +2245,24 @@ Cross-host state:
 - GitHub: synchronized. `main` at `c8ca14c`; workflows Refresh current release notes 51375670408, Check Studio sources 51375670437, Publish verified Studio release 51375670431: success; [v1.195.6](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.195.6) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (796 of 796) ([record](../verification/github-publication-1.195.6.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261223-12
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-tmsvnj`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `6eca94e` (main, package 1.195.6); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.195.7)
+- Package version: 1.195.6 -> 1.195.7
+- Scope: Studio 1.195.7 says what FrameCut does with interviews and people talking to the camera, and names FrameMotion 0.42.0 and FrameCut 0.17.2.
+- Shared package changed: yes; 9 changed, 0 added, 0 removed ([scope](../verification/scope-1.195.7.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 opt-in browser tests skipped there), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 13 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 22 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 19 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 4 suite 30, 6 suite 31, 6 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 3 suite 37, 19 suite 38, 4 suite 39, 10 suite 40, 6 suite 41, 57 suite 42, 17 suite 43, 17 suite 44, 6 suite 45, 10 suite 46, 43 suite 47: PASS ([record](../verification/release-1.195.7.json))
+
+Cross-host state:
+
+- GitHub: pending (release commit, tag workflow and readback follow)
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run

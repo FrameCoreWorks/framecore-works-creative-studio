@@ -1,5 +1,13 @@
 # Historical development notes
 
+## 1.195.7, 2026-12-23
+
+Trigger: the owner's 2026-12-23 permission to keep improving, a second fresh-eyes check from an empty installation. Before: Studio named FrameCut 0.16.0 and FrameMotion 0.40.0, said nothing of FrameCut's work with people talking to the camera, and the handover listed an open point that was closed.
+
+- **Interviews and people talking to the camera:** the README and the extension registry say what FrameCut does with them: takes of a line side by side, two cameras or a separate sound recorder lined up by their sound, and a vertical crop built around the face.
+- **Companion versions:** FrameMotion 0.42.0 and FrameCut 0.17.2.
+- No new skill, no routing change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
 ## 1.195.6, 2026-12-23
 
 Trigger: owner request 2026-12-23 for better sound effects and music in all plugins. Before: Studio described the written score of FrameMotion 0.33.0 and nothing told the composer where an edit's moments are.
