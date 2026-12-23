@@ -50,6 +50,8 @@ class Channels(unittest.TestCase):
         snapshot = (PLUGIN / limits['snapshot']).read_text(encoding='utf-8')
         self.assertIn(f"Snapshot date: {limits['checked']}.", snapshot)
         self.assertEqual(limits['channels']['google-rsa-headline'], {'visible': 30, 'hard': 30, 'label': 'Google Ads RSA headline'})
+        self.assertEqual((limits['channels']['allegro-title']['hard'], limits['channels']['linkedin-intro']['hard']), (75, 3000))
+        self.assertIn('| 75 |', next(line for line in snapshot.splitlines() if line.startswith('| Allegro')))
 
     def test_over_a_hard_limit_exits_2(self):
         done = subprocess.run([sys.executable, str(TOOL), '--channel', 'google-rsa-headline', '--json', 'Miód lipowy prosto z pasieki w Beskidach'],
