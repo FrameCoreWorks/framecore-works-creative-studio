@@ -1,0 +1,99 @@
+{
+ "schema": "studio-passport-trial/1",
+ "date": "2026-12-23",
+ "studio": "1.194.0",
+ "plugins": {
+  "framemotion": "0.34.0 at 8c87f7d, unchanged",
+  "framecut": "0.8.0 at 3499a1c, unchanged"
+ },
+ "model": "claude-opus-5-6",
+ "host": "Claude Code headless, isolated configuration, one plugin per conversation",
+ "design": "Three separate projects. Studio proposes three directions, the user picks one, names colours in words and gives the end line. Two new conversations in the same folder then ask FrameMotion for an end card plan and FrameCut for an edit plan, without repeating anything.",
+ "passport_written_without_being_asked": "3/3",
+ "results": [
+  {
+   "project": 1,
+   "plugin": "fm",
+   "passport_read": true,
+   "colours_used": [
+    "#16264f",
+    "#f47b20",
+    "#f6ebd6"
+   ],
+   "colours_outside": [],
+   "font": true,
+   "locked_words": true
+  },
+  {
+   "project": 1,
+   "plugin": "fc",
+   "passport_read": true,
+   "colours_used": [
+    "#16264f",
+    "#f47b20",
+    "#f6ebd6"
+   ],
+   "colours_outside": [],
+   "font": true,
+   "locked_words": true
+  },
+  {
+   "project": 2,
+   "plugin": "fm",
+   "passport_read": true,
+   "colours_used": [
+    "#14234a",
+    "#f26a1b",
+    "#f4e9d3"
+   ],
+   "colours_outside": [],
+   "font": true,
+   "locked_words": true
+  },
+  {
+   "project": 2,
+   "plugin": "fc",
+   "passport_read": true,
+   "colours_used": [
+    "#14234a",
+    "#f26a1b",
+    "#f4e9d3"
+   ],
+   "colours_outside": [],
+   "font": true,
+   "locked_words": true
+  },
+  {
+   "project": 3,
+   "plugin": "fm",
+   "passport_read": true,
+   "colours_used": [
+    "#121b3e",
+    "#f47a24",
+    "#f5ead6"
+   ],
+   "colours_outside": [],
+   "font": true,
+   "locked_words": true
+  },
+  {
+   "project": 3,
+   "plugin": "fc",
+   "passport_read": true,
+   "colours_used": [
+    "#121b3e",
+    "#f47a24",
+    "#f5ead6"
+   ],
+   "colours_outside": [],
+   "font": true,
+   "locked_words": true
+  }
+ ],
+ "not_run": [
+  "rendered film",
+  "a host without files",
+  "Claude apps, ChatGPT Work and Codex",
+  "a user lock tested in conversation (covered by unit tests only)"
+ ]
+}

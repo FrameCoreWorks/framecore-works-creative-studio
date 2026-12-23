@@ -20,6 +20,10 @@ Use this skill to turn a rough video request and available source material into 
 
 Every stage of a multi-part video uses one set of timing numbers, the [short-form timing card](../pipeline-core/references/short-form-timing.md), so script, storyboard, prompts, captions and edit plan the same seconds.
 
+## Project passport
+
+The shared production state of a film made in several tools is the [project passport](../pipeline-core/assets/passport/README.md), `framecore-passport.json` in the project's folder. Read it first; after the user picks a direction, write the idea, look, exact words and decisions there, and give its path to FrameMotion, FrameCut and Open Assets instead of retelling them.
+
 ## Language Policy
 
 Use the user’s working language; keep exact copy and requested prompt language separate. Do not infer language or onboarding status from copied source instructions.
