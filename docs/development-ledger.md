@@ -2056,3 +2056,24 @@ Cross-host state:
 - GitHub: pending (release commit, tag workflow and readback follow)
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261223-03
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-0zdz4a`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `f9b5c12` (main, package 1.193.0); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.193.1)
+- Package version: 1.193.0 -> 1.193.1
+- Scope: Studio 1.193.1 names FrameMotion 0.34.0, FrameCut 0.7.0 and Toolbox 1.23.0 and pins Open Assets 0.13.0, whose Met downloads work again and which shows a numbered contact sheet to choose from. No new skill. Hosted plugin pending; the Claude apps, ChatGPT and Codex NOT_RUN.
+- Shared package changed: yes; 10 changed, 0 added, 0 removed ([scope](../verification/scope-1.193.1.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 opt-in browser tests skipped there), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 13 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 22 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 19 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 4 suite 30, 6 suite 31 (6 skipped; see the suite log for reasons), 6 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 3 suite 37, 19 suite 38, 4 suite 39, 57 suite 40, 17 suite 41, 17 suite 42, 6 suite 43, 10 suite 44, 43 suite 45: PASS ([record](../verification/release-1.193.1.json))
+
+Cross-host state:
+
+- GitHub: pending (release commit, tag workflow and readback follow)
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run

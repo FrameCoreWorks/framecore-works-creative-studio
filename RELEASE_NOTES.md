@@ -1,10 +1,7 @@
-# Creative Studio 1.193.0
+# Creative Studio 1.193.1
 
-Trigger: owner requests 2026-12-23: support for finding ideas on Claude Opus 5.6, and research of the artist and the song before a concept. Before: in separate conversations the model brought the same first idea to the same kind of brief (one bakery film three times out of three), and Studio read about a named song but not about the artist's later videos, profiles and genre.
+Trigger: owner request 2026-12-23 to review the companions and keep the set consistent; the companions' releases reached their `main`. Before: Studio pinned Open Assets 0.12.0, where every download from The Met failed and "old paper texture in 4K" returned paintings, and named FrameMotion 0.33.2, FrameCut 0.4.3 and Toolbox 1.22.0.
 
-- **Ideas that do not repeat:** the [ideas method](plugins/framecore-work-creative-studio/skills/pipeline-core/references/ideation-method.md) sets aside the model's own first ideas and draws random [idea seeds](plugins/framecore-work-creative-studio/skills/pipeline-core/assets/idea-seeds/README.md) (a viewpoint, a world, a turn, a limit). An open "make me something" gets one whole authored idea. New parts: help for a person who combines better than invents, and a look from the side at an idea that already exists.
-- **Know the subject first:** a named artist, song, brand, product, venue or event is [researched before the concepts](plugins/framecore-work-creative-studio/skills/research-evidence/references/subject-research.md) without being asked: earlier works, how they show themselves, the genre or field, neighbours. The reply opens with a short sourced portrait and ties each direction to it. Unreleased titles and lyrics never go into a search.
-- **Learning mode** has a fifteenth area, finding ideas.
-- **Generator facts:** Seedance 2.6 and 2.6 Flash, and an update on Hy-Image-3.5.
-- **Measured** ([study](verification/host-evals/2026-12-23-1.193.0-ideas-study.json)): on four briefs not used for tuning, 24 different ideas of 30 against 20, at about equal quality in blind judgments by a second model (fit to the brief 12:12, chosen 15:9). A birthday film for a grandfather came back the same three times out of three before, and different each time now. No person judged the ideas and no film was made from them.
-- No new skill. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+- **Companion versions** in the marketplace, both registries and the README: Open Assets 0.13.0 (`3d5074e`: Met downloads work, better matches for textures, files up to 96 MiB, a numbered contact sheet), FrameMotion 0.34.0 (`8c87f7d`: several engines in one film), FrameCut 0.7.0 (`256d36c`: colour matching, editor's check, edit ideas) and Toolbox 1.23.0 (`980b1cb`: a shorter list, a new README).
+- **Choosing pictures:** Studio shows the numbered contact sheet when a person picks pictures. It asks before changing a source only when the user named it, as Open Assets does since 0.12.0.
+- No new skill. Untested in the Claude apps, ChatGPT and Codex (`NOT_RUN`).
