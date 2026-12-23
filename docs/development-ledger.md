@@ -2221,6 +2221,6 @@ Verification:
 
 Cross-host state:
 
-- GitHub: pending (release commit, tag workflow and readback follow)
+- GitHub: synchronized. `main` at `7b6f7dd`; workflows Refresh current release notes 51359870802, Publish verified Studio release 51359870824, Check Studio sources 51359870826: success; [v1.195.5](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.195.5) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (796 of 796) ([record](../verification/github-publication-1.195.5.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
