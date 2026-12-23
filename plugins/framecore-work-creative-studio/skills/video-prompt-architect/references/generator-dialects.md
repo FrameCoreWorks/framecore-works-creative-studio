@@ -134,7 +134,7 @@ Observed by the owner on two music-video productions made from generated frames 
 | Meta Muse Video (cards as references) | dancing, crowds, body motion, dolly | 10 s at 1248×704 and 24 fps (below 1080p), the first 6–8 frames hazy, adds turn signals to cars, once returned another file; 25 fps in some modes |
 | Topaz upscaling | 704p clips to 1080p | cost: upscale only the ranges used in the edit |
 | RIFE (local interpolation) | slow motion and tempo changes | melts hands on large jumps, slow on CPU |
-| Motion transfer from a reference video | an exact motion pattern | changed the character's face; dropped |
+| Motion transfer from a reference video | an exact motion pattern | changed the character's face; dropped (for a face as the driver, see [facial performance transfer](facial-performance-transfer.md)) |
 
 - Dancing and crowds go to a model that takes character cards as references; props and mechanics to a first-and-last-frame model. "static camera" alone did not hold the camera still in H3: an end frame did.
 - Strip generator sound at intake and trim hazy first frames (`scripts/clip_review.py --expect-silent` reports both).
