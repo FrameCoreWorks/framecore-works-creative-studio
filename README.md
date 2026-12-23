@@ -25,7 +25,7 @@ Click to hear [ten example sounds](https://framecoreworks.github.io/framecore-wo
 - **Ideas:** when you do not know what to make, Studio sets aside what everyone in your field shows, offers two or three different directions and lets you mix their parts. A named artist, brand or place is researched first, with sources.
 - **Graphics and advertising:** posters, flyers, banners, social posts and campaign looks.
 - **Video and motion graphics:** reels, ads, animated type, explainers, storyboards and shot plans; coded motion is built and rendered by the FrameMotion companion.
-- **Editing:** your own footage cut into a film with captions, animation and sound in one timeline, by the FrameCut companion.
+- **Editing:** your own footage cut into a film with captions, animation and sound in one timeline, by the FrameCut companion; interviews too, with several takes or two cameras and a vertical version built around the face.
 - **Writing:** headlines, slogans, descriptions and dialogue in your audience's language.
 - **Prompts and references:** instructions for image and video generators, with references that guide the project.
 - **Music, voice and sound:** music ideas, lyrics, voice-over and sound design matched to the picture.
@@ -63,9 +63,9 @@ Each guide also holds the step-by-step terminal procedure, checks and updates fo
 
 ## For advanced users
 
-Companion versions Studio was checked with (23 December 2026): FrameMotion 0.40.0, FrameCut 0.16.0, Toolbox 1.25.2 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.1 (pinned by this marketplace).
+Companion versions Studio was checked with (23 December 2026): FrameMotion 0.42.0, FrameCut 0.17.2, Toolbox 1.25.2 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.1 (pinned by this marketplace).
 
-Source version: **1.195.6**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
+Source version: **1.195.7**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
 
 [![Check Studio sources](https://github.com/FrameCoreWorks/framecore-works-creative-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/FrameCoreWorks/framecore-works-creative-studio/actions/workflows/checks.yml)
 
