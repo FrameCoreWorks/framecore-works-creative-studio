@@ -11,7 +11,7 @@
       "displayName": "FrameCore Works Creative Studio",
       "source": "./plugins/framecore-work-creative-studio",
       "description": "Creative partner for ideas, ads, video, motion, graphics, writing, music and sound: finds the direction with you, plans the production, makes what your assistant can make and coordinates its companion plugins.",
-      "version": "1.195.4",
+      "version": "1.195.5",
       "category": "productivity",
       "dependencies": [
         "toolbox",
@@ -53,7 +53,7 @@
         "url": "https://github.com/framecoreworks/framemotion.git",
         "path": "plugins/framemotion"
       },
-      "description": "Motion graphics from code: idea, storyboard, build, render and frame QA of finished MP4 films, standalone or as Creative Studio's motion companion.",
+      "description": "Motion graphics from code, from the idea to a finished film: type and logos, product films, charts, characters and sound, checked frame by frame. Works standalone or as Creative Studio's motion companion.",
       "category": "productivity"
     },
     {

@@ -262,7 +262,7 @@
       "reviewed_commit": "2a14eefa839285334eb20c2257c1bdea0acad1d9",
       "package": {
         "name": "framemotion",
-        "version": "0.35.0"
+        "version": "0.38.1"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -326,7 +326,7 @@
       "reviewed_commit": "e3d52c3fc08bc29f3b770e471e1b5b0b9089600f",
       "package": {
         "name": "framecut",
-        "version": "0.13.0"
+        "version": "0.13.1"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",

@@ -1,5 +1,13 @@
 # Historical development notes
 
+## 1.195.5, 2026-12-23
+
+Trigger: a fresh-eyes check of the five repositories on 2026-12-23. Before: the README and both registries named FrameMotion 0.35.0 and FrameCut 0.13.0, three and one releases behind, and FrameMotion's description listed work steps while the other companions say what the user gets.
+
+- **Companion versions:** FrameMotion 0.38.1 (188 fewer files to install, films from several engines keep their full length under short music, a light copy of a film for the phone) and FrameCut 0.13.1.
+- **One form of description** for all four companions in the marketplace.
+- No routing or skill change. Untested in the Claude apps, ChatGPT and Codex (`NOT_RUN`).
+
 ## 1.195.4, 2026-12-23
 
 Trigger: owner request 2026-12-23 to bring the newest know-how in; the sound cards dated from 2026-09-28 and the validator did not watch them. This release rereads music, voice and sound-effect generators at the makers' pages. Before: Studio tied Suno's commercial rights to the subscription (since 3 September they follow a paid download), called Eleven Music cleared for nearly all commercial uses without naming film, TV and radio as excluded, did not know Lyria 4 or Eleven v4, and gave no advice for reading Polish aloud.

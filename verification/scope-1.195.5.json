@@ -1,0 +1,27 @@
+{
+  "version": "1.195.5",
+  "baseline_tag": "v1.195.4",
+  "baseline": "2e188edd8e8d4cf3a5bd532323ef889f50f03a10",
+  "change_id": "CC-20261223-10",
+  "origin": "cloud-code",
+  "files": 796,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 787,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.195.5 names FrameMotion 0.38.1 and FrameCut 0.13.1 and describes FrameMotion in the same form as the other companions."
+}
