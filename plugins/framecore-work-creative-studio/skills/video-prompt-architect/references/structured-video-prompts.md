@@ -21,7 +21,7 @@ Checked 2026-10-25 on the makers' own guides unless a row says otherwise. Read w
 | --- | --- | --- |
 | `target` | Generator, surface (app, API, aggregator) and mode (text, image, first and last frame, reference, extend, edit) | Each maker's capability page |
 | `settings` | `duration_s`, `aspect_ratio`, `resolution`, `audio`, `seed`: compiled to parameters, never prose | Sora guide; Kling settings; Veo 3.1 page |
-| `references[]` | `id`, kind (image, video, audio), role (first frame, last frame, character, style, voice, motion) and the label the generator expects (`<<<image_1>>>`, "Image 1", `<FIRST_FRAME>`, Sora `characters`) | Kling; Wan; Seedance; Gemini Omni; Sora |
+| `references[]` | `id`, kind (image, video, audio), role (first frame, last frame, character, style, voice, motion) and the label the generator expects (`<<<image_1>>>`, `@Image1`, "image 1", Sora `characters`; Gemini Omni 1.2 takes plain words, its older `<FIRST_FRAME>` tags no longer work) | Kling; Wan; Seedance; Gemini Omni; Sora |
 | `summary` | One sentence for the whole clip | Seedance 2.5 opens with one; Veo's formula |
 | `style` | Medium, film look, grade, three to five palette anchors | Sora; Veo; Wan stylization |
 | `subjects[]` | `id` and identity anchors (age, hair, wardrobe, distinctive traits, voice), repeated word for word in every shot | Sora; LTX; Veo |
@@ -44,6 +44,7 @@ Checks before compiling: shots start at 0 and touch without gaps or overlaps, th
 | Sora 2 | A prose scene, then headed blocks `Cinematography:`, `Actions:` (bullets), `Dialogue:` (labelled speakers), `Background Sound:`; for an exact cut, a timed shot list; `seconds`, `size`, `characters` and `input_reference` as API fields |
 | Runway Gen-4.5 | Visual and motion description in prose, rough timestamps within the clip; positive phrasing only |
 | Kling 3.0 | One prompt string, or custom multi-shot: `multi_prompt[{index, prompt, duration}]` (API) or `shot n, …` in the app; speaker and tone before each line; Polish dialogue is translated to English by the model, so record it separately |
+| Kling 4.0 | One prompt string: assets with their jobs (`@Image1 defines …`), then numbered shots with times and "no extra shots"; desired pictures instead of negatives, except "no subtitles" and "no background music"; Polish speech is not listed |
 | Seedance 2.x | One-sentence summary, the plot, then a timeline without gaps; the official notation: dialogue in `{}`, sound effects in `<>`, music in `（）`, subtitles in `【】`; bind subjects to images (`<Subject_1>@<Image_1>`); positive constraints ("no subtitles") |
 | Wan | Entity, scene and motion, then light, shot size, angle, lens and camera move; several shots as `Shot 1 [0-3 s] …`; voice as line plus emotion, tone, speed |
 | LTX | One flowing paragraph in the present tense, about four to eight sentences; no shot list or numbered beats unless each cut is also described in prose; dialogue in quotes |

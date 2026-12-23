@@ -79,13 +79,13 @@ test('the capability card names real tools and owners and is linked where capabi
 test('dated generator snapshots and the research owner agree on each snapshot date', () => {
   assert.ok(!codes(validateStudio(source)).includes('SNAPSHOT_DATE'));
   const video = 'skills/research-evidence/references/video-generator-snapshot.md';
-  assert.match(fs.readFileSync(path.join(source, video), 'utf8'), /^Snapshot date: 2026-10-09\./m);
+  assert.match(fs.readFileSync(path.join(source, video), 'utf8'), /^Snapshot date: 2026-12-23\./m);
   withFixture(root => {
-    edit(root, video, text => text.replace('Snapshot date: 2026-10-09.', 'Snapshot date: 2026-11-30.'));
+    edit(root, video, text => text.replace('Snapshot date: 2026-12-23.', 'Snapshot date: 2027-01-30.'));
     assert.ok(codes(validateStudio(root)).includes('SNAPSHOT_DATE'), 'a refreshed snapshot needs its new date where it is linked');
   });
   withFixture(root => {
-    edit(root, video, text => text.replace('Snapshot date: 2026-10-09.', 'Checked recently.'));
+    edit(root, video, text => text.replace('Snapshot date: 2026-12-23.', 'Checked recently.'));
     assert.ok(codes(validateStudio(root)).includes('SNAPSHOT_DATE'));
   });
 });
@@ -94,7 +94,7 @@ test('a dated generator card older than 60 days gives a warning, never an error'
   const card = 'skills/research-evidence/references/image-generator-snapshot.md';
   const stale = result => result.canonical.warnings.filter(w => w.startsWith(`STALE_CARD ${card}`));
   assert.equal(stale(validateStudio(source, {today: new Date('2026-10-01T00:00:00Z')})).length, 0);
-  const late = validateStudio(source, {today: new Date('2026-12-17T00:00:00Z')});
+  const late = validateStudio(source, {today: new Date('2027-03-15T00:00:00Z')});
   assert.equal(stale(late).length, 1);
   assert.equal(late.status, 'PASS');
 });
