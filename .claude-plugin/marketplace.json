@@ -4,13 +4,13 @@
     "name": "FrameCore Works",
     "url": "https://github.com/FrameCoreWorks"
   },
-  "description": "FrameCore Works plugins for Claude Code and the Claude apps.",
+  "description": "Creative Studio and its companions: FrameMotion, FrameCut, Toolbox and Open Assets.",
   "plugins": [
     {
       "name": "framecore-work-creative-studio",
       "displayName": "FrameCore Works Creative Studio",
       "source": "./plugins/framecore-work-creative-studio",
-      "description": "Creative direction and production planning for graphics, video, sound, stories, campaigns, copy, and prompts.",
+      "description": "Creative partner for ideas, ads, video, motion, graphics, writing, music and sound: finds the direction with you, plans the production, makes what your assistant can make and coordinates its companion plugins.",
       "version": "1.195.0",
       "category": "productivity",
       "dependencies": [
@@ -21,7 +21,7 @@
     },
     {
       "name": "toolbox",
-      "description": "Browse reviewed FrameCore Works tools by task, check their installation route, and run the built-in Earshot audio capability.",
+      "description": "Reviewed extra tools for design, writing, video, marketing and code, picked from a numbered list, with the built-in Earshot sound engine. Works standalone or as Creative Studio's tools companion.",
       "category": "productivity",
       "source": {
         "source": "git-subdir",
@@ -39,10 +39,10 @@
         "source": "git-subdir",
         "url": "https://github.com/FrameCoreWorks/framecore-open-assets.git",
         "path": "plugins/framecore-open-assets",
-        "sha": "3f3304f0f2b95687df912304816a050ef7126af7"
+        "sha": "ddc58b7240cfdbede30979a16db63b9f9048ea79"
       },
-      "description": "Search free media through official keyless APIs, inspect per-asset rights, and download verified files with provenance. Standalone companion from FrameCoreWorks/framecore-open-assets.",
-      "version": "0.15.0",
+      "description": "Free photos, illustrations, textures, 3D models, video, music and sound, each with a checked licence and a credit record. Works standalone or as Creative Studio's asset companion.",
+      "version": "0.15.1",
       "category": "productivity"
     },
     {

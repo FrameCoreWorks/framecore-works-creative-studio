@@ -38,7 +38,7 @@ Of three directions, one or two start from a seed; the others start from the cli
 
 ## 2. Collect real material
 
-What belongs to this client only: a fact about the product or how it is made, a place, a time of day, a customer ritual, a contradiction, a number, a constraint, the name itself (its sound, its letters, its meaning). Unknown facts stay unknown and are asked for or labelled; never invent one to make an idea work. Aim for about eight to twelve such facts before generating; each one is also a picture to find or a reference to search for, so the same list later feeds the imagery. A named artist, brand, product, venue or event is [researched first](../../research-evidence/references/subject-research.md), without being asked.
+What belongs to this client only: a fact about the product or how it is made, a place, a time of day, a customer ritual, a contradiction, a number, a constraint, the name itself (its sound, its letters, its meaning). Unknown facts stay unknown and are asked for or labelled; never invent one to make an idea work. Aim for about eight to twelve such facts before generating; each one is also a picture to find or a reference to search for, so the same list later feeds the imagery. A named artist, brand, product, venue or event is [researched first](../../research-evidence/references/subject-research.md), without being asked. A small local business that is already open is found in one or two searches, its name with its town. The name of one that has not opened yet may still be private: do not search it unasked, say in one line that the name is unchecked and offer the check.
 
 ## 3. Generate through lenses
 

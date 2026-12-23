@@ -53,6 +53,9 @@ class TeamTest(unittest.TestCase):
         self.assertNotIn('Read first', text)
         self.assertNotIn('p.json', text)
 
+    def test_list_names_roles_in_english_first(self):
+        self.assertIn('Creative director (Dyrektor kreatywny)', run('list'))
+
     def test_unknown_role_is_refused(self):
         self.assertIn('no role "chef"', run('brief', 'chef', '--task', 'x', '--out', 'y', code=1))
 

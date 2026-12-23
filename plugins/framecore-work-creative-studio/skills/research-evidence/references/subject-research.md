@@ -29,6 +29,8 @@ Look at pictures where the host can open them (a thumbnail, a cover, a still); o
 
 A small or new artist may have almost nothing online. Say so, ask for one link or three pictures they like, and work from the song.
 
+A small local business (a bakery, a salon, a one-person studio) that is already open gets one or two searches, its name with its town: what does it show, what do its neighbours all show, does another nearby use the same name? One that has not opened yet may not want its name out: go on with the directions, say in one line that the name is unchecked, and offer the check before anything is printed.
+
 ## 3. Turn it into a one-page portrait
 
 Eight lines at most, each with a source or marked as interpretation:
