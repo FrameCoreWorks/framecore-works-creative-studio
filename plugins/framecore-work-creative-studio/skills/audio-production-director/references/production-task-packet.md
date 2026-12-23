@@ -128,15 +128,11 @@ Record: the artifact actually available; the user's target; the observed failure
 
 ## 5. Google Flow Music and Lyria evidence-sensitive notes
 
-This is a historical evidence snapshot, not the live source of truth. Its exact original check date is `Unknown` in the portable package; the external development log is not runtime evidence. Current claims trigger research: re-run it and record the current access date and scope before current claims. Search leads include the [Lyria prompt guide](https://deepmind.google/models/lyria/prompt-guide/), the [Lyria 3.5 model card](https://deepmind.google/models/model-cards/lyria-3-5/), the [Flow Music song workflow](https://support.google.com/flow/answer/17084348?hl=en), and the [Flow Music music-video help page](https://support.google.com/flow/answer/17084421?hl=en).
+Models, limits, prices and rights live in the dated [provider card](music-provider-routing-and-rights.md); read it first and refresh the exact target. Sources read on 2026-12-23: the [Lyria music generation guide](https://aistudio.google.com/docs/music-generation), the [Lyria prompt guide](https://aistudio.google.com/docs/lyria-prompt-guide) and the [Flow Music help](https://support.google.com/flow/answer/17083868?hl=en).
 
-### Historical notes to recheck
-
-- The snapshot recorded Google Flow Music branding and the older ProducerAI name; names are search leads, not proof of the user's current interface.
-- The snapshot recorded Lyria 3.5 for song creation and guidance on genre/blend and era, tempo, instruments, dynamics, vocal character/language, lyrics, and image inspiration. Verify which dimensions the selected current route supports.
-- The snapshot recorded product-level song workflows such as prompt creation and, where available, Compose, section edits/Replace, Cover and Extend. Verify current documentation, active control and plan before promising any of them.
-- The product interface's supported text/image/audio inputs do not automatically prove each modality is an input to the underlying Lyria model. The model card and app surface are different evidence layers.
-- The historical notes recorded a help-page video model selector without a stable exact model name, and differing announcement/marketing descriptions. They establish no present model/version; use `unknown_runtime` until current evidence resolves the selected interface.
+- Flow Music and the Lyria models are different layers. What the Gemini API documents for Lyria 4 (timed edits, one stem per turn, an instrumental reference clip) is not proof of a control in the Flow Music app, whose help does not name the model version.
+- Image input belongs to Lyria 3.5, not Lyria 4. Check which model the selected surface runs before asking for a picture as inspiration.
+- Compose, Replace, Cover and Extend in Flow Music, and its music-video tools, were recorded earlier and not reread: verify the active control and plan before promising any of them.
 
 ### Operational caution
 

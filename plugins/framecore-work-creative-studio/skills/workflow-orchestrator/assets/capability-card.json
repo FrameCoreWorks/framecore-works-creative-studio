@@ -312,7 +312,7 @@
       "id": "music_generation",
       "executed_by": "external",
       "owner": "audio-production-director",
-      "does": "Song, voice and music generators such as Suno, ElevenLabs or Flow Music run outside Studio",
+      "does": "Song, voice, music and sound-effect generators such as Suno, ElevenLabs, Lyria, Flow Music or Mirelo run outside Studio",
       "tools": [],
       "requires": [
         "host_tool"

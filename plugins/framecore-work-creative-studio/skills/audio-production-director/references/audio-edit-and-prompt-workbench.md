@@ -30,19 +30,28 @@ Mark cue onset, sustain and tail separately when timing matters. A planned click
 
 ## Compile for the selected destination
 
+Current models, limits and rights are in the dated [provider card](music-provider-routing-and-rights.md); recheck the selected surface before a paid run. The forms below were read on 2026-12-23 and not tested by generating.
+
 ### Suno interface
 
-Current official help distinguishes Custom lyrics, Styles and Instrumental controls. Put musical direction in the appropriate style field and preserve approved lyrics exactly in the lyrics field when that workflow is selected. Keep a director's cut map separate from sung text. Do not assume that second-by-second directions guarantee timed events or that website controls imply an available public API. If the user wants an instrumental, do not invent lyrics as scaffolding.
+Custom lyrics, Styles and Instrumental are separate controls. Put musical direction in the style field and preserve approved lyrics exactly in the lyrics field when that workflow is selected. Keep a director's cut map separate from sung text. Since v6 a section can be changed by describing the edit in plain words, so repair one section instead of regenerating an accepted song. Do not assume that second-by-second directions guarantee timed events; a connected Suno MCP server is available only when its tools are in the host's list. If the user wants an instrumental, do not invent lyrics as scaffolding.
 
 ### Eleven Music API or website
 
-The API documents prompt and composition-plan routes. Its compose endpoint makes those alternatives mutually exclusive; duration, instrumental and seed controls have mode-specific conditions. Verify the selected model and current schema before emitting executable JSON. The composition guide uses ordered chunks, but a provider-neutral Studio cue map is not itself that request schema. The website need not expose all API fields.
+Choose one of two forms; the compose endpoint does not accept both.
 
-Translate approved cues into the supported structure, retaining exact text and distinguishing hard duration constraints from musical intent. A documented duration control is not evidence that a specific hit, word, cadence or perceived sync landed correctly. Keep licensing review separate from technical generation settings.
+- **Text prompt**, for a first sketch or one continuous mood: genre and era, mood, instruments with their recording, BPM and key, the arrangement in order, exclusions. Vocal timing can be written ("lyrics begin at 15 seconds", "instrumental only after 1:45"). For a loop give bars, BPM and key and say what must not happen (no intro, no fade).
+- **Composition plan**, when the picture sets the structure: up to 30 chunks of 3 to 120 seconds, each with a duration, text (section name, lyrics, inline direction) and positive and negative styles. The first chunk sets the character of the whole piece, so give it the fullest style list. Write styles in English, lyrics in the song's language. Turn the approved cut map into chunk lengths: a turn in the film is a chunk boundary.
+
+Verify the selected model and current schema before emitting executable JSON; a provider-neutral Studio cue map is not itself that request. The website need not expose all API fields. Retain exact text and distinguish hard duration constraints from musical intent. A documented duration control is not evidence that a specific hit, word, cadence or perceived sync landed correctly. Keep licensing review separate from technical generation settings.
+
+### Lyria in the Gemini API or AI Studio
+
+Lead with genre and era, then instruments with their texture, BPM, key and mood; give the form as `[Intro] -> [Verse] -> [Chorus]` and timed events as plain words ("drop at 12 seconds"). Put lyrics under a `Lyrics:` heading with section tags, backing vocals in parentheses, and write the prompt in the language to be sung; describe the voice by range and timbre. With Lyria 4 change one thing per turn and name what stays: the window (`0:12` to `0:20`), the section or the stem. Flow Music is a different surface: use only the controls the user sees there.
 
 ### Other user-selected providers
 
-Preserve the sonic brief and research the exact current product/model/surface. Deliver a provider-neutral complete prompt if native syntax is unverified; name the gap. Do not substitute Suno or ElevenLabs controls for a Google or other provider. Use [provider routing and rights](music-provider-routing-and-rights.md) for entry points and asset-level rights checks.
+Preserve the sonic brief and research the exact current product/model/surface. Deliver a provider-neutral complete prompt if native syntax is unverified; name the gap. Do not substitute one provider's controls for another's. Use [provider routing and rights](music-provider-routing-and-rights.md) for entry points and asset-level rights checks.
 
 ## Handoff to editing
 
