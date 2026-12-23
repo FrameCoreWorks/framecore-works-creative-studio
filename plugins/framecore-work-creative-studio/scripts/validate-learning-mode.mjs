@@ -3,7 +3,7 @@ import path from 'node:path';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {createHash} from 'node:crypto';
 
-export const learningDomainIds = ['static_graphics', 'typography_layout', 'story_screenplay', 'performance', 'character_reference', 'storyboard_sequence', 'cinematography', 'commercial_video', 'music_video', 'copy_voice', 'prompting', 'audio_music', 'editing_motion', 'campaign_workflow'];
+export const learningDomainIds = ['static_graphics', 'typography_layout', 'story_screenplay', 'performance', 'character_reference', 'storyboard_sequence', 'cinematography', 'commercial_video', 'music_video', 'copy_voice', 'prompting', 'audio_music', 'editing_motion', 'campaign_workflow', 'idea_finding'];
 export const learningCaseIds = Array.from({length: 29}, (_, i) => 'LM' + String(i + 1).padStart(2, '0'));
 export const canonicalWelcomeSha256 = 'bb77ed6d308f12176e88d072622065bf26fe138a705aa9ff01323401d8a2bdf0';
 export const englishWelcomeSha256 = '35057ae90fe3914df797f2744480a8674d8058cc61dee9c81e6024045ebe91d2';

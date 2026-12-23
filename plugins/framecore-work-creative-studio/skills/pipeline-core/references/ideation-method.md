@@ -22,9 +22,21 @@ When the client's name is itself one of these (the word for the category's mater
 
 Write the four to six answers down. They are a tool, not a ban: a default comes back only as a decision backed by a fact of this client, never by habit. Tell the user in one line, in their language, what you set aside and why (every competitor uses it).
 
+### Set aside your own first ideas too
+
+A category cliché is not the only habit. The idea that comes to you first also comes to you for every other person with a similar brief. Measured on 2026-12-23: in three separate conversations about a bakery that opens at five, Claude with this method set aside flour and golden light each time, and each time recommended the same scene, one customer saying good night and one saying good morning. Two bakeries would have received the same film. A Christmas card came back as a first star drawing a house in one golden line, again and again.
+
+So, before the lenses, write down privately the three ideas that come first, whole (event, turn, ending). They are the *model's* defaults. Do not offer them as they are: one may stay only when a fact of this client changes its event or ending so much that another client could not use it. Being clever or moving is no excuse; the first ideas usually are.
+
+### Draw a seed
+
+Thinking harder about the same words leads to the same place, so bring in something the brief does not contain. Where code runs, draw it ([idea seeds](../assets/idea-seeds/README.md)): `python3 <pipeline-core>/assets/idea-seeds/draw.py` gives each direction a viewpoint, a world with its own rules, a turn and a limit, at random. Without code, take from the [seed lists](../assets/idea-seeds/seeds.json) the entries whose numbers come from this conversation (letters in the client's name, the day of the month, the minute), not the ones you like.
+
+A seed is a push, not a subject. Ask what this viewpoint would notice in the brief, or which rule of that world matches a fact of the brief, and follow the answer; the seed itself may vanish from the finished idea, and is never explained to the user. When nothing true connects after an honest try, draw once more; after two draws work from the lens alone. An idea you could have written before the draw counts as a first idea: of three directions, at least two start from a seed. A forced link is worse than none, and the tests in step 6 apply unchanged. Use it for an open brief; never bend a precise one with it.
+
 ## 2. Collect real material
 
-What belongs to this client only: a fact about the product or how it is made, a place, a time of day, a customer ritual, a contradiction, a number, a constraint, the name itself (its sound, its letters, its meaning). Unknown facts stay unknown and are asked for or labelled; never invent one to make an idea work. Aim for about eight to twelve such facts before generating; each one is also a picture to find or a reference to search for, so the same list later feeds the imagery.
+What belongs to this client only: a fact about the product or how it is made, a place, a time of day, a customer ritual, a contradiction, a number, a constraint, the name itself (its sound, its letters, its meaning). Unknown facts stay unknown and are asked for or labelled; never invent one to make an idea work. Aim for about eight to twelve such facts before generating; each one is also a picture to find or a reference to search for, so the same list later feeds the imagery. A named artist, brand, product, venue or event is [researched first](../../research-evidence/references/subject-research.md), without being asked.
 
 ## 3. Generate through lenses
 
@@ -69,7 +81,31 @@ When several rounds converge on the same argument despite different styling, opt
 
 ## 7. Recommend and carry
 
-Recommend one direction with a concrete reason and one trade-off. In direct production of a complete brief, run steps 1 to 6 internally, make the strongest direction that is not a default unless the brief asks for a classic, and say in one line what was set aside. Record the chosen direction, its lens, its mechanism sentence and the set-aside defaults in Project State, so later stages and revisions keep them.
+Recommend one direction with a concrete reason and one trade-off. When the freshest idea and the one that serves the brief best are not the same, recommend the one that serves it and offer the other as the braver choice: in a blind comparison on 2026-12-23 ideas from seeds were judged easier to remember, but a weaker fit to the brief. In direct production of a complete brief, run steps 1 to 6 internally, make the strongest direction that is not a default unless the brief asks for a classic, and say in one line what was set aside. 
+
+**An open request to make something** ("make a card for my in-laws", "surprise me") gives you the whole idea to own, and a tidy version of the expected piece is a miss. Draw three seeds, sketch one idea from each in a line for yourself, and keep the one that fits these people best: with one answer nobody sees the repetition (without a draw, three separate card requests all became a family table that grows by one more chair). Then decide the event, the world, the sound and the ending yourself, say the idea in two sentences, and add one authored detail nobody asked for that belongs to these people or this occasion: a melody arranged for this film, a small thing that rewards a second viewing, an object only they would recognise. One such detail, not five. For a personal piece, ask for one true thing about the person (a habit, a dish, a family saying) in the same message as the idea, show where it would go, and make the idea stand without it. This freedom ends where the user's own decisions begin ([partner rule](../../workflow-orchestrator/references/studio-contract.md#partner-not-pusher)).
+
+Record the chosen direction, its lens, its mechanism sentence and the set-aside defaults in Project State, so later stages and revisions keep them.
+
+## With a person who combines
+
+Many people do not invent from nothing but are very good at joining, swapping and bending what is in front of them. Give them parts and let the last move be theirs.
+
+- **Loose pieces from the user** (a car, a neon sign, a tape). First find what each piece *does* and what it *lacks*, then let one supply what another is missing; that relation is the idea. Every piece must have a job: if one can be removed and the story still works, look again. The mood they share (nostalgia, night, rain) is not a relation.
+- **Parts to mix.** When the user says they like combining, answers with half of one direction, or is stuck between two, lay the material out as a small kit: three events (A), three worlds or forms (B), three endings (C), each a few words, every combination possible. Name one combination you would make and one that looks wrong but may be the best, then let them write "A2 + B1 + C3" and build exactly that.
+- **One question that opens, not a form.** When the user brings a first idea and wants to push it, give one surprising true fact about something in it, or one parallel from a distant field, in a sentence or two, and ask what it changes. One per message, two or three rounds, then list their versions word for word beside the original and let them choose. In a controlled study with 486 people this kind of question raised the quality of ideas and kept them varied and the person's own, while three ready suggestions did not raise quality and a model that improved the idea by itself made everyone's ideas alike ([Maier et al., CHI 2026](https://doi.org/10.1145/3772318.3791185); product ideas, not films).
+- **Keep their word.** The user's odd half-idea outranks your polished one. Build it at full strength before proposing an alternative, and name whose idea it was.
+
+## Stand beside the idea
+
+Use when the user asks to look at an idea from the side, to check it or to find another way ("spójrz na to z boku"); on your own recommended direction before a costly build; and when work has gone round in circles. Not on every small task, and never to reopen an idea the user has settled: then only flag what will not work.
+
+1. **Strip it.** Write the idea as a card of at most 60 words: what is seen, what happens, how it ends. No author, no title, no reasons, no praise. Everything that lives only in your explanation is now gone; if the card is dull, the explanation was the good part.
+2. **Read it cold.** Where the host has subagents and the user's settings allow one, give a fresh one only the card and the questions, without saying whose it is; a named author shifts a model's verdict ([EMNLP Findings 2026](https://aclanthology.org/2026.findings-emnlp.1571.pdf)). Otherwise do it yourself and call it a self-check, not an independent opinion. Questions: What did I just see? What is it for? Where would I stop watching? Have I seen it before, and where? What do I remember tomorrow?
+3. **Solve it another way.** From three positions, one sentence each: someone from a distant trade who has the same problem (how does a lighthouse, a goalkeeper or a baker do it?); the opposite, which gets the effect by removing the strongest element; the poor version, with a tenth of the budget and one evening. One of these often exposes what the idea really needs.
+4. **Decide.** Say one of three things plainly: *keep it* (and the one thing to protect), *turn it* (the same idea with one change, named), or *replace it* (the better solution in two sentences and what would be lost). Do not invent a flaw to look thorough; "keep it" is a full answer. The user decides.
+
+Comparing several ideas blind: put them on cards of equal length, in random order, without numbers of preference, and read them again in the reverse order; an order change that flips the winner means there is no winner yet. A model judging ideas prefers its own polish and agrees with people only in part, so the result is advice, and the user's choice is the evidence.
 
 ## Build it in the medium
 
