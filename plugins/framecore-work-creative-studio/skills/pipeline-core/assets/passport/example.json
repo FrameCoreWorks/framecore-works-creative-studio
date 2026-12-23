@@ -1,0 +1,38 @@
+{
+  "schema": "framecore-passport/1",
+  "revision": 7,
+  "updated": "2026-12-23",
+  "project": {"title": "Harbour lights, music video", "language": "en"},
+  "brief": {
+    "goal": "Premiere clip for a new single",
+    "audience": "Listeners who know the first album",
+    "deliverables": [{"id": "film", "format": "16:9", "seconds": 204}, {"id": "teaser", "format": "9:16", "seconds": 15}]
+  },
+  "subject": {
+    "name": "The Example Band",
+    "portrait": [
+      {"line": "Always on foot, never on a stage", "source": "last four videos"},
+      {"line": "First song in a major key", "source": "measured from the file"}
+    ],
+    "already_used": ["night drive", "one long take"]
+  },
+  "idea": {
+    "sentence": "A lighthouse keeper switches the light off for one song, and the town starts to shine by itself.",
+    "why": "The song is about being seen without a stage.",
+    "set_aside": ["storm at sea", "couple on a pier"]
+  },
+  "look": {
+    "colors": {"ground": "#0b1420", "ink": "#f2ead8", "accent": "#e8a13a"},
+    "fonts": {"display": {"family": "Oxanium", "weight": 700}, "text": {"family": "Inter", "weight": 400}},
+    "movement": "slow start, soft stop; things travel left to right",
+    "light": "one warm source low on the right",
+    "texture": {"grain": 0.3},
+    "repeats": "a small round light in every scene",
+    "never": ["pure black", "lens flares"]
+  },
+  "sound": {"direction": "close and dry; the chorus opens the room", "leaves_free": "the first line of every verse"},
+  "copy": [{"id": "title", "text": "Harbour lights", "locked": true}],
+  "assets": [{"path": "assets/harbour.jpg", "role": "sky reference", "source": "https://example.org/photo", "licence": "CC0"}],
+  "decisions": [{"date": "2026-12-23", "by": "user", "about": "idea", "choice": "Direction 2 with the ending of 3", "reason": "It ends on people, not on the light"}],
+  "locked": ["idea", "look.colors"]
+}

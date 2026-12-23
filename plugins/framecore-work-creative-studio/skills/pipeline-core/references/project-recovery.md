@@ -1,6 +1,6 @@
 # Project recovery and cross-host work
 
-Use for a long, interrupted or transferred project. Keep one shared Project State; a handoff and Memory Cache summarize that state rather than creating a second workflow. A resumed session checks actual assets and permissions before continuing from the last accepted artifact.
+Use for a long, interrupted or transferred project. Keep one shared Project State; a handoff and Memory Cache summarize that state rather than creating a second workflow. A `framecore-passport.json` in the folder ([passport](../assets/passport/README.md)) is read first. A resumed session checks actual assets and permissions before continuing from the last accepted artifact.
 
 ## Capability and persistence
 

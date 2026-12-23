@@ -24,6 +24,10 @@ Resolve the companion's skill from the host's catalog and read it before asking.
 
 A Toolbox catalog entry the user installed is a tool Studio may use, found by its skill in this host's catalog under any name: `<entry>:<skill>` from a Claude or Codex marketplace, or a private ChatGPT Work plugin saved from that entry ([Toolbox's Work route](https://github.com/FrameCoreWorks/framecore-works-toolbox/blob/main/plugins/toolbox/skills/toolbox/references/installation.md#chatgpt-work-an-entry-as-a-private-plugin); its plugin carries the upstream's name, for example `pinterest-references`). No registration is needed: before offering an entry, check the skill list for its name; when it is there, say in one line that Studio uses it for this step, read its skill and follow it for that step only. Studio keeps the brief, copy locks, plan and review, and checks the result as for any other engine; the entry never takes over the project. A private plugin listed but whose skill is not readable in this conversation loads in a new one; say so and continue with Studio's own route.
 
+## Project passport
+
+When the project has a `framecore-passport.json` ([passport](../assets/passport/README.md)), give the companion its path in the task and do not retell the idea, colours or words. FrameMotion and FrameCut start from its `look`, `idea` and `copy`; Open Assets searches for its `idea` and `look` and adds files with licences to `assets`; Toolbox takes `sound` for cues and effects. Afterwards read what they added. A companion version that does not know the passport gets the same values in the request text.
+
 ## Request
 
 Studio describes the task as a `framecore-task-request/1`:

@@ -52,7 +52,7 @@ Bring the portrait into the [ideation method](../../pipeline-core/references/ide
 
 If a direction would survive with another artist's name on it, it did not use the research. If it repeats an earlier video, say so and change it.
 
-In the reply, put two or three sentences of the portrait before the directions, with links, not the whole study. Offer the rest on request. Pass the portrait on to every later stage (storyboard, prompts, FrameMotion, FrameCut) so nobody researches it again.
+In the reply, put two or three sentences of the portrait before the directions, with links, not the whole study. Offer the rest on request. Pass the portrait on to every later stage (storyboard, prompts, FrameMotion, FrameCut) so nobody researches it again: in the [project passport](../../pipeline-core/assets/passport/README.md) it is `subject`.
 
 ## Limits
 

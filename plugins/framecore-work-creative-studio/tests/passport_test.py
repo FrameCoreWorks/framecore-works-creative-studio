@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""The project passport: shared file, locks, colours handed to the engines, comparison of a piece with it."""
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+FOLDER = Path(__file__).resolve().parents[1] / 'skills/pipeline-core/assets/passport'
+SCRIPT = FOLDER / 'passport.py'
+spec = importlib.util.spec_from_file_location('passport', SCRIPT)
+passport = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(passport)
+
+
+class PassportTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.dir = Path(self.temp.name)
+
+    def run_it(self, *args, cwd=None, code=0):
+        done = subprocess.run([sys.executable, str(SCRIPT), *args], cwd=cwd or self.dir, capture_output=True, text=True)
+        self.assertEqual(done.returncode, code, done.stdout + done.stderr)
+        return done.stdout + done.stderr
+
+    def doc(self):
+        return json.loads((self.dir / passport.NAME).read_text(encoding='utf-8'))
+
+    def start(self):
+        self.run_it('init', '--title', 'Światła portu', '--language', 'pl')
+        self.run_it('set', 'look.colors', '{"ground": "#0b1420", "ink": "#f2ead8", "accent": "#e8a13a"}')
+        self.run_it('set', 'idea.sentence', 'Latarnik gasi światło na jedną piosenkę.')
+
+    def test_example_is_valid(self):
+        doc = passport.load(FOLDER / 'example.json')
+        self.assertEqual(passport.check(doc, FOLDER)[0], [])
+        self.assertIn('Harbour lights', passport.show(doc))
+
+    def test_found_from_a_subfolder_and_never_doubled(self):
+        self.start()
+        deep = self.dir / 'film/scenes'
+        deep.mkdir(parents=True)
+        self.assertIn('Światła portu', self.run_it('show', cwd=deep))
+        self.assertIn('already has a passport', self.run_it('init', '--title', 'Second', cwd=deep, code=2))
+
+    def test_user_lock_holds_in_both_directions(self):
+        self.start()
+        self.run_it('decide', 'Kierunek 2', '--about', 'idea', '--lock', 'idea', '--lock', 'look.colors')
+        for where, value in (('idea.sentence', 'x'), ('look', '{}'), ('look.colors.accent', '#ffffff')):
+            self.assertIn('locked by the user', self.run_it('set', where, value, code=2))
+        self.run_it('set', 'look.movement', 'slow')
+        self.run_it('set', 'look.colors.accent', '#d7262b', '--user-said', 'daj czerwony')
+        self.assertEqual(self.doc()['look']['colors']['accent'], '#d7262b')
+        self.assertEqual(self.doc()['decisions'][-1]['choice'], 'daj czerwony')
+
+    def test_plugin_cannot_lock_and_empty_field_cannot_be_locked(self):
+        self.start()
+        self.assertIn('only a decision of the user', self.run_it('decide', 'x', '--by', 'framemotion', '--lock', 'idea', code=2))
+        self.assertIn('locked field is empty', self.run_it('decide', 'x', '--lock', 'sound', code=2))
+        self.assertNotIn('decisions', self.doc())
+
+    def test_look_matches_the_film_plan(self):
+        self.start()
+        out = json.loads(self.run_it('look'))
+        self.assertEqual(out['arg'], '#0b1420,#f2ead8,#e8a13a')
+        self.assertEqual(set(out['look']), {'ground', 'ink', 'accent'})
+
+    def test_compare_names_foreign_colours_and_missing_words(self):
+        self.start()
+        self.run_it('add', 'copy', '{"id": "t", "text": "Światła portu", "locked": true}')
+        good = self.dir / 'plan.json'
+        good.write_text(json.dumps({'look': {'ground': '#0B1420', 'accent': '#e8a13a'}, 'words': 'Światła portu'}), encoding='utf-8')
+        self.assertIn('follows the passport', self.run_it('compare', 'plan.json'))
+        (self.dir / 'page.html').write_text('<style>body{background:#0b1420;color:#f00}</style><h1>Światła <b>miasta</b></h1>', encoding='utf-8')
+        out = self.run_it('compare', 'page.html', code=1)
+        for part in ('#ff0000', 'accent #e8a13a is not used', 'locked words not found'):
+            self.assertIn(part, out)
+
+    def test_check_reports_errors_and_warnings(self):
+        self.start()
+        self.run_it('set', 'look.colors.ink', '#10202f')
+        self.run_it('add', 'assets', '{"path": "missing.jpg"}')
+        out = self.run_it('check')
+        for part in ('contrast', 'not on disk', 'no licence'):
+            self.assertIn(part, out)
+        self.run_it('set', 'look.colors.ink', 'cream')
+        self.assertIn('ERROR look.colors.ink', self.run_it('check', code=1))
+
+    def test_unknown_fields_survive_and_broken_file_is_not_replaced(self):
+        self.start()
+        doc = self.doc()
+        doc['later_field'] = {'a': 1}
+        (self.dir / passport.NAME).write_text(json.dumps(doc), encoding='utf-8')
+        self.run_it('set', 'sound.direction', 'dry')
+        self.assertEqual(self.doc()['later_field'], {'a': 1})
+        (self.dir / passport.NAME).write_text('{', encoding='utf-8')
+        self.run_it('set', 'sound.direction', 'wet', code=2)
+        self.assertEqual((self.dir / passport.NAME).read_text(encoding='utf-8'), '{')
+
+
+if __name__ == '__main__':
+    unittest.main()

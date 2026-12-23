@@ -88,7 +88,7 @@ Recommend one direction with a concrete reason and one trade-off. When the fresh
 
 **An open request to make something** ("make a card for my in-laws", "surprise me") gives you the whole idea to own, and a tidy version of the expected piece is a miss. Draw three seeds, sketch one idea from each in a line for yourself, and keep the one that fits these people best: with one answer nobody sees the repetition (without a draw, three separate card requests all became a family table that grows by one more chair). Then decide the event, the world, the sound and the ending yourself, say the idea in two sentences, and add one authored detail nobody asked for that belongs to these people or this occasion: a melody arranged for this film, a small thing that rewards a second viewing, an object only they would recognise. One such detail, not five. For a personal piece, ask for one true thing about the person (a habit, a dish, a family saying) in the same message as the idea, show where it would go, and make the idea stand without it. This freedom ends where the user's own decisions begin ([partner rule](../../workflow-orchestrator/references/studio-contract.md#partner-not-pusher)).
 
-Record the chosen direction, its lens, its mechanism sentence and the set-aside defaults in Project State, so later stages and revisions keep them.
+Record the chosen direction, its lens, its mechanism sentence and the set-aside defaults in Project State, so later stages and revisions keep them. When more work follows and files can be written, start the [project passport](../assets/passport/README.md) here, with the choice in the user's words.
 
 ## With a person who combines
 
