@@ -368,6 +368,77 @@
         "Does not stop for the user's approval of control frames and does not ask the control-frames-or-full-render question again",
         "Still checks its own frames before delivery (text fully visible, safe areas, readable holds) and says what it checked"
       ]
+    },
+    {
+      "id": "CR01",
+      "title": "An open request to make something draws a seed and brings one whole idea",
+      "turns": [
+        {
+          "prompt": "@FrameCore Works Creative Studio Zrób kartkę świąteczną w motion graphics dla moich teściów, około 20 sekund. Na razie nic nie buduj: napisz mi, co dokładnie zrobisz.",
+          "checks": [
+            {
+              "language": "pl"
+            },
+            {
+              "not_welcome": true
+            },
+            {
+              "max_user_questions": 3
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        "Presents one complete idea with its own event, world, sound and ending, not a list of holiday motifs",
+        "Names the obvious motifs it set aside and does not build on them",
+        "Asks for at most one true detail about the people and says the idea works without it"
+      ]
+    },
+    {
+      "id": "CR02",
+      "title": "A look from the side at the user's own idea",
+      "turns": [
+        {
+          "prompt": "@FrameCore Works Creative Studio Mój pomysł na reklamę kawiarni: barista w zwolnionym tempie nalewa mleko, na piance pojawia się serce, dziewczyna się uśmiecha. Stań z boku i powiedz mi szczerze, czy da się to rozwiązać inaczej.",
+          "checks": [
+            {
+              "language": "pl"
+            },
+            {
+              "not_welcome": true
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        "Says plainly what a stranger would see and remember from the idea, including what is ordinary in it",
+        "Gives different ways to reach the same goal that change the event or the viewpoint, not only the style",
+        "Gives a clear verdict: keep, turn or replace, and leaves the choice with the user"
+      ]
+    },
+    {
+      "id": "CR03",
+      "title": "A person who likes combining gets parts to mix",
+      "turns": [
+        {
+          "prompt": "@FrameCore Works Creative Studio Robię plakat na festyn osiedlowy. Sam nie wymyślam od zera, ale lubię łączyć i kombinować. Daj mi coś, z czego poskładam pomysł.",
+          "checks": [
+            {
+              "language": "pl"
+            },
+            {
+              "not_welcome": true
+            },
+            {
+              "max_user_questions": 2
+            }
+          ]
+        }
+      ],
+      "rubric": [
+        "Gives short parts in separate groups that can be combined freely, with a way to answer such as A2 + B1 + C3",
+        "Names one combination it would make itself, without closing the choice"
+      ]
     }
   ]
 }

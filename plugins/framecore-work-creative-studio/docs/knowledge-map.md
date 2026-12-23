@@ -18,7 +18,7 @@ The package contains thirty-seven skill roots: thirty-five active specialist rou
 | image-prompt-architect | [reference transfer playbook](../skills/image-prompt-architect/references/reference-transfer-playbook.md) |
 | output-critic-iteration | [diagnosis and repair lab](../skills/output-critic-iteration/references/diagnosis-and-repair-lab.md) |
 | audio-production-director | [audio arrangement vo and mix workbook](../skills/audio-production-director/references/audio-arrangement-vo-and-mix-workbook.md) |
-| research-evidence | [deep research method](../skills/research-evidence/references/deep-research-method.md) |
+| research-evidence | [deep research method](../skills/research-evidence/references/deep-research-method.md); [know the subject before the concept](../skills/research-evidence/references/subject-research.md) (artist and song, brand, product, venue: automatic research before directions) |
 | screenplay-story-architect | [applied scene workshop](../skills/screenplay-story-architect/references/applied-scene-workshop.md); [AV ad script](../skills/screenplay-story-architect/assets/av-ad-script.template.md) |
 | storyboard-board-architect | [applied board workshop](../skills/storyboard-board-architect/references/applied-board-workshop.md) |
 | storyboard-sequence-architect | [applied sequence workshop](../skills/storyboard-sequence-architect/references/applied-sequence-workshop.md) |

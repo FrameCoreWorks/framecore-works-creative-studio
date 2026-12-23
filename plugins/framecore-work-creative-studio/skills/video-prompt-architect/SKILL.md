@@ -25,7 +25,7 @@ music/audio text packets and conditional evidence-bounded audio triage; it has
 no bundled generation connector. A motion video Studio builds from code, with its designed sound, belongs to the
 Motion Graphics (FrameMotion plugin, `framemotion`), not to a generator prompt.
 
-**No idea yet.** When the user has no idea or asks you to propose, answer at once with two or three numbered directions for this brief, each different in mechanism: matching [ready templates](../pipeline-core/references/ideation-method.md#ready-templates) first (the [prompt examples](../pipeline-core/assets/prompt-examples/README.md) for the named model), the rest built with the [ideation method](../pipeline-core/references/ideation-method.md) from the subject's own physical action, after one line naming the obvious choice you set aside; then at most one question.
+**No idea yet.** When the user has no idea or asks you to propose, answer at once with two or three numbered directions for this brief, each different in mechanism: matching [ready templates](../pipeline-core/references/ideation-method.md#ready-templates) first (the [prompt examples](../pipeline-core/assets/prompt-examples/README.md) for the named model), the rest built with the [ideation method](../pipeline-core/references/ideation-method.md) from the subject's own physical action, after one line naming the obvious choice you set aside and without your own [first ideas](../pipeline-core/references/ideation-method.md#set-aside-your-own-first-ideas-too), which every user would get; then at most one question.
 
 ## Generator dialects
 

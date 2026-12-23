@@ -37,7 +37,7 @@ Linked module exercises can build one supplied or synthetic project, with artifa
 
 ## Coverage
 
-The [domain map](../skills/workflow-orchestrator/assets/learning-domains.json) links existing skills for 14 areas: graphics/illustration, typography, story/screenplay, character intent/performance, reference/identity, storyboard/sequence, camera/light, commercial video, music video, copy/brand voice, prompting, audio/music, editing/motion and campaign/workflow.
+The [domain map](../skills/workflow-orchestrator/assets/learning-domains.json) links existing skills for 15 areas: graphics/illustration, typography, story/screenplay, character intent/performance, reference/identity, storyboard/sequence, camera/light, commercial video, music video, copy/brand voice, prompting, audio/music, editing/motion, campaign/workflow and finding ideas.
 
 Webinar support covers structure and materials; acting support covers intent/blocking; voice support covers pace/pauses/emphasis; VFX support covers effect planning. Studio does not offer a complete live-broadcast engineering course, advanced simulation training, clinical voice coaching or professional certification. Each domain records its boundaries.
 

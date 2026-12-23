@@ -1,5 +1,16 @@
 # Historical development notes
 
+## 1.193.0, 2026-12-23
+
+Trigger: owner requests 2026-12-23: support for finding ideas on Claude Opus 5.6, and research of the artist and the song before a concept. Before: in separate conversations the model brought the same first idea to the same kind of brief (one bakery film three times out of three), and Studio read about a named song but not about the artist's later videos, profiles and genre.
+
+- **Ideas that do not repeat:** the [ideas method](../skills/pipeline-core/references/ideation-method.md) sets aside the model's own first ideas and draws random [idea seeds](../skills/pipeline-core/assets/idea-seeds/README.md) (a viewpoint, a world, a turn, a limit). An open "make me something" gets one whole authored idea. New parts: help for a person who combines better than invents, and a look from the side at an idea that already exists.
+- **Know the subject first:** a named artist, song, brand, product, venue or event is [researched before the concepts](../skills/research-evidence/references/subject-research.md) without being asked: earlier works, how they show themselves, the genre or field, neighbours. The reply opens with a short sourced portrait and ties each direction to it. Unreleased titles and lyrics never go into a search.
+- **Learning mode** has a fifteenth area, finding ideas.
+- **Generator facts:** Seedance 2.6 and 2.6 Flash, and an update on Hy-Image-3.5.
+- **Measured** ([study](https://github.com/FrameCoreWorks/framecore-works-creative-studio/blob/main/verification/host-evals/2026-12-23-1.193.0-ideas-study.json)): on four briefs not used for tuning, 24 different ideas of 30 against 20, at about equal quality in blind judgments by a second model (fit to the brief 12:12, chosen 15:9). A birthday film for a grandfather came back the same three times out of three before, and different each time now. No person judged the ideas and no film was made from them.
+- No new skill. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+
 ## 1.192.0, 2026-12-23
 
 Trigger: owner request 2026-12-23, from a reel where an animated Blender head drives the expressions of a photorealistic character. Before: Studio named motion transfer only as something that once changed a character's face, and had no method for driving a face from a video.

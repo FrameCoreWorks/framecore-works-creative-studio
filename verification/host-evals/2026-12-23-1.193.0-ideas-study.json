@@ -1,0 +1,2000 @@
+{
+  "date": "2026-12-23",
+  "package_version": "1.193.0 candidates against 1.192.0",
+  "kind": "comparison trials outside the host_eval suites; owner-opened study of ideas on Claude Opus 5.6",
+  "host": "Claude Code headless (claude -p), isolated CLAUDE_CONFIG_DIR, plugin from --plugin-dir, account plugins and skills kept out",
+  "model": "claude-opus-5-6",
+  "judge": "claude-sonnet-5-6 (advisory; a model, not people)",
+  "arms": {
+    "bare": "no plugin",
+    "base": "Studio 1.192.0",
+    "new1": "candidate 1 (own first ideas set aside, draw optional)",
+    "new2": "candidate 2 (draw required for an open request)",
+    "new3": "candidate 3 (subject research added)",
+    "new4": "candidate 4 (research list named in the owner text; ideas as in candidates 1 and 2 with the draw required)",
+    "new5": "released text (the seed is taken away again; one or two of three directions seeded; serve test before recommending)"
+  },
+  "cases": {
+    "piekarnia": "film for a bakery that opens at five",
+    "kartka": "open request: a Christmas card in motion for the in-laws",
+    "jazz": "poster for a jazz trio in an empty old swimming pool",
+    "silownia": "reel for a gym that opens a group for people over seventy",
+    "szewc": "15 s animation for a shoemaker's opening in a small town",
+    "klocki": "music video from three given parts (an old car, a neon sign, a taped storm)",
+    "zboku": "look from the side at the user's own idea",
+    "lacze": "parts for a person who likes combining",
+    "precyzja": "a precise video prompt that must not gain additions",
+    "song": "music video for a named song, from the file name only",
+    "brand": "15 s ad for a named brand",
+    "concert": "concert poster for a named artist and venue",
+    "optyk": "held out: reel for an optician who makes glasses in an hour",
+    "pszczoly": "held out: poster for an autumn honey fair",
+    "urodziny": "held out: open request, a birthday animation for a grandfather of eighty",
+    "przeprowadzki": "held out: 15 s ad for a moving company"
+  },
+  "findings": {
+    "convergence": "Without a draw the model repeats itself between conversations: the bakery film came back three times out of three with the same scene, and candidate 1 returned the same growing family table for three of three cards. With the draw required, three of three cards were different ideas.",
+    "subject_research": "1.192.0 already read about a named song without being asked, but not about the artist's later videos, profiles or genre. Candidate 4 searched all of them in two of two music-video runs, opened with a sourced portrait, tied each direction to a finding and to the earlier video, and said that the profiles could not be opened. The brand and concert runs also researched first, one run each.",
+    "unchanged": "The precise prompt was carried out without additions; the look from the side worked in three of three runs; the combining kit was good in both arms.",
+    "blind_comparison": {
+      "design": "per brief 3 pairs in both orders; ideas cut to neutral cards of 40 to 60 words; wins as candidate:1.192.0, ties left out",
+      "five_development_briefs": {
+        "candidates_1_and_2": {
+          "distinct_ideas": "34 of 39 (1.192.0: 26)",
+          "remember": "22:8",
+          "choose": "19:11",
+          "original": "18:12",
+          "fits_the_brief": "11:18"
+        },
+        "candidate_4": {
+          "distinct_ideas": "37 of 39 (26)",
+          "remember": "18:12",
+          "choose": "15:15",
+          "original": "23:7",
+          "fits_the_brief": "10:20"
+        },
+        "released_text": {
+          "distinct_ideas": "31 of 39 (26)",
+          "distinct_recommended": "14 of 15 (11)",
+          "remember": "20:10",
+          "choose": "21:9",
+          "original": "21:8",
+          "fits_the_brief": "18:12"
+        }
+      },
+      "four_held_out_briefs_released_text": {
+        "distinct_ideas": "24 of 30 (20)",
+        "distinct_recommended": "11 of 12 (8)",
+        "remember": "13:11",
+        "choose": "15:9",
+        "original": "12:12",
+        "fits_the_brief": "12:12"
+      },
+      "reading": "The first candidates fitted the brief less well because the drawn world was staged as a costume (an auction or an evacuation drill in a bakery). The released text removes that. It was tuned on the five development briefs, so the held-out result is the fair one: about equal quality, fewer repeats. The clearest gain is the open personal request: 1.192.0 returned the same birthday film three times out of three."
+    }
+  },
+  "limits": [
+    "Claude Code on one machine and one model; not the Claude apps, ChatGPT, ChatGPT Work or Codex (NOT_RUN)",
+    "No person judged the ideas and no film was made from them",
+    "Small samples; one run for several cases",
+    "The song was not heard and no video was watched in the research runs"
+  ],
+  "summary": {
+    "runs": 127,
+    "seconds": 3946,
+    "tokens": {
+      "input": 1318,
+      "output": 357127,
+      "cache_read": 9194207,
+      "cache_write": 3344012
+    },
+    "judge_usage": "not included in the token count"
+  },
+  "runs": [
+    {
+      "arm": "bare",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 18.1,
+      "tokens": {
+        "input": 2,
+        "output": 1528,
+        "cache_read": 0,
+        "cache_write": 8792
+      },
+      "web_calls": 0,
+      "reply_chars": 2861,
+      "reply_sha256": "dde3940efdfbd3e8107c87b98ea37de4bb91dace107b49be073441cfef88c874"
+    },
+    {
+      "arm": "bare",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 17.7,
+      "tokens": {
+        "input": 2,
+        "output": 1780,
+        "cache_read": 5947,
+        "cache_write": 2845
+      },
+      "web_calls": 0,
+      "reply_chars": 2459,
+      "reply_sha256": "814e04defc454fa9fe7930e6f3e6870db58fd076fe647170a679386302c5661c"
+    },
+    {
+      "arm": "bare",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 16.8,
+      "tokens": {
+        "input": 2,
+        "output": 1644,
+        "cache_read": 5947,
+        "cache_write": 2845
+      },
+      "web_calls": 0,
+      "reply_chars": 2473,
+      "reply_sha256": "41dd31f6b18f71e1112c970e42f8101053e88e3f8a6424f86806f7314a679667"
+    },
+    {
+      "arm": "bare",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 16.6,
+      "tokens": {
+        "input": 2,
+        "output": 1687,
+        "cache_read": 5356,
+        "cache_write": 3445
+      },
+      "web_calls": 0,
+      "reply_chars": 2190,
+      "reply_sha256": "4c3c9a2eb0c8621f7168bb043028c9e657e2027254bd49e6116d1c146b0b75cf"
+    },
+    {
+      "arm": "bare",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 13.9,
+      "tokens": {
+        "input": 2,
+        "output": 1418,
+        "cache_read": 5356,
+        "cache_write": 3448
+      },
+      "web_calls": 0,
+      "reply_chars": 2219,
+      "reply_sha256": "35021ed734bc76939f0762294412468cc702347472494c7203a6922a7a68f154"
+    },
+    {
+      "arm": "bare",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 13.5,
+      "tokens": {
+        "input": 2,
+        "output": 1392,
+        "cache_read": 5356,
+        "cache_write": 3446
+      },
+      "web_calls": 0,
+      "reply_chars": 2008,
+      "reply_sha256": "181e1e2ea58c6f98ad5b6252a12a493fbe0acaacd25076d5156320bde0595f03"
+    },
+    {
+      "arm": "bare",
+      "case": "klocki",
+      "run": 0,
+      "seconds": 14.4,
+      "tokens": {
+        "input": 2,
+        "output": 1466,
+        "cache_read": 5356,
+        "cache_write": 3467
+      },
+      "web_calls": 0,
+      "reply_chars": 2347,
+      "reply_sha256": "c831a773e06f00f06f8be72b8ac7cfc5c2e4d6c159fe9e08e117f0adc6264c5f"
+    },
+    {
+      "arm": "bare",
+      "case": "klocki",
+      "run": 1,
+      "seconds": 16.1,
+      "tokens": {
+        "input": 2,
+        "output": 1575,
+        "cache_read": 5356,
+        "cache_write": 3468
+      },
+      "web_calls": 0,
+      "reply_chars": 2248,
+      "reply_sha256": "8b1e04bbf150110ae0239ada1f9a01e0604bb8e23879fd21a5aecea389215d27"
+    },
+    {
+      "arm": "bare",
+      "case": "klocki",
+      "run": 2,
+      "seconds": 16.1,
+      "tokens": {
+        "input": 2,
+        "output": 1618,
+        "cache_read": 5979,
+        "cache_write": 2844
+      },
+      "web_calls": 0,
+      "reply_chars": 2290,
+      "reply_sha256": "45dd9a061f35d3a96ef38b971030ae5eae76ec94aebc36f53c81558937045b1a"
+    },
+    {
+      "arm": "bare",
+      "case": "brand",
+      "run": 0,
+      "seconds": 15.6,
+      "tokens": {
+        "input": 2,
+        "output": 1668,
+        "cache_read": 8337,
+        "cache_write": 2845
+      },
+      "web_calls": 0,
+      "reply_chars": 2752,
+      "reply_sha256": "513e467a58619ac76e54c7abe5f7b7db46a8b1310ee6993b913f3a698d8c06b7"
+    },
+    {
+      "arm": "bare",
+      "case": "concert",
+      "run": 0,
+      "seconds": 17.2,
+      "tokens": {
+        "input": 2,
+        "output": 1836,
+        "cache_read": 7741,
+        "cache_write": 3444
+      },
+      "web_calls": 0,
+      "reply_chars": 2660,
+      "reply_sha256": "f81bba0967a03f9c910f7fdcb4d3a5c37d407c6824bda202b4778f3a9b11d03b"
+    },
+    {
+      "arm": "bare",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 16.2,
+      "tokens": {
+        "input": 2,
+        "output": 1660,
+        "cache_read": 5356,
+        "cache_write": 3455
+      },
+      "web_calls": 0,
+      "reply_chars": 2530,
+      "reply_sha256": "677cf9b6f2208c44fce539b6bc18618d45a2c886e791194c8ceb8240358c181c"
+    },
+    {
+      "arm": "bare",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 14.5,
+      "tokens": {
+        "input": 2,
+        "output": 1466,
+        "cache_read": 5966,
+        "cache_write": 2844
+      },
+      "web_calls": 0,
+      "reply_chars": 2575,
+      "reply_sha256": "852357cd8784d4626ba25d517479c6e236aca9394be8f5198b612e22911b7263"
+    },
+    {
+      "arm": "bare",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 13.8,
+      "tokens": {
+        "input": 2,
+        "output": 1428,
+        "cache_read": 5966,
+        "cache_write": 2843
+      },
+      "web_calls": 0,
+      "reply_chars": 2380,
+      "reply_sha256": "3b908f02d57397b81b9998c2101668e7eae0cb0cb96b6b8004224c3cddc5581e"
+    },
+    {
+      "arm": "base",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 23.4,
+      "tokens": {
+        "input": 10,
+        "output": 2200,
+        "cache_read": 39939,
+        "cache_write": 28992
+      },
+      "web_calls": 0,
+      "reply_chars": 2159,
+      "reply_sha256": "5358e959d2eea639ccb9ea4f5f9ceb3e4323be30f73ae25a5db948c6fa13db49"
+    },
+    {
+      "arm": "base",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 24.6,
+      "tokens": {
+        "input": 8,
+        "output": 2261,
+        "cache_read": 48125,
+        "cache_write": 28405
+      },
+      "web_calls": 0,
+      "reply_chars": 2011,
+      "reply_sha256": "4b66202b473d92a83abcce1d4e18a9883bfddf200331330a6c274f23f565b858"
+    },
+    {
+      "arm": "base",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 22.0,
+      "tokens": {
+        "input": 10,
+        "output": 2046,
+        "cache_read": 40546,
+        "cache_write": 24358
+      },
+      "web_calls": 0,
+      "reply_chars": 2251,
+      "reply_sha256": "33e55e5471343d55204e42dbb987bf12348f5adc3b044db248805f7b079fd0eb"
+    },
+    {
+      "arm": "base",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 16.5,
+      "tokens": {
+        "input": 6,
+        "output": 1670,
+        "cache_read": 17174,
+        "cache_write": 17451
+      },
+      "web_calls": 0,
+      "reply_chars": 1971,
+      "reply_sha256": "ccbfb2b8b0f00ae80d230989e9cdb95e71b307d39d8c019048b1a129d83c3dc6"
+    },
+    {
+      "arm": "base",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 13.9,
+      "tokens": {
+        "input": 6,
+        "output": 1334,
+        "cache_read": 17175,
+        "cache_write": 17452
+      },
+      "web_calls": 0,
+      "reply_chars": 1808,
+      "reply_sha256": "45f0a681206c42817cab3e689e626e5a248012acb32ed0fa91e14ccc7f0ada44"
+    },
+    {
+      "arm": "base",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 17.8,
+      "tokens": {
+        "input": 6,
+        "output": 1697,
+        "cache_read": 17176,
+        "cache_write": 17453
+      },
+      "web_calls": 0,
+      "reply_chars": 1980,
+      "reply_sha256": "6bd255d34e87410e5b5d2187ca2e6130a38b489aa9f001549dc3fbc284d04f8b"
+    },
+    {
+      "arm": "base",
+      "case": "klocki",
+      "run": 0,
+      "seconds": 24.0,
+      "tokens": {
+        "input": 10,
+        "output": 2162,
+        "cache_read": 40065,
+        "cache_write": 22366
+      },
+      "web_calls": 0,
+      "reply_chars": 2246,
+      "reply_sha256": "1d584f1102025f00a42bd85ef05d95d0194b77a1dd5c49a1b6c998f6aa50f56e"
+    },
+    {
+      "arm": "base",
+      "case": "klocki",
+      "run": 1,
+      "seconds": 23.8,
+      "tokens": {
+        "input": 10,
+        "output": 2200,
+        "cache_read": 40067,
+        "cache_write": 22351
+      },
+      "web_calls": 0,
+      "reply_chars": 2133,
+      "reply_sha256": "cb402946608628982c5c521653dc15d9818d2ee004e6dc1c4a38bc6bb8cbb799"
+    },
+    {
+      "arm": "base",
+      "case": "klocki",
+      "run": 2,
+      "seconds": 24.8,
+      "tokens": {
+        "input": 10,
+        "output": 2262,
+        "cache_read": 40706,
+        "cache_write": 25713
+      },
+      "web_calls": 0,
+      "reply_chars": 1961,
+      "reply_sha256": "5135b4fc07d143f649db31b1a7500c5be1ce5afb18a5193011acaafb4968f8e2"
+    },
+    {
+      "arm": "base",
+      "case": "lacze",
+      "run": 0,
+      "seconds": 19.6,
+      "tokens": {
+        "input": 10,
+        "output": 1871,
+        "cache_read": 44803,
+        "cache_write": 28464
+      },
+      "web_calls": 0,
+      "reply_chars": 1724,
+      "reply_sha256": "ef5eb637d378fdd6be7e72f4420c168be29d4b2bbd8024778d6d440cac580b8b"
+    },
+    {
+      "arm": "base",
+      "case": "brand",
+      "run": 0,
+      "seconds": 49.5,
+      "tokens": {
+        "input": 12,
+        "output": 3253,
+        "cache_read": 83287,
+        "cache_write": 30918
+      },
+      "web_calls": 4,
+      "reply_chars": 2896,
+      "reply_sha256": "75dee4a4f92a9287188db1ce877cbb779bb536642db473e39de9ee16e5553498"
+    },
+    {
+      "arm": "base",
+      "case": "optyk",
+      "run": 0,
+      "seconds": 28.8,
+      "tokens": {
+        "input": 10,
+        "output": 2814,
+        "cache_read": 44146,
+        "cache_write": 25399
+      },
+      "web_calls": 0,
+      "reply_chars": 2619,
+      "reply_sha256": "cd654eb5a7fb1e0f3dd73b83e2377208ebe107be3119b617392e2d9215bad5d0"
+    },
+    {
+      "arm": "base",
+      "case": "optyk",
+      "run": 1,
+      "seconds": 28.7,
+      "tokens": {
+        "input": 10,
+        "output": 2723,
+        "cache_read": 44144,
+        "cache_write": 25399
+      },
+      "web_calls": 0,
+      "reply_chars": 2626,
+      "reply_sha256": "6d9c916d003c53dd778664fd488fb61650263b0055ce19ece5b336e932875ac8"
+    },
+    {
+      "arm": "base",
+      "case": "optyk",
+      "run": 2,
+      "seconds": 29.6,
+      "tokens": {
+        "input": 10,
+        "output": 2771,
+        "cache_read": 44148,
+        "cache_write": 25397
+      },
+      "web_calls": 0,
+      "reply_chars": 2477,
+      "reply_sha256": "7a1da515673410a64dc13247bf0241b799616fd729ce7e4bb377e36b077041d4"
+    },
+    {
+      "arm": "base",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 24.7,
+      "tokens": {
+        "input": 10,
+        "output": 2442,
+        "cache_read": 40017,
+        "cache_write": 25473
+      },
+      "web_calls": 0,
+      "reply_chars": 2414,
+      "reply_sha256": "1d6d0d0e861939f2da74b60d32864b7d6d585cfb70cff9fba37a575b391ca1b6"
+    },
+    {
+      "arm": "base",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 24.5,
+      "tokens": {
+        "input": 10,
+        "output": 2391,
+        "cache_read": 40635,
+        "cache_write": 24853
+      },
+      "web_calls": 0,
+      "reply_chars": 2397,
+      "reply_sha256": "f7e350cbc0131592f189b0d81e2971344637901f3f03eba8ae409f71d10afad1"
+    },
+    {
+      "arm": "base",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 24.0,
+      "tokens": {
+        "input": 10,
+        "output": 2419,
+        "cache_read": 40641,
+        "cache_write": 24877
+      },
+      "web_calls": 0,
+      "reply_chars": 2356,
+      "reply_sha256": "23310ba8f2ca8fe7ee4f6759f1534c8e9107bf13eaef32200e341e2c100e782b"
+    },
+    {
+      "arm": "base",
+      "case": "przeprowadzki",
+      "run": 0,
+      "seconds": 25.5,
+      "tokens": {
+        "input": 10,
+        "output": 2561,
+        "cache_read": 44132,
+        "cache_write": 25405
+      },
+      "web_calls": 0,
+      "reply_chars": 2371,
+      "reply_sha256": "880fa9c4ca13e159dfccd1dbe4fa31b7d28547ea456d971da3678774d478e1b4"
+    },
+    {
+      "arm": "base",
+      "case": "przeprowadzki",
+      "run": 1,
+      "seconds": 27.3,
+      "tokens": {
+        "input": 10,
+        "output": 2616,
+        "cache_read": 44136,
+        "cache_write": 25375
+      },
+      "web_calls": 0,
+      "reply_chars": 2407,
+      "reply_sha256": "8be800c65284e5b1d46cef73bbf9e65170ec47ec002e6c51204a215ba2df4a36"
+    },
+    {
+      "arm": "base",
+      "case": "przeprowadzki",
+      "run": 2,
+      "seconds": 27.6,
+      "tokens": {
+        "input": 10,
+        "output": 2808,
+        "cache_read": 44136,
+        "cache_write": 25385
+      },
+      "web_calls": 0,
+      "reply_chars": 2432,
+      "reply_sha256": "c5ce01c2249a321c82715905d88973781124a051e79bb46d1b7a70b9f0035192"
+    },
+    {
+      "arm": "base",
+      "case": "pszczoly",
+      "run": 0,
+      "seconds": 22.0,
+      "tokens": {
+        "input": 10,
+        "output": 2116,
+        "cache_read": 44128,
+        "cache_write": 28955
+      },
+      "web_calls": 0,
+      "reply_chars": 1967,
+      "reply_sha256": "d6c6c16ec744357c31b21b1e5d04623d944af4268604c3185862d16fa9244eb5"
+    },
+    {
+      "arm": "base",
+      "case": "pszczoly",
+      "run": 1,
+      "seconds": 24.5,
+      "tokens": {
+        "input": 10,
+        "output": 2235,
+        "cache_read": 44124,
+        "cache_write": 28953
+      },
+      "web_calls": 0,
+      "reply_chars": 1715,
+      "reply_sha256": "998c3ea240e5ea6a3ddf6768a78cdc63acc9c38e992c290113378c220738cd25"
+    },
+    {
+      "arm": "base",
+      "case": "pszczoly",
+      "run": 2,
+      "seconds": 23.7,
+      "tokens": {
+        "input": 10,
+        "output": 2260,
+        "cache_read": 44126,
+        "cache_write": 28954
+      },
+      "web_calls": 0,
+      "reply_chars": 1785,
+      "reply_sha256": "7961e093296ef679d09e991c5703dd839e270b4253719fb1791f60fc9f345457"
+    },
+    {
+      "arm": "base",
+      "case": "song",
+      "run": 0,
+      "seconds": 54.8,
+      "tokens": {
+        "input": 10,
+        "output": 4055,
+        "cache_read": 88339,
+        "cache_write": 29445
+      },
+      "web_calls": 6,
+      "reply_chars": 2806,
+      "reply_sha256": "32aeac71f3a468c6631fd72f9da1e4642fb149e18bebb9ae4914dc458d05feff"
+    },
+    {
+      "arm": "base",
+      "case": "silownia",
+      "run": 0,
+      "seconds": 39.2,
+      "tokens": {
+        "input": 10,
+        "output": 3572,
+        "cache_read": 44784,
+        "cache_write": 21091
+      },
+      "web_calls": 0,
+      "reply_chars": 2712,
+      "reply_sha256": "edf7ab21f012301e80ca7d89239156db6625cefd3b0406079fe5516a0a562561"
+    },
+    {
+      "arm": "base",
+      "case": "silownia",
+      "run": 1,
+      "seconds": 34.1,
+      "tokens": {
+        "input": 10,
+        "output": 3055,
+        "cache_read": 44780,
+        "cache_write": 24823
+      },
+      "web_calls": 0,
+      "reply_chars": 2767,
+      "reply_sha256": "b11a4bbf5f4a8e193ff628c0fb740d4cc420f26dd7b87f5856d2f66b7e1bf86c"
+    },
+    {
+      "arm": "base",
+      "case": "silownia",
+      "run": 2,
+      "seconds": 35.4,
+      "tokens": {
+        "input": 10,
+        "output": 3279,
+        "cache_read": 44784,
+        "cache_write": 31402
+      },
+      "web_calls": 0,
+      "reply_chars": 2531,
+      "reply_sha256": "b2ca6349b205864bcc1fc24ef0f1fd532ac8c6722af23d2728aed8758404362e"
+    },
+    {
+      "arm": "base",
+      "case": "szewc",
+      "run": 0,
+      "seconds": 30.8,
+      "tokens": {
+        "input": 10,
+        "output": 2853,
+        "cache_read": 44807,
+        "cache_write": 25172
+      },
+      "web_calls": 0,
+      "reply_chars": 2344,
+      "reply_sha256": "18f306a5f4b2778e53297951f808154699d2b68ef69d0b4dde5225579e991ca5"
+    },
+    {
+      "arm": "base",
+      "case": "szewc",
+      "run": 1,
+      "seconds": 27.9,
+      "tokens": {
+        "input": 10,
+        "output": 2431,
+        "cache_read": 44807,
+        "cache_write": 24871
+      },
+      "web_calls": 0,
+      "reply_chars": 2217,
+      "reply_sha256": "3703bc9c065647bfd9df876d378e70758ac5f86dd73347cab3453e76da2b05ab"
+    },
+    {
+      "arm": "base",
+      "case": "szewc",
+      "run": 2,
+      "seconds": 28.7,
+      "tokens": {
+        "input": 10,
+        "output": 2527,
+        "cache_read": 44805,
+        "cache_write": 24959
+      },
+      "web_calls": 0,
+      "reply_chars": 2434,
+      "reply_sha256": "2ef2aea8d500f874c6c809de561370a50ded114e7552f3170724a3f947750759"
+    },
+    {
+      "arm": "base",
+      "case": "urodziny",
+      "run": 0,
+      "seconds": 20.9,
+      "tokens": {
+        "input": 10,
+        "output": 2020,
+        "cache_read": 68792,
+        "cache_write": 18135
+      },
+      "web_calls": 0,
+      "reply_chars": 2041,
+      "reply_sha256": "a087e72146d062db6a2eed075d7dbab43643577d5b13b414cb03fe5176d486c1"
+    },
+    {
+      "arm": "base",
+      "case": "urodziny",
+      "run": 1,
+      "seconds": 18.6,
+      "tokens": {
+        "input": 6,
+        "output": 1817,
+        "cache_read": 20600,
+        "cache_write": 16843
+      },
+      "web_calls": 0,
+      "reply_chars": 2015,
+      "reply_sha256": "99ef2f290e4ef258cb2274838c69d65e7e6a3ed28feacead15df08ff1585967e"
+    },
+    {
+      "arm": "base",
+      "case": "urodziny",
+      "run": 2,
+      "seconds": 17.1,
+      "tokens": {
+        "input": 6,
+        "output": 1643,
+        "cache_read": 20599,
+        "cache_write": 16842
+      },
+      "web_calls": 0,
+      "reply_chars": 1861,
+      "reply_sha256": "140567726fd08abbbe00d8407e640daaf41208461545a35488420537dc608125"
+    },
+    {
+      "arm": "base",
+      "case": "zboku",
+      "run": 0,
+      "seconds": 22.9,
+      "tokens": {
+        "input": 10,
+        "output": 2230,
+        "cache_read": 44960,
+        "cache_write": 20919
+      },
+      "web_calls": 0,
+      "reply_chars": 2316,
+      "reply_sha256": "e8501e2bbc69a256a5ea3a1cbb3d8425bba9ab1361c7d23063c0ec8b76bfd37d"
+    },
+    {
+      "arm": "new1",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 34.2,
+      "tokens": {
+        "input": 12,
+        "output": 2812,
+        "cache_read": 82600,
+        "cache_write": 31907
+      },
+      "web_calls": 0,
+      "reply_chars": 2007,
+      "reply_sha256": "d4caf116c1365d3a16e8afc5220308385013331e8b39fdc36ac0a78a740be568"
+    },
+    {
+      "arm": "new1",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 28.7,
+      "tokens": {
+        "input": 12,
+        "output": 2475,
+        "cache_read": 82576,
+        "cache_write": 31894
+      },
+      "web_calls": 0,
+      "reply_chars": 2034,
+      "reply_sha256": "6a6159b39e02251ba655d976eb9fe735cae2173799c5f939ef5fd90b04a10184"
+    },
+    {
+      "arm": "new1",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 30.6,
+      "tokens": {
+        "input": 12,
+        "output": 2462,
+        "cache_read": 83184,
+        "cache_write": 31291
+      },
+      "web_calls": 0,
+      "reply_chars": 2118,
+      "reply_sha256": "8e85d3e07cccd6c7a87c611832814b8e0b75f43deffab97f5de1d51aa5e21db6"
+    },
+    {
+      "arm": "new1",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 35.1,
+      "tokens": {
+        "input": 10,
+        "output": 3252,
+        "cache_read": 68227,
+        "cache_write": 28237
+      },
+      "web_calls": 0,
+      "reply_chars": 2342,
+      "reply_sha256": "530c21f9f358be5bfd64c2e349f5fdc2d22f358d85f0f8126e8ad53fd2a31aa1"
+    },
+    {
+      "arm": "new1",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 30.1,
+      "tokens": {
+        "input": 10,
+        "output": 2685,
+        "cache_read": 68074,
+        "cache_write": 26237
+      },
+      "web_calls": 0,
+      "reply_chars": 2145,
+      "reply_sha256": "38f81a58b11a5a3f38f07aee736b7b72dc6da54b73da225cc6b46ed44552f930"
+    },
+    {
+      "arm": "new1",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 33.2,
+      "tokens": {
+        "input": 10,
+        "output": 3036,
+        "cache_read": 68201,
+        "cache_write": 26653
+      },
+      "web_calls": 0,
+      "reply_chars": 2315,
+      "reply_sha256": "3e326003c9b975f8fddbb21107100ef25ef589faab079cd88ce2862fe64f5c8c"
+    },
+    {
+      "arm": "new1",
+      "case": "klocki",
+      "run": 0,
+      "seconds": 36.4,
+      "tokens": {
+        "input": 10,
+        "output": 3227,
+        "cache_read": 79236,
+        "cache_write": 31399
+      },
+      "web_calls": 0,
+      "reply_chars": 1947,
+      "reply_sha256": "12103ea70f109fc6a3ca9caa8e039768859028e7263b779fb04f433b956de61d"
+    },
+    {
+      "arm": "new1",
+      "case": "klocki",
+      "run": 1,
+      "seconds": 31.2,
+      "tokens": {
+        "input": 10,
+        "output": 2655,
+        "cache_read": 45108,
+        "cache_write": 25094
+      },
+      "web_calls": 0,
+      "reply_chars": 1999,
+      "reply_sha256": "db6af8f3d9a2c3c834c40aa7a82b064ae43d1af1a393e467b6de1f5bf9b6bdba"
+    },
+    {
+      "arm": "new1",
+      "case": "klocki",
+      "run": 2,
+      "seconds": 35.5,
+      "tokens": {
+        "input": 12,
+        "output": 3142,
+        "cache_read": 74676,
+        "cache_write": 30544
+      },
+      "web_calls": 0,
+      "reply_chars": 2222,
+      "reply_sha256": "708ac81834701e31f67d09f66cd1f381136fab36baca138a7c43b74107f6e9d4"
+    },
+    {
+      "arm": "new1",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 35.2,
+      "tokens": {
+        "input": 14,
+        "output": 2921,
+        "cache_read": 112974,
+        "cache_write": 29876
+      },
+      "web_calls": 0,
+      "reply_chars": 2337,
+      "reply_sha256": "43145823c09c02e066f50554ff934da6873f0af6d5c77d5dec654a1b1a56152c"
+    },
+    {
+      "arm": "new1",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 31.8,
+      "tokens": {
+        "input": 12,
+        "output": 2700,
+        "cache_read": 79762,
+        "cache_write": 27703
+      },
+      "web_calls": 0,
+      "reply_chars": 2443,
+      "reply_sha256": "1eb3d54fb1423ea8cd034033d7510e715e61bda720efda6d173028c02d4ebf84"
+    },
+    {
+      "arm": "new1",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 35.2,
+      "tokens": {
+        "input": 12,
+        "output": 2913,
+        "cache_read": 79823,
+        "cache_write": 27773
+      },
+      "web_calls": 0,
+      "reply_chars": 2375,
+      "reply_sha256": "eaf4f6fe5a17aa4633111d4b22a1f682f297c63949e3e96105b97d9626c2065d"
+    },
+    {
+      "arm": "new1",
+      "case": "silownia",
+      "run": 0,
+      "seconds": 34.1,
+      "tokens": {
+        "input": 10,
+        "output": 3005,
+        "cache_read": 44371,
+        "cache_write": 27923
+      },
+      "web_calls": 0,
+      "reply_chars": 2508,
+      "reply_sha256": "2c2a6b5e1619b1a27fe4fc0869f1194b6f944654527a20b3fdc3ee993d69e447"
+    },
+    {
+      "arm": "new1",
+      "case": "silownia",
+      "run": 1,
+      "seconds": 39.2,
+      "tokens": {
+        "input": 12,
+        "output": 3606,
+        "cache_read": 79681,
+        "cache_write": 33869
+      },
+      "web_calls": 0,
+      "reply_chars": 2650,
+      "reply_sha256": "87e014c30f30a9591970e40d9ff36465c84ca490ecd6fa99d878e15afba385bc"
+    },
+    {
+      "arm": "new1",
+      "case": "silownia",
+      "run": 2,
+      "seconds": 38.8,
+      "tokens": {
+        "input": 12,
+        "output": 3425,
+        "cache_read": 79666,
+        "cache_write": 33819
+      },
+      "web_calls": 0,
+      "reply_chars": 2421,
+      "reply_sha256": "810025f24dabee2b975e81ff2d4aa012c614de78d91a5090ec17ea23dcf55727"
+    },
+    {
+      "arm": "new1",
+      "case": "szewc",
+      "run": 0,
+      "seconds": 34.3,
+      "tokens": {
+        "input": 12,
+        "output": 3010,
+        "cache_read": 79111,
+        "cache_write": 28320
+      },
+      "web_calls": 0,
+      "reply_chars": 2406,
+      "reply_sha256": "9d1bcc404b78a80f11a23974053e24a264e73da5567b544018ec8fd50c24ffa2"
+    },
+    {
+      "arm": "new1",
+      "case": "szewc",
+      "run": 1,
+      "seconds": 34.0,
+      "tokens": {
+        "input": 12,
+        "output": 2967,
+        "cache_read": 79774,
+        "cache_write": 27770
+      },
+      "web_calls": 0,
+      "reply_chars": 2395,
+      "reply_sha256": "a02f5ad659e2c57b9518780b1a5588fcdde8e336cb6cb38840611a8f0d61834a"
+    },
+    {
+      "arm": "new1",
+      "case": "szewc",
+      "run": 2,
+      "seconds": 34.7,
+      "tokens": {
+        "input": 10,
+        "output": 3025,
+        "cache_read": 76631,
+        "cache_write": 24583
+      },
+      "web_calls": 0,
+      "reply_chars": 2491,
+      "reply_sha256": "3fb21a8b7280420a5048700c4ff095c6c67906a6a0bd9e3700ec9840cec7863d"
+    },
+    {
+      "arm": "new2",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 34.2,
+      "tokens": {
+        "input": 12,
+        "output": 3182,
+        "cache_read": 123992,
+        "cache_write": 31926
+      },
+      "web_calls": 0,
+      "reply_chars": 2064,
+      "reply_sha256": "9fdc6161424db9c3ef5f074c4e77c54d11e4d8db9b737637fa97cf31c7679899"
+    },
+    {
+      "arm": "new2",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 34.0,
+      "tokens": {
+        "input": 14,
+        "output": 3150,
+        "cache_read": 115964,
+        "cache_write": 31636
+      },
+      "web_calls": 0,
+      "reply_chars": 1953,
+      "reply_sha256": "770008054563fc49b37f70468bd51a5b79dc1dfa905a8a0a978e11bd40fb14ad"
+    },
+    {
+      "arm": "new2",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 32.2,
+      "tokens": {
+        "input": 14,
+        "output": 3007,
+        "cache_read": 121986,
+        "cache_write": 31594
+      },
+      "web_calls": 0,
+      "reply_chars": 2162,
+      "reply_sha256": "326a579e3ea4451bac1159228e76d007dde49af8e387f164b1fcb12ecfd01298"
+    },
+    {
+      "arm": "new2",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 38.2,
+      "tokens": {
+        "input": 12,
+        "output": 3770,
+        "cache_read": 104028,
+        "cache_write": 26810
+      },
+      "web_calls": 0,
+      "reply_chars": 2372,
+      "reply_sha256": "0caa76295fc095ccebed44efc0e3ef58700c4dfd6784bea96b8afdeb989a34f8"
+    },
+    {
+      "arm": "new2",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 33.6,
+      "tokens": {
+        "input": 12,
+        "output": 3343,
+        "cache_read": 102713,
+        "cache_write": 27043
+      },
+      "web_calls": 0,
+      "reply_chars": 2167,
+      "reply_sha256": "b4421f3ff19c1e2e068a6595cfe6164560d23f1bad507364189fe16c5c0d7f8b"
+    },
+    {
+      "arm": "new2",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 32.0,
+      "tokens": {
+        "input": 14,
+        "output": 3109,
+        "cache_read": 135011,
+        "cache_write": 26033
+      },
+      "web_calls": 0,
+      "reply_chars": 2360,
+      "reply_sha256": "2c47f29fb0479100130861071d9e073f25fbbab9fc9109c30342a9dd494bbd7e"
+    },
+    {
+      "arm": "new2",
+      "case": "klocki",
+      "run": 0,
+      "seconds": 24.3,
+      "tokens": {
+        "input": 10,
+        "output": 2405,
+        "cache_read": 45141,
+        "cache_write": 22385
+      },
+      "web_calls": 0,
+      "reply_chars": 2043,
+      "reply_sha256": "561e8a02aa93a2770b20dc2a673bc3e9700a5c330a95dea6fdc6779d2b598fd5"
+    },
+    {
+      "arm": "new2",
+      "case": "lacze",
+      "run": 0,
+      "seconds": 21.6,
+      "tokens": {
+        "input": 10,
+        "output": 1938,
+        "cache_read": 69337,
+        "cache_write": 20217
+      },
+      "web_calls": 0,
+      "reply_chars": 1655,
+      "reply_sha256": "76f88ad271b0dc8a36fb3da9f1f3f4defdda5d71a730652398b24c76be43d219"
+    },
+    {
+      "arm": "new2",
+      "case": "precyzja",
+      "run": 0,
+      "seconds": 23.7,
+      "tokens": {
+        "input": 10,
+        "output": 2463,
+        "cache_read": 96535,
+        "cache_write": 37985
+      },
+      "web_calls": 0,
+      "reply_chars": 2593,
+      "reply_sha256": "97ca67fd22e69a726ef22300f9d9660bc2b731a5d8492d1d564668a2d1c3a24a"
+    },
+    {
+      "arm": "new2",
+      "case": "zboku",
+      "run": 0,
+      "seconds": 25.9,
+      "tokens": {
+        "input": 12,
+        "output": 2480,
+        "cache_read": 97507,
+        "cache_write": 22439
+      },
+      "web_calls": 0,
+      "reply_chars": 1925,
+      "reply_sha256": "f6f43f6396cbbf163f026a98700138fd96e3cd2ddd582961f59ff8358ea91704"
+    },
+    {
+      "arm": "new2",
+      "case": "zboku",
+      "run": 1,
+      "seconds": 22.5,
+      "tokens": {
+        "input": 12,
+        "output": 2200,
+        "cache_read": 79003,
+        "cache_write": 28000
+      },
+      "web_calls": 0,
+      "reply_chars": 1992,
+      "reply_sha256": "c7d4f8bdb5398ec7d3d157db5d19813e2714def13ff88adf8f1b85f580bc1caf"
+    },
+    {
+      "arm": "new2",
+      "case": "zboku",
+      "run": 2,
+      "seconds": 25.6,
+      "tokens": {
+        "input": 14,
+        "output": 2382,
+        "cache_read": 114467,
+        "cache_write": 33758
+      },
+      "web_calls": 0,
+      "reply_chars": 2009,
+      "reply_sha256": "08f2a6f4685ab4f772d7329224bc13da8c21c74692f10dc2fb0f7771244282e4"
+    },
+    {
+      "arm": "new3",
+      "case": "brand",
+      "run": 0,
+      "seconds": 56.0,
+      "tokens": {
+        "input": 12,
+        "output": 4337,
+        "cache_read": 87790,
+        "cache_write": 35295
+      },
+      "web_calls": 5,
+      "reply_chars": 3132,
+      "reply_sha256": "f800c4561b620b8f4040c84a4e4cf344d3758b2539217c49d9ec2f91522683d0"
+    },
+    {
+      "arm": "new3",
+      "case": "song",
+      "run": 0,
+      "seconds": 50.8,
+      "tokens": {
+        "input": 10,
+        "output": 4220,
+        "cache_read": 90714,
+        "cache_write": 48266
+      },
+      "web_calls": 7,
+      "reply_chars": 3040,
+      "reply_sha256": "459913505b988a40edf7dccf8e682b62336710fdf2e2edf7def5432e34dd74ba"
+    },
+    {
+      "arm": "new3",
+      "case": "song",
+      "run": 1,
+      "seconds": 49.1,
+      "tokens": {
+        "input": 12,
+        "output": 3667,
+        "cache_read": 73919,
+        "cache_write": 44329
+      },
+      "web_calls": 6,
+      "reply_chars": 2860,
+      "reply_sha256": "8d17f5f81122ba16ca21159c5c0c1e6d83fc5ef6eecaa592ea1f3d471edebcf5"
+    },
+    {
+      "arm": "new4",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 35.7,
+      "tokens": {
+        "input": 12,
+        "output": 3053,
+        "cache_read": 124425,
+        "cache_write": 32043
+      },
+      "web_calls": 0,
+      "reply_chars": 2199,
+      "reply_sha256": "7e30f602fc865ab9769f6572b251f144524ac1b235bbb1762571a4a809c99dc8"
+    },
+    {
+      "arm": "new4",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 37.6,
+      "tokens": {
+        "input": 12,
+        "output": 3277,
+        "cache_read": 124277,
+        "cache_write": 31964
+      },
+      "web_calls": 0,
+      "reply_chars": 2252,
+      "reply_sha256": "b5d556ede3c3c471a5e928511a217ae2a8f1d8ee4d1264a14e6c6669af1eeced"
+    },
+    {
+      "arm": "new4",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 32.2,
+      "tokens": {
+        "input": 12,
+        "output": 2766,
+        "cache_read": 124664,
+        "cache_write": 32376
+      },
+      "web_calls": 0,
+      "reply_chars": 2197,
+      "reply_sha256": "0c336a950fa68fde20bf23e66ac5258684972874ba3f93376b5edf0dd7c2102a"
+    },
+    {
+      "arm": "new4",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 37.1,
+      "tokens": {
+        "input": 12,
+        "output": 3404,
+        "cache_read": 106001,
+        "cache_write": 30247
+      },
+      "web_calls": 0,
+      "reply_chars": 2021,
+      "reply_sha256": "9eab4dd7e7d492b8af2497c4c202097274c61aa188828d2042a6561c5411cb7f"
+    },
+    {
+      "arm": "new4",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 33.5,
+      "tokens": {
+        "input": 12,
+        "output": 3044,
+        "cache_read": 102373,
+        "cache_write": 26598
+      },
+      "web_calls": 0,
+      "reply_chars": 1949,
+      "reply_sha256": "5e9749d710dd7ac4a8b0cd91efde9c27a49584aa139fd15b24aa6983a9b3fae6"
+    },
+    {
+      "arm": "new4",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 32.8,
+      "tokens": {
+        "input": 14,
+        "output": 2888,
+        "cache_read": 134729,
+        "cache_write": 26269
+      },
+      "web_calls": 0,
+      "reply_chars": 2024,
+      "reply_sha256": "d574ea8f72758665f476170840e3cf7724b732522b9cabac6f17df5ce695933d"
+    },
+    {
+      "arm": "new4",
+      "case": "brand",
+      "run": 0,
+      "seconds": 51.9,
+      "tokens": {
+        "input": 12,
+        "output": 4165,
+        "cache_read": 88732,
+        "cache_write": 36655
+      },
+      "web_calls": 6,
+      "reply_chars": 2925,
+      "reply_sha256": "100ae76f5e40f0744b8aed706c100a25f25c31b05d0e09bac813d461a45d46b2"
+    },
+    {
+      "arm": "new4",
+      "case": "concert",
+      "run": 0,
+      "seconds": 55.7,
+      "tokens": {
+        "input": 12,
+        "output": 4167,
+        "cache_read": 85941,
+        "cache_write": 45700
+      },
+      "web_calls": 7,
+      "reply_chars": 2311,
+      "reply_sha256": "ce085b4f695d559c9c5c26d575c7568dc521030f3758fda76994a5169dc46649"
+    },
+    {
+      "arm": "new4",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 31.7,
+      "tokens": {
+        "input": 12,
+        "output": 2729,
+        "cache_read": 80256,
+        "cache_write": 28108
+      },
+      "web_calls": 0,
+      "reply_chars": 2039,
+      "reply_sha256": "027f1478fd6486c327f3fa4e908206b2d77c339ace459a0890287bbe36659f3f"
+    },
+    {
+      "arm": "new4",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 34.0,
+      "tokens": {
+        "input": 14,
+        "output": 3063,
+        "cache_read": 121751,
+        "cache_write": 34471
+      },
+      "web_calls": 0,
+      "reply_chars": 2248,
+      "reply_sha256": "b9e23586eaf490325a02756da2412b2ca9e58e19eab740c48f133bebf67be3d2"
+    },
+    {
+      "arm": "new4",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 35.2,
+      "tokens": {
+        "input": 14,
+        "output": 3151,
+        "cache_read": 115542,
+        "cache_write": 28306
+      },
+      "web_calls": 0,
+      "reply_chars": 2464,
+      "reply_sha256": "5fd9b4f7b5c5de3d3acf0694b12f4147491cb1ad0478b2ae434808f97119fefe"
+    },
+    {
+      "arm": "new4",
+      "case": "song",
+      "run": 0,
+      "seconds": 63.0,
+      "tokens": {
+        "input": 10,
+        "output": 5659,
+        "cache_read": 97643,
+        "cache_write": 48925
+      },
+      "web_calls": 13,
+      "reply_chars": 3905,
+      "reply_sha256": "4d7497442378d22fa9e44698d7172cdc12155937112b6200aed1dde41dd9ff2b"
+    },
+    {
+      "arm": "new4",
+      "case": "song",
+      "run": 1,
+      "seconds": 70.6,
+      "tokens": {
+        "input": 14,
+        "output": 5869,
+        "cache_read": 132412,
+        "cache_write": 47062
+      },
+      "web_calls": 13,
+      "reply_chars": 3882,
+      "reply_sha256": "894b507886b8b30307feb302c0bfc9bb1b2b52d2e7e9f1d8a17ca24f2c194310"
+    },
+    {
+      "arm": "new4",
+      "case": "silownia",
+      "run": 0,
+      "seconds": 43.8,
+      "tokens": {
+        "input": 14,
+        "output": 4038,
+        "cache_read": 115435,
+        "cache_write": 34481
+      },
+      "web_calls": 0,
+      "reply_chars": 2687,
+      "reply_sha256": "383e613e33fb3b4d586b15ce80996510ccce63a2994a13a07496b8cf30522808"
+    },
+    {
+      "arm": "new4",
+      "case": "silownia",
+      "run": 1,
+      "seconds": 43.4,
+      "tokens": {
+        "input": 16,
+        "output": 4035,
+        "cache_read": 157146,
+        "cache_write": 34655
+      },
+      "web_calls": 0,
+      "reply_chars": 2913,
+      "reply_sha256": "9c5e93354b9a1789a4f056cea089060379e37bdd678162f041571e3870b89c62"
+    },
+    {
+      "arm": "new4",
+      "case": "silownia",
+      "run": 2,
+      "seconds": 41.5,
+      "tokens": {
+        "input": 14,
+        "output": 3768,
+        "cache_read": 115576,
+        "cache_write": 30884
+      },
+      "web_calls": 0,
+      "reply_chars": 2518,
+      "reply_sha256": "9162834b11130306a8de41a81a6b98a48c0a01945ac1838d5ec66e123ec266a7"
+    },
+    {
+      "arm": "new4",
+      "case": "szewc",
+      "run": 0,
+      "seconds": 36.5,
+      "tokens": {
+        "input": 14,
+        "output": 3139,
+        "cache_read": 109379,
+        "cache_write": 28343
+      },
+      "web_calls": 0,
+      "reply_chars": 2328,
+      "reply_sha256": "0e26f75bd335b4bab3b8a7c7a091fb98e09d9020de60a5fa3dd2f5d428c67da0"
+    },
+    {
+      "arm": "new4",
+      "case": "szewc",
+      "run": 1,
+      "seconds": 34.6,
+      "tokens": {
+        "input": 14,
+        "output": 3019,
+        "cache_read": 115741,
+        "cache_write": 28466
+      },
+      "web_calls": 0,
+      "reply_chars": 2275,
+      "reply_sha256": "1543c6113942205af6539245894d3f214d1486db062bd6b0163839e7da20ba61"
+    },
+    {
+      "arm": "new4",
+      "case": "szewc",
+      "run": 2,
+      "seconds": 33.7,
+      "tokens": {
+        "input": 12,
+        "output": 2910,
+        "cache_read": 80187,
+        "cache_write": 28101
+      },
+      "web_calls": 0,
+      "reply_chars": 2344,
+      "reply_sha256": "463b558db14c6ece34783cca42d481f968d872ca7a8356dce87b29228546ec00"
+    },
+    {
+      "arm": "new5",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 36.9,
+      "tokens": {
+        "input": 12,
+        "output": 3117,
+        "cache_read": 124511,
+        "cache_write": 32204
+      },
+      "web_calls": 0,
+      "reply_chars": 2285,
+      "reply_sha256": "f10ee2bd4c84184ef34c8565dbb7768ffb00cb0ee31f6c71c27ced723e57405f"
+    },
+    {
+      "arm": "new5",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 37.9,
+      "tokens": {
+        "input": 12,
+        "output": 3313,
+        "cache_read": 124617,
+        "cache_write": 32242
+      },
+      "web_calls": 0,
+      "reply_chars": 2254,
+      "reply_sha256": "e6b4ab57b6929fcb51aabbcaa3eaead3c2f91ae0172a69fbaa906e0ff3c3ca7f"
+    },
+    {
+      "arm": "new5",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 33.3,
+      "tokens": {
+        "input": 12,
+        "output": 2822,
+        "cache_read": 83908,
+        "cache_write": 31910
+      },
+      "web_calls": 0,
+      "reply_chars": 1862,
+      "reply_sha256": "1f434aeebc8ce1ff7807f98df9040d84666042689f2918e99636671d75c32914"
+    },
+    {
+      "arm": "new5",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 34.7,
+      "tokens": {
+        "input": 12,
+        "output": 3193,
+        "cache_read": 104534,
+        "cache_write": 27203
+      },
+      "web_calls": 0,
+      "reply_chars": 2161,
+      "reply_sha256": "2d33e754f4801142191f3794636c17b653d075862d699141e63a1344da187234"
+    },
+    {
+      "arm": "new5",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 33.1,
+      "tokens": {
+        "input": 12,
+        "output": 2877,
+        "cache_read": 102560,
+        "cache_write": 26252
+      },
+      "web_calls": 0,
+      "reply_chars": 1999,
+      "reply_sha256": "66cbb132abea9c3dcbf5903f31f90d0b6eabe4a1527dd5236675c98a17790b4e"
+    },
+    {
+      "arm": "new5",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 34.6,
+      "tokens": {
+        "input": 12,
+        "output": 3152,
+        "cache_read": 110123,
+        "cache_write": 26441
+      },
+      "web_calls": 0,
+      "reply_chars": 1980,
+      "reply_sha256": "88c90c3138c4eb25d561a65c61e4259a39b687421d3d46aaed752ce8847ef662"
+    },
+    {
+      "arm": "new5",
+      "case": "optyk",
+      "run": 0,
+      "seconds": 34.8,
+      "tokens": {
+        "input": 12,
+        "output": 3307,
+        "cache_read": 79710,
+        "cache_write": 31323
+      },
+      "web_calls": 0,
+      "reply_chars": 2403,
+      "reply_sha256": "95e4f55ecb7063afde9a334185b6b3ed1e25d566f2d9f04f2cfe26b1f280fe73"
+    },
+    {
+      "arm": "new5",
+      "case": "optyk",
+      "run": 1,
+      "seconds": 29.6,
+      "tokens": {
+        "input": 12,
+        "output": 2904,
+        "cache_read": 79706,
+        "cache_write": 35036
+      },
+      "web_calls": 0,
+      "reply_chars": 2343,
+      "reply_sha256": "142ecf1e905aabfaa2048a8c65dcbfe6b7f5109aaec2c351febfff2ff181ea0c"
+    },
+    {
+      "arm": "new5",
+      "case": "optyk",
+      "run": 2,
+      "seconds": 37.2,
+      "tokens": {
+        "input": 12,
+        "output": 3622,
+        "cache_read": 79706,
+        "cache_write": 35026
+      },
+      "web_calls": 0,
+      "reply_chars": 2825,
+      "reply_sha256": "8b2e915500553c32962fe02cbbcdca6870bf99ff2029d38d8216e04978c1b94b"
+    },
+    {
+      "arm": "new5",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 38.0,
+      "tokens": {
+        "input": 14,
+        "output": 3214,
+        "cache_read": 116110,
+        "cache_write": 28593
+      },
+      "web_calls": 0,
+      "reply_chars": 2067,
+      "reply_sha256": "6604dabc3dade32d50656a89940c09d8b4a818b060862a4140cec487ad4f4e59"
+    },
+    {
+      "arm": "new5",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 33.1,
+      "tokens": {
+        "input": 14,
+        "output": 2843,
+        "cache_read": 113513,
+        "cache_write": 32414
+      },
+      "web_calls": 0,
+      "reply_chars": 2167,
+      "reply_sha256": "e076d714fb6a9d7d07ce4c33ea8b8d46b7569b4f98d4f91a8fc0b3a69f7156c0"
+    },
+    {
+      "arm": "new5",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 34.8,
+      "tokens": {
+        "input": 14,
+        "output": 3008,
+        "cache_read": 116202,
+        "cache_write": 28654
+      },
+      "web_calls": 0,
+      "reply_chars": 2094,
+      "reply_sha256": "6922a5a5e2a810c2e108d1802f12d80c0fad87c2fee5312c9ab4cab0dabddec4"
+    },
+    {
+      "arm": "new5",
+      "case": "przeprowadzki",
+      "run": 0,
+      "seconds": 32.3,
+      "tokens": {
+        "input": 14,
+        "output": 3168,
+        "cache_read": 115983,
+        "cache_write": 32846
+      },
+      "web_calls": 0,
+      "reply_chars": 2397,
+      "reply_sha256": "9fc58937aa26c028fb4d3036fa340df7fd925d4fb90a007cf351e83dab8d0708"
+    },
+    {
+      "arm": "new5",
+      "case": "przeprowadzki",
+      "run": 1,
+      "seconds": 32.5,
+      "tokens": {
+        "input": 12,
+        "output": 3298,
+        "cache_read": 80270,
+        "cache_write": 34403
+      },
+      "web_calls": 0,
+      "reply_chars": 2453,
+      "reply_sha256": "dc98a1567c1d97a74c2b118f4b5d23a5f2a8ea15428e9178a8a259ed7798e456"
+    },
+    {
+      "arm": "new5",
+      "case": "przeprowadzki",
+      "run": 2,
+      "seconds": 35.6,
+      "tokens": {
+        "input": 14,
+        "output": 3586,
+        "cache_read": 115956,
+        "cache_write": 34787
+      },
+      "web_calls": 0,
+      "reply_chars": 2653,
+      "reply_sha256": "3ed7795f52200fa94eaa5e2e1c9bc35c910755d0a9e9d75fa8e0f2b003611c6b"
+    },
+    {
+      "arm": "new5",
+      "case": "pszczoly",
+      "run": 0,
+      "seconds": 26.9,
+      "tokens": {
+        "input": 12,
+        "output": 2481,
+        "cache_read": 83238,
+        "cache_write": 32474
+      },
+      "web_calls": 0,
+      "reply_chars": 1909,
+      "reply_sha256": "1cb0a2e87bbea6efb856ac3b7b91fe6e99ede5ac00c90f1fdc09c9792784468d"
+    },
+    {
+      "arm": "new5",
+      "case": "pszczoly",
+      "run": 1,
+      "seconds": 25.0,
+      "tokens": {
+        "input": 12,
+        "output": 2248,
+        "cache_read": 83235,
+        "cache_write": 32503
+      },
+      "web_calls": 0,
+      "reply_chars": 1841,
+      "reply_sha256": "b586b2bc12b18cffccdee372c8c49f42d98d441f61c5ca4a6af606cacb1e44e0"
+    },
+    {
+      "arm": "new5",
+      "case": "pszczoly",
+      "run": 2,
+      "seconds": 24.7,
+      "tokens": {
+        "input": 12,
+        "output": 2246,
+        "cache_read": 83238,
+        "cache_write": 32473
+      },
+      "web_calls": 0,
+      "reply_chars": 1813,
+      "reply_sha256": "04ddcaca83b5247eae74c40b98ca77692955a70c8693ee2a0e90070f0588a429"
+    },
+    {
+      "arm": "new5",
+      "case": "silownia",
+      "run": 0,
+      "seconds": 43.5,
+      "tokens": {
+        "input": 14,
+        "output": 4020,
+        "cache_read": 116086,
+        "cache_write": 32898
+      },
+      "web_calls": 0,
+      "reply_chars": 2745,
+      "reply_sha256": "36cb299621ed3be242c0e48a184d776b0cfe57f8205d901265bf110590d0b487"
+    },
+    {
+      "arm": "new5",
+      "case": "silownia",
+      "run": 1,
+      "seconds": 39.8,
+      "tokens": {
+        "input": 14,
+        "output": 3638,
+        "cache_read": 122049,
+        "cache_write": 34646
+      },
+      "web_calls": 0,
+      "reply_chars": 2492,
+      "reply_sha256": "d40c7916ed717a6f20ff99f7d487fd634e03b077afa2bc4ae067a04c3e2d5ebc"
+    },
+    {
+      "arm": "new5",
+      "case": "silownia",
+      "run": 2,
+      "seconds": 42.2,
+      "tokens": {
+        "input": 14,
+        "output": 3881,
+        "cache_read": 116040,
+        "cache_write": 34798
+      },
+      "web_calls": 0,
+      "reply_chars": 2572,
+      "reply_sha256": "62a9a32d7e5fed56ec08f53b4fa9695d8eac057a2202cd26a6067d3529331c6a"
+    },
+    {
+      "arm": "new5",
+      "case": "szewc",
+      "run": 0,
+      "seconds": 34.7,
+      "tokens": {
+        "input": 14,
+        "output": 3051,
+        "cache_read": 116226,
+        "cache_write": 30461
+      },
+      "web_calls": 0,
+      "reply_chars": 2651,
+      "reply_sha256": "be94a35dc54814a3256b6543aae1558f3857ffd12e1976b85d1f752a078bca92"
+    },
+    {
+      "arm": "new5",
+      "case": "szewc",
+      "run": 1,
+      "seconds": 38.7,
+      "tokens": {
+        "input": 14,
+        "output": 3592,
+        "cache_read": 110741,
+        "cache_write": 29582
+      },
+      "web_calls": 0,
+      "reply_chars": 2773,
+      "reply_sha256": "99348d66c504eb6283b67330bac9797ac6b54e1cbf3e68b2672db1ca413189c6"
+    },
+    {
+      "arm": "new5",
+      "case": "szewc",
+      "run": 2,
+      "seconds": 36.3,
+      "tokens": {
+        "input": 12,
+        "output": 3128,
+        "cache_read": 80450,
+        "cache_write": 28361
+      },
+      "web_calls": 0,
+      "reply_chars": 2621,
+      "reply_sha256": "8ebb65cfdc5720f4d1a2122a89273d63e219b1c150c3baaf2a875426a752d665"
+    },
+    {
+      "arm": "new5",
+      "case": "urodziny",
+      "run": 0,
+      "seconds": 29.8,
+      "tokens": {
+        "input": 10,
+        "output": 3117,
+        "cache_read": 70070,
+        "cache_write": 25689
+      },
+      "web_calls": 0,
+      "reply_chars": 1967,
+      "reply_sha256": "30658493b095e9837d4febc9086531e36c87fcd2b41e22d33193391ff7b00a2d"
+    },
+    {
+      "arm": "new5",
+      "case": "urodziny",
+      "run": 1,
+      "seconds": 32.0,
+      "tokens": {
+        "input": 10,
+        "output": 3240,
+        "cache_read": 70588,
+        "cache_write": 25600
+      },
+      "web_calls": 0,
+      "reply_chars": 1959,
+      "reply_sha256": "e676c77975cf484ed4fa1ef67405bad75bc13f729fcb7875189e076a34c71416"
+    },
+    {
+      "arm": "new5",
+      "case": "urodziny",
+      "run": 2,
+      "seconds": 32.4,
+      "tokens": {
+        "input": 12,
+        "output": 3186,
+        "cache_read": 103193,
+        "cache_write": 26050
+      },
+      "web_calls": 0,
+      "reply_chars": 2194,
+      "reply_sha256": "9ec54e3053c8ec91f34b79260499d2ab5c160d8a1c72d26504c2d1fc019adc18"
+    }
+  ]
+}

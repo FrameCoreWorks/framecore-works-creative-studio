@@ -71,6 +71,8 @@ A model reached through another surface follows that surface's controls and limi
 
 ## ByteDance Seedance 2.x (Dreamina)
 
+For 2.6 and 2.6 Flash (16 December 2026) use [their own card](#seedance-26-and-26-flash-bytedance).
+
 - **References.** Up to 9 images, 3 videos and 3 audio clips with text (Seed blog, read 2026-10-09). Name each reference's job in the prompt ("the composition of image 1", "the dance from video 2"); the `@image1`-style tags circulating in guides are *secondary*, and the official prompt guide (BytePlus, updated 28 September 2026) did not render here.
 - **Shots and sound.** Multi-shot output up to 15 s (2.0) or 30 s (2.5) with joint audio; describe the cut order in sentences and the sound per shot.
 - **Real faces.** Media with real faces are restricted on BytePlus; use approved, non-identifying references or the user's own consented material.
@@ -90,6 +92,14 @@ Four blocks in this order (Meta's example, cited by the research report; reread 
 4. The look, then a clean frame: `Full frame edge to edge, no borders; no text, subtitles, captions or letters anywhere in the frame, including the bottom edge.`
 
 Without the closing clauses the clip risks burned-in subtitles at the bottom edge, background music, sighs and extra words.
+
+### Seedance 2.6 and 2.6 Flash (ByteDance)
+
+- **Prompt.** Three parts: the look (one sentence), timed beats in order, the sound. Give every reference one named job ("Image 1 is her face, Image 2 the coat, Video 1 only the camera move"); an unnamed reference blends into everything.
+- **Settings.** 4 to 30 s; 2.6 takes up to 30 images, 10 videos and 10 audio clips, Flash 10, 5 and 5; video and audio references total 30 s. With a first frame, or first and last frames, set the ratio to `adaptive`.
+- **Editing a clip.** The prompt must say what is added, removed, replaced or changed, and what stays; on BytePlus set `omni_reference_task_type: edit`, ratio `adaptive`, duration `-1`. **Extending:** "Extend @Video 1: ..." and describe only what happens next.
+- **Draft.** There is no draft mode: test the idea on Flash, or on Seedance 2.5 at 480p, then render the approved one on 2.6. Action and camera timing are the stated gains over 2.5, so test a fast move before relying on it.
+- Sources: [BytePlus guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6), [Runway guide](https://runway.com/articles/how-to-use-seedance-2-6), read 2026-12-23. Resolutions differ by provider (snapshot).
 
 ### Kling 4.5 Preview
 

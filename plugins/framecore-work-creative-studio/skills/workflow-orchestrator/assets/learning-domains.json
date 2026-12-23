@@ -408,6 +408,37 @@
         "Strategy, logo and identity guide use the same accepted decisions and revisions."
       ],
       "support_boundary": "Campaign performance is not guaranteed; publication, uploads, current platform specifications and rights require separate verification or authorization."
+    },
+    {
+      "id": "idea_finding",
+      "title": "Finding, combining and testing ideas",
+      "owners": [
+        "pipeline-core",
+        "commercial-visual-campaign-director"
+      ],
+      "sources": [
+        "skills/pipeline-core/SKILL.md",
+        "skills/commercial-visual-campaign-director/SKILL.md",
+        "skills/pipeline-core/references/ideation-method.md",
+        "skills/pipeline-core/assets/idea-seeds/README.md"
+      ],
+      "topics": [
+        "category defaults",
+        "distant references",
+        "combining loose pieces",
+        "one thing the audience will recognize",
+        "idea on a 60-word card",
+        "cold read",
+        "another way to solve the same idea",
+        "choosing and killing ideas"
+      ],
+      "exercise_no_render": "Write the first three ideas for a fictional neighbourhood bakery and cross them out. Draw one seed, write one new idea from it on a 60-word card, then say what a stranger who reads only the card would remember.",
+      "assessment_criteria": [
+        "The new idea could not come from the crossed-out list with a changed style.",
+        "The card names one picture and one change that a stranger can repeat.",
+        "The learner states what the idea lacks, not only what it does well."
+      ],
+      "support_boundary": "A cold read by the assistant shows whether an idea is clear and different from the usual ones; it does not predict audience response."
     }
   ]
 }
