@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "ce1f9539556907a04e662bd03a337fab5751a811",
+      "reviewed_commit": "eb4a1b7e2415359d10ab572d773c02d8400c8357",
       "package": {
         "name": "framemotion",
-        "version": "0.40.0"
+        "version": "0.42.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -323,16 +323,16 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "3ad0533111ed8203b03b6b4203a2f23bf73e90f4",
+      "reviewed_commit": "7186c4a12ff3bf65fefff1222193c5d62e38bfc9",
       "package": {
         "name": "framecut",
-        "version": "0.16.0"
+        "version": "0.17.2"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
       "category": "video-editing",
       "role": "video editing companion",
-      "gives": "Video editing from the user's own footage: analysis (shot list, reading of what is said, music map with bars and beats), transcription, highlights and full films, cuts, captions and subtitles, mix, storyboard, render, review and EDL/OTIO handoff.",
+      "gives": "Video editing from the user's own footage: analysis (shot list, reading of what is said, music map with bars and beats), transcription, highlights and full films, takes compared side by side, two cameras or a separate sound recorder lined up by sound, 9:16 crops around the speaker's face, cuts, captions and subtitles, mix, storyboard, render, review and EDL/OTIO handoff.",
       "studio_uses": "Owner decisions 2026-11-12: FrameCut is a complete standalone plugin and Studio's editing companion; Studio carries no editing or captions module since 1.179.0. The FrameCore Studio Guide routes welcome option 3, supplied footage and caption work to framecut:framecut; Studio keeps the brief, idea, copy locks and delivery when both are installed, and edits nothing without it.",
       "not_for": "Generated video from prompts (Video Prompt), motion graphics from code (FrameMotion), still graphics.",
       "requires": [
