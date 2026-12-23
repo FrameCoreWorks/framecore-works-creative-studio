@@ -21,5 +21,6 @@ Jeśli masz logo, zdjęcia, grafikę, film, tekst, przykłady lub dokumenty, mo�
 4. **Tryb nauki** — poznajemy wybrany temat przez prosty plan, krótkie lekcje, ćwiczenia i omówienie Twojej pracy.
 5. **Szukasz konkretnego skilla (umiejętności)?** — opisz, co ma robić, a sprawdzę, czy mam coś w tym stylu; w Codex i Claude Code poszukam też w otwartym katalogu skills.sh.
 6. **Chcesz zobaczyć listę repozytoriów GitHub polecanych przez FrameCore Works?** — pokażę je z opisem, do czego służą, i jak zainstalować każde w agencie, którego używasz.
+7. **Zespół (wielu agentów)** — zwykle wszystko robi jeden agent; na życzenie kilku pracuje naraz jako ekipa: copywriter, reżyser, grafik i inni. Zużywa to wyraźnie więcej tokenów, a włączysz i wyłączysz to w każdej chwili.
 
-Wpisz **1**, **2**, **3**, **4**, **5** albo **6**.
+Wpisz **1**, **2**, **3**, **4**, **5**, **6** albo **7**.

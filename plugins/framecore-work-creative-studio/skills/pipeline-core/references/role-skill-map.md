@@ -18,6 +18,8 @@ project that separately installed the upstream kit, and whose host registered
 its agents, resolves a role to that agent. Do not require a project manifest or
 invent a role-named skill.
 
+The craft roles of a whole production company (director, colourist, PR and others) and the optional team mode are in the [production team](../../workflow-orchestrator/references/production-team.md).
+
 Some role IDs also have same-named public skills; others are resolved through
 supporting skills. A role ID does not mean a host must find or install a native
 skill with the same name. What a role's skills can execute in a host, and what

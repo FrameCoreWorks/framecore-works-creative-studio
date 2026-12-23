@@ -22,6 +22,10 @@ Before writing positioning, audiences or a campaign thesis that is not already s
 
 When the user pastes a company website and wants its colours, fonts, logo, imagery, voice and messaging taken apart into a brand kit and a brand audit, or kits for several brands kept apart with revisions, follow [brand kit from a website](references/brand-kit-from-website.md); it writes Studio's brand kit schema and ends in a menu of directions that go to the other owners.
 
+## Publicity, launch and community
+
+For a press release, media kit, journalist mail, launch plan, content calendar, replies to comments, a public problem or moving a campaign to another market, follow [publicity, launch and community](references/pr-launch-and-community.md). Find the real news first; never invent a quote, a number or a customer; nothing is sent or published.
+
 ## Brand voice guide
 
 When the user asks for a brand voice or tone of voice guide, or a client's copy keeps drifting, write it with the [brand voice guide](assets/brand-voice-guide.template.md): traits with their limits, fixed choices (form of address, name and declension, numbers), words to use and avoid, channel rhythm and before-and-after examples. Save the fixed choices into the client's [brand kit](../pipeline-core/references/brand-kit.md).

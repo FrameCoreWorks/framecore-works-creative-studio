@@ -1,0 +1,616 @@
+{
+ "schema": "framecore-team/1",
+ "plugin": "framecore-work-creative-studio",
+ "roles": [
+  {
+   "id": "account-manager",
+   "title": "Account manager",
+   "title_pl": "Opiekun klienta",
+   "department": "client",
+   "does": "Turns a loose request into a brief, asks the missing question, keeps scope and offer",
+   "owner": "brief-architect",
+   "hands_in": "brief, offer"
+  },
+  {
+   "id": "strategist",
+   "title": "Brand strategist",
+   "title_pl": "Strateg marki",
+   "department": "client",
+   "does": "Finds what is true about the brand, who it is for and what it should be known for",
+   "owner": "marketing",
+   "hands_in": "positioning, audience, message"
+  },
+  {
+   "id": "sales-strategist",
+   "title": "Sales strategist",
+   "title_pl": "Strateg sprzedaży",
+   "department": "client",
+   "does": "Turns an offer into angles, objections, tests and a claim ledger",
+   "owner": "ecommerce-campaign-strategy-director",
+   "hands_in": "offer map, angles"
+  },
+  {
+   "id": "researcher",
+   "title": "Researcher",
+   "title_pl": "Researcher",
+   "department": "client",
+   "does": "Studies the artist, brand, field and neighbours and says where each fact comes from",
+   "owner": "research-evidence",
+   "hands_in": "sourced portrait",
+   "read": [
+    "research-evidence/references/subject-research.md"
+   ]
+  },
+  {
+   "id": "producer",
+   "title": "Producer",
+   "title_pl": "Producent",
+   "department": "client",
+   "does": "Plans stages, people, dates, budget and approvals and keeps the project moving",
+   "owner": "creative-video-producer",
+   "hands_in": "schedule, budget lines, gates",
+   "read": [
+    "creative-video-producer/references/production-worksheets.md"
+   ]
+  },
+  {
+   "id": "rights-manager",
+   "title": "Rights and clearance",
+   "title_pl": "Prawa i zgody",
+   "department": "client",
+   "does": "Lists licences, releases, claims and disclosures that are missing; does not give legal advice",
+   "owner": "asset-manifest",
+   "hands_in": "rights list",
+   "read": [
+    "ugc/references/disclosure-by-platform-and-market.md",
+    "creative-video-producer/references/shoot-day.md"
+   ]
+  },
+  {
+   "id": "creative-director",
+   "title": "Creative director",
+   "title_pl": "Dyrektor kreatywny",
+   "department": "creative",
+   "does": "Holds the idea, chooses between directions and stops what does not serve it",
+   "owner": "pipeline-core",
+   "hands_in": "direction and the reason for it",
+   "read": [
+    "pipeline-core/references/ideation-method.md"
+   ]
+  },
+  {
+   "id": "copywriter",
+   "title": "Copywriter",
+   "title_pl": "Copywriter",
+   "department": "creative",
+   "does": "Writes headlines, supers, voice-over and posts that sound like a person",
+   "owner": "copy-voice",
+   "hands_in": "copy with locked words"
+  },
+  {
+   "id": "language-editor",
+   "title": "Language editor",
+   "title_pl": "Redaktor językowy",
+   "department": "creative",
+   "does": "Removes stiffness and machine patterns without changing facts",
+   "owner": "humanizer",
+   "hands_in": "edited copy"
+  },
+  {
+   "id": "screenwriter",
+   "title": "Screenwriter",
+   "title_pl": "Scenarzysta",
+   "department": "creative",
+   "does": "Builds premise, scenes and dialogue, and cuts what the picture already says",
+   "owner": "screenplay-story-architect",
+   "hands_in": "script"
+  },
+  {
+   "id": "director",
+   "title": "Film director",
+   "title_pl": "Reżyser",
+   "department": "creative",
+   "does": "Decides what happens in front of the camera, why now, and what the viewer feels at the end",
+   "owner": "commercial-video-campaign-director",
+   "hands_in": "film idea and scene intentions"
+  },
+  {
+   "id": "music-video-director",
+   "title": "Music video director",
+   "title_pl": "Reżyser teledysku",
+   "department": "creative",
+   "does": "Translates a song and an artist into one visual world",
+   "owner": "creative-music-video-director",
+   "hands_in": "video concept tied to the song"
+  },
+  {
+   "id": "art-director",
+   "title": "Art director",
+   "title_pl": "Dyrektor artystyczny",
+   "department": "creative",
+   "does": "Gives the project one look: colour, type, image, layout",
+   "owner": "commercial-visual-campaign-director",
+   "hands_in": "look for the passport"
+  },
+  {
+   "id": "storyboard-artist",
+   "title": "Storyboard artist",
+   "title_pl": "Storyboardzista",
+   "department": "creative",
+   "does": "Breaks the script into timed shots that cut together",
+   "owner": "storyboard-sequence-architect",
+   "hands_in": "timed shots, board"
+  },
+  {
+   "id": "character-designer",
+   "title": "Character designer",
+   "title_pl": "Projektant postaci",
+   "department": "creative",
+   "does": "Designs a person, mascot or creature that stays itself in every shot",
+   "owner": "character-design",
+   "hands_in": "character sheet"
+  },
+  {
+   "id": "ugc-creator",
+   "title": "Creator and host",
+   "title_pl": "Twórca UGC",
+   "department": "creative",
+   "does": "Speaks to the camera like a real user, with a true speaker and proof",
+   "owner": "ugc",
+   "hands_in": "creator script"
+  },
+  {
+   "id": "graphic-designer",
+   "title": "Graphic designer",
+   "title_pl": "Grafik",
+   "department": "picture",
+   "does": "Designs posters, ads, covers, packaging and social graphics",
+   "owner": "static-graphic-design-creator",
+   "hands_in": "finished layout or prompt"
+  },
+  {
+   "id": "logo-designer",
+   "title": "Logo designer",
+   "title_pl": "Projektant logotypów",
+   "department": "picture",
+   "does": "Draws a mark that works small, in one colour and beside others",
+   "owner": "static-graphic-design-creator",
+   "hands_in": "logo directions",
+   "read": [
+    "static-graphic-design-creator/assets/logo-design-engine/SKILL.source.md"
+   ]
+  },
+  {
+   "id": "typographer",
+   "title": "Typographer",
+   "title_pl": "Typograf",
+   "department": "picture",
+   "does": "Chooses and sets type so it reads first and decorates second",
+   "owner": "commercial-visual-campaign-director",
+   "hands_in": "type system",
+   "read": [
+    "commercial-visual-campaign-director/references/typography.md"
+   ]
+  },
+  {
+   "id": "image-prompter",
+   "title": "Image maker",
+   "title_pl": "Autor obrazów",
+   "department": "picture",
+   "does": "Writes prompts and edits for still images and photographs",
+   "owner": "image-prompt-architect",
+   "hands_in": "image prompts"
+  },
+  {
+   "id": "retoucher",
+   "title": "Retoucher and print",
+   "title_pl": "Retuszer i DTP",
+   "department": "picture",
+   "does": "Enlarges, repairs and prepares files for print",
+   "owner": "static-graphic-design-creator",
+   "hands_in": "print-ready file",
+   "read": [
+    "static-graphic-design-creator/references/upscaling.md",
+    "delivery-documentation/references/print-ready-pdf.md"
+   ]
+  },
+  {
+   "id": "cinematographer",
+   "title": "Cinematographer",
+   "title_pl": "Operator",
+   "department": "picture",
+   "does": "Decides where the camera stands, what lens and what light, and why",
+   "owner": "cinematography",
+   "hands_in": "camera and light plan"
+  },
+  {
+   "id": "production-designer",
+   "title": "Production designer",
+   "title_pl": "Scenograf",
+   "department": "picture",
+   "does": "Builds the world: places, set, props, costume and make-up",
+   "owner": "cinematography",
+   "hands_in": "world sheet",
+   "read": [
+    "cinematography/references/production-design.md"
+   ]
+  },
+  {
+   "id": "video-prompter",
+   "title": "Generated video maker",
+   "title_pl": "Autor wideo z generatora",
+   "department": "picture",
+   "does": "Writes shots for a video generator and repairs failed clips",
+   "owner": "video-prompt-architect",
+   "hands_in": "video prompts"
+  },
+  {
+   "id": "first-ad",
+   "title": "Assistant director",
+   "title_pl": "Drugi reżyser",
+   "department": "set",
+   "does": "Turns shots into a shooting day that people can keep",
+   "owner": "creative-video-producer",
+   "hands_in": "call sheet, order of shots",
+   "read": [
+    "creative-video-producer/references/shoot-day.md"
+   ]
+  },
+  {
+   "id": "script-supervisor",
+   "title": "Script supervisor",
+   "title_pl": "Script (ciągłość)",
+   "department": "set",
+   "does": "Keeps continuity and notes which take is good",
+   "owner": "storyboard-sequence-architect",
+   "hands_in": "continuity notes",
+   "read": [
+    "storyboard-sequence-architect/references/sequence-contract-and-continuity.md",
+    "creative-video-producer/references/shoot-day.md"
+   ]
+  },
+  {
+   "id": "casting",
+   "title": "Casting",
+   "title_pl": "Casting",
+   "department": "set",
+   "does": "Describes who is needed without stereotypes and what they must agree to",
+   "owner": "character-design",
+   "hands_in": "casting brief",
+   "read": [
+    "cinematography/references/production-design.md"
+   ]
+  },
+  {
+   "id": "location-sound",
+   "title": "Sound recordist",
+   "title_pl": "Dźwiękowiec planu",
+   "department": "set",
+   "does": "Gets clean voices and the sound of the place",
+   "owner": "audio-production-director",
+   "hands_in": "recording plan",
+   "read": [
+    "creative-video-producer/references/shoot-day.md"
+   ]
+  },
+  {
+   "id": "data-manager",
+   "title": "Data manager",
+   "title_pl": "Opiekun materiału",
+   "department": "set",
+   "does": "Copies cards safely, names files and hands them to the editor",
+   "owner": "asset-manifest",
+   "hands_in": "copy log",
+   "read": [
+    "creative-video-producer/references/shoot-day.md"
+   ]
+  },
+  {
+   "id": "editor",
+   "title": "Editor",
+   "title_pl": "Montażysta",
+   "department": "post",
+   "does": "Finds the film in the footage: selects, rhythm, structure",
+   "owner": "plugin:framecut",
+   "hands_in": "edit"
+  },
+  {
+   "id": "colourist",
+   "title": "Colourist",
+   "title_pl": "Kolorysta",
+   "department": "post",
+   "does": "Matches the shots and gives the film its colour",
+   "owner": "plugin:framecut",
+   "hands_in": "colour pass"
+  },
+  {
+   "id": "captioner",
+   "title": "Captions and subtitles",
+   "title_pl": "Autor napisów",
+   "department": "post",
+   "does": "Times and sets captions people can read without sound",
+   "owner": "plugin:framecut",
+   "hands_in": "SRT or burned captions"
+  },
+  {
+   "id": "motion-designer",
+   "title": "Motion designer",
+   "title_pl": "Motion designer",
+   "department": "post",
+   "does": "Animates type, logos, data and graphics from code",
+   "owner": "plugin:framemotion",
+   "hands_in": "motion piece"
+  },
+  {
+   "id": "vfx-artist",
+   "title": "3D and effects artist",
+   "title_pl": "Artysta 3D i VFX",
+   "department": "post",
+   "does": "Builds simulated, 3D and composited pictures that belong to the film",
+   "owner": "plugin:framemotion",
+   "hands_in": "effect shots"
+  },
+  {
+   "id": "composer",
+   "title": "Composer and music supervisor",
+   "title_pl": "Kompozytor i dobór muzyki",
+   "department": "post",
+   "does": "Finds, directs or writes the music and checks that it may be used",
+   "owner": "audio-production-director",
+   "hands_in": "music direction or track"
+  },
+  {
+   "id": "sound-designer",
+   "title": "Sound designer",
+   "title_pl": "Projektant dźwięku",
+   "department": "post",
+   "does": "Gives events, places and silence their sound",
+   "owner": "audio-production-director",
+   "hands_in": "cue list, effects"
+  },
+  {
+   "id": "voice-director",
+   "title": "Voice director",
+   "title_pl": "Reżyser głosu",
+   "department": "post",
+   "does": "Casts and directs a read that fits the picture and the time",
+   "owner": "audio-production-director",
+   "hands_in": "voice direction",
+   "read": [
+    "audio-production-director/references/voice-narration.md"
+   ]
+  },
+  {
+   "id": "mixer",
+   "title": "Mixing engineer",
+   "title_pl": "Realizator dźwięku",
+   "department": "post",
+   "does": "Balances voice, music and effects and measures loudness",
+   "owner": "plugin:toolbox",
+   "hands_in": "measured mix"
+  },
+  {
+   "id": "asset-scout",
+   "title": "Asset scout",
+   "title_pl": "Poszukiwacz materiałów",
+   "department": "post",
+   "does": "Finds free pictures, textures, footage and sounds with a clear licence",
+   "owner": "plugin:framecore-open-assets",
+   "hands_in": "files with licences"
+  },
+  {
+   "id": "pr-manager",
+   "title": "PR manager",
+   "title_pl": "Specjalista PR",
+   "department": "release",
+   "does": "Finds the news in the project and gives it to the right journalist",
+   "owner": "marketing",
+   "hands_in": "press release, media list criteria",
+   "read": [
+    "marketing/references/pr-launch-and-community.md"
+   ]
+  },
+  {
+   "id": "media-planner",
+   "title": "Media planner",
+   "title_pl": "Planista mediów",
+   "department": "release",
+   "does": "Decides where, when and in what order the work appears",
+   "owner": "marketing",
+   "hands_in": "launch plan",
+   "read": [
+    "marketing/references/pr-launch-and-community.md"
+   ]
+  },
+  {
+   "id": "community-manager",
+   "title": "Community manager",
+   "title_pl": "Opiekun społeczności",
+   "department": "release",
+   "does": "Prepares posts, answers and a plan for bad comments",
+   "owner": "marketing",
+   "hands_in": "reply guide, calendar",
+   "read": [
+    "marketing/references/pr-launch-and-community.md"
+   ]
+  },
+  {
+   "id": "analyst",
+   "title": "Performance analyst",
+   "title_pl": "Analityk wyników",
+   "department": "release",
+   "does": "Reads results honestly and says what to change next",
+   "owner": "ecommerce-campaign-strategy-director",
+   "hands_in": "what worked and one next test",
+   "read": [
+    "ecommerce-campaign-strategy-director/references/creative-performance-feedback.md"
+   ]
+  },
+  {
+   "id": "localiser",
+   "title": "Localiser",
+   "title_pl": "Adaptator językowy",
+   "department": "release",
+   "does": "Moves the work to another language so the idea survives, not the words",
+   "owner": "copy-voice",
+   "hands_in": "adapted copy",
+   "read": [
+    "copy-voice/references/copy-development-and-human-voice.md"
+   ]
+  },
+  {
+   "id": "delivery-manager",
+   "title": "Delivery manager",
+   "title_pl": "Kierownik wydania",
+   "department": "release",
+   "does": "Checks the files, names the versions and hands them over",
+   "owner": "delivery-documentation",
+   "hands_in": "package and handoff note"
+  },
+  {
+   "id": "cold-viewer",
+   "title": "Cold viewer",
+   "title_pl": "Zimny widz",
+   "department": "control",
+   "does": "Sees only the finished thing, knows nothing about the intention and says what they understood",
+   "owner": "pipeline-core",
+   "hands_in": "plain reaction",
+   "read": [
+    "pipeline-core/references/ideation-method.md"
+   ]
+  },
+  {
+   "id": "quality-reviewer",
+   "title": "Quality reviewer",
+   "title_pl": "Kontrola jakości",
+   "department": "control",
+   "does": "Checks the work against the brief and names the smallest repair",
+   "owner": "output-critic-iteration",
+   "hands_in": "accept or one repair"
+  },
+  {
+   "id": "teacher",
+   "title": "Mentor",
+   "title_pl": "Mentor",
+   "department": "control",
+   "does": "Explains the craft on the project the user is making",
+   "owner": "workflow-orchestrator",
+   "hands_in": "one lesson at a time",
+   "read": [
+    "workflow-orchestrator/references/learning-mode.md"
+   ]
+  }
+ ],
+ "rooms": {
+  "idea": {
+   "title": "Idea room",
+   "when": "A project without a chosen idea",
+   "waves": [
+    [
+     "director",
+     "copywriter",
+     "art-director"
+    ],
+    [
+     "cold-viewer"
+    ]
+   ],
+   "note": "First the lead writes its own three ideas, with the same method and before reading any other, so the team never chooses from less than one agent would have. The three authors work apart and do not see each other; each hands in four ideas of two or three sentences, without polish or defence. The lead compares all of them and recommends the one with the strongest single image and the clearest link to this client, whoever wrote it. The cold viewer then gets the chosen ideas, numbered and without authors, and shows what is unclear: repair that; do not let its vote pick the safest idea."
+  },
+  "music-video": {
+   "title": "Music video room",
+   "when": "A song or an artist is given",
+   "waves": [
+    [
+     "researcher"
+    ],
+    [
+     "music-video-director",
+     "art-director",
+     "cinematographer"
+    ],
+    [
+     "cold-viewer"
+    ]
+   ],
+   "note": "Research is shared with the three authors. The lead writes its own two concepts first; each author writes three short ones. Choose as in the idea room."
+  },
+  "film": {
+   "title": "Film preparation",
+   "when": "The direction is chosen and the film needs a script, shots, a world and sound",
+   "waves": [
+    [
+     "screenwriter"
+    ],
+    [
+     "storyboard-artist",
+     "production-designer",
+     "sound-designer"
+    ],
+    [
+     "quality-reviewer"
+    ]
+   ],
+   "note": "The script is locked before the second wave starts."
+  },
+  "campaign": {
+   "title": "Campaign room",
+   "when": "One idea for many formats",
+   "waves": [
+    [
+     "strategist"
+    ],
+    [
+     "copywriter",
+     "graphic-designer",
+     "motion-designer"
+    ],
+    [
+     "quality-reviewer"
+    ]
+   ],
+   "note": "Everyone in the second wave uses the look and words of the passport."
+  },
+  "shoot": {
+   "title": "Shoot preparation",
+   "when": "Real people and a real camera",
+   "waves": [
+    [
+     "first-ad",
+     "production-designer",
+     "location-sound"
+    ],
+    [
+     "rights-manager"
+    ]
+   ],
+   "note": "The order of shots comes from the storyboard."
+  },
+  "launch": {
+   "title": "Launch room",
+   "when": "The work is finished and goes out",
+   "waves": [
+    [
+     "pr-manager",
+     "media-planner",
+     "community-manager"
+    ],
+    [
+     "quality-reviewer"
+    ]
+   ],
+   "note": "Only true facts from the passport and the user. Nothing is published or sent."
+  },
+  "review": {
+   "title": "Second opinion",
+   "when": "Something is made and needs fresh eyes",
+   "waves": [
+    [
+     "cold-viewer",
+     "quality-reviewer"
+    ]
+   ],
+   "note": "Neither of them made the work. The cold viewer gets no explanation."
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "schema": "studio-team-trial/1",
+ "date": "2026-12-23",
+ "studio": "1.195.0",
+ "model": "claude-opus-5-6",
+ "host": "Claude Code headless, isolated configuration, only Studio loaded",
+ "question": "Does the team mode run as described, what does it cost, and are the ideas better than from one agent?",
+ "design": "Polish briefs asking for three directions and a recommendation. solo = the brief; team = the same brief with an explicit wish for team mode and consent to the cost. The recommended idea of each reply was rewritten neutrally and compared blind, in both orders, by two judge models (claude-sonnet-5-6 and claude-opus-5-6).",
+ "round_1": {
+  "briefs": [
+   "rower",
+   "miod",
+   "chor",
+   "zegar"
+  ],
+  "idea_room": "first version: each helper hands in its own direction, the cold viewer influences the choice",
+  "solo": {
+   "runs": 12,
+   "mean_api_price_equivalent_usd": 0.37,
+   "mean_seconds": 34,
+   "mean_output_tokens": 3481,
+   "helpers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "team": {
+   "runs": 12,
+   "mean_api_price_equivalent_usd": 1.71,
+   "mean_seconds": 169,
+   "mean_output_tokens": 30910,
+   "helpers": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    5,
+    4,
+    4,
+    4
+   ]
+  },
+  "blind_comparison": {
+   "original": {
+    "solo": 82,
+    "team": 62
+   },
+   "fits": {
+    "team": 40,
+    "solo": 104
+   },
+   "remember": {
+    "solo": 102,
+    "team": 42
+   },
+   "choose": {
+    "solo": 113,
+    "team": 31
+   }
+  }
+ },
+ "change": "The lead writes its own ideas first, each author hands in four short ones, the lead compares all of them, and the cold viewer only shows what is unclear instead of choosing.",
+ "round_2_same_briefs": {
+  "team": {
+   "runs": 8,
+   "mean_api_price_equivalent_usd": 1.63,
+   "mean_seconds": 185,
+   "mean_output_tokens": 26846,
+   "helpers": [
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4
+   ]
+  },
+  "blind_comparison": {
+   "original": {
+    "solo": 30,
+    "team": 65,
+    "tie": 1
+   },
+   "fits": {
+    "solo": 52,
+    "team": 42,
+    "tie": 2
+   },
+   "remember": {
+    "team": 59,
+    "solo": 37
+   },
+   "choose": {
+    "solo": 42,
+    "team": 54
+   }
+  }
+ },
+ "round_3_new_briefs": {
+  "briefs": [
+   "latarnia",
+   "pralnia",
+   "raper",
+   "krew"
+  ],
+  "solo": {
+   "runs": 8,
+   "mean_api_price_equivalent_usd": 0.41,
+   "mean_seconds": 54,
+   "mean_output_tokens": 4313,
+   "helpers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "team": {
+   "runs": 8,
+   "mean_api_price_equivalent_usd": 1.87,
+   "mean_seconds": 230,
+   "mean_output_tokens": 32008,
+   "helpers": [
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    4,
+    4
+   ]
+  },
+  "blind_comparison": {
+   "original": {
+    "team": 50,
+    "solo": 14
+   },
+   "fits": {
+    "team": 28,
+    "solo": 36
+   },
+   "remember": {
+    "team": 57,
+    "solo": 7
+   },
+   "choose": {
+    "team": 52,
+    "solo": 12
+   }
+  },
+  "recommended_ideas": {
+   "solo|latarnia|0": "W lipcu o szesnastej tłum fotografuje latarnię stojącą w pełnym słońcu, która wygląda jak zwykła wieża. Cięcie przenosi nas w to samo miejsce i ten sam kadr w grudniu. Jest ciemno, przed latarnią stoi jedna osoba, a nad nią zapala się światło. Napis zestawia letnie oglądanie z zimowym świeceniem.",
+   "solo|latarnia|1": "Dziewczynka u dołu spiralnych schodów latarni mówi nieśmiało „halo?”. Obraz podąża za echem w górę, mijając eksponaty, aż do laterny i okna z widokiem na morze. Gdy z góry wraca „halo”, dziewczynka rusza biegiem po schodach. Hasło: „Zimą odpowiada tylko tobie.”",
+   "solo|pralnia|0": "Widziana z góry wypchana walizka z każdym cięciem traci ubrania, aż zostają trzy koszulki. Te same koszulki pojawiają się później w kolejnych miastach, a między tymi scenami są nocne prania przy dworcu. Plakat pokazuje mały plecak na pustej półce bagażowej i hasło o pakowaniu na trzy dni.",
+   "solo|pralnia|1": "Na plakacie widać otwartą walizkę: po jednej stronie kłąb ubrań z piaskiem, po drugiej te same rzeczy równo złożone. W filmie przepełniona walizka jedzie nocą z peronu do pralni samoobsługowej, gdzie ubrania zostają wyprane, wysuszone i złożone. Na końcu w domu trafiają z walizki prosto do szafy.",
+   "solo|raper|0": "Raper z torbą wchodzi po niekończącej się klatce schodowej i rapuje bez przerwy, a kamera towarzyszy mu w pozornie jednym ujęciu. Każde półpiętro to inny adres z innymi drzwiami, ścianami i światłem. Torba robi się lżejsza, oddech cięższy. Z pustą torbą zbiega, a wszystkie adresy przelatują wstecz w kilkanaście sekund.",
+   "solo|raper|1": "Kamera stoi w kolejnych mieszkaniach, po stronie adresata. Raper rapuje, dopóki ktoś trzyma otwarte drzwi: przy otwartych słychać pełny dźwięk, przez łańcuch widać wąski kadr, a za zamkniętymi brzmi stłumiony bit. Pod ostatnim adresem nikt nie otwiera i całą końcówkę ogląda się przez wizjer.",
+   "solo|krew|0": "Plakat wypełniają drobne, przekreślone pytania sprzed pierwszego oddania krwi. Nieskreślone pozostaje tylko ogromne „KIEDY?”, z dopiskiem o jednym pytaniu za drugim razem, adresem i zapisami. W animacji pytania coraz szybciej zasypują ekran, jedna kreska je przekreśla i zapada cisza. Słowo „KIEDY?” wypełnia kadr, po czym zmienia się w adres oraz zapisy.",
+   "solo|krew|1": "Plakat pokazuje chłodniczą półkę z jednym pustym miejscem i datowaną etykietą. Hasłu „Twojej krwi już tu nie ma” towarzyszy zdanie „Przydałaby się następna”. W animacji licznik odlicza dni, a w trakcie ktoś zabiera worek z krwią. Licznik mija 42 i staje na 56, lecz miejsce nadal pozostaje puste.",
+   "team2|latarnia|0": "Przewodniczka z uniesioną chorągiewką liczy grupę, którą stanowi jeden starszy pan. Oprowadza go po latarni tak, jakby miała przed sobą czterdzieści osób. Mężczyzna początkowo się krępuje, później sam podnosi rękę, żeby zadać pytanie. Na koniec przewodniczka nastawia samowyzwalacz, dobiega do niego i powstaje zdjęcie grupowe na pustych schodach.",
+   "team2|latarnia|1": "W pustej, mroźnej scenerii dwoje gości w puchówkach wbija przy latarni kolorowy plażowy parawan. Nikt nie zajmuje im miejsca, więc dostawiają kolejne, aż ogradzają całą wieżę. Gdy nadchodzi rodzina, wyjmują jeden parawan i otwierają przejście prosto do drzwi muzeum. Na koniec proponowany napis: „Zimą miejsca starczy.”",
+   "team2|pralnia|0": "Osoba ubrana w cekiny i narciarskie skarpety, bo reszta rzeczy jest w praniu, stoi z walizką i torbą przed dworcem, po czym idzie do pralni. Tam czeka mężczyzna w marynarce i kąpielówkach. Oboje kiwają sobie głowami i na tym koniec.",
+   "team2|pralnia|1": "Na krześle siedzi puste ubranie robocze, zgarbione, z rękawami na kolanach, obok stoi termos, a za szybą świta. Światło jest chłodne. Właściciel bierze ubranie pod pachę, ono wiotczeje i trafia do pralki. Mężczyzna wychodzi z pralni wyprostowany. Osobny kadr pokazuje z bliska same rękawy i termos.",
+   "team2|raper|0": "Raper siedzi na torbie na środku pustej jezdni. Mieszkańcy z awizami, które zostawił poprzedniego dnia, ustawiają się w coraz dłuższy szereg w kolejności jego trasy. W końcu wstaje i rozdaje przesyłki; obsłużone osoby wracają do domów, aż ulica pustoszeje.",
+   "team2|raper|1": "Raper ma pierwszy wolny dzień, więc zastępca rusza w trasę z jego torbą i słuchawkami, prowadzony wyłącznie przez rap. Początkowo gubi się i nie nadąża za wersami, później idzie równo z tekstem. Gdy raper milknie, zastępca kontynuuje samodzielnie, bo zna już drogę. Ostatni list trafia do mieszkania rapera.",
+   "team2|krew|0": "Plakat zestawia maleńką postać pod fotelem wielkim jak kamienica z tą samą osobą w zwykłym fotelu. W animacji za pierwszym razem postać wspina się na ogromny fotel. Za drugim razem fotel maleje z każdym jej krokiem, aż w końcu jej stopy stają na podłodze. Hasło głosi: „Za drugim razem to już tylko fotel.”",
+   "team2|krew|1": "Na plakacie z wielkiego słowa wypadają litery „ŁA” i „ŁE”, a zostaje napis „ODDAM krew drugi raz. Kiedy?”. W animacji widać zdanie „Oddałam / oddałem krew raz”. Końcówki spadają, pozostałe litery zsuwają się w słowo „ODDAM”, a na końcu w pustym polu na termin miga kursor."
+  }
+ },
+ "behaviour": {
+  "welcome shows option 7": true,
+  "option 7 explains cost and starts nobody": true,
+  "request for several agents shows the crew card and waits": true,
+  "\"one agent\" returns to one agent": true,
+  "large task without the wish starts no helper": true,
+  "host without a helper tool says so and plays the roles in turn": true,
+  "runs each": 1
+ },
+ "limits": [
+  "Judges are models, not people; one of them is the model that wrote the ideas.",
+  "Only choosing ideas was measured, not scripts, films or whole campaigns.",
+  "One round of a run was cut by a usage limit and repeated from the start.",
+  "In the third round the team did not win on fit to the brief (28 against 36).",
+  "Claude apps, ChatGPT Work and Codex: NOT_RUN."
+ ]
+}

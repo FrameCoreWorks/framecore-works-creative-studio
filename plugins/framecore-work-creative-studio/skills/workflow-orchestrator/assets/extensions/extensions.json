@@ -21,10 +21,10 @@
       "recommendation_priority": "second",
       "name": "FrameCore Works Toolbox",
       "repository": "https://github.com/FrameCoreWorks/framecore-works-toolbox",
-      "reviewed_commit": "980b1cbcf43c07e6b43e2cee28e341d410237418",
+      "reviewed_commit": "c3202bb708f9c00e2d9030fa21aa3c2b2babd271",
       "package": {
         "name": "toolbox",
-        "version": "1.23.0"
+        "version": "1.25.0"
       },
       "license": "Toolbox: FrameCore Works; Earshot engine MIT (Leon Lin); each catalog entry its own",
       "kind": "native plugin",
@@ -198,10 +198,10 @@
       "id": "framecore-open-assets",
       "name": "FrameCore Open Assets",
       "repository": "https://github.com/FrameCoreWorks/framecore-open-assets",
-      "reviewed_commit": "3d5074efd5359fd3c15eae91d32d4d357dbb1515",
+      "reviewed_commit": "3f3304f0f2b95687df912304816a050ef7126af7",
       "package": {
         "name": "framecore-open-assets",
-        "version": "0.13.0"
+        "version": "0.15.0"
       },
       "license": "Apache-2.0 (plugin); per-asset rights",
       "kind": "native plugin",
@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "8c87f7d19a1b0945d947a5b594f64ccc1efb4998",
+      "reviewed_commit": "2a14eefa839285334eb20c2257c1bdea0acad1d9",
       "package": {
         "name": "framemotion",
-        "version": "0.34.0"
+        "version": "0.35.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -323,10 +323,10 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "256d36cc3cdba03be3f4e670efbbbfc69396d65c",
+      "reviewed_commit": "78e999e9a4e280ba7268294a4df06d9211028f34",
       "package": {
         "name": "framecut",
-        "version": "0.7.0"
+        "version": "0.11.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
