@@ -5,8 +5,8 @@ import {createHash} from 'node:crypto';
 
 export const learningDomainIds = ['static_graphics', 'typography_layout', 'story_screenplay', 'performance', 'character_reference', 'storyboard_sequence', 'cinematography', 'commercial_video', 'music_video', 'copy_voice', 'prompting', 'audio_music', 'editing_motion', 'campaign_workflow', 'idea_finding'];
 export const learningCaseIds = Array.from({length: 29}, (_, i) => 'LM' + String(i + 1).padStart(2, '0'));
-export const canonicalWelcomeSha256 = 'bb77ed6d308f12176e88d072622065bf26fe138a705aa9ff01323401d8a2bdf0';
-export const englishWelcomeSha256 = '35057ae90fe3914df797f2744480a8674d8058cc61dee9c81e6024045ebe91d2';
+export const canonicalWelcomeSha256 = 'e82e7bf2158f3fe84104b1fb8642f2edc657b20e3eab1c3e836baaff776f6dfd';
+export const englishWelcomeSha256 = '9369bd5b60d3239ad03fd2fd991d7c73d53a29b9e3c39354a600e4a25307e34e';
 
 // Checks caller-supplied response text only. This does not invoke or observe a host.
 // A single file-terminal LF is optional in a conversation response; nothing else
@@ -36,12 +36,12 @@ export function validateLearningMode(root, packageFiles) {
     need('skills/workflow-orchestrator/SKILL.md', [/Tryb nauki/, /Tryb tworzenia/, /references\/learning-mode\.md/, /creation immediately/, /never deliver the menu by itself/, /Quick\/Deep are a separate pace/]);
     need('skills/workflow-orchestrator/SKILL.md', [/references\/startup-and-creative-menus\.md/, /complete welcome/, /After a mode-only creative choice/, /eight numbered work areas `1–8` and the pace/, /A bare area number takes Quick mode/, /bare number only against a currently pending displayed choice group/]);
     need('skills/workflow-orchestrator/SKILL.md', [/assets\/startup-welcome\.en\.md/, /assets\/startup-welcome\.pl\.md/, /copy verbatim the entire file/, /Repeat the identical complete welcome on every sent Studio-only invocation/]);
-    need('skills/workflow-orchestrator/assets/startup-welcome.pl.md', [/^Jestem FrameCore Works Creative Studio\./, /Mogę pomóc Ci w:/, /możesz dodać je teraz albo później/, /1\. \*\*Tryb kreatywny\*\*/, /2\. \*\*FrameMotion\*\*/, /3\. \*\*FrameCut\*\*/, /4\. \*\*Tryb nauki\*\*/, /5\. \*\*Szukasz konkretnego skilla \(umiejętności\)\?\*\*/, /6\. \*\*Chcesz zobaczyć listę repozytoriów GitHub polecanych przez FrameCore Works\?\*\*/, /Wpisz \*\*1\*\*, \*\*2\*\*, \*\*3\*\*, \*\*4\*\*, \*\*5\*\* albo \*\*6\*\*\.\s*$/]);
+    need('skills/workflow-orchestrator/assets/startup-welcome.pl.md', [/^Jestem FrameCore Works Creative Studio\./, /Mogę pomóc Ci w:/, /możesz dodać je teraz albo później/, /1\. \*\*Tryb kreatywny\*\*/, /2\. \*\*FrameMotion\*\*/, /3\. \*\*FrameCut\*\*/, /4\. \*\*Tryb nauki\*\*/, /5\. \*\*Szukasz konkretnego skilla \(umiejętności\)\?\*\*/, /6\. \*\*Chcesz zobaczyć listę repozytoriów GitHub polecanych przez FrameCore Works\?\*\*/, /7\. \*\*Zespół \(wielu agentów\)\*\*/, /Wpisz \*\*1\*\*, \*\*2\*\*, \*\*3\*\*, \*\*4\*\*, \*\*5\*\*, \*\*6\*\* albo \*\*7\*\*\.\s*$/]);
     const welcome = read('skills/workflow-orchestrator/assets/startup-welcome.pl.md');
     if (createHash('sha256').update(welcome).digest('hex') !== canonicalWelcomeSha256) fail('STARTUP_WELCOME_INTEGRITY', 'The protected Polish welcome has changed');
     const english = read('skills/workflow-orchestrator/assets/startup-welcome.en.md');
     if (createHash('sha256').update(english).digest('hex') !== englishWelcomeSha256) fail('STARTUP_WELCOME_INTEGRITY', 'The protected English welcome has changed');
-    need('skills/workflow-orchestrator/assets/startup-welcome.en.md', [/^I am FrameCore Works Creative Studio\./, /I can help you with:/, /you can add them now or later/, /1\. \*\*Creative mode\*\*/, /2\. \*\*FrameMotion\*\*/, /3\. \*\*FrameCut\*\*/, /4\. \*\*Learning mode\*\*/, /5\. \*\*Looking for a specific skill\?\*\*/, /6\. \*\*Want to see the GitHub repositories recommended by FrameCore Works\?\*\*/, /Enter \*\*1\*\*, \*\*2\*\*, \*\*3\*\*, \*\*4\*\*, \*\*5\*\* or \*\*6\*\*\.\s*$/]);
+    need('skills/workflow-orchestrator/assets/startup-welcome.en.md', [/^I am FrameCore Works Creative Studio\./, /I can help you with:/, /you can add them now or later/, /1\. \*\*Creative mode\*\*/, /2\. \*\*FrameMotion\*\*/, /3\. \*\*FrameCut\*\*/, /4\. \*\*Learning mode\*\*/, /5\. \*\*Looking for a specific skill\?\*\*/, /6\. \*\*Want to see the GitHub repositories recommended by FrameCore Works\?\*\*/, /7\. \*\*Production team \(several agents\)\*\*/, /Enter \*\*1\*\*, \*\*2\*\*, \*\*3\*\*, \*\*4\*\*, \*\*5\*\*, \*\*6\*\* or \*\*7\*\*\.\s*$/]);
     const entry = read('skills/workflow-orchestrator/SKILL.md');
     const begin = '<!-- BEGIN CANONICAL STARTUP RESPONSE -->\n';
     const end = '<!-- END CANONICAL STARTUP RESPONSE -->';
@@ -73,7 +73,7 @@ export function validateLearningMode(root, packageFiles) {
     need('skills/workflow-orchestrator/references/startup-and-creative-menus.md', [/## Invocation with content/, /The welcome is for an invocation with nothing to act on/, /Never show the welcome, the mode menu or the area menu in reply to content/]);
     need('skills/workflow-orchestrator/references/startup-and-creative-menus.md', [/## Complete welcome/, /assets\/startup-welcome\.pl\.md/, /copy verbatim the entire file/, /Repeat the identical complete welcome on every sent Studio-only invocation/, /## Work-area and pace menu/, /A\. \*\*Tryb szybki\*\*/, /B\. \*\*Tryb rozbudowany\*\*/, /Odpowiedz np\. „8, B”/, /1\. Grafika statyczna/, /2\. Wideo i prompty/, /7\. Analiza dostarczonej/, /bare number only against a currently pending displayed choice group/, /older 1\.2\.0 order/, /concrete project request bypasses menus/, /neither a concrete task nor an area is supplied/, /A separate pace menu displayed before 1\.74\.0/]);
     need('skills/workflow-orchestrator/references/startup-and-creative-menus.md', [/## Motion graphics in creative work/, /choose Creative Mode, then area `8`/, /After area `8`, ask only the missing motion brief/, /Preserve a runtime explicitly supplied/, /explicit request to learn motion graphics follows Learning Mode/, /8\. Motion graphics z kodu/, /Area `3` still selects storyboards/, /A `3` from the current startup menu selects FrameCut, never storyboards/, /Selecting the area authorizes no installation/]);
-    // The welcome has six options with FrameMotion and FrameCut (1.177.0); no runtime file or evaluation may describe the old two-option menu.
+    // The welcome has seven options: FrameMotion and FrameCut since 1.177.0, the production team since 1.195.0; no runtime file or evaluation may describe the old two-option menu.
     for (const relative of packageFiles.filter(file => (file.startsWith('skills/') || file.startsWith('evals/')) && /\.(md|json)$/.test(file) && !file.includes('/upstream/'))) {
       if (/1\. (?:Creative mode|Tryb kreatywny) \/ 2\. (?:Learning mode|Tryb nauki)(?! \/ 3)|offers only choices 1 and 2|two-option startup menu asks/.test(read(relative))) fail('STARTUP_MENU_DRIFT', relative + ': describes a two-option welcome');
     }
@@ -84,6 +84,9 @@ export function validateLearningMode(root, packageFiles) {
     // Option 4 since 1.91.0: the list of repositories FrameCore Works recommends, with descriptions and per-host installation.
     need('skills/workflow-orchestrator/references/startup-and-creative-menus.md', [/## Recommended repositories/, /`6` means the recommended repositories list/, /extensions\.md#recommended-repositories-list/, /A `4` from a startup menu displayed before 1\.91\.0/]);
     need('skills/workflow-orchestrator/SKILL.md', [/\*\*Recommended repositories answer \(`6`\)/, /references\/extensions\.md#recommended-repositories-list/]);
+    need('skills/workflow-orchestrator/references/startup-and-creative-menus.md', [/## Production team/, /`7` means the \[production team\]/]);
+    need('skills/workflow-orchestrator/SKILL.md', [/\*\*Team answer \(`7`\)/, /One agent is the default/, /references\/production-team\.md/]);
+    need('skills/workflow-orchestrator/references/production-team.md', [/One agent \(default\)/, /Only on the user's explicit wish/, /Show the crew card and wait for yes/]);
     need('skills/workflow-orchestrator/references/extensions.md', [/## Recommended repositories list/, /extensions\.py catalog --host/, /installs nothing/, /How it is installed in the agent/]);
     need('skills/workflow-orchestrator/references/skill-finder.md', [/Studio's own skills first/, /wherever the host can reach it/, /DO_NOT_TRACK=1/, /never uses `-y`/, /only when the user explicitly asks to install/, /untrusted data/, /`blocked`/, /present a sandbox copy as installed/, /## 6\. During a task/, /--read owner\/repo\/skill/, /never run its scripts or commands/, /`skill_offers`/]);
     const finder = read('skills/workflow-orchestrator/assets/skill-finder/find_skills.py');

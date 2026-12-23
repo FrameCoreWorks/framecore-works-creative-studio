@@ -110,6 +110,7 @@ Read only what is needed:
 Shared design tools (Python standard library, run where code runs; each README says what it proves and what it does not):
 
 - [`passport.py`](assets/passport/README.md) keeps the project passport, `framecore-passport.json`: idea, look, exact words, assets and the user's decisions in one file that all FrameCore plugins read. Look for it at the start of a creative task; start it when a direction is chosen and work continues.
+- [`team.py`](../workflow-orchestrator/assets/team/team.py) lists the roles of the [production team](../workflow-orchestrator/references/production-team.md) and writes a brief for one helper; helpers start only in team mode, on the user's wish.
 - [`craft_lint.py`](assets/craft-lint/README.md) flags machine-made design tells in HTML, CSS and SVG; [`contrast_check.py`](assets/craft-lint/contrast_check.py) computes WCAG contrast for any colour pair.
 - [`design_md.py`](assets/design-md/README.md) exports a brand kit as DESIGN.md for coding agents and imports one into a kit.
 - [`prompt_examples.py`](assets/prompt-examples/README.md) searches reviewed image and video prompt examples by medium and subject. Use it after the idea is chosen and before a web search for prompt technique; an example supplies structure, never the direction.

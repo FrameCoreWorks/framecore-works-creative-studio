@@ -14,6 +14,10 @@ WIRING = {
     # Motion-module rows moved to FrameMotion with Studio 1.178.0.
     'pipeline-core/references/craft-rules.md': ['static-graphic-design-creator/SKILL.md', 'pipeline-core/SKILL.md', 'output-critic-iteration/SKILL.md', 'workflow-orchestrator/references/routing-boundaries.md'],
     'pipeline-core/assets/passport/README.md': ['pipeline-core/SKILL.md', 'workflow-orchestrator/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'pipeline-core/references/companion-routing.md', 'pipeline-core/references/ideation-method.md'],
+    'workflow-orchestrator/references/production-team.md': ['workflow-orchestrator/SKILL.md', 'workflow-orchestrator/references/startup-and-creative-menus.md', 'pipeline-core/SKILL.md'],
+    'creative-video-producer/references/shoot-day.md': ['creative-video-producer/SKILL.md'],
+    'cinematography/references/production-design.md': ['cinematography/SKILL.md'],
+    'marketing/references/pr-launch-and-community.md': ['marketing/SKILL.md'],
     'pipeline-core/assets/craft-lint/README.md': ['static-graphic-design-creator/SKILL.md', 'pipeline-core/SKILL.md', 'output-critic-iteration/SKILL.md'],
     'pipeline-core/assets/design-md/README.md': ['static-graphic-design-creator/SKILL.md', 'pipeline-core/SKILL.md', 'delivery-documentation/SKILL.md', 'workflow-orchestrator/references/brand-identity-workflow.md'],
     'pipeline-core/assets/prompt-examples/README.md': ['static-graphic-design-creator/SKILL.md', 'pipeline-core/SKILL.md'],

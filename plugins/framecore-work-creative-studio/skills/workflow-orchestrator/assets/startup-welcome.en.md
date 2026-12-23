@@ -21,5 +21,6 @@ If you have a logo, photos, graphics, a video, text, examples or documents, you 
 4. **Learning mode** — we explore your chosen topic through a simple plan, short lessons, exercises and feedback on your work.
 5. **Looking for a specific skill?** — describe what it should do, and I will check whether I have something like it; in Codex and Claude Code I will also search the open skills.sh catalog.
 6. **Want to see the GitHub repositories recommended by FrameCore Works?** — I will list them with what each one does and how to install it in the agent you are using.
+7. **Production team (several agents)** — normally one agent does it all; on request several work at once as a crew: copywriter, director, designer and others. It uses clearly more tokens, and you can switch it on or off at any time.
 
-Enter **1**, **2**, **3**, **4**, **5** or **6**.
+Enter **1**, **2**, **3**, **4**, **5**, **6** or **7**.

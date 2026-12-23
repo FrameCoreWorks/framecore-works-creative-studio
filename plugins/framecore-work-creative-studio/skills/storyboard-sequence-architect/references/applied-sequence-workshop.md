@@ -8,6 +8,10 @@ List only the visible/audible facts a viewer must perceive. For each, choose the
 
 Use the [state and speech ledger](../assets/state-and-speech-ledger.md) when a handoff is fragile. Treat each material object as a state transition: where it starts, who moves it, what makes contact, where it ends. Separate legal ownership, hand occupancy and screen position. If a source changes one of these, reassess the dependent beats, not every accepted shot.
 
+## Count the pages and the still states
+
+Before handing over a board, mark each shot twice. Is it a *page* (words, a card, a screen, a list) or a *picture* (a person, place or object doing something)? Is it a *state* (it is so) or an *event* (something becomes different while we watch)? A film made mostly of pages is a presentation, and one made mostly of states is a slideshow. When about a third or more are pages or states, look for an event that could carry the same information: the price written on the window by a hand, not a price card. An explainer or a data film may need more pages; then the change happens inside them.
+
 ## Protect dialogue without freezing all motion
 
 A protected speech window records the exact line, speaker, timing basis and what must remain perceivable while it is delivered. It is an original planning aid, not an API parameter. Choose the protection according to the scene: mouth visibility for an on-camera line, listener response for a withheld answer, or stable attention while essential information arrives. A voice-over need not show a mouth.

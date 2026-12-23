@@ -14,6 +14,10 @@ Use this skill to translate direction into shot language, lighting, blocking, ca
 
 For shot, lens, light and movement vocabulary with observable tests, read the relevant section of [video craft](../video-prompt-architect/references/video-craft.md): [camera decisions](../video-prompt-architect/references/video-craft.md#7-camera-is-a-decision-not-decoration), [perspective, framing and focus](../video-prompt-architect/references/video-craft.md#8-perspective-framing-and-focus), [blocking, axis and contact](../video-prompt-architect/references/video-craft.md#9-blocking-axis-and-contact) and [motion layers](../video-prompt-architect/references/video-craft.md#10-four-motion-layers-and-physical-response). Use its terms in Cinematography Notes; prompt syntax stays with Video Prompt. To choose shot size, lens feel, angle, movement, light and colour beat by beat, with a reason and a QA test for each choice, use the [camera and light decision cards](references/camera-light-decision-cards.md). For camera behavior in a motion video built from code, use the motion craft (FrameMotion: `skills/framemotion/references/motion-craft.md`) starting values. For a lighting, lens or look reference the user has not supplied, search the [Open Assets reference base](../reference-pack-curator/SKILL.md#open-assets-reference-base).
 
+## The world in front of the camera
+
+For the place, set, props, costume, make-up or casting of a film, photo series or generated scene, write a one-page world sheet with [production design](references/production-design.md) before camera and light.
+
 ## Language Policy
 
 Use the user’s working language; keep exact copy and requested prompt language separate. Do not infer language or onboarding status from copied source instructions.

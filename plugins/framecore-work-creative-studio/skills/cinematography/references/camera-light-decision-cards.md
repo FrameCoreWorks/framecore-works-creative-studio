@@ -58,6 +58,15 @@ Question: what changes in the frame because the camera moves? If nothing is reve
 | Orbit | Shows form and volume | Hero product, sculptural objects | Reveals surfaces that may not exist in references |
 | Handheld feel | Presence, immediacy, UGC credibility | Creator or documentary tone | Fatigue and blur; breaks premium or legible-copy beats |
 
+Moves that are easily confused, in a brief and by generators; name what the near and far objects do:
+
+| Pair | Tell them apart |
+| --- | --- |
+| Pan and truck | A pan turns in place: near and far slide together. A truck travels sideways: near objects pass faster than far ones |
+| Zoom and dolly | A zoom enlarges everything equally. A dolly moves in: near objects grow faster and the sides open past us |
+| Tilt and pedestal or crane | A tilt turns up or down, so verticals converge. A pedestal or crane rises, and we begin to see over things |
+| Orbit and a turning object | In an orbit the background slides behind the object. When only the object turns, the background and its light stay |
+
 One primary move per short beat (see Decision Rules in the skill). Test: the move starts and ends on readable frames, and the end frame is the state the next shot needs.
 
 ## 5. Light: what must the light make true?
