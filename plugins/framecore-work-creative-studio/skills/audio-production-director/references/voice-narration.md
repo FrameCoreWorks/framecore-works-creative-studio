@@ -66,6 +66,16 @@ brand names, people, numbers read aloud). Keep one lexicon per project; never re
 A failed line is recorded as failed and the others are kept. Fix the cause, then regenerate only that line with
 `--only <id>`. Errors are one line on stderr with exit 1; a refusal is exit 2.
 
+### Write the script so that it is read correctly
+
+This matters most in Polish and other inflected languages, and costs nothing (sources read 2026-12-23, no read generated):
+
+- Write numbers, dates, prices, units and abbreviations as the words to be spoken, in the right case: "do 15 marca" becomes "do piętnastego marca", "24 zł" becomes "dwadzieścia cztery złote". An engine's automatic number reading may not cover the language ([Fish Audio's](https://docs.fish.audio/features/text-to-speech) leaves Polish out).
+- Put surnames, brands and English words into the lexicon before the first paid take: a phonetic respelling works in every engine; Eleven v4 also takes IPA between slashes. In the one hands-on test found, a Polish surname came out wrong in both Eleven v4 and Gemini 3.8 Flash TTS.
+- Direct with one short note per line (tone, pace, one pause). A long description of the character repeated on every line makes the voice drift.
+- Polish is on the maker's language list for Eleven v4, v3 and Multilingual v2, Gemini 3.8 Flash TTS and Flash-Lite TTS, Fish Audio S3 Pro, MiniMax Speech 2.8 and VoxCPM2. A language list is not a quality test, and no independent blind comparison of Polish voices was found: when the choice is open, let the user hear the same two sentences (one with a number, one with a name) from the engines they can use.
+- OpenAI's `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` are shut down on 6 January 2027 and Fish Audio's `s1` on 31 December 2026: do not build a new project on them.
+
 ## 7. Measure and fit
 
 Run `python3 <runtime> measure --cues cues.json --out takes/` after every generation (generate also prints it).

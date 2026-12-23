@@ -105,6 +105,11 @@ The deterministic helper checks declarations; fresh textual use checks instructi
 | AUD7 | [TikTok Commercial Music Library help, updated July 2026](https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=en-GB) | audio-production-director |
 | AUD8 | [Google Flow Music help](https://support.google.com/flow/answer/17083868?hl=en) | audio-production-director |
 | AUD9 | [Google AI product terms entry point](https://support.google.com/flow/answer/16353333?hl=en) | audio-production-director |
+| AUD10 | [Suno terms, effective 3 September 2026](https://suno.com/terms) | audio-production-director |
+| AUD11 | [Eleven Music Terms, updated 9 October 2026](https://elevenlabs.io/music-terms) | audio-production-director |
+| AUD12 | [Google Lyria music generation](https://aistudio.google.com/docs/music-generation) | audio-production-director |
+| AUD13 | [ElevenLabs text to speech](https://elevenlabs.io/docs/overview/capabilities/text-to-speech) | audio-production-director |
+| AUD14 | [Mirelo terms](https://mirelo.ai/terms) | audio-production-director |
 
 Meta's identified official ads and Sound Collection help pages redirected to a login wall during this pass; their exact audio rights claims remain explicitly unverified in the audio reference.
 

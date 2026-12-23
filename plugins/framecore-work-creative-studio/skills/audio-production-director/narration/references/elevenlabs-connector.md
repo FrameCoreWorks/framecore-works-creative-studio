@@ -24,3 +24,20 @@ asked for, stored or passed to a script.
    say that the takes stay in the ElevenLabs flow (give its link) and that their length was not measured.
 7. **Optional transcription check** with `creative_transcribe_audio` only after the user agrees to upload the takes
    and spend the credits.
+
+## Directing Eleven v4 (read 2026-12-23)
+
+`eleven_v4` is the current expressive model and covers Polish; `eleven_multilingual_v2` remains the steady choice for
+long, even narration. The user's choice wins. Source: [prompting Eleven v4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices).
+
+- **Direction** goes in square brackets before the words it changes, as a quality of the voice: `[whispers]`,
+  `[low, warm voice]`, `[sighs]`. A tag that names a thing or an action may come out as a sound effect. Use few tags and
+  match them to the voice: a calm narrator will not shout well.
+- **Pauses and stress**: an ellipsis for a pause, CAPITALS for one stressed word. v4 does not read SSML break tags.
+- **Names**: IPA between slashes with the stress marked, or a phonetic respelling from the lexicon. Listen to each one.
+- **Language**: a voice speaks the target language like a native. For Polish still search with `pl`, listen first, and
+  do not promise that a voice keeps a foreign accent.
+- **What this connector covers**: the ElevenLabs connector from Claude's directory makes speech, sound effects, voice
+  design and transcription, and has no image, video or music. For Eleven Music the user adds the full server
+  (`https://api.elevenlabs.io/v1/mcp`) as a custom connector, or generates on the website from the prompt you write.
+- **Sound effects** use `creative_generate_in_flow` with `node_type: sfx`; price them with `estimate_only: true` first too.

@@ -252,7 +252,7 @@
       "title": "Suno Help: What rights do I have with the free plan?",
       "url": "https://help.suno.com/en/articles/9601601",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Free-plan scope; not asset-level legal clearance."
     },
@@ -261,7 +261,7 @@
       "title": "Suno Help: Does upgrading grant rights to old songs?",
       "url": "https://help.suno.com/en/articles/2425729",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "No retroactive assumption; verify track creation/download history."
     },
@@ -270,16 +270,16 @@
       "title": "Suno Help: What rights do I have with a paid subscription?",
       "url": "https://help.suno.com/en/articles/9601665",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
-      "scope": "Paid-plan rights depend on subscribed-period download; copyright not guaranteed."
+      "scope": "Commercial use follows a permitted paid download; copyright not guaranteed."
     },
     {
       "id": "AUD4",
       "title": "ElevenLabs: Eleven Music capabilities",
       "url": "https://elevenlabs.io/docs/overview/capabilities/music",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Current provider prompting/capability research; reverify selected surface."
     },
@@ -288,7 +288,7 @@
       "title": "ElevenLabs: Music product and composition plans",
       "url": "https://elevenlabs.io/docs/eleven-creative/products/music",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Ordered composition-plan docs; API/UI boundaries remain separate."
     },
@@ -297,7 +297,7 @@
       "title": "ElevenLabs: Music Marketplace usage types",
       "url": "https://elevenlabs.io/docs/help-center/product/monetization-business/music-marketplace/what-usage-types-exist-in-music-marketplace",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Usage-type distinctions, including social-media vs paid-marketing cases."
     },
@@ -306,7 +306,7 @@
       "title": "TikTok for Business: How to Use the Commercial Music Library (updated July 2026)",
       "url": "https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=en-GB",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Region and placements selection; organic/paid content is within TikTok use."
     },
@@ -315,7 +315,7 @@
       "title": "Google Flow Help: Flow Music",
       "url": "https://support.google.com/flow/answer/17083868?hl=en",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Current Flow Music route; inspect current plan/UI and terms."
     },
@@ -324,9 +324,54 @@
       "title": "Google Flow Help: terms entry point",
       "url": "https://support.google.com/flow/answer/16353333?hl=en",
       "owner": "audio-production-director",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-23",
       "reading_status": "opened_and_relevant_body_read",
       "scope": "Google service terms are controlling source to review for the active product."
+    },
+    {
+      "id": "AUD10",
+      "title": "Suno: Terms of Service",
+      "url": "https://suno.com/terms",
+      "owner": "audio-production-director",
+      "accessed": "2026-12-23",
+      "reading_status": "opened_and_relevant_body_read",
+      "scope": "Effective 2026-09-03; commercial use tied to permitted downloads."
+    },
+    {
+      "id": "AUD11",
+      "title": "ElevenLabs: Eleven Music Terms",
+      "url": "https://elevenlabs.io/music-terms",
+      "owner": "audio-production-director",
+      "accessed": "2026-12-23",
+      "reading_status": "opened_and_relevant_body_read",
+      "scope": "Updated 2026-10-09; plan table, media exclusions and prompt rules."
+    },
+    {
+      "id": "AUD12",
+      "title": "Google AI Studio: Lyria music generation",
+      "url": "https://aistudio.google.com/docs/music-generation",
+      "owner": "audio-production-director",
+      "accessed": "2026-12-23",
+      "reading_status": "opened_and_relevant_body_read",
+      "scope": "Lyria 4 and 3.5 models, limits, multi-turn edits."
+    },
+    {
+      "id": "AUD13",
+      "title": "ElevenLabs: text to speech capabilities",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+      "owner": "audio-production-director",
+      "accessed": "2026-12-23",
+      "reading_status": "opened_and_relevant_body_read",
+      "scope": "Eleven v4 languages, tags and limits; no read generated."
+    },
+    {
+      "id": "AUD14",
+      "title": "Mirelo: terms",
+      "url": "https://mirelo.ai/terms",
+      "owner": "audio-production-director",
+      "accessed": "2026-12-23",
+      "reading_status": "opened_and_relevant_body_read",
+      "scope": "Plan rights and training use of inputs."
     }
   ],
   "excluded_full_text_gaps": [

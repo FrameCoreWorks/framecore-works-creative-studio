@@ -22,7 +22,7 @@ Checked: 2026-09-29. Public documentation and active-host catalog/tool descripti
 | HF-TOOLS | Higgsfield tool contracts exposed in this authoring Work session on 2026-09-29 | `balance` describes credits, plan and optional free/trial allowances; audio/website tools are exposed. `estimate_image_cost` and `estimate_video_cost` can import HTTPS reference images. None was executed here. |
 | RUNWAY-API | [Runway API setup](https://docs.dev.runwayml.com/guides/setup/) | API project, project key and project credits. No assumption that web-plan credits fund the API. |
 | ELEVEN-TOOLS | [ElevenLabs agent tooling](https://elevenlabs.io/docs/eleven-api/resources/agent-tooling) | Official skills and hosted MCP; not evidence of a ChatGPT directory app. |
-| ELEVEN-MCP | [ElevenLabs hosted MCP](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp) | OAuth service with agent-management and TTS permissions; do not infer every music/audio feature is exposed. |
+| ELEVEN-MCP | [ElevenLabs hosted MCP](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp) | OAuth service. Read 2026-12-23: the connector in Claude's directory covers speech, sound effects, voice design, transcription and agents, without image, video or music; the full server is added as a custom connector. Check the tools the host actually lists. |
 | OPEN-LOOKALIKE | [wide-trace/open-higgsfield](https://github.com/wide-trace/open-higgsfield), [openhiggsfield.com](https://openhiggsfield.com/) | Other projects with similar names. They are not identifiers for the official API console. No third-party wrapper was installed or security-reviewed. |
 
 ## Evidence precedence

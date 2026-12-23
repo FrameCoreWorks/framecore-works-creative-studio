@@ -196,7 +196,8 @@ export function validateStudio(root, {legacy = false, today = new Date()} = {}) 
   // Dated generator cards go stale: warn (never fail) when a snapshot or dialect card is older than 60 days.
   const staleAfterDays = 60, todayDay = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
   const datedCards = files.filter(file => /^skills\/research-evidence\/references\/[a-z-]+-snapshot\.md$/.test(file)
-    || ['skills/video-prompt-architect/references/generator-dialects.md', 'skills/image-prompt-architect/references/gpt-image-2-6.md'].includes(file));
+    || ['skills/video-prompt-architect/references/generator-dialects.md', 'skills/image-prompt-architect/references/gpt-image-2-6.md',
+      'skills/audio-production-director/references/music-provider-routing-and-rights.md'].includes(file));
   for (const relative of datedCards) {
     const stamp = read(relative).split('\n').slice(0, 5).join('\n').match(/(?:Snapshot date:|Checked:?|Read on) (\d{4})-(\d{2})-(\d{2})/);
     if (!stamp) { warnings.push(relative + ': no check date in its first lines'); continue; }

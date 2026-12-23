@@ -91,12 +91,14 @@ test('dated generator snapshots and the research owner agree on each snapshot da
 });
 
 test('a dated generator card older than 60 days gives a warning, never an error', () => {
-  const card = 'skills/research-evidence/references/image-generator-snapshot.md';
-  const stale = result => result.canonical.warnings.filter(w => w.startsWith(`STALE_CARD ${card}`));
-  assert.equal(stale(validateStudio(source, {today: new Date('2026-10-01T00:00:00Z')})).length, 0);
-  const late = validateStudio(source, {today: new Date('2027-03-15T00:00:00Z')});
-  assert.equal(stale(late).length, 1);
-  assert.equal(late.status, 'PASS');
+  for (const card of ['skills/research-evidence/references/image-generator-snapshot.md',
+    'skills/audio-production-director/references/music-provider-routing-and-rights.md']) {
+    const stale = result => result.canonical.warnings.filter(w => w.startsWith(`STALE_CARD ${card}`));
+    assert.equal(stale(validateStudio(source, {today: new Date('2026-10-01T00:00:00Z')})).length, 0);
+    const late = validateStudio(source, {today: new Date('2027-03-15T00:00:00Z')});
+    assert.equal(stale(late).length, 1);
+    assert.equal(late.status, 'PASS');
+  }
 });
 
 test('the environment check covers every requirement of the capability card and is linked from the entry', () => {
