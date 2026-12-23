@@ -1,0 +1,31 @@
+{
+  "version": "1.192.0",
+  "baseline_tag": "v1.191.4",
+  "baseline": "d8ae8279200e3fb4dec11cc10ae28e5fb484a001",
+  "change_id": "CC-20261223-01",
+  "origin": "cloud-code",
+  "files": 780,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/knowledge-map.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/video-prompt-architect/SKILL.md",
+    "skills/video-prompt-architect/references/generator-dialects.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "tests/knowledge_wiring_test.py"
+  ],
+  "added": [
+    "skills/video-prompt-architect/references/facial-performance-transfer.md"
+  ],
+  "removed": [],
+  "unchanged_count": 768,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.192.0 adds a Video Prompt guide for driving a character's facial expressions from a filmed face or an animated 3D head in any generator that accepts a video reference, compiled from the makers' pages and marked untested. No new skill. Hosted plugin pending; the Claude apps, ChatGPT Work and Codex NOT_RUN."
+}
