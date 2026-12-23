@@ -1,0 +1,28 @@
+{
+  "version": "1.193.1",
+  "baseline_tag": "v1.193.0",
+  "baseline": "f9b5c12f185f6d104e5e2a6f5ee281a713bddabd",
+  "change_id": "CC-20261223-03",
+  "origin": "cloud-code",
+  "files": 785,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/pipeline-core/references/open-assets-native-routing.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 775,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.193.1 names FrameMotion 0.34.0, FrameCut 0.7.0 and Toolbox 1.23.0 and pins Open Assets 0.13.0, whose Met downloads work again and which shows a numbered contact sheet to choose from. No new skill. Hosted plugin pending; the Claude apps, ChatGPT and Codex NOT_RUN."
+}
