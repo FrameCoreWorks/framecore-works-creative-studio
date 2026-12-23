@@ -1,0 +1,31 @@
+{
+  "version": "1.195.2",
+  "baseline_tag": "v1.195.1",
+  "baseline": "c325b8ec01689f2c0699afd6bb23b53aa96b9363",
+  "change_id": "CC-20261223-07",
+  "origin": "cloud-code",
+  "files": 796,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/copy-voice/assets/channel-limits.json",
+    "skills/research-evidence/SKILL.md",
+    "skills/research-evidence/references/channel-specs-snapshot.md",
+    "skills/research-evidence/references/marketing-rules-snapshot.md",
+    "skills/ugc/references/disclosure-by-platform-and-market.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "tests/pl_copy_check_test.py"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 783,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.195.2 rechecks two dated knowledge cards at the source: platform copy limits, and Polish and EU marketing rules (alcohol advertising ban, AI labels in advertising, environmental claims, consumer credit, pharmacies and medicines)."
+}
