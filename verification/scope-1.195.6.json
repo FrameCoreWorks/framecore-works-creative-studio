@@ -1,0 +1,28 @@
+{
+  "version": "1.195.6",
+  "baseline_tag": "v1.195.5",
+  "baseline": "7b6f7dd0a25441f4692d1ceb4da4dff0ed2bb8d0",
+  "change_id": "CC-20261223-11",
+  "origin": "cloud-code",
+  "files": 796,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/audio-production-director/SKILL.md",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 786,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.195.6 says what music and effects FrameMotion 0.40.0 writes in code and how an edit in FrameCut gets its own, and names the current companion versions."
+}
