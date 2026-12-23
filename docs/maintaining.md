@@ -8,7 +8,6 @@ For people who change or package Studio. Users install it with the guides linked
 |---|---|
 | `CHATGPT_INSTALL.md`, `CODEX_INSTALL.md`, `CLAUDE_INSTALL.md` | Complete environment-specific installation procedures |
 | `.claude-plugin/marketplace.json` | Claude plugin marketplace: Studio and its companions |
-| `plugins/voice-narration/`, `plugins/brand-kit/` | Companion plugins: measured voice-overs, brand kit from a website (install steps in the guides above) |
 | `CHATGPT_UPDATE.md`, `CODEX_UPDATE.md` | Existing-entry updates preserving user changes |
 | `config/install-sources.json` | Complete plugin file inventory with SHA-256 hashes |
 | `scripts/install_codex.py` | Native Codex entry and intact backing bundle |

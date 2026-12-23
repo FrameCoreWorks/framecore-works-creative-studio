@@ -79,6 +79,27 @@ class PassportTest(unittest.TestCase):
         for part in ('#ff0000', 'accent #e8a13a is not used', 'locked words not found'):
             self.assertIn(part, out)
 
+    def test_compare_reads_escaped_words_and_rgb_colours(self):
+        self.start()
+        self.run_it('add', 'copy', '{"id": "t", "text": "Kawa & ciasto", "locked": true}')
+        page = self.dir / 'page.html'
+        page.write_text('<style>body{background:rgb(11, 20, 32);color:rgb(232 161 58)}</style><h1>Kawa &amp; ciasto</h1>', encoding='utf-8')
+        self.assertIn('follows the passport', self.run_it('compare', 'page.html'))
+        page.write_text('<style>body{background:#0b1420;color:#e8a13a;border-color:rgb(255,0,0);fill:hsl(10 50% 50%)}</style>Kawa &amp; ciasto', encoding='utf-8')
+        out = self.run_it('compare', 'page.html', code=1)
+        self.assertIn('#ff0000', out)
+        self.assertIn('compare them by eye', out)
+
+    def test_hand_edited_file_gets_a_plain_message(self):
+        self.start()
+        good = self.doc()
+        for change, words in (({'revision': 'two'}, 'whole number'), ({'locked': [{'a': 1}]}, 'list of field names')):
+            (self.dir / passport.NAME).write_text(json.dumps({**good, **change}), encoding='utf-8')
+            self.assertIn(words, self.run_it('show', code=2))
+        (self.dir / passport.NAME).write_text(json.dumps({**good, 'copy': [{'id': 't', 'locked': True}]}), encoding='utf-8')
+        (self.dir / 'page.html').write_text('<p style="background:#0b1420;color:#e8a13a">x</p>', encoding='utf-8')
+        self.assertNotIn('Traceback', self.run_it('compare', 'page.html'))
+
     def test_check_reports_errors_and_warnings(self):
         self.start()
         self.run_it('set', 'look.colors.ink', '#10202f')

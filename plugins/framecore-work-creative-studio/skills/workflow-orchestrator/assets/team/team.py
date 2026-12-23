@@ -85,7 +85,8 @@ def main(argv=None):
     if args.command == 'list':
         for role in roles:
             if not args.department or role['department'] == args.department:
-                print(f'{role["department"]:9} {role["id"]:22} {role["title_pl"]:28} {role["owner"]:42} {role["hands_in"]}')
+                names = f'{role["title"]} ({role["title_pl"]})'
+                print(f'{role["department"]:9} {role["id"]:22} {names:62} {role["owner"]:38} {role["hands_in"]}')
     elif args.command == 'rooms':
         for name, room in team['rooms'].items():
             print(f'{name:12} {room["title"]}: {room["when"]}. ' + ' -> '.join(' + '.join(wave) for wave in room['waves']))

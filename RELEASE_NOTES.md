@@ -1,11 +1,12 @@
-# Creative Studio 1.195.0
+# Creative Studio 1.195.1
 
-Trigger: owner requests 2026-12-23: the plugins should cover every job of a full advertising, film and publicity company, and a team of several agents should be available, but only as an explicitly chosen mode. Before: Studio had no map of these jobs, no guide for the shooting day, production design or publicity, and no way to work as a crew.
+Trigger: owner request 2026-12-23 for a fresh look at the day's releases and one consistent set of descriptions for the five plugins. Studio was installed from scratch in an empty Claude Code setup and used in ten conversations as a new user would. Before: five plugins described themselves in five ways, the package README still described an older welcome, and the passport tool reported false errors.
 
-- **Map of the team:** 48 roles from account manager to delivery, each with the skill or companion that does it and what it hands in ([guide](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/production-team.md)). One agent still does all of them by default, at no extra cost.
-- **Team mode, only on request:** option 7 of the welcome or "team mode" at any moment; "one agent" goes back. Studio first shows who would work, what each hands in, how many agents run and the cost, and starts after the user's yes. On a host without helpers it says so and plays the roles in turn.
-- **New guides** for jobs that were missing: the shooting day, production design with costume and casting, and publicity with launch, community and other markets.
-- **Craft notes:** retell the idea in three sentences without sound, count pages and still states in a storyboard, and tell apart camera moves that look alike.
-- **Measured** ([trial](verification/host-evals/2026-12-23-1.195.0-team-trial.json)): in blind comparisons on four new briefs the team's recommended idea was chosen 52 times against 12, at about 4.6 times the usage of one agent; on fit to the brief one agent was slightly ahead (36 to 28). A first version of the idea room lost to one agent (31 to 113) and was rebuilt. The judges were models, not people; only choosing ideas was measured.
-- Names FrameCut 0.11.0, Toolbox 1.25.0, FrameMotion 0.35.0 and pins Open Assets 0.15.0 (free 3D models and orchestra samples).
-- No new skill. Untested in the Claude apps, ChatGPT Work and Codex (`NOT_RUN`).
+- **Descriptions:** Studio, Toolbox, Open Assets, FrameMotion and FrameCut now say in plain words what the user gets; the companions share one sentence about working alone or with Studio. The main README names ideas, the project passport and the production team, says what gets installed (about 260 MB on disk, nothing running in the background) and that the Claude apps need each plugin turned on by hand.
+- **Package README** rewritten: it described a five-option welcome and 14 learning areas.
+- **Project passport, fixed:** words with `&` in a web page were reported as missing, colours written as `rgb()` were not compared, a hand-edited file could end in a crash. Colours the tool cannot read are now named instead of passing silently.
+- **Production team:** the list of roles shows English names first.
+- **Research and privacy:** two rules contradicted each other. A business that is already open is looked up by its public name; the name of one that has not opened yet is not searched unasked: Studio says the name is unchecked and offers the check.
+- **Small corrections:** a "six-option menu" that has seven, a garbled sentence about the shooting day, links to files that moved to FrameCut, rows for folders that no longer exist.
+- Names FrameCut 0.13.0 and Toolbox 1.25.1, and pins Open Assets 0.15.1; FrameMotion stays at 0.35.0.
+- No new skill. Untested in the Claude apps, ChatGPT and Codex (`NOT_RUN`).

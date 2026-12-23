@@ -19,7 +19,7 @@ The audit resolved contradictory cutdown routing, added originating-request and 
 Evidence: [audit and five dialogue exercises](../../verification/framecut-review-2026-10-21.json). Two baseline replies were already useful; the changes make the guidance explicit rather than claiming both cases failed. Three fresh post-change exercises covered uncertain direction, engine/translation explanation and delegated choices. These are source-guided sandbox conversations, not fresh hosted-client tests. The 43 FrameCut tests include seven new regressions and actual synthetic media/CLI execution. Readiness fixtures test bookkeeping, not subjective watching/listening. No claim of newly installed HyperFrames/Remotion runtimes or real-client film quality is made.
 
 
-Owner-authorized build on 2026-10-20, following publication of the research at `ea6b8b593dc42a9b255e5177ec3d35796f9dea24`. The executable v1 lives in [the existing editing owner](../../plugins/framecore-work-creative-studio/skills/opencut-video-studio/SKILL.md); its [runtime README](../../plugins/framecore-work-creative-studio/skills/opencut-video-studio/assets/framecut/README.md) is the implemented contract. The original research contract is architectural guidance where its richer fields exceed v1.
+Owner-authorized build on 2026-10-20, following publication of the research at `ea6b8b593dc42a9b255e5177ec3d35796f9dea24`. The executable v1 lives in the editing owner of that time (since Studio 1.179.0 the separate [FrameCut](https://github.com/FrameCoreWorks/framecut) plugin); its runtime README is the implemented contract. The original research contract is architectural guidance where its richer fields exceed v1.
 
 ## Delivered behavior
 

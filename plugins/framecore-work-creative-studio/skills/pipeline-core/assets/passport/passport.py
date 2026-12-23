@@ -14,6 +14,7 @@ Without --file the passport is looked for in this folder and up to four folders 
 Standard library only, no network. The same file is copied byte for byte into the companions."""
 import argparse
 import datetime
+import html
 import json
 import os
 import re
@@ -51,6 +52,10 @@ def load(path):
     for part, kind in PARTS.items():
         if part in doc and not isinstance(doc[part], kind):
             raise PassportError(f'"{part}" must be a {"list" if kind is list else "group of fields"}')
+    if not isinstance(doc.get('revision', 0), int):
+        raise PassportError('"revision" must be a whole number')
+    if not all(isinstance(lock, str) for lock in doc.get('locked', [])):
+        raise PassportError('"locked" must be a list of field names')
     return doc
 
 
@@ -163,12 +168,14 @@ def check(doc, base):
 
 
 def colors_in(text):
+    text = re.sub(r'\brgb\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*\)',
+                  lambda m: '#' + ''.join(f'{min(int(c), 255):02x}' for c in m.groups()) + ' ', text)
     found = {m.lower() for m in re.findall(r'#[0-9a-fA-F]{6}(?![0-9a-zA-Z])', text)}
     return found | {'#' + ''.join(c * 2 for c in m[1:]).lower() for m in re.findall(r'#[0-9a-fA-F]{3}(?![0-9a-zA-Z])', text)}
 
 
 def plain(text):
-    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', text.replace('\\n', ' '))).strip()
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', text.replace('\\n', ' ')))).strip()
 
 
 def compare(doc, files):
@@ -180,13 +187,15 @@ def compare(doc, files):
         used = colors_in(text)
         if own and used - own:
             lines.append(f'{name}: colours outside the passport: ' + ', '.join(sorted(used - own)))
+        if own and re.search(r'\b(?:hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*[\d.]', text):
+            lines.append(f'{name}: some colours are written in a form this tool does not read (hsl, oklch and similar); compare them by eye')
         for key in ('ground', 'accent'):
             color = palette(doc).get(key, '').lower()
             if used and color and color not in used:
                 lines.append(f'{name}: {key} {color} is not used')
     everything = ' '.join(plain(json.dumps(value_of(t), ensure_ascii=False) if n.endswith('.json') else t) for n, t in texts.items())
     for item in doc.get('copy', []):
-        if item.get('locked') and plain(item['text']) not in everything:
+        if isinstance(item, dict) and isinstance(item.get('text'), str) and item.get('locked') and plain(item['text']) not in everything:
             lines.append(f'locked words not found: "{item["text"]}"')
     return lines
 

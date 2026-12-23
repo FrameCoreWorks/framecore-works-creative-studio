@@ -68,7 +68,7 @@ Use [templates/creative-video-production-pack.md](templates/creative-video-produ
 
 ## Production worksheets
 
-For a project with several stages, people or a fixed date, (a real camera and people: [the shooting day](references/shoot-day.md) with the call sheet, continuity, sound, data and permissions) plan it with the [production worksheets](references/production-worksheets.md): a schedule from the delivery date backwards with the critical path, a budget by line with the user's own rates (a line without a rate stays Unknown), approval gates that lock decisions, change control, a risk register and a short status report.
+For a project with several stages, people or a fixed date, plan it with the [production worksheets](references/production-worksheets.md): a schedule from the delivery date backwards with the critical path, a budget by line with the user's own rates (a line without a rate stays Unknown), approval gates that lock decisions, change control, a risk register and a short status report. When real people and a real camera are involved, add [the shooting day](references/shoot-day.md): call sheet, continuity, sound, data and permissions.
 
 ## Process
 
