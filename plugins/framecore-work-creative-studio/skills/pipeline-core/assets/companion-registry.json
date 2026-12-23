@@ -1,6 +1,6 @@
 {
   "registry": "framecore-companions/1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "contract_schema": "companion-contract.schema.json",
   "contract_sha256": "e7cc0f4e612395768e8c8c6cf2a033a555bc69b4c8ea5ca45c4db019a342897a",
   "companions": {
@@ -13,8 +13,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "1.22.0",
-        "commit": "ddf3394ca7cd3a338f002e461321ecbca9f7b3f6"
+        "version": "1.23.0",
+        "commit": "980b1cbcf43c07e6b43e2cee28e341d410237418"
       },
       "capabilities": {
         "earshot": {
@@ -47,8 +47,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.12.0",
-        "commit": "a7bce222ec1758092a75b0c71d0a5af01806d656"
+        "version": "0.13.0",
+        "commit": "3d5074efd5359fd3c15eae91d32d4d357dbb1515"
       },
       "capabilities": {
         "open-assets": {
@@ -74,8 +74,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.33.2",
-        "commit": "1b91c9bb10015dd5c81912af363fd7bf104b3b8d"
+        "version": "0.34.0",
+        "commit": "8c87f7d19a1b0945d947a5b594f64ccc1efb4998"
       },
       "capabilities": {
         "framemotion": {
@@ -116,8 +116,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.4.3",
-        "commit": "7b6e1210ed5d6fd6f81e9e0a2740fdbc10b15967"
+        "version": "0.7.0",
+        "commit": "256d36cc3cdba03be3f4e670efbbbfc69396d65c"
       },
       "capabilities": {
         "framecut": {
