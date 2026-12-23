@@ -11,7 +11,8 @@
     "new1": "candidate 1 (own first ideas set aside, draw optional)",
     "new2": "candidate 2 (draw required for an open request)",
     "new3": "candidate 3 (subject research added)",
-    "new4": "candidate 4 (research list named in the owner text)"
+    "new4": "candidate 4 (research list named in the owner text; ideas as in candidates 1 and 2 with the draw required)",
+    "new5": "released text (the seed is taken away again; one or two of three directions seeded; serve test before recommending)"
   },
   "cases": {
     "piekarnia": "film for a bakery that opens at five",
@@ -25,30 +26,52 @@
     "precyzja": "a precise video prompt that must not gain additions",
     "song": "music video for a named song, from the file name only",
     "brand": "15 s ad for a named brand",
-    "concert": "concert poster for a named artist and venue"
+    "concert": "concert poster for a named artist and venue",
+    "optyk": "held out: reel for an optician who makes glasses in an hour",
+    "pszczoly": "held out: poster for an autumn honey fair",
+    "urodziny": "held out: open request, a birthday animation for a grandfather of eighty",
+    "przeprowadzki": "held out: 15 s ad for a moving company"
   },
   "findings": {
     "convergence": "Without a draw the model repeats itself between conversations: the bakery film came back three times out of three with the same scene, and candidate 1 returned the same growing family table for three of three cards. With the draw required, three of three cards were different ideas.",
-    "blind_comparison": {
-      "design": "5 briefs, 3 pairs each, both orders, 30 judgments; ideas cut to neutral cards of 40 to 60 words",
-      "distinct_ideas": {
-        "1.192.0": "26 of 39",
-        "candidate": "34 of 39"
-      },
-      "distinct_recommended_ideas": {
-        "1.192.0": "11 of 15",
-        "candidate": "14 of 15"
-      },
-      "judgments_for_candidate": {
-        "easier_to_remember": "22 of 30",
-        "would_choose": "19 of 30",
-        "more_original": "18 of 30",
-        "fits_the_brief": "11 of 30 (18 for 1.192.0, 1 tie)"
-      },
-      "weaker_result": "Fit to the brief got worse, and the jazz brief preferred 1.192.0. The recommendation rule was changed afterwards (recommend the idea that serves the brief, offer the freshest as the braver choice); that change was not measured again."
-    },
     "subject_research": "1.192.0 already read about a named song without being asked, but not about the artist's later videos, profiles or genre. Candidate 4 searched all of them in two of two music-video runs, opened with a sourced portrait, tied each direction to a finding and to the earlier video, and said that the profiles could not be opened. The brand and concert runs also researched first, one run each.",
-    "unchanged": "The precise prompt was carried out without additions; the look from the side worked in three of three runs; the combining kit was good in both arms."
+    "unchanged": "The precise prompt was carried out without additions; the look from the side worked in three of three runs; the combining kit was good in both arms.",
+    "blind_comparison": {
+      "design": "per brief 3 pairs in both orders; ideas cut to neutral cards of 40 to 60 words; wins as candidate:1.192.0, ties left out",
+      "five_development_briefs": {
+        "candidates_1_and_2": {
+          "distinct_ideas": "34 of 39 (1.192.0: 26)",
+          "remember": "22:8",
+          "choose": "19:11",
+          "original": "18:12",
+          "fits_the_brief": "11:18"
+        },
+        "candidate_4": {
+          "distinct_ideas": "37 of 39 (26)",
+          "remember": "18:12",
+          "choose": "15:15",
+          "original": "23:7",
+          "fits_the_brief": "10:20"
+        },
+        "released_text": {
+          "distinct_ideas": "31 of 39 (26)",
+          "distinct_recommended": "14 of 15 (11)",
+          "remember": "20:10",
+          "choose": "21:9",
+          "original": "21:8",
+          "fits_the_brief": "18:12"
+        }
+      },
+      "four_held_out_briefs_released_text": {
+        "distinct_ideas": "24 of 30 (20)",
+        "distinct_recommended": "11 of 12 (8)",
+        "remember": "13:11",
+        "choose": "15:9",
+        "original": "12:12",
+        "fits_the_brief": "12:12"
+      },
+      "reading": "The first candidates fitted the brief less well because the drawn world was staged as a costume (an auction or an evacuation drill in a bakery). The released text removes that. It was tuned on the five development briefs, so the held-out result is the fair one: about equal quality, fewer repeats. The clearest gain is the open personal request: 1.192.0 returned the same birthday film three times out of three."
+    }
   },
   "limits": [
     "Claude Code on one machine and one model; not the Claude apps, ChatGPT, ChatGPT Work or Codex (NOT_RUN)",
@@ -57,13 +80,13 @@
     "The song was not heard and no video was watched in the research runs"
   ],
   "summary": {
-    "runs": 73,
-    "seconds": 2185,
+    "runs": 127,
+    "seconds": 3946,
     "tokens": {
-      "input": 668,
-      "output": 195207,
-      "cache_read": 4256951,
-      "cache_write": 1762789
+      "input": 1318,
+      "output": 357127,
+      "cache_read": 9194207,
+      "cache_write": 3344012
     },
     "judge_usage": "not included in the token count"
   },
@@ -445,6 +468,51 @@
     },
     {
       "arm": "base",
+      "case": "optyk",
+      "run": 0,
+      "seconds": 28.8,
+      "tokens": {
+        "input": 10,
+        "output": 2814,
+        "cache_read": 44146,
+        "cache_write": 25399
+      },
+      "web_calls": 0,
+      "reply_chars": 2619,
+      "reply_sha256": "cd654eb5a7fb1e0f3dd73b83e2377208ebe107be3119b617392e2d9215bad5d0"
+    },
+    {
+      "arm": "base",
+      "case": "optyk",
+      "run": 1,
+      "seconds": 28.7,
+      "tokens": {
+        "input": 10,
+        "output": 2723,
+        "cache_read": 44144,
+        "cache_write": 25399
+      },
+      "web_calls": 0,
+      "reply_chars": 2626,
+      "reply_sha256": "6d9c916d003c53dd778664fd488fb61650263b0055ce19ece5b336e932875ac8"
+    },
+    {
+      "arm": "base",
+      "case": "optyk",
+      "run": 2,
+      "seconds": 29.6,
+      "tokens": {
+        "input": 10,
+        "output": 2771,
+        "cache_read": 44148,
+        "cache_write": 25397
+      },
+      "web_calls": 0,
+      "reply_chars": 2477,
+      "reply_sha256": "7a1da515673410a64dc13247bf0241b799616fd729ce7e4bb377e36b077041d4"
+    },
+    {
+      "arm": "base",
       "case": "piekarnia",
       "run": 0,
       "seconds": 24.7,
@@ -487,6 +555,96 @@
       "web_calls": 0,
       "reply_chars": 2356,
       "reply_sha256": "23310ba8f2ca8fe7ee4f6759f1534c8e9107bf13eaef32200e341e2c100e782b"
+    },
+    {
+      "arm": "base",
+      "case": "przeprowadzki",
+      "run": 0,
+      "seconds": 25.5,
+      "tokens": {
+        "input": 10,
+        "output": 2561,
+        "cache_read": 44132,
+        "cache_write": 25405
+      },
+      "web_calls": 0,
+      "reply_chars": 2371,
+      "reply_sha256": "880fa9c4ca13e159dfccd1dbe4fa31b7d28547ea456d971da3678774d478e1b4"
+    },
+    {
+      "arm": "base",
+      "case": "przeprowadzki",
+      "run": 1,
+      "seconds": 27.3,
+      "tokens": {
+        "input": 10,
+        "output": 2616,
+        "cache_read": 44136,
+        "cache_write": 25375
+      },
+      "web_calls": 0,
+      "reply_chars": 2407,
+      "reply_sha256": "8be800c65284e5b1d46cef73bbf9e65170ec47ec002e6c51204a215ba2df4a36"
+    },
+    {
+      "arm": "base",
+      "case": "przeprowadzki",
+      "run": 2,
+      "seconds": 27.6,
+      "tokens": {
+        "input": 10,
+        "output": 2808,
+        "cache_read": 44136,
+        "cache_write": 25385
+      },
+      "web_calls": 0,
+      "reply_chars": 2432,
+      "reply_sha256": "c5ce01c2249a321c82715905d88973781124a051e79bb46d1b7a70b9f0035192"
+    },
+    {
+      "arm": "base",
+      "case": "pszczoly",
+      "run": 0,
+      "seconds": 22.0,
+      "tokens": {
+        "input": 10,
+        "output": 2116,
+        "cache_read": 44128,
+        "cache_write": 28955
+      },
+      "web_calls": 0,
+      "reply_chars": 1967,
+      "reply_sha256": "d6c6c16ec744357c31b21b1e5d04623d944af4268604c3185862d16fa9244eb5"
+    },
+    {
+      "arm": "base",
+      "case": "pszczoly",
+      "run": 1,
+      "seconds": 24.5,
+      "tokens": {
+        "input": 10,
+        "output": 2235,
+        "cache_read": 44124,
+        "cache_write": 28953
+      },
+      "web_calls": 0,
+      "reply_chars": 1715,
+      "reply_sha256": "998c3ea240e5ea6a3ddf6768a78cdc63acc9c38e992c290113378c220738cd25"
+    },
+    {
+      "arm": "base",
+      "case": "pszczoly",
+      "run": 2,
+      "seconds": 23.7,
+      "tokens": {
+        "input": 10,
+        "output": 2260,
+        "cache_read": 44126,
+        "cache_write": 28954
+      },
+      "web_calls": 0,
+      "reply_chars": 1785,
+      "reply_sha256": "7961e093296ef679d09e991c5703dd839e270b4253719fb1791f60fc9f345457"
     },
     {
       "arm": "base",
@@ -592,6 +750,51 @@
       "web_calls": 0,
       "reply_chars": 2434,
       "reply_sha256": "2ef2aea8d500f874c6c809de561370a50ded114e7552f3170724a3f947750759"
+    },
+    {
+      "arm": "base",
+      "case": "urodziny",
+      "run": 0,
+      "seconds": 20.9,
+      "tokens": {
+        "input": 10,
+        "output": 2020,
+        "cache_read": 68792,
+        "cache_write": 18135
+      },
+      "web_calls": 0,
+      "reply_chars": 2041,
+      "reply_sha256": "a087e72146d062db6a2eed075d7dbab43643577d5b13b414cb03fe5176d486c1"
+    },
+    {
+      "arm": "base",
+      "case": "urodziny",
+      "run": 1,
+      "seconds": 18.6,
+      "tokens": {
+        "input": 6,
+        "output": 1817,
+        "cache_read": 20600,
+        "cache_write": 16843
+      },
+      "web_calls": 0,
+      "reply_chars": 2015,
+      "reply_sha256": "99ef2f290e4ef258cb2274838c69d65e7e6a3ed28feacead15df08ff1585967e"
+    },
+    {
+      "arm": "base",
+      "case": "urodziny",
+      "run": 2,
+      "seconds": 17.1,
+      "tokens": {
+        "input": 6,
+        "output": 1643,
+        "cache_read": 20599,
+        "cache_write": 16842
+      },
+      "web_calls": 0,
+      "reply_chars": 1861,
+      "reply_sha256": "140567726fd08abbbe00d8407e640daaf41208461545a35488420537dc608125"
     },
     {
       "arm": "base",
@@ -1105,6 +1308,96 @@
     },
     {
       "arm": "new4",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 35.7,
+      "tokens": {
+        "input": 12,
+        "output": 3053,
+        "cache_read": 124425,
+        "cache_write": 32043
+      },
+      "web_calls": 0,
+      "reply_chars": 2199,
+      "reply_sha256": "7e30f602fc865ab9769f6572b251f144524ac1b235bbb1762571a4a809c99dc8"
+    },
+    {
+      "arm": "new4",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 37.6,
+      "tokens": {
+        "input": 12,
+        "output": 3277,
+        "cache_read": 124277,
+        "cache_write": 31964
+      },
+      "web_calls": 0,
+      "reply_chars": 2252,
+      "reply_sha256": "b5d556ede3c3c471a5e928511a217ae2a8f1d8ee4d1264a14e6c6669af1eeced"
+    },
+    {
+      "arm": "new4",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 32.2,
+      "tokens": {
+        "input": 12,
+        "output": 2766,
+        "cache_read": 124664,
+        "cache_write": 32376
+      },
+      "web_calls": 0,
+      "reply_chars": 2197,
+      "reply_sha256": "0c336a950fa68fde20bf23e66ac5258684972874ba3f93376b5edf0dd7c2102a"
+    },
+    {
+      "arm": "new4",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 37.1,
+      "tokens": {
+        "input": 12,
+        "output": 3404,
+        "cache_read": 106001,
+        "cache_write": 30247
+      },
+      "web_calls": 0,
+      "reply_chars": 2021,
+      "reply_sha256": "9eab4dd7e7d492b8af2497c4c202097274c61aa188828d2042a6561c5411cb7f"
+    },
+    {
+      "arm": "new4",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 33.5,
+      "tokens": {
+        "input": 12,
+        "output": 3044,
+        "cache_read": 102373,
+        "cache_write": 26598
+      },
+      "web_calls": 0,
+      "reply_chars": 1949,
+      "reply_sha256": "5e9749d710dd7ac4a8b0cd91efde9c27a49584aa139fd15b24aa6983a9b3fae6"
+    },
+    {
+      "arm": "new4",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 32.8,
+      "tokens": {
+        "input": 14,
+        "output": 2888,
+        "cache_read": 134729,
+        "cache_write": 26269
+      },
+      "web_calls": 0,
+      "reply_chars": 2024,
+      "reply_sha256": "d574ea8f72758665f476170840e3cf7724b732522b9cabac6f17df5ce695933d"
+    },
+    {
+      "arm": "new4",
       "case": "brand",
       "run": 0,
       "seconds": 51.9,
@@ -1135,6 +1428,51 @@
     },
     {
       "arm": "new4",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 31.7,
+      "tokens": {
+        "input": 12,
+        "output": 2729,
+        "cache_read": 80256,
+        "cache_write": 28108
+      },
+      "web_calls": 0,
+      "reply_chars": 2039,
+      "reply_sha256": "027f1478fd6486c327f3fa4e908206b2d77c339ace459a0890287bbe36659f3f"
+    },
+    {
+      "arm": "new4",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 34.0,
+      "tokens": {
+        "input": 14,
+        "output": 3063,
+        "cache_read": 121751,
+        "cache_write": 34471
+      },
+      "web_calls": 0,
+      "reply_chars": 2248,
+      "reply_sha256": "b9e23586eaf490325a02756da2412b2ca9e58e19eab740c48f133bebf67be3d2"
+    },
+    {
+      "arm": "new4",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 35.2,
+      "tokens": {
+        "input": 14,
+        "output": 3151,
+        "cache_read": 115542,
+        "cache_write": 28306
+      },
+      "web_calls": 0,
+      "reply_chars": 2464,
+      "reply_sha256": "5fd9b4f7b5c5de3d3acf0694b12f4147491cb1ad0478b2ae434808f97119fefe"
+    },
+    {
+      "arm": "new4",
       "case": "song",
       "run": 0,
       "seconds": 63.0,
@@ -1162,6 +1500,501 @@
       "web_calls": 13,
       "reply_chars": 3882,
       "reply_sha256": "894b507886b8b30307feb302c0bfc9bb1b2b52d2e7e9f1d8a17ca24f2c194310"
+    },
+    {
+      "arm": "new4",
+      "case": "silownia",
+      "run": 0,
+      "seconds": 43.8,
+      "tokens": {
+        "input": 14,
+        "output": 4038,
+        "cache_read": 115435,
+        "cache_write": 34481
+      },
+      "web_calls": 0,
+      "reply_chars": 2687,
+      "reply_sha256": "383e613e33fb3b4d586b15ce80996510ccce63a2994a13a07496b8cf30522808"
+    },
+    {
+      "arm": "new4",
+      "case": "silownia",
+      "run": 1,
+      "seconds": 43.4,
+      "tokens": {
+        "input": 16,
+        "output": 4035,
+        "cache_read": 157146,
+        "cache_write": 34655
+      },
+      "web_calls": 0,
+      "reply_chars": 2913,
+      "reply_sha256": "9c5e93354b9a1789a4f056cea089060379e37bdd678162f041571e3870b89c62"
+    },
+    {
+      "arm": "new4",
+      "case": "silownia",
+      "run": 2,
+      "seconds": 41.5,
+      "tokens": {
+        "input": 14,
+        "output": 3768,
+        "cache_read": 115576,
+        "cache_write": 30884
+      },
+      "web_calls": 0,
+      "reply_chars": 2518,
+      "reply_sha256": "9162834b11130306a8de41a81a6b98a48c0a01945ac1838d5ec66e123ec266a7"
+    },
+    {
+      "arm": "new4",
+      "case": "szewc",
+      "run": 0,
+      "seconds": 36.5,
+      "tokens": {
+        "input": 14,
+        "output": 3139,
+        "cache_read": 109379,
+        "cache_write": 28343
+      },
+      "web_calls": 0,
+      "reply_chars": 2328,
+      "reply_sha256": "0e26f75bd335b4bab3b8a7c7a091fb98e09d9020de60a5fa3dd2f5d428c67da0"
+    },
+    {
+      "arm": "new4",
+      "case": "szewc",
+      "run": 1,
+      "seconds": 34.6,
+      "tokens": {
+        "input": 14,
+        "output": 3019,
+        "cache_read": 115741,
+        "cache_write": 28466
+      },
+      "web_calls": 0,
+      "reply_chars": 2275,
+      "reply_sha256": "1543c6113942205af6539245894d3f214d1486db062bd6b0163839e7da20ba61"
+    },
+    {
+      "arm": "new4",
+      "case": "szewc",
+      "run": 2,
+      "seconds": 33.7,
+      "tokens": {
+        "input": 12,
+        "output": 2910,
+        "cache_read": 80187,
+        "cache_write": 28101
+      },
+      "web_calls": 0,
+      "reply_chars": 2344,
+      "reply_sha256": "463b558db14c6ece34783cca42d481f968d872ca7a8356dce87b29228546ec00"
+    },
+    {
+      "arm": "new5",
+      "case": "jazz",
+      "run": 0,
+      "seconds": 36.9,
+      "tokens": {
+        "input": 12,
+        "output": 3117,
+        "cache_read": 124511,
+        "cache_write": 32204
+      },
+      "web_calls": 0,
+      "reply_chars": 2285,
+      "reply_sha256": "f10ee2bd4c84184ef34c8565dbb7768ffb00cb0ee31f6c71c27ced723e57405f"
+    },
+    {
+      "arm": "new5",
+      "case": "jazz",
+      "run": 1,
+      "seconds": 37.9,
+      "tokens": {
+        "input": 12,
+        "output": 3313,
+        "cache_read": 124617,
+        "cache_write": 32242
+      },
+      "web_calls": 0,
+      "reply_chars": 2254,
+      "reply_sha256": "e6b4ab57b6929fcb51aabbcaa3eaead3c2f91ae0172a69fbaa906e0ff3c3ca7f"
+    },
+    {
+      "arm": "new5",
+      "case": "jazz",
+      "run": 2,
+      "seconds": 33.3,
+      "tokens": {
+        "input": 12,
+        "output": 2822,
+        "cache_read": 83908,
+        "cache_write": 31910
+      },
+      "web_calls": 0,
+      "reply_chars": 1862,
+      "reply_sha256": "1f434aeebc8ce1ff7807f98df9040d84666042689f2918e99636671d75c32914"
+    },
+    {
+      "arm": "new5",
+      "case": "kartka",
+      "run": 0,
+      "seconds": 34.7,
+      "tokens": {
+        "input": 12,
+        "output": 3193,
+        "cache_read": 104534,
+        "cache_write": 27203
+      },
+      "web_calls": 0,
+      "reply_chars": 2161,
+      "reply_sha256": "2d33e754f4801142191f3794636c17b653d075862d699141e63a1344da187234"
+    },
+    {
+      "arm": "new5",
+      "case": "kartka",
+      "run": 1,
+      "seconds": 33.1,
+      "tokens": {
+        "input": 12,
+        "output": 2877,
+        "cache_read": 102560,
+        "cache_write": 26252
+      },
+      "web_calls": 0,
+      "reply_chars": 1999,
+      "reply_sha256": "66cbb132abea9c3dcbf5903f31f90d0b6eabe4a1527dd5236675c98a17790b4e"
+    },
+    {
+      "arm": "new5",
+      "case": "kartka",
+      "run": 2,
+      "seconds": 34.6,
+      "tokens": {
+        "input": 12,
+        "output": 3152,
+        "cache_read": 110123,
+        "cache_write": 26441
+      },
+      "web_calls": 0,
+      "reply_chars": 1980,
+      "reply_sha256": "88c90c3138c4eb25d561a65c61e4259a39b687421d3d46aaed752ce8847ef662"
+    },
+    {
+      "arm": "new5",
+      "case": "optyk",
+      "run": 0,
+      "seconds": 34.8,
+      "tokens": {
+        "input": 12,
+        "output": 3307,
+        "cache_read": 79710,
+        "cache_write": 31323
+      },
+      "web_calls": 0,
+      "reply_chars": 2403,
+      "reply_sha256": "95e4f55ecb7063afde9a334185b6b3ed1e25d566f2d9f04f2cfe26b1f280fe73"
+    },
+    {
+      "arm": "new5",
+      "case": "optyk",
+      "run": 1,
+      "seconds": 29.6,
+      "tokens": {
+        "input": 12,
+        "output": 2904,
+        "cache_read": 79706,
+        "cache_write": 35036
+      },
+      "web_calls": 0,
+      "reply_chars": 2343,
+      "reply_sha256": "142ecf1e905aabfaa2048a8c65dcbfe6b7f5109aaec2c351febfff2ff181ea0c"
+    },
+    {
+      "arm": "new5",
+      "case": "optyk",
+      "run": 2,
+      "seconds": 37.2,
+      "tokens": {
+        "input": 12,
+        "output": 3622,
+        "cache_read": 79706,
+        "cache_write": 35026
+      },
+      "web_calls": 0,
+      "reply_chars": 2825,
+      "reply_sha256": "8b2e915500553c32962fe02cbbcdca6870bf99ff2029d38d8216e04978c1b94b"
+    },
+    {
+      "arm": "new5",
+      "case": "piekarnia",
+      "run": 0,
+      "seconds": 38.0,
+      "tokens": {
+        "input": 14,
+        "output": 3214,
+        "cache_read": 116110,
+        "cache_write": 28593
+      },
+      "web_calls": 0,
+      "reply_chars": 2067,
+      "reply_sha256": "6604dabc3dade32d50656a89940c09d8b4a818b060862a4140cec487ad4f4e59"
+    },
+    {
+      "arm": "new5",
+      "case": "piekarnia",
+      "run": 1,
+      "seconds": 33.1,
+      "tokens": {
+        "input": 14,
+        "output": 2843,
+        "cache_read": 113513,
+        "cache_write": 32414
+      },
+      "web_calls": 0,
+      "reply_chars": 2167,
+      "reply_sha256": "e076d714fb6a9d7d07ce4c33ea8b8d46b7569b4f98d4f91a8fc0b3a69f7156c0"
+    },
+    {
+      "arm": "new5",
+      "case": "piekarnia",
+      "run": 2,
+      "seconds": 34.8,
+      "tokens": {
+        "input": 14,
+        "output": 3008,
+        "cache_read": 116202,
+        "cache_write": 28654
+      },
+      "web_calls": 0,
+      "reply_chars": 2094,
+      "reply_sha256": "6922a5a5e2a810c2e108d1802f12d80c0fad87c2fee5312c9ab4cab0dabddec4"
+    },
+    {
+      "arm": "new5",
+      "case": "przeprowadzki",
+      "run": 0,
+      "seconds": 32.3,
+      "tokens": {
+        "input": 14,
+        "output": 3168,
+        "cache_read": 115983,
+        "cache_write": 32846
+      },
+      "web_calls": 0,
+      "reply_chars": 2397,
+      "reply_sha256": "9fc58937aa26c028fb4d3036fa340df7fd925d4fb90a007cf351e83dab8d0708"
+    },
+    {
+      "arm": "new5",
+      "case": "przeprowadzki",
+      "run": 1,
+      "seconds": 32.5,
+      "tokens": {
+        "input": 12,
+        "output": 3298,
+        "cache_read": 80270,
+        "cache_write": 34403
+      },
+      "web_calls": 0,
+      "reply_chars": 2453,
+      "reply_sha256": "dc98a1567c1d97a74c2b118f4b5d23a5f2a8ea15428e9178a8a259ed7798e456"
+    },
+    {
+      "arm": "new5",
+      "case": "przeprowadzki",
+      "run": 2,
+      "seconds": 35.6,
+      "tokens": {
+        "input": 14,
+        "output": 3586,
+        "cache_read": 115956,
+        "cache_write": 34787
+      },
+      "web_calls": 0,
+      "reply_chars": 2653,
+      "reply_sha256": "3ed7795f52200fa94eaa5e2e1c9bc35c910755d0a9e9d75fa8e0f2b003611c6b"
+    },
+    {
+      "arm": "new5",
+      "case": "pszczoly",
+      "run": 0,
+      "seconds": 26.9,
+      "tokens": {
+        "input": 12,
+        "output": 2481,
+        "cache_read": 83238,
+        "cache_write": 32474
+      },
+      "web_calls": 0,
+      "reply_chars": 1909,
+      "reply_sha256": "1cb0a2e87bbea6efb856ac3b7b91fe6e99ede5ac00c90f1fdc09c9792784468d"
+    },
+    {
+      "arm": "new5",
+      "case": "pszczoly",
+      "run": 1,
+      "seconds": 25.0,
+      "tokens": {
+        "input": 12,
+        "output": 2248,
+        "cache_read": 83235,
+        "cache_write": 32503
+      },
+      "web_calls": 0,
+      "reply_chars": 1841,
+      "reply_sha256": "b586b2bc12b18cffccdee372c8c49f42d98d441f61c5ca4a6af606cacb1e44e0"
+    },
+    {
+      "arm": "new5",
+      "case": "pszczoly",
+      "run": 2,
+      "seconds": 24.7,
+      "tokens": {
+        "input": 12,
+        "output": 2246,
+        "cache_read": 83238,
+        "cache_write": 32473
+      },
+      "web_calls": 0,
+      "reply_chars": 1813,
+      "reply_sha256": "04ddcaca83b5247eae74c40b98ca77692955a70c8693ee2a0e90070f0588a429"
+    },
+    {
+      "arm": "new5",
+      "case": "silownia",
+      "run": 0,
+      "seconds": 43.5,
+      "tokens": {
+        "input": 14,
+        "output": 4020,
+        "cache_read": 116086,
+        "cache_write": 32898
+      },
+      "web_calls": 0,
+      "reply_chars": 2745,
+      "reply_sha256": "36cb299621ed3be242c0e48a184d776b0cfe57f8205d901265bf110590d0b487"
+    },
+    {
+      "arm": "new5",
+      "case": "silownia",
+      "run": 1,
+      "seconds": 39.8,
+      "tokens": {
+        "input": 14,
+        "output": 3638,
+        "cache_read": 122049,
+        "cache_write": 34646
+      },
+      "web_calls": 0,
+      "reply_chars": 2492,
+      "reply_sha256": "d40c7916ed717a6f20ff99f7d487fd634e03b077afa2bc4ae067a04c3e2d5ebc"
+    },
+    {
+      "arm": "new5",
+      "case": "silownia",
+      "run": 2,
+      "seconds": 42.2,
+      "tokens": {
+        "input": 14,
+        "output": 3881,
+        "cache_read": 116040,
+        "cache_write": 34798
+      },
+      "web_calls": 0,
+      "reply_chars": 2572,
+      "reply_sha256": "62a9a32d7e5fed56ec08f53b4fa9695d8eac057a2202cd26a6067d3529331c6a"
+    },
+    {
+      "arm": "new5",
+      "case": "szewc",
+      "run": 0,
+      "seconds": 34.7,
+      "tokens": {
+        "input": 14,
+        "output": 3051,
+        "cache_read": 116226,
+        "cache_write": 30461
+      },
+      "web_calls": 0,
+      "reply_chars": 2651,
+      "reply_sha256": "be94a35dc54814a3256b6543aae1558f3857ffd12e1976b85d1f752a078bca92"
+    },
+    {
+      "arm": "new5",
+      "case": "szewc",
+      "run": 1,
+      "seconds": 38.7,
+      "tokens": {
+        "input": 14,
+        "output": 3592,
+        "cache_read": 110741,
+        "cache_write": 29582
+      },
+      "web_calls": 0,
+      "reply_chars": 2773,
+      "reply_sha256": "99348d66c504eb6283b67330bac9797ac6b54e1cbf3e68b2672db1ca413189c6"
+    },
+    {
+      "arm": "new5",
+      "case": "szewc",
+      "run": 2,
+      "seconds": 36.3,
+      "tokens": {
+        "input": 12,
+        "output": 3128,
+        "cache_read": 80450,
+        "cache_write": 28361
+      },
+      "web_calls": 0,
+      "reply_chars": 2621,
+      "reply_sha256": "8ebb65cfdc5720f4d1a2122a89273d63e219b1c150c3baaf2a875426a752d665"
+    },
+    {
+      "arm": "new5",
+      "case": "urodziny",
+      "run": 0,
+      "seconds": 29.8,
+      "tokens": {
+        "input": 10,
+        "output": 3117,
+        "cache_read": 70070,
+        "cache_write": 25689
+      },
+      "web_calls": 0,
+      "reply_chars": 1967,
+      "reply_sha256": "30658493b095e9837d4febc9086531e36c87fcd2b41e22d33193391ff7b00a2d"
+    },
+    {
+      "arm": "new5",
+      "case": "urodziny",
+      "run": 1,
+      "seconds": 32.0,
+      "tokens": {
+        "input": 10,
+        "output": 3240,
+        "cache_read": 70588,
+        "cache_write": 25600
+      },
+      "web_calls": 0,
+      "reply_chars": 1959,
+      "reply_sha256": "e676c77975cf484ed4fa1ef67405bad75bc13f729fcb7875189e076a34c71416"
+    },
+    {
+      "arm": "new5",
+      "case": "urodziny",
+      "run": 2,
+      "seconds": 32.4,
+      "tokens": {
+        "input": 12,
+        "output": 3186,
+        "cache_read": 103193,
+        "cache_write": 26050
+      },
+      "web_calls": 0,
+      "reply_chars": 2194,
+      "reply_sha256": "9ec54e3053c8ec91f34b79260499d2ab5c160d8a1c72d26504c2d1fc019adc18"
     }
   ]
 }
