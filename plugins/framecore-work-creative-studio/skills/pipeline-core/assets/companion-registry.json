@@ -74,7 +74,7 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.35.0",
+        "version": "0.38.1",
         "commit": "2a14eefa839285334eb20c2257c1bdea0acad1d9"
       },
       "capabilities": {
@@ -116,7 +116,7 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.13.0",
+        "version": "0.13.1",
         "commit": "e3d52c3fc08bc29f3b770e471e1b5b0b9089600f"
       },
       "capabilities": {
