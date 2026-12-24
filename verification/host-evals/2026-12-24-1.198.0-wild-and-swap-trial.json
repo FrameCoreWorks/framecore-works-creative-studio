@@ -1,0 +1,96 @@
+{
+  "schema": "studio-wild-and-swap-trial/1",
+  "date": "2026-12-24",
+  "studio": "1.198.0 (working tree) against 1.197.0",
+  "model": "claude-opus-5-6",
+  "host": "Claude Code headless, isolated configuration, one empty folder per conversation, invented briefs",
+  "conversations": 36,
+  "usage": {
+    "output_tokens": 471776,
+    "api_price_equivalent_usd": 46.2,
+    "of_which_judging_usd": 15.54
+  },
+  "method": "The same open brief went to 1.197.0 and to the new wording. A fresh conversation of the same model saw both sheets as A and B without knowing which was which, twice in each order: 4 briefs x 4 judgements per round.",
+  "first_wording": {
+    "briefs": 4,
+    "judged": false,
+    "finding": "one labelled wild direction in 4 of 4 (1.197.0: 0 of 4), but some broke the rule only in the headline, and swap answers named the client's own staff"
+  },
+  "second_wording": {
+    "round_1": {
+      "briefs": "cobbler, river ferry, care home, locksmith",
+      "judgements": 16,
+      "new_set_preferred": {
+        "most_surprising": 12,
+        "would_present_to_client": 7,
+        "fits_the_brief": 6
+      },
+      "directions_a_competitor_could_sign": {
+        "1.197.0": 26,
+        "new": 18
+      }
+    },
+    "round_2": {
+      "briefs": "library lending tools, driving school, winter ice cream shop, removals company",
+      "judgements": 16,
+      "new_set_preferred": {
+        "most_surprising": 8,
+        "would_present_to_client": 6,
+        "fits_the_brief": 2
+      },
+      "directions_a_competitor_could_sign": {
+        "1.197.0": 28,
+        "new": 32
+      }
+    },
+    "finding": "more surprising in round 1, weaker fit in round 2: the answer to the swap was allowed to be a missing fact, and every direction then waited for one"
+  },
+  "third_wording_released": {
+    "new_briefs": {
+      "briefs": "silent hairdresser, choir for people who cannot sing, umbrella repair, dog groomer",
+      "judgements": 16,
+      "new_set_preferred": {
+        "most_surprising": 9,
+        "would_present_to_client": 8,
+        "fits_the_brief": 14
+      },
+      "directions_a_competitor_could_sign": {
+        "1.197.0": 32,
+        "new": 18
+      }
+    },
+    "round_2_briefs_again": {
+      "briefs": "the same four as round 2; three of them now appear as examples in the rule",
+      "judgements": 16,
+      "new_set_preferred": {
+        "most_surprising": 6,
+        "would_present_to_client": 5,
+        "fits_the_brief": 4
+      },
+      "directions_a_competitor_could_sign": {
+        "1.197.0": 26,
+        "new": 28
+      }
+    },
+    "wild_direction_present": "4 of 4 new briefs",
+    "together": {
+      "judgements": 32,
+      "new_set_preferred": {
+        "most_surprising": 15,
+        "would_present_to_client": 13,
+        "fits_the_brief": 18
+      }
+    }
+  },
+  "reading": "The rules are followed. An overall gain over 1.197.0 is not shown: the judge is split, and the result depends on the brief.",
+  "limits": [
+    "the judge is the same model as the author",
+    "one run per brief and version; the four judgements of a brief are not independent",
+    "no people judged the sheets",
+    "no campaign or film was built from a wild direction"
+  ],
+  "not_run": [
+    "Claude apps, ChatGPT and Codex",
+    "a user who asks for safe work only, in conversation (covered by the tool's test)"
+  ]
+}

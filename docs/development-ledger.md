@@ -2308,3 +2308,24 @@ Cross-host state:
 - GitHub: synchronized. `main` at `f8064a9`; workflows Refresh current release notes 51546658177, Publish verified Studio release 51546658179, Check Studio sources 51546658131: success; [v1.197.0](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.197.0) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (806 of 806) ([record](../verification/github-publication-1.197.0.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261224-03
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-awzyfw`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `bab5ea0` (main, package 1.197.0); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.198.0)
+- Package version: 1.197.0 -> 1.198.0
+- Scope: Studio 1.198.0 always includes one wild direction that breaks a named rule of its category, and replaces ideas a competitor could sign unchanged. No new skill.
+- Shared package changed: yes; 17 changed, 0 added, 0 removed ([scope](../verification/scope-1.198.0.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 opt-in browser tests skipped there), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 13 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 22 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 19 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 4 suite 30, 6 suite 31, 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 3 suite 37, 19 suite 38, 4 suite 39, 10 suite 40, 6 suite 41, 14 suite 42, 8 suite 43, 57 suite 44, 17 suite 45, 17 suite 46, 6 suite 47, 10 suite 48, 11 suite 49, 43 suite 50: PASS ([record](../verification/release-1.198.0.json))
+
+Cross-host state:
+
+- GitHub: pending (release commit, tag workflow and readback follow)
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run

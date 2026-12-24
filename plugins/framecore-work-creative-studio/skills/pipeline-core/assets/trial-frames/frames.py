@@ -6,10 +6,14 @@
 
 frames.json (paths are relative to it):
   {"frame": "9:16", "directions": [
-    {"name": "Night shift", "wow": "The whole street lights up from one oven door", "at": "0:04", "file": "1.html"}]}
+    {"name": "Night shift", "wow": "The whole street lights up from one oven door", "at": "0:04",
+     "swap": "open at night: a bakery that opens at seven has no such light", "breaks": "", "file": "1.html"}]}
 
 "file" is a self-contained HTML page or SVG drawn at the frame's size, or a finished picture (PNG, JPG, WebP).
 "wow" is the one moment people will retell, in the user's language; "at" is optional (a still has no time).
+"swap" answers the logo swap: the words of the brief the picture is built on, which an ordinary competitor cannot sign. When
+the brief names nothing beyond the category, leave it empty and put the one fact to ask for in "ask" beside "frame". "breaks" stands in exactly one direction, the wild one: the rule of
+the category it breaks. A user who wants none: "wild": false beside "frame".
 Python's standard library and an installed Chrome or Chromium; no network. The sheet is a proposal, not a render.
 Exit codes: 0 written, 1 the frames need work (nothing written), 2 bad input or no browser.
 """
@@ -69,7 +73,7 @@ def load(folder):
 
 def problems(folder, data):
     """What must be fixed before the user sees the sheet."""
-    found, wows, files = [], {}, {}
+    found, wows, files, swaps, wild = [], {}, {}, {}, []
     for number, item in enumerate(data['directions'], 1):
         name, wow, file = (str(item.get(key) or '').strip() for key in ('name', 'wow', 'file'))
         if not name:
@@ -83,6 +87,16 @@ def problems(folder, data):
         if wow and wow.lower() in wows:
             found.append(f'{number}: the same wow moment as {wows[wow.lower()]}; that is one direction in two looks')
         wows.setdefault(wow.lower(), number)
+        swap = str(item.get('swap') or '').strip()
+        if not swap and not str(data.get('ask') or '').strip():
+            found.append(f'{number}: no answer to the logo swap; name in "swap" the words of the brief that a competitor could '
+                         'not sign, or replace the direction. Only when the brief names nothing beyond the category: "ask"')
+        elif swap and swap.lower() in swaps:
+            found.append(f'{number}: the same answer to the logo swap as {swaps[swap.lower()]}')
+        if swap:
+            swaps.setdefault(swap.lower(), number)
+        if str(item.get('breaks') or '').strip():
+            wild.append(number)
         path = folder / file
         if not file or not path.is_file():
             found.append(f'{number}: no picture ({file or "no file named"})')
@@ -100,6 +114,9 @@ def problems(folder, data):
             found.append(f'{number}: {file} loads something from the network; put it next to the page')
         elif 'DRAW THE WOW MOMENT HERE' in content.decode('utf-8', 'replace'):
             found.append(f'{number}: {file} is still the empty page')
+    if data.get('wild') is not False and len(wild) != 1:
+        found.append('no wild direction; one of them must break a rule of the category, named in "breaks"' if not wild else
+                     f'{len(wild)} wild directions ({", ".join(map(str, wild))}); keep one, so the user can compare')
     return found
 
 
@@ -175,8 +192,8 @@ def cmd_init(args):
             '<!doctype html>\n<meta charset="utf-8">\n<style>\n  * { box-sizing: border-box; margin: 0 }\n'
             f'  body {{ width: {width}px; height: {height}px; overflow: hidden; position: relative }}\n</style>\n'
             '<!-- DRAW THE WOW MOMENT HERE: the finished picture of that second, still, with the real words -->\n', encoding='utf-8')
-    (folder / 'frames.json').write_text(json.dumps({'frame': args.frame, 'directions': [
-        {'name': '', 'wow': '', 'at': '', 'file': name} for name in names]}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (folder / 'frames.json').write_text(json.dumps({'frame': args.frame, 'ask': '', 'directions': [
+        {'name': '', 'wow': '', 'at': '', 'swap': '', 'breaks': '', 'file': name} for name in names]}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{folder / "frames.json"} and {", ".join(names)} ({width}x{height}): fill them, then run: frames.py sheet {folder}')
     return 0
 

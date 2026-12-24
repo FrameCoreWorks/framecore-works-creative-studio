@@ -30,7 +30,7 @@ class TrialFrames(unittest.TestCase):
         self.assertEqual(run('init', self.folder, '--frame', frame, '--count', count)[0], 0)
         data = json.loads((self.folder / 'frames.json').read_text(encoding='utf-8'))
         for number, item in enumerate(data['directions'], 1):
-            item.update(name=f'Kierunek {number}', wow=f'Drzwi numer {number} otwierają się na morze', at=f'0:0{number}')
+            item.update(name=f'Kierunek {number}', wow=f'Drzwi numer {number} otwierają się na morze', at=f'0:0{number}', swap=f'Drzwi {number} są tylko tu', breaks='Zawsze widać produkt' if number == 2 else '')
             (self.folder / item['file']).write_text(f'<body style="background:hsl({number * 90} 80% 40%)"><h1>{number}</h1>', encoding='utf-8')
         self.save(data)
         return data
@@ -65,6 +65,26 @@ class TrialFrames(unittest.TestCase):
             changed = json.loads(json.dumps(data))
             changed['directions'][0]['wow'] = value
             self.refused(changed, text)
+
+    def test_every_direction_answers_the_logo_swap(self):
+        data = self.fill()
+        for change, text in (({'swap': ''}, 'no answer to the logo swap'), ({'swap': 'drzwi 2 są tylko tu'}, 'the same answer')):
+            changed = json.loads(json.dumps(data))
+            changed['directions'][0 if not change['swap'] else 2].update(change)
+            self.refused(changed, text)
+        data['directions'][0]['swap'] = ''
+        data['ask'] = 'what the shop does that others do not'
+        self.assertEqual(frames.problems(self.folder, data), [])
+
+    def test_exactly_one_direction_is_wild(self):
+        data = self.fill()
+        data['directions'][0]['breaks'] = 'Zawsze ktoś się uśmiecha'
+        self.refused(data, '2 wild directions (1, 2)')
+        for item in data['directions']:
+            item['breaks'] = ''
+        self.refused(data, 'no wild direction')
+        data['wild'] = False
+        self.assertEqual(frames.problems(self.folder, data), [])
 
     def test_a_missing_repeated_or_remote_picture_is_refused(self):
         data = self.fill()
