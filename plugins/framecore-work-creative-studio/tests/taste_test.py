@@ -160,6 +160,38 @@ class TasteTest(unittest.TestCase):
         self.assertIn('"idea 19"', text)
         self.assertNotIn('"idea 3"', text)
 
+    def test_the_bar_leads_the_card_and_keeps_the_users_words_apart(self):
+        self.agree()
+        picture = self.file.parent / 'sheet.png'
+        picture.write_bytes(b'x')
+        self.run_it('add', 'liked', 'a city grows inside a phone', '--about', 'work', '--medium', 'film', '--project', 'one')
+        self.run_it('add', 'liked', 'a city grows inside a phone', '--bar', '--about', 'work', '--medium', 'film', '--project', 'one', '--why', 'a story with a reason',
+                    '--seen', 'one unbroken move', '--picture', picture)
+        self.run_it('add', 'rejected', 'six styles in a row', '--bar', '--about', 'work', '--medium', 'film', '--why', 'too simple')
+        self.run_it('add', 'liked', 'blue', '--medium', 'film')
+        text = self.run_it('card', '--medium', 'film')
+        self.assertEqual(text.count('a city grows'), 1)
+        self.assertLess(text.index('THE BAR'), text.index('This level or better'))
+        self.assertLess(text.index('Below the bar'), text.index('six styles'))
+        self.assertLess(text.index('six styles'), text.index('Chosen:'))
+        self.assertIn('not said by the user: one unbroken move', text)
+        kept = self.file.parent / 'bar/t1.png'
+        self.assertIn(str(kept), text)
+        self.assertTrue(kept.is_file())
+        self.assertNotIn('other media', text)
+        self.assertNotIn('THE BAR', self.run_it('card', '--medium', 'graphic'))
+        out = self.file.parent / 'out.json'
+        self.run_it('export', out)
+        self.assertNotIn('png', out.read_text(encoding='utf-8'))
+        self.run_it('remove', 't1')
+        self.assertFalse(kept.exists())
+
+    def test_the_bar_is_set_only_by_judged_work(self):
+        self.agree()
+        self.run_it('add', 'rule', 'no neon', '--bar', code=2)
+        self.run_it('add', 'liked', 'x', '--seen', 'y', code=2)
+        self.run_it('add', 'liked', 'x', '--bar', '--picture', 'nowhere.png', code=2)
+
 
 if __name__ == '__main__':
     unittest.main()

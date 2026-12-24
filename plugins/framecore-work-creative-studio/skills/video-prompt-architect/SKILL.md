@@ -1,11 +1,13 @@
 ---
 name: video-prompt-architect
-description: Write a video-generator prompt for a clear brief, approved shot card or requested edit (text-to-video, image-to-video, references, extensions), researched for the named model, or review a supplied clip. Coded motion goes to Motion Graphics.
+description: Write a video-generator prompt for a clear brief, approved shot card or requested edit (text-to-video, image-to-video, references, extensions), researched for the named model, or review a supplied clip or finished film, also how a stranger would see it and where people would scroll away (outside viewer). Coded motion goes to Motion Graphics.
 ---
 
 # Video Prompt
 
 Before final delivery of a substantive authored, revised or generated creative artifact, automatically apply [output review](../pipeline-core/references/loop-protocol.md#automatic-output-review). Reuse domain QA in one bounded loop; inspect actual media, preserve accepted locks and stop unchanged on a pass. This does not run for greetings, menus or onboarding questions. When Superpowers is in the skill list, load `superpowers:systematic-debugging` before diagnosing a reproducible technical defect and `superpowers:verification-before-completion` before calling a deliverable ready; Studio keeps ownership.
+
+**A finished film, "is it good?", "how will strangers see it?", "where would they scroll away?"** You know the brief, so your own reading does not answer it. First command: `python3 <this skill's folder>/../pipeline-core/assets/outside-viewer/viewer.py look film.mp4 --meant "what a viewer should understand and do"`; give one fresh agent only the line it prints, then `viewer.py report`. Answer with what that viewer understood, the second they would scroll on and why, what they remembered, then your own review and at most two changes, kept apart. Say that it is one model looking at still frames without sound ([outside viewer](../pipeline-core/assets/outside-viewer/README.md)).
 
 **Missing essentials.** With essentials missing ("zrób prompt do wideo"), ask one question, the subject; default the rest and label the defaults. Coded motion goes to Motion Graphics (FrameMotion plugin, `framemotion`).
 

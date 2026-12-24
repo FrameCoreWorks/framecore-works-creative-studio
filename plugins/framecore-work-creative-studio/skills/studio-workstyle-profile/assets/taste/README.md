@@ -14,7 +14,20 @@ python3 taste.py add rule "no zoom-out in the middle of a shot" --about movement
 python3 taste.py add used "a repair ticket becomes the timeline" --brand "Example Watches"
 ```
 
-3. **When the card says the user was not asked**, finish the useful work first. After their first real choice, end the reply with one line: may I remember what you choose and reject? It stays in one file on this computer, nothing is sent, and "taste off" stops it. Then run `on --user-said "..."` or `off`. Never ask twice, never save first and tell later. An explicit "remember that I like..." is already a yes.
+3. **When finished work amazes them** ("this is it", "I want this level"), theirs or somebody else's, or disappoints them as too simple, set **the bar**:
+
+```sh
+python3 taste.py add liked "a city grows inside a phone" --bar --about work --medium film --why "a story with a reason" \
+  --seen "one unbroken camera move, light with a cause" --picture sheet.png
+python3 taste.py add rejected "six styles shown one after another" --bar --about work --medium film --why "very simple animations"
+```
+
+   `--why` holds their words only; `--seen` is your own reading of what carries the piece, so look at it first; `--picture` keeps a copy of a still in `bar/` beside the notes. A user who wants a higher level but has no example yet gets one question: which film or poster do you wish you had made?
+4. **When the card says the user was not asked**, finish the useful work first. After their first real choice, end the reply with one line: may I remember what you choose and reject? It stays in one file on this computer, nothing is sent, and "taste off" stops it. Then run `on --user-said "..."` or `off`. Never ask twice, never save first and tell later. An explicit "remember that I like..." is already a yes.
+
+## The bar
+
+The card opens with it when it exists. Hold every direction beside it **before showing**: is there an event as strong, and a reason for it, in this subject? Say it in one line per direction ("beside your bar: ..."); rework or drop what has none. Look at the pictures it names, then at your trial frames or your finished frames: the weaker one tells you what to repair. Take the level and never the subject, plot or look; two films that resemble the bar are two copies. The bar does not decide the size of the job: a quick sketch stays a sketch.
 
 ## How to use the card
 
@@ -27,6 +40,7 @@ python3 taste.py add used "a repair ticket becomes the timeline" --brand "Exampl
 
 - The file is created only after a yes, is readable by its owner only, and holds no contacts, prices, files or conversations; the tool refuses e-mail addresses, phone numbers and long texts, and refuses to write inside a plugin.
 - A note with `--brand` shows only for that brand, and work for one brand never learns what another one decided. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
+- `remove` and `forget` delete the bar pictures too; `export` leaves them out.
 - `forget --yes` deletes everything when the user asks. `export` and `import` carry it to another computer; `--without-brands` leaves clients out. Nothing synchronizes by itself.
 - A cloud or chat computer is deleted after the session. There, keep the file in a private folder the user names (`--file` or `FRAMECORE_TASTE`), or give them the export to add to their Project. Never in a public repository.
 

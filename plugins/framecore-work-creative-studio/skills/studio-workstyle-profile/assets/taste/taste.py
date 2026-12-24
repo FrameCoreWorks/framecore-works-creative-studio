@@ -7,6 +7,8 @@
   taste.py add rejected "neon city at night" --why "seen it everywhere" --tag neon
   taste.py add rule "no zoom-out in the middle of a shot"     something the user stated for the future
   taste.py add used "a repair ticket becomes the timeline" --brand "Lipa"   an idea already made; not offered again
+  taste.py add liked "a city grows inside a phone" --bar --about work --why "a story with a reason" --seen "one unbroken camera move" --picture sheet.png
+                                                              a finished piece that amazed the user: the level new work is held to
   taste.py list | remove t3 | off | forget --yes
   taste.py export taste.json [--without-brands]               to carry it to another computer or project
   taste.py import taste.json
@@ -17,6 +19,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,6 +39,12 @@ NOT_ASKED = ('Taste memory: nothing is kept and the user has not been asked.\n'
              'computer, nothing is sent, and you can switch it off or delete it." Then run "on" or "off" with their answer, and "add" what they just chose.')
 USE = ('Use it to choose and to skip, not to repeat: the brief, the project passport and the brand come first; keep at least one '
        'direction this card would not predict; never tell the user what they "always" like.')
+
+HOLD = ('Hold every direction beside the bar before showing it: is there an event as strong, and a reason for it, in THIS subject? Name it in one line '
+        'per direction ("beside your bar: ..."). A direction with none is reworked or dropped, not shown with an excuse. '
+        'The brief still leads: an event that hides the offer or feeds the fear it should calm is below the bar. '
+        'Take the level, never the subject, the plot or the look: a copy of the bar is below it. '
+        'The level is in the event, the light and the composition, not in render time: a trial frame stays a drawing of minutes, with the usual means and at most two corrections.')
 
 
 class TasteError(Exception):
@@ -105,6 +114,9 @@ def next_id(doc):
 def add(doc, entry):
     entry = valid({k: v for k, v in entry.items() if v})
     same = [n for n in doc['notes'] if all(key(n.get(k, '')) == key(entry.get(k, '')) for k in ('verdict', 'what', 'brand', 'project'))]
+    if same and entry.get('bar') and not same[0].get('bar'):
+        same[0].update({k: v for k, v in entry.items() if k in ('bar', 'seen', 'picture') or not same[0].get(k)})
+        return same[0], True
     if same:
         return same[0], False
     entry = {'id': next_id(doc), 'date': datetime.date.today().isoformat(), **{k: v for k, v in entry.items() if k != 'id'}}
@@ -141,7 +153,24 @@ def tags(notes):
     return repeated, mixed
 
 
-def card(doc, medium='any', brand=''):
+def bar(notes, home):
+    """The user's own examples of level; both ends when they gave both."""
+    out = []
+    for verdict, title in (('liked', 'This level or better:'), ('rejected', 'Below the bar:')):
+        for note in [n for n in notes if n.get('bar') and n['verdict'] == verdict][-5:]:
+            out += [title] if title not in out else []
+            out.append(line(note))
+            if note.get('seen'):
+                out.append(f'    what carries it, as seen by the agent and not said by the user: {note["seen"]}')
+            if note.get('picture'):
+                picture = home / 'bar' / Path(note['picture']).name
+                out.append(f'    picture, open it: {picture}' if picture.is_file() else '    its picture is not on this computer')
+    if out:
+        out = ['THE BAR (finished work that set the level for this user):'] + out + [HOLD]
+    return out
+
+
+def card(doc, medium='any', brand='', home=Path('.')):
     if doc is None:
         return NOT_ASKED
     if not doc.get('remember'):
@@ -151,12 +180,14 @@ def card(doc, medium='any', brand=''):
     out = [f'Taste card: {len(notes)} notes' + (f' for {medium}' if medium != 'any' else '') + (f', brand {brand}' if brand else '')]
     if not notes:
         out.append('Nothing here yet. Work normally and add the next real choice.')
+    out += bar(notes, home)
+    rest = [n for n in notes if not n.get('bar')]
     repeated, mixed = tags(notes)
     for title, lines in (
-            ('Rules the user stated:', [line(n) for n in notes if n['verdict'] == 'rule']),
-            ('Chosen:', [line(n) for n in notes if n['verdict'] == 'liked']),
-            ('Rejected:', [line(n) for n in notes if n['verdict'] == 'rejected']),
-            ('Already made, do not offer again:', [line(n) for n in notes if n['verdict'] == 'used']),
+            ('Rules the user stated:', [line(n) for n in rest if n['verdict'] == 'rule']),
+            ('Chosen:', [line(n) for n in rest if n['verdict'] == 'liked']),
+            ('Rejected:', [line(n) for n in rest if n['verdict'] == 'rejected']),
+            ('Already made, do not offer again:', [line(n) for n in rest if n['verdict'] == 'used']),
             ('Repeated:', repeated), ('Contradictory:', mixed)):
         if lines:
             hidden = 0 if title.startswith('Rules') else max(0, len(lines) - SHOWN)
@@ -210,6 +241,9 @@ def main(argv=None):
     p.add_argument('--project', default='')
     p.add_argument('--tag', action='append', default=[], help='a trait that may repeat, such as "slow camera"')
     p.add_argument('--execution', action='store_true', help='rejected because it was badly made, not because of the idea')
+    p.add_argument('--bar', action='store_true', help='finished work that sets the level: liked = at least this, rejected = not this')
+    p.add_argument('--seen', default='', help='with --bar: what carries it, as you see it; never presented as the user\'s words')
+    p.add_argument('--picture', default='', help='with --bar: a still or sheet; a copy is kept in the folder bar/ beside the notes')
     p = sub.add_parser('remove')
     p.add_argument('id')
     p = sub.add_parser('forget')
@@ -226,11 +260,12 @@ def main(argv=None):
             if not args.yes:
                 raise TasteError('this deletes every note; run it with --yes only when the user asked for it')
             path.unlink()
+            shutil.rmtree(path.parent / 'bar', ignore_errors=True)
             print(f'deleted {path}')
             return 0
         doc = load(path)
         if args.command == 'card':
-            print(card(doc, args.medium, args.brand))
+            print(card(doc, args.medium, args.brand, path.parent))
             if args.brand:
                 print('\n' + brand_dna(args.brand))
             return 0
@@ -251,6 +286,9 @@ def main(argv=None):
                 print(f'{note.get("id", "?")} {note["verdict"]}{" (" + note["brand"] + ")" if note.get("brand") else ""} {line(note)[2:]}')
             print(f'{len(doc["notes"])} notes, {"on" if doc.get("remember") else "off"}: {path}')
         elif args.command == 'remove':
+            for note in doc['notes']:
+                if note.get('id') == args.id and note.get('picture'):
+                    (path.parent / 'bar' / Path(note['picture']).name).unlink(missing_ok=True)
             left = [n for n in doc['notes'] if n.get('id') != args.id]
             if len(left) == len(doc['notes']):
                 raise TasteError(f'no note {args.id}')
@@ -259,6 +297,7 @@ def main(argv=None):
             print(f'removed {args.id}')
         elif args.command == 'export':
             notes = [n for n in doc['notes'] if not (args.without_brands and n.get('brand'))]
+            notes = [{k: v for k, v in n.items() if k != 'picture'} for n in notes]  # pictures stay on this computer
             out = Path(args.out)
             if out.exists():
                 raise TasteError(f'{out} exists')
@@ -267,8 +306,20 @@ def main(argv=None):
         elif not doc.get('remember'):
             raise TasteError('the user switched taste memory off; nothing was saved')
         elif args.command == 'add':
+            if (args.seen or args.picture) and not args.bar:
+                raise TasteError('--seen and --picture belong to --bar')
+            if args.bar and args.verdict not in ('liked', 'rejected'):
+                raise TasteError('the bar is set by finished work the user liked or rejected')
+            if args.picture and not Path(args.picture).expanduser().is_file():
+                raise TasteError(f'no picture {args.picture}')
             note, new = add(doc, {'verdict': args.verdict, 'what': args.what.strip(), 'why': args.why.strip(), 'about': args.about, 'medium': args.medium,
-                                  'brand': args.brand.strip(), 'project': args.project.strip(), 'tags': args.tag, 'execution': args.execution})
+                                  'brand': args.brand.strip(), 'project': args.project.strip(), 'tags': args.tag, 'execution': args.execution,
+                                  'bar': args.bar, 'seen': args.seen.strip(), 'picture': ''})
+            if new and args.picture:
+                source = Path(args.picture).expanduser()
+                note['picture'] = note['id'] + source.suffix.lower()
+                (path.parent / 'bar').mkdir(mode=0o700, parents=True, exist_ok=True)
+                shutil.copyfile(source, path.parent / 'bar' / note['picture'])
             if new:
                 save(path, doc)
             print(f'{"kept" if new else "already kept"} {note["id"]}')

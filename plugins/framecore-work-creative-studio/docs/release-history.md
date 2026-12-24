@@ -1,5 +1,15 @@
 # Historical development notes
 
+## 1.199.0, 2026-12-24
+
+Trigger: owner request 2026-12-24 to add the outside viewer and the quality bar that were set aside earlier that day. Before: a cold viewer existed only as a role of the production team, and praise for finished work was one line among other choices.
+
+- **Outside viewer:** when a film is finished, or when you ask how strangers will see it, Studio shows it to a fresh agent that was told nothing: no title, no brief, only timed frames. You get what it understood, the second at which it would scroll on and why, and what it remembers, beside what you meant. Then at most two proposed changes; you decide.
+- **The bar:** tell Studio that a finished piece amazed you and it keeps it in taste memory as the level, with your reason and a picture. Before you see new directions, each is held beside it: the level is taken, never the subject or the look. Work that disappointed you can mark the other end. All of it stays on your own computer, after your yes.
+- **The cost:** one viewer reads about 30,000 tokens in a quarter of a minute. Ideas made against a bar took about 1.6 times the output tokens and nearly twice the time.
+- **Tried** ([trial](https://github.com/FrameCoreWorks/framecore-works-creative-studio/blob/main/verification/host-evals/2026-12-24-1.199.0-outside-viewer-and-bar-trial.json)): eight films with two viewers each, who told the same story every time; the second of leaving is a place to look, not a forecast. In a blind comparison on four invented briefs a model judge would present the set made with the bar in 15 of 16 judgements; on fit to the brief the sets were level (7 of 16). No people judged the ideas.
+- No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
 ## 1.198.0, 2026-12-24
 
 Trigger: owner request 2026-12-24 for one obligatory wild direction and a logo-swap test. Before: the swap was a line in the method that nothing enforced, and no direction had to break a rule of its category.
