@@ -14,7 +14,7 @@ WIRING = {
     # Motion-module rows moved to FrameMotion with Studio 1.178.0.
     'pipeline-core/references/craft-rules.md': ['static-graphic-design-creator/SKILL.md', 'pipeline-core/SKILL.md', 'output-critic-iteration/SKILL.md', 'workflow-orchestrator/references/routing-boundaries.md'],
     'pipeline-core/assets/passport/README.md': ['pipeline-core/SKILL.md', 'workflow-orchestrator/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'pipeline-core/references/companion-routing.md', 'pipeline-core/references/ideation-method.md'],
-    'studio-workstyle-profile/assets/taste/README.md': ['studio-workstyle-profile/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'audio-production-director/SKILL.md', 'pipeline-core/references/ideation-method.md'],
+    'studio-workstyle-profile/assets/taste/README.md': ['studio-workstyle-profile/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/SKILL.md', 'creative-video-producer/SKILL.md', 'screenplay-story-architect/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'audio-production-director/SKILL.md', 'pipeline-core/references/ideation-method.md'],
     'marketing/references/brand-dna.md': ['marketing/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'pipeline-core/references/brand-kit.md', 'pipeline-core/references/ideation-method.md', 'pipeline-core/references/companion-routing.md'],
     'workflow-orchestrator/references/production-team.md': ['workflow-orchestrator/SKILL.md', 'workflow-orchestrator/references/startup-and-creative-menus.md', 'pipeline-core/SKILL.md'],
     'creative-video-producer/references/shoot-day.md': ['creative-video-producer/SKILL.md'],
@@ -43,6 +43,7 @@ WIRING = {
     'pipeline-core/references/craft-rules.md#frame-empty-space-and-pictures': ['static-graphic-design-creator/SKILL.md', 'output-critic-iteration/references/review-and-repair.md'],
     'output-critic-iteration/references/review-and-repair.md#authored-design-review': ['static-graphic-design-creator/SKILL.md'],
     'research-evidence/references/subject-research.md': ['research-evidence/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/references/ideation-method.md'],
+    'pipeline-core/assets/trial-frames/README.md': ['pipeline-core/SKILL.md', 'pipeline-core/references/ideation-method.md', 'workflow-orchestrator/references/studio-contract.md', 'creative-video-producer/SKILL.md', 'screenplay-story-architect/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md'],
     'pipeline-core/assets/idea-seeds/README.md': ['pipeline-core/SKILL.md', 'pipeline-core/references/ideation-method.md'],
     'research-evidence/assets/web-reach/README.md': ['research-evidence/SKILL.md'],
     'creative-music-video-director/references/generative-production.md': ['creative-music-video-director/SKILL.md', 'pipeline-core/references/workflow-blueprints.md', 'workflow-orchestrator/references/routing-boundaries.md', 'character-design/SKILL.md', 'image-prompt-architect/references/visual-subject-craft.md', 'output-critic-iteration/references/review-and-repair.md', 'video-prompt-architect/references/narrative-video-prompts.md', 'storyboard-sequence-architect/references/sequence-contract-and-continuity.md', 'creative-video-producer/references/production-worksheets.md'],
@@ -67,7 +68,7 @@ class KnowledgeWiring(unittest.TestCase):
     def test_the_capability_card_names_every_wired_tool(self):
         card = (PLUGIN / S / 'workflow-orchestrator/assets/capability-card.json').read_text(encoding='utf-8')
         for tool in ('craft_lint.py', 'contrast_check.py', 'design_md.py', 'prompt_examples.py', 'ai_writing_check.py',
-                     'web_reach.py', 'taste.py', 'dna.py'):
+                     'web_reach.py', 'taste.py', 'dna.py', 'frames.py'):
             self.assertIn(tool, card)
 
 

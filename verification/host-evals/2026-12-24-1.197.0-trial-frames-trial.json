@@ -1,0 +1,25 @@
+{
+  "schema": "studio-trial-frames-trial/1",
+  "date": "2026-12-24",
+  "studio": "1.197.0 (working tree)",
+  "model": "claude-opus-5-6",
+  "host": "Claude Code headless, isolated configuration, one empty folder per conversation, invented briefs",
+  "conversations": 9,
+  "calls": 10,
+  "usage": {"output_tokens": 71117, "minutes_of_model_time": 11, "api_price_equivalent_usd": 6.30},
+  "first_wording": {
+    "poster_open_brief": "three frames drawn, looked at, corrected once, shown on one sheet; the follow-up mixed two of them as asked",
+    "reel_open_brief": "described in words, pictures only offered at the end",
+    "quick_list_of_five_ideas": "words only, as intended; no line offering the pictures"
+  },
+  "change": "The rule now says that asking for directions is an open brief also when the piece will be filmed, and to draw instead of offering. The script owner got the same rule after a film brief went there and came back without pictures.",
+  "second_wording": {
+    "open_briefs_sent_to_an_owner_with_the_rule": 3,
+    "frames_drawn_and_shown": 3,
+    "cases": ["15-second reel for a swimming school", "one-minute film about a lighthouse cook", "music video for a song about a last tram"],
+    "rightly_without_frames": ["shot list for a chosen idea", "one-page short story"]
+  },
+  "cost_of_the_step": "9,600 to 17,100 output tokens and 1.5 to 2.5 minutes with frames; 2,700 to 3,300 tokens and about half a minute for directions in words",
+  "limits": ["one model, one run per case; counts, not rates", "only the maintainer looked at the frames", "no film was built from a chosen frame"],
+  "not_run": ["Claude apps, ChatGPT and Codex", "a computer without Chrome or Chromium"]
+}

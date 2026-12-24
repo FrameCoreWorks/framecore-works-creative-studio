@@ -1,0 +1,40 @@
+{
+  "version": "1.197.0",
+  "baseline_tag": "v1.196.0",
+  "baseline": "7978aa93667dfaa8c7ed8a87c59b45fa0bde1314",
+  "change_id": "CC-20261224-02",
+  "origin": "cloud-code",
+  "files": 806,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/commercial-video-campaign-director/SKILL.md",
+    "skills/commercial-visual-campaign-director/SKILL.md",
+    "skills/creative-music-video-director/SKILL.md",
+    "skills/creative-video-producer/SKILL.md",
+    "skills/pipeline-core/SKILL.md",
+    "skills/pipeline-core/references/ideation-method.md",
+    "skills/screenplay-story-architect/SKILL.md",
+    "skills/static-graphic-design-creator/SKILL.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/capability-card.json",
+    "skills/workflow-orchestrator/references/studio-contract.md",
+    "tests/knowledge_wiring_test.py"
+  ],
+  "added": [
+    "skills/pipeline-core/assets/trial-frames/README.md",
+    "skills/pipeline-core/assets/trial-frames/frames.py",
+    "tests/trial_frames_test.py"
+  ],
+  "removed": [],
+  "unchanged_count": 785,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.197.0 draws one picture per direction, each at its named wow moment, on one sheet before the user chooses. No new skill."
+}

@@ -34,6 +34,7 @@ Click to hear [ten example sounds](https://framecoreworks.github.io/framecore-wo
 - **One project, one memory:** in a project folder, the chosen idea, colours, exact words and decisions are kept in one small file (`framecore-passport.json`) that Studio and its companions read, so you explain the project once.
 - **Remembers your taste, if you want it to:** after your yes, Studio notes what you choose and reject, and why, in one file on your own computer. The next ideas start closer to you and are not repeated. "Taste off" stops it, and you can see, correct or delete every note.
 - **Brand DNA:** a passport for each brand: who it is, how it is recognised without its logo, how it looks, moves, sounds and speaks, what it never does and which ideas it has already used. Made from a website, your materials or a short conversation; every new project can start from it, and one ZIP hands it to someone else.
+- **You choose with your eyes:** before a film, ad or poster is built, Studio draws one picture of each direction, always the moment people will retell. You compare three frames on one sheet and pick, or mix them. In a place without a browser it describes them instead.
 - **Production team, on request:** one agent does the work by default. Ask for a team and several work at once as copywriter, director or designer. It uses several times the tokens, so Studio shows the crew and waits for your yes.
 
 Studio speaks your language and starts with a short menu: creative mode, FrameMotion (motion graphics from code), FrameCut (editing your footage), learning mode, a skill finder, recommended repositories and the production team. A concrete request skips the menu. Generating images, video or sound uses the tools and accounts you already have; Studio bundles no paid service.
@@ -67,7 +68,7 @@ Each guide also holds the step-by-step terminal procedure, checks and updates fo
 
 Companion versions Studio was checked with (23 December 2026): FrameMotion 0.42.0, FrameCut 0.17.2, Toolbox 1.25.2 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.1 (pinned by this marketplace).
 
-Source version: **1.196.0**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
+Source version: **1.197.0**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
 
 [![Check Studio sources](https://github.com/FrameCoreWorks/framecore-works-creative-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/FrameCoreWorks/framecore-works-creative-studio/actions/workflows/checks.yml)
 
