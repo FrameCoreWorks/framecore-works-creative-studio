@@ -108,6 +108,27 @@
       "observed": "2026-12-24: container tests only"
     },
     {
+      "id": "trial_frames",
+      "executed_by": "studio",
+      "owner": "pipeline-core",
+      "does": "Checks that each direction has one concrete wow moment and its own picture, renders the pages at the frame's size without network and lays them out on one sheet before the user chooses",
+      "tools": [
+        "skills/pipeline-core/assets/trial-frames/frames.py"
+      ],
+      "requires": [
+        "python",
+        "browser"
+      ],
+      "optional": [],
+      "hosts": [
+        "code_execution",
+        "shell"
+      ],
+      "delivers": "frame-1.png and the others, and sheet.png",
+      "when_missing": "Name the wow moment of each direction, describe its frame and say it is a description",
+      "observed": "2026-12-24: container tests only"
+    },
+    {
       "id": "image_probe",
       "executed_by": "studio",
       "owner": "output-critic-iteration",

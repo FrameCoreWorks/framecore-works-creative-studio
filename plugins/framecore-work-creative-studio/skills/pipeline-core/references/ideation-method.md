@@ -86,6 +86,10 @@ When several rounds converge on the same argument despite different styling, opt
 - **Serve test, before recommending.** For each direction answer: who is this for, what do they feel about *this* offer at the end, and what do they do next? The strongest picture of the client's own fact wins over the cleverest device. An idea that is mainly a joke about its form, or that a customer would have to decode, is the braver choice at most.
 - Clarity beats strangeness: a fresh direction that hides the name or the offer fails.
 
+## Show one picture of each
+
+Each direction names its **wow moment**: one sentence, what is seen and what changes at the second people will retell. No moment, no direction yet. With an open brief and a browser at hand, draw that second for every direction and show the three on one sheet in the same reply ([trial frames](../assets/trial-frames/README.md)), so the user chooses with their eyes before anything is built. Drawing is also a test: a moment that needs its caption to be understood is still only in your explanation. After the choice the moment is protected through script, board and edit.
+
 ## 7. Recommend and carry
 
 Recommend one direction with a concrete reason and one trade-off. When the freshest idea and the one that serves the brief best are not the same, recommend the one that serves it and offer the other as the braver choice: in blind comparisons on 2026-12-23 ideas that kept the seed visible were judged more original, but a weaker fit to the brief. In direct production of a complete brief, run steps 1 to 6 internally, make the strongest direction that is not a default unless the brief asks for a classic, and say in one line what was set aside. 

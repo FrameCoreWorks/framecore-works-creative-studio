@@ -17,6 +17,7 @@ Studio's name alone gives the complete welcome in the user's language with seven
 | [Project passport](skills/pipeline-core/assets/passport/README.md) | `framecore-passport.json` in the project's folder keeps the chosen idea, look, exact words and decisions, so no plugin asks twice |
 | [Taste memory](skills/studio-workstyle-profile/assets/taste/README.md) | After one yes, keeps what you choose and reject in a file on your own computer, so the next ideas start closer to you and do not repeat |
 | [Brand DNA](skills/marketing/references/brand-dna.md) | A passport for each brand inside its brand kit: who it is, how it is recognised without the logo, what it never does, which ideas are used; starts new projects and packs into one ZIP |
+| [Trial frames](skills/pipeline-core/assets/trial-frames/README.md) | One picture per direction with its named wow moment on one sheet, so you choose by eye before anything is built |
 | [Production team](skills/workflow-orchestrator/references/production-team.md) | A map of 48 roles and their owners. One agent does the work by default; several start only after the user accepts a crew card with the cost |
 | [Learning mode](docs/learning-mode.md) | Short onboarding, a plan, exercises and feedback in 15 areas, separate from making a finished piece |
 | [Delivery gate](skills/delivery-documentation/references/delivery-gate.md) | Final files are measured and looked at before they are called ready |
