@@ -67,6 +67,47 @@
       "observed": "2026-10-11: container tests; advances match HarfBuzz and fills match the font rasterizer"
     },
     {
+      "id": "taste_memory",
+      "executed_by": "studio",
+      "owner": "studio-workstyle-profile",
+      "does": "Keeps what one user chose and rejected, with their reasons, in one file on their own computer after they agree, and prints a short card before new ideas; notes of one brand never show for another",
+      "tools": [
+        "skills/studio-workstyle-profile/assets/taste/taste.py"
+      ],
+      "requires": [
+        "python"
+      ],
+      "optional": [],
+      "hosts": [
+        "code_execution",
+        "shell"
+      ],
+      "delivers": "A taste card, or an export the user can carry; a cloud or chat computer loses the file unless it is kept in the user's own folder",
+      "when_missing": "Offer the same few lines as text for the user's Project or the host's own memory; say nothing was saved",
+      "observed": "2026-12-24: container tests only"
+    },
+    {
+      "id": "brand_dna",
+      "executed_by": "studio",
+      "owner": "marketing",
+      "does": "Checks a brand's DNA for broken values, gaps and unconfirmed fields, prints it on one page, starts the project passport from it, remembers used ideas and client decisions, and packs one ZIP with logos and shareable fonts",
+      "tools": [
+        "skills/marketing/brand-kit/scripts/brandkit.py",
+        "skills/marketing/brand-kit/scripts/dna.py"
+      ],
+      "requires": [
+        "python"
+      ],
+      "optional": [],
+      "hosts": [
+        "code_execution",
+        "shell"
+      ],
+      "delivers": "brand-kit.json with its dna part, a one-page card, framecore-passport.json and a ZIP",
+      "when_missing": "Write the same fields as text and mark what the user has not confirmed",
+      "observed": "2026-12-24: container tests only"
+    },
+    {
       "id": "image_probe",
       "executed_by": "studio",
       "owner": "output-critic-iteration",

@@ -71,6 +71,8 @@ Each save is a new numbered revision in the brand's own folder of the catalog (`
 never share a file. When the kit changes, list the outputs made with the earlier revision that need a check. In a
 cloud session say that the catalog lives on a temporary disk and offer `brand-kit.json` for download.
 
+To go from the look to who the brand is, add its [DNA](brand-dna.md) from the same evidence: status `observed` for what the site shows, `proposed` for your reading of it, `approved` only after the user says so.
+
 ## 5. Choose a direction
 
 Offer the numbered menu in [directions.md](../brand-kit/references/directions.md) in the user's language: new website ideas, ads and Meta Ads,

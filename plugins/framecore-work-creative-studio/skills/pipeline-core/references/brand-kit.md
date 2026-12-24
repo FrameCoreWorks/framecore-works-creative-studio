@@ -14,12 +14,17 @@ One small file per client or brand that every Studio owner reads before making a
 | `claims` | Approved claims with their source; banned claims |
 | `legal_lines` | Required lines: the Omnibus line for reductions, disclaimers, consent text, AI-assistance line |
 | `do_not` | What the brand never does (stock smiles, red for prices, all caps) |
+| `dna` (optional) | Who the brand is, how it is recognised without the logo, movement, sound, sentences it would and would never say, ideas already used, the client's decisions: [brand DNA](../../marketing/references/brand-dna.md) |
 
 ## How owners use it
 
 - Static and motion: colours, fonts and logo come from the kit; the compositor resolves `brand:` names with `--brand kit.json`.
 - Copy: the voice, spelling, approved and banned claims; the checker's form-of-address finding is resolved by the kit's choice.
 - Campaigns and video: the same locks across every asset; a change to the kit is a change for all later assets, not a silent edit of one.
+
+## Into a project
+
+`brandkit.py passport brand-kit.json` starts the [project passport](../assets/passport/README.md) from the kit, so FrameMotion, FrameCut, Open Assets and Toolbox work in the brand without reading the kit ([brand DNA](../../marketing/references/brand-dna.md#tools)).
 
 ## DESIGN.md for design agents
 

@@ -22,6 +22,10 @@ Before writing positioning, audiences or a campaign thesis that is not already s
 
 When the user pastes a company website and wants its colours, fonts, logo, imagery, voice and messaging taken apart into a brand kit and a brand audit, or kits for several brands kept apart with revisions, follow [brand kit from a website](references/brand-kit-from-website.md); it writes Studio's brand kit schema and ends in a menu of directions that go to the other owners.
 
+## Brand DNA
+
+When the user wants a brand's DNA, a brand passport or work that is recognisably theirs, or says "remember this about the brand", follow [brand DNA](references/brand-dna.md): essence, difference, signatures recognised without the logo, movement, sound, example sentences, ideas already used and the client's decisions, in the same brand kit. It checks gaps, prints one page, starts the project passport and packs a ZIP. The kit stays with the user.
+
 ## Publicity, launch and community
 
 For a press release, media kit, journalist mail, launch plan, content calendar, replies to comments, a public problem or moving a campaign to another market, follow [publicity, launch and community](references/pr-launch-and-community.md). Find the real news first; never invent a quote, a number or a customer; nothing is sent or published.

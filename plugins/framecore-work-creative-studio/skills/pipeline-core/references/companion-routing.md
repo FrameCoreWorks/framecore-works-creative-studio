@@ -26,7 +26,7 @@ A Toolbox catalog entry the user installed is a tool Studio may use, found by it
 
 ## Project passport
 
-When the project has a `framecore-passport.json` ([passport](../assets/passport/README.md)), give the companion its path in the task and do not retell the idea, colours or words. FrameMotion and FrameCut start from its `look`, `idea` and `copy`; Open Assets searches for its `idea` and `look` and adds files with licences to `assets`; Toolbox takes `sound` for cues and effects. Afterwards read what they added. A companion version that does not know the passport gets the same values in the request text.
+When the project has a `framecore-passport.json` ([passport](../assets/passport/README.md)), give the companion its path in the task and do not retell the idea, colours or words. FrameMotion and FrameCut start from its `look`, `idea` and `copy`; Open Assets searches for its `idea` and `look` and adds files with licences to `assets`; Toolbox takes `sound` for cues and effects. Afterwards read what they added. For a brand with a kit, start the passport from it (`brandkit.py passport`, [brand DNA](../../marketing/references/brand-dna.md#tools)): companions then need neither the kit nor the user's taste file. A companion version that does not know the passport gets the same values in the request text.
 
 ## Request
 

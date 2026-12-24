@@ -7,6 +7,8 @@ The full feature list of FrameCore Works Creative Studio, moved here from the [R
 - Ideas that do not repeat: the [idea method](../plugins/framecore-work-creative-studio/skills/pipeline-core/references/ideation-method.md) sets aside the category's clichés and the model's own first ideas, draws a random push, combines the user's loose pieces and can look at a finished idea from the side.
 - [Research of the subject](../plugins/framecore-work-creative-studio/skills/research-evidence/references/subject-research.md) before the first concept: a named artist and song, brand, product, place or event, with sources and what could not be checked.
 - [Project passport](../plugins/framecore-work-creative-studio/skills/pipeline-core/assets/passport/README.md): one file in the project's folder with the idea, look, exact words, assets and the user's decisions, read by Studio and its companions.
+- [Taste memory](../plugins/framecore-work-creative-studio/skills/studio-workstyle-profile/assets/taste/README.md): after one yes, what the user chose and rejected and why, in one file on their own computer, read before the next ideas. Notes about one brand never show for another; everything can be listed, corrected, exported and deleted.
+- [Brand DNA](../plugins/framecore-work-creative-studio/skills/marketing/references/brand-dna.md): a brand's passport inside its brand kit (essence, difference, signatures recognised without the logo, movement, sound, example sentences, ideas already used, the client's decisions), with a check of gaps, a one-page card, a page in the brand guide, a project passport started from it and a ZIP to hand over.
 - [Production team](../plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/production-team.md), option 7 of the welcome: a map of 48 roles and, only on request and after a card with the cost, several agents working at once. One agent is the default.
 - Guides for [the shooting day](../plugins/framecore-work-creative-studio/skills/creative-video-producer/references/shoot-day.md), [production design](../plugins/framecore-work-creative-studio/skills/cinematography/references/production-design.md) and [publicity and launch](../plugins/framecore-work-creative-studio/skills/marketing/references/pr-launch-and-community.md).
 - Quick mode: concise creative directions before detailed production work.
@@ -35,7 +37,7 @@ The full feature list of FrameCore Works Creative Studio, moved here from the [R
 - Consistent skill display names, with a [standard for future additions](../plugins/framecore-work-creative-studio/docs/skill-naming.md).
 - 32 skills: specialist routes and the orchestrator (the legacy audio alias was removed in 1.182.0; motion graphics and editing moved to the FrameMotion and FrameCut plugins).
 
-The package supplies instructions, knowledge, templates and local verification helpers. Generation, media inspection and editing require the user's available tools and authorization. No credentials, paid-provider account, persistent memory service or automatic cross-environment synchronization is bundled.
+The package supplies instructions, knowledge, templates and local verification helpers. Generation, media inspection and editing require the user's available tools and authorization. No credentials, paid-provider account, persistent memory service (taste memory is a local file the user agrees to) or automatic cross-environment synchronization is bundled.
 
 ## Teacher Studio
 

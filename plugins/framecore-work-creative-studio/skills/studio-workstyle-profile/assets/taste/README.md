@@ -1,0 +1,35 @@
+# Taste memory
+
+One small file, `taste.json`, in the user's own home folder: what they chose, what they rejected and why, rules they stated and ideas already made. The next ideas start closer to this person and never offer the same thing twice. The rules for reading people fairly are in [taste from explicit choices](../../references/taste-learning.md); this page is the tool.
+
+## When
+
+1. **Before ideas** (directions, a look, a hook, a headline, music): `python3 taste.py card --medium film` (`motion`, `graphic`, `text`, `sound`), with `--brand "Name"` when the work is for a brand. No code in this host: use the notes the user keeps in the Project or in the host's memory. Skip it for an exact edit or a finished concept.
+2. **After a real choice or rejection**, add it at once, in the same turn, in a few neutral words, with the user's own reason:
+
+```sh
+python3 taste.py add liked "the town lights up by itself" --why "ends on people" --medium film --project harbour
+python3 taste.py add rejected "neon city at night" --why "seen it everywhere" --tag neon --project harbour
+python3 taste.py add rule "no zoom-out in the middle of a shot" --about movement --medium film
+python3 taste.py add used "a repair ticket becomes the timeline" --brand "Example Watches"
+```
+
+3. **When the card says the user was not asked**, finish the useful work first. After their first real choice, end the reply with one line: may I remember what you choose and reject? It stays in one file on this computer, nothing is sent, and "taste off" stops it. Then run `on --user-said "..."` or `off`. Never ask twice, never save first and tell later. An explicit "remember that I like..." is already a yes.
+
+## How to use the card
+
+- Order: the user's words now, the [project passport](../../../pipeline-core/assets/passport/README.md), the [brand's DNA](../../../marketing/references/brand-dna.md), then taste. A brand may be loud although its designer likes quiet.
+- It removes and tilts; it does not write the ideas. Skip what was rejected for a reason that still holds and everything under "already made". Let a liked trait shape one direction. Keep at least one direction the card would not predict, and say so in three words ("outside your usual"): a memory that only repeats makes every project look the same.
+- One rejection without a reason covers that one proposal. A trait counts as a pattern only after two separate projects. When the card shows a contradiction, ask only if it decides something.
+- Say in a few words what you used ("no neon, as you asked last time"), so the user can correct it. "What do you know about my taste?" is answered with `list`. A correction is `remove t3` and a new note.
+
+## Kept private
+
+- The file is created only after a yes, is readable by its owner only, and holds no contacts, prices, files or conversations; the tool refuses e-mail addresses, phone numbers and long texts, and refuses to write inside a plugin.
+- A note with `--brand` shows only for that brand, and work for one brand never learns what another one decided. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
+- `forget --yes` deletes everything when the user asks. `export` and `import` carry it to another computer; `--without-brands` leaves clients out. Nothing synchronizes by itself.
+- A cloud or chat computer is deleted after the session. There, keep the file in a private folder the user names (`--file` or `FRAMECORE_TASTE`), or give them the export to add to their Project. Never in a public repository.
+
+## For maintainers
+
+`taste.py` is owned here (`framecore-taste/1`) and may be copied byte for byte into a companion, which then reads the same file. Add optional fields freely, never rename or reuse one. Python's standard library only, no network. Tests: `tests/taste_test.py`.

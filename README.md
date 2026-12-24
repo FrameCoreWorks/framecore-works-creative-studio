@@ -32,6 +32,8 @@ Click to hear [ten example sounds](https://framecoreworks.github.io/framecore-wo
 - **Learning mode:** a simple plan, short lessons, exercises and feedback on your own work.
 - **Teacher Studio:** lesson scenarios, worksheets, quizzes and games for teachers.
 - **One project, one memory:** in a project folder, the chosen idea, colours, exact words and decisions are kept in one small file (`framecore-passport.json`) that Studio and its companions read, so you explain the project once.
+- **Remembers your taste, if you want it to:** after your yes, Studio notes what you choose and reject, and why, in one file on your own computer. The next ideas start closer to you and are not repeated. "Taste off" stops it, and you can see, correct or delete every note.
+- **Brand DNA:** a passport for each brand: who it is, how it is recognised without its logo, how it looks, moves, sounds and speaks, what it never does and which ideas it has already used. Made from a website, your materials or a short conversation; every new project can start from it, and one ZIP hands it to someone else.
 - **Production team, on request:** one agent does the work by default. Ask for a team and several work at once as copywriter, director or designer. It uses several times the tokens, so Studio shows the crew and waits for your yes.
 
 Studio speaks your language and starts with a short menu: creative mode, FrameMotion (motion graphics from code), FrameCut (editing your footage), learning mode, a skill finder, recommended repositories and the production team. A concrete request skips the menu. Generating images, video or sound uses the tools and accounts you already have; Studio bundles no paid service.

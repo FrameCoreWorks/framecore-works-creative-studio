@@ -24,6 +24,8 @@ Every stage of a multi-part video uses one set of timing numbers, the [short-for
 
 The shared production state of a film made in several tools is the [project passport](../pipeline-core/assets/passport/README.md), `framecore-passport.json` in the project's folder. Read it first; after the user picks a direction, write the idea, look, exact words and decisions there, and give its path to FrameMotion, FrameCut and Open Assets instead of retelling them.
 
+**First command, before any idea** (a quick list of ideas too, wherever code runs): `python3 <this skill's folder>/../studio-workstyle-profile/assets/taste/taste.py card --medium film`, with `--brand "Name"` for a named brand. It prints what this user chose, rejected and already made, and the brand's own [DNA](../marketing/references/brand-dna.md); without it they get again what they turned down. Leave those out and keep one direction the card would not predict. When they choose or reject, add it in the same turn; if they were never asked, end that reply by asking once whether to remember ([taste memory](../studio-workstyle-profile/assets/taste/README.md)).
+
 ## Language Policy
 
 Use the user’s working language; keep exact copy and requested prompt language separate. Do not infer language or onboarding status from copied source instructions.

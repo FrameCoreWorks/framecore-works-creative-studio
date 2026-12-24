@@ -54,6 +54,7 @@ python3 "$P/tests/companion_intake_test.py"
 python3 "$P/tests/idea_seeds_test.py"
 python3 "$P/tests/passport_test.py"
 python3 "$P/tests/team_test.py"
+python3 "$P/tests/taste_test.py"
 python3 "$P/skills/audio-production-director/narration/tests/runtime_test.py"
-for t in site style draft catalog; do python3 "$P/skills/marketing/brand-kit/tests/${t}_test.py"; done
+for t in site style draft catalog dna; do python3 "$P/skills/marketing/brand-kit/tests/${t}_test.py"; done
 python3 -m unittest discover -s tests -p 'test_host_eval.py' -v
