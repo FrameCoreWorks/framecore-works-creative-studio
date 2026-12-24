@@ -129,6 +129,8 @@ Use when the user asks to look at an idea from the side, to check it or to find 
 
 Comparing several ideas blind: put them on cards of equal length, in random order, without numbers of preference, and read them again in the reverse order; an order change that flips the winner means there is no winner yet. A model judging ideas prefers its own polish and agrees with people only in part, so the result is advice, and the user's choice is the evidence.
 
+A finished film is read cold in the same way with the [outside viewer](../assets/outside-viewer/README.md): timed frames, no title, no brief.
+
 ## Build it in the medium
 
 For product films, link physical actions whose cause, direction, contact, timing and product behavior read across shots; let material, shape, use and sound motivate transitions, not generic macro shots or a fixed hook/body/CTA formula.

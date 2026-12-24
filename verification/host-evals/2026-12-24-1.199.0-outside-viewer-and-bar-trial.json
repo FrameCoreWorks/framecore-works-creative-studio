@@ -1,0 +1,50 @@
+{
+  "schema": "studio-outside-viewer-and-bar-trial/1",
+  "date": "2026-12-24",
+  "studio": "1.199.0 (working tree)",
+  "model": "claude-opus-5-6",
+  "host": "Claude Code headless, isolated configuration, a fresh conversation per case",
+  "outside_viewer": {
+    "films": 8,
+    "viewers_per_film": 2,
+    "cost_per_viewer": "about 31,000 input and 1,500 output tokens, 14 to 22 seconds, 0.33 USD API-price equivalent",
+    "findings": [
+      "both viewers of a film told the same story in 8 of 8",
+      "the second of leaving was within 2 seconds of the other viewer's in 5 of 8; the widest gap was 4 seconds",
+      "all 16 viewers left somewhere, so leaving alone says little",
+      "the two films the owner had judged earlier came out in the owner's order: a string of six styles was left at 1.3 and 3 seconds as having no story, the praised one at 8 seconds with a clear picture remembered"
+    ],
+    "in_conversation": {
+      "before_the_description_named_it": "0 of 3 requests about a finished film used the viewer; all three were answered from the agent's own reading",
+      "after": "3 of 3 used it and kept the viewer's words apart from their own review"
+    }
+  },
+  "the_bar": {
+    "briefs": 4,
+    "method": "the same brief with and without one liked and one rejected finished work in taste memory; a fresh conversation of the same model compared the two sheets blind, four times per brief in both orders",
+    "judgements": 16,
+    "set_made_with_the_bar_preferred": {
+      "most_surprising": 14,
+      "would_present_to_client": 15,
+      "fits_the_brief": 7
+    },
+    "directions_a_competitor_could_sign": {
+      "without": 25,
+      "with": 19
+    },
+    "cost": "over the four briefs 97,900 output tokens and 21.6 minutes with the bar, 62,100 tokens and 11.9 minutes without",
+    "finding": "for a dentist's anxious patients two judgements noted that the bigger pictures could feed the fear; the card now says that the brief leads.",
+    "after_the_trial": "One bakery run had spent 30,455 output tokens and 563 seconds polishing its frames. The card now also says that the level is in the event, light and composition, not in render time. Briefs 3 and 4 were run once more with the final text: 17,735 tokens in 255 seconds and 18,939 tokens in 200 seconds, both sheets complete; these two sheets were looked at by the author only, not judged blind."
+  },
+  "limits": [
+    "the judge and the viewer are the same model as the author",
+    "one bar and one run per brief",
+    "the four judgements of a brief are not independent",
+    "the viewer sees still frames and hears nothing",
+    "no people watched the films or judged the ideas for this trial, except the owner's two earlier opinions"
+  ],
+  "not_run": [
+    "Claude apps, ChatGPT and Codex",
+    "a film improved after the viewer's answer and shown to real people"
+  ]
+}

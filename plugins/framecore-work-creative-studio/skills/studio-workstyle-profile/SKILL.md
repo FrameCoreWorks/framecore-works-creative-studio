@@ -50,7 +50,7 @@ Use [the integrated workflow-kit method](kit/method.md) for this owner’s artif
 
 ## Taste memory
 
-When the user asks to remember, show, correct, export, switch off or delete their taste, and before and after any round of ideas, use [taste memory](assets/taste/README.md): `python3 assets/taste/taste.py card | on | add | list | remove | off | forget | export | import`. It keeps chosen and rejected proposals with the user's reasons in one file on their own computer, only after their yes, with notes of one brand never shown for another. Where no code runs, offer the same few lines as text for the user's Project or the host's own memory.
+When the user asks to remember, show, correct, export, switch off or delete their taste, and before and after any round of ideas, use [taste memory](assets/taste/README.md): `python3 assets/taste/taste.py card | on | add | list | remove | off | forget | export | import`. When finished work amazes them or they name an example of the level they want, add it with `--bar`: the next ideas are then held to it. It keeps chosen and rejected proposals with the user's reasons in one file on their own computer, only after their yes, with notes of one brand never shown for another. Where no code runs, offer the same few lines as text for the user's Project or the host's own memory.
 
 ## Scoped taste learning
 

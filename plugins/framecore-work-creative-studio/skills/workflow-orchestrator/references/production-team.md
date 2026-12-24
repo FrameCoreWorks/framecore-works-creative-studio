@@ -32,7 +32,7 @@ With one agent, still think through the roles a project needs and say in one lin
 4. **Pick the room.** `team.py rooms` lists small crews: idea, music video, film preparation, campaign, shoot, launch, second opinion. `team.py plan <room>` prints the crew and how that room works; follow its note. Take away every role whose result nobody will use. More people than five at once, or more than one round of repairs, only when the user asks for it.
 5. **Give each helper a written brief** with `team.py brief <role> --task "..." --out <file> --passport <file>`, one file per helper. Helpers of one wave start together and never edit the same file. The host's default model is fine; a cheaper one suits collecting facts, not writing.
 6. **You are the lead.** You alone talk to the user, change the passport and decide. Read every result yourself, choose, and join them into one voice; do not paste five reports. For ideas, write your own first, then compare all of them; an idea does not win because a helper made it or because it is the easiest to explain. When two helpers disagree, name it and decide by the brief. Check their facts and open their files: "done" is a claim.
-7. **Fresh eyes last.** The cold viewer gets the finished thing without author or explanation, and somebody who did not make it.
+7. **Fresh eyes last.** The cold viewer gets the finished thing without author or explanation, and somebody who did not make it. For a film, prepare it with the [outside viewer](../../pipeline-core/assets/outside-viewer/README.md).
 8. **Report** in a few lines: the result, who changed what, what was thrown away, how many helpers ran, the tokens when the host shows them, and what nobody checked.
 
 ## When a team helps
