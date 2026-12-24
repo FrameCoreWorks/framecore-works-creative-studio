@@ -1,5 +1,16 @@
 # Historical development notes
 
+## 1.196.0, 2026-12-24
+
+Trigger: owner request 2026-12-24 for a memory of the user's taste and a DNA passport for brands, for every user of the plugin. Before: Studio had rules for reading taste but nowhere to keep it, so a new conversation offered again what the user had turned down; a brand kit held colours, fonts and claims, but not what makes the brand recognisable or which ideas it had already used.
+
+- **Taste memory:** after the first real choice Studio asks once whether it may remember. With a yes, it keeps what you chose and rejected, with your reasons, rules you stated and ideas already made, in one file on your own computer. The next ideas leave those out, and at least one stays outside your usual. "Taste off" stops it; every note can be listed, corrected, exported or deleted. One rejection is never treated as a habit, and a note about one brand never shows in work for another.
+- **Brand DNA:** a brand kit can now also hold who the brand is, what only it can say, how it is recognised with the logo covered, how it moves, sounds and speaks, what it never does, ideas already used and the client's decisions. It grows from a website, from materials or from a short conversation, and marks what you have not confirmed.
+- **What the DNA does:** a check of gaps and of words every competitor uses, a one-page card in English or Polish, a page in the brand guide, a project passport started from the brand (so FrameMotion, FrameCut, Open Assets and Toolbox work in it at once), and one ZIP to hand over, without fonts whose licence does not allow sharing.
+- **Privacy:** both live only on the user's computer (`~/.framecore-studio`), are never sent anywhere and are refused inside a plugin; contacts are refused in taste notes. On a cloud computer Studio says the file will disappear and offers an export.
+- **Tried** ([trial](https://github.com/FrameCoreWorks/framecore-works-creative-studio/blob/main/verification/host-evals/2026-12-24-1.196.0-taste-and-brand-trial.json)): ten conversations with invented people and brands. The first wording was skipped in two of five; after the fix the memory was read in four of four, the question came in three of three, and nothing was saved before a yes. Small numbers, one model, no judgement of quality by people.
+- No new skill, no welcome change. Older brand kits work unchanged. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
 ## 1.195.7, 2026-12-23
 
 Trigger: the owner's 2026-12-23 permission to keep improving, a second fresh-eyes check from an empty installation. Before: Studio named FrameCut 0.16.0 and FrameMotion 0.40.0, said nothing of FrameCut's work with people talking to the camera, and the handover listed an open point that was closed.

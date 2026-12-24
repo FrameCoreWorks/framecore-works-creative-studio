@@ -1,5 +1,8 @@
-# Creative Studio 1.195.7
+# Creative Studio 1.196.0
 
-- **Interviews and people talking to the camera:** the README and the extension registry say what FrameCut does with them: takes of a line side by side, two cameras or a separate sound recorder lined up by their sound, and a vertical crop built around the face.
-- **Companion versions:** FrameMotion 0.42.0 and FrameCut 0.17.2.
-- No new skill, no routing change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+- **Taste memory:** after the first real choice Studio asks once whether it may remember. With a yes, it keeps what you chose and rejected, with your reasons, rules you stated and ideas already made, in one file on your own computer. The next ideas leave those out, and at least one stays outside your usual. "Taste off" stops it; every note can be listed, corrected, exported or deleted. One rejection is never treated as a habit, and a note about one brand never shows in work for another.
+- **Brand DNA:** a brand kit can now also hold who the brand is, what only it can say, how it is recognised with the logo covered, how it moves, sounds and speaks, what it never does, ideas already used and the client's decisions. It grows from a website, from materials or from a short conversation, and marks what you have not confirmed.
+- **What the DNA does:** a check of gaps and of words every competitor uses, a one-page card in English or Polish, a page in the brand guide, a project passport started from the brand (so FrameMotion, FrameCut, Open Assets and Toolbox work in it at once), and one ZIP to hand over, without fonts whose licence does not allow sharing.
+- **Privacy:** both live only on the user's computer (`~/.framecore-studio`), are never sent anywhere and are refused inside a plugin; contacts are refused in taste notes. On a cloud computer Studio says the file will disappear and offers an export.
+- **Tried** ([trial](verification/host-evals/2026-12-24-1.196.0-taste-and-brand-trial.json)): ten conversations with invented people and brands. The first wording was skipped in two of five; after the fix the memory was read in four of four, the question came in three of three, and nothing was saved before a yes. Small numbers, one model, no judgement of quality by people.
+- No new skill, no welcome change. Older brand kits work unchanged. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
