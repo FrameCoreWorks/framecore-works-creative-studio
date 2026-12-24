@@ -48,6 +48,10 @@ When the user corrects the adaptation, prefer the explicit correction and update
 
 Use [the integrated workflow-kit method](kit/method.md) for this owner’s artifact fields, bounded review and downstream handoffs. Read [Studio integration authority](../pipeline-core/references/studio-integration-policy.md) for precedence and the single active route. Preserve this owner’s domain craft and the user’s requested stage.
 
+## Taste memory
+
+When the user asks to remember, show, correct, export, switch off or delete their taste, and before and after any round of ideas, use [taste memory](assets/taste/README.md): `python3 assets/taste/taste.py card | on | add | list | remove | off | forget | export | import`. It keeps chosen and rejected proposals with the user's reasons in one file on their own computer, only after their yes, with notes of one brand never shown for another. Where no code runs, offer the same few lines as text for the user's Project or the host's own memory.
+
 ## Scoped taste learning
 
 Use [taste learning](references/taste-learning.md) for accepted/rejected ideas, evidence and user/client/project scopes. Apply explicit corrections now; do not infer permanent taste from one rejection or promise persistence without an actual private save.

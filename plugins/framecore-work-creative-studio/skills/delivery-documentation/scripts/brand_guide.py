@@ -7,7 +7,7 @@
 
 The kit follows pipeline-core/assets/brand-kit.template.json (paths inside it are relative to it); a "version" field is
 printed on the cover. Sections: cover, logo (colour, reversed and black versions, clear space, proposed minimum size),
-colours (HEX, RGB, CMYK only where the kit gives it, WCAG contrast against the background and white), typography
+brand DNA when the kit has one (the "dna" part), colours (HEX, RGB, CMYK only where the kit gives it, WCAG contrast against the background and white), typography
 (samples set in the named font when it is bundled or supplied as "file"), voice and claims, and the kit's own
 "do not" list. Labels are English or Polish (--language pl, or "language": "pl" in the kit). Nothing is invented: a missing logo, font or value is printed as missing. Unfilled template placeholders
 stop the run unless --draft marks every page DRAFT. Text is set in the bundled Inter with Polish no-break rules,
@@ -40,7 +40,7 @@ LABELS = {
            'approved': 'Approved claims and where each is proven:', 'source': 'source', 'unstated': 'not stated',
            'banned': 'Claims the brand must not make:', 'legal': 'Required lines:', 'draft': 'DRAFT',
            'no_logo': 'No logo file was supplied; this guide shows no logo.', 'logo_missing': 'Logo file not found: {} ({}).',
-           'wordmark': 'Wordmark set in {} {} ({}), outlined vector paths in wordmark.svg.', 'cap': 'the cap height of the wordmark on every side'},
+           'wordmark': 'Wordmark set in {} {} ({}), outlined vector paths in wordmark.svg.', 'cap': 'the cap height of the wordmark on every side', 'dna': 'Brand DNA'},
     'pl': {'guide': 'Księga znaku', 'version': 'wersja', 'continued': 'ciąg dalszy', 'logo': 'Znak', 'colours': 'Kolory',
            'typography': 'Typografia', 'voice': 'Język i deklaracje', 'do_not': 'Czego nie robić', 'on_ground': 'Na kolorze tła',
            'reversed': 'W kontrze, na kolorze głównym', 'black': 'Jednobarwny, czarny', 'no_file': 'brak pliku',
@@ -53,7 +53,7 @@ LABELS = {
            'approved': 'Zatwierdzone deklaracje i ich potwierdzenie:', 'source': 'źródło', 'unstated': 'nie podano',
            'banned': 'Deklaracje, których marka nie składa:', 'legal': 'Wymagane informacje:', 'draft': 'WERSJA ROBOCZA',
            'no_logo': 'Nie dostarczono pliku znaku; ta księga go nie pokazuje.', 'logo_missing': 'Nie znaleziono pliku znaku: {} ({}).',
-           'wordmark': 'Logotyp złożony krojem {} {} ({}), wektorowe krzywe w wordmark.svg.', 'cap': 'wysokość wersaliki logotypu z każdej strony'},
+           'wordmark': 'Logotyp złożony krojem {} {} ({}), wektorowe krzywe w wordmark.svg.', 'cap': 'wysokość wersaliki logotypu z każdej strony', 'dna': 'DNA marki'},
 }
 SAMPLE = ('Aa Bb Ćć Ęę Łł Ńń Óó Śś Źź Żż 0123456789', 'Zażółć gęślą jaźń. „Cudzysłów”, półpauza – i 1 999,00 zł')
 
@@ -253,6 +253,18 @@ def main(argv=None):
         line = L['guide'] + (f" · {L['version']} {kit['version']}" if kit.get('version') else '') + f" · {args.date or datetime.date.today().isoformat()}"
         draw.text(((PAGE[0] - F['head'].getlength(line)) / 2, PAGE[1] * 0.74), line, font=F['head'], fill=ink)
         pages.append(cover)
+
+        # ----------------------------------------------------------------- brand DNA
+        if kit.get('dna'):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'marketing/brand-kit/scripts'))
+            import dna as brand_dna
+            section = Section(L['dna'])
+            for label, value, listed in brand_dna.guide_rows(kit, 'pl' if L is LABELS['pl'] else 'en'):
+                section.text(label, font='head', gap=4)
+                if listed:
+                    section.bullets(value)
+                else:
+                    section.text(value)
 
         # ----------------------------------------------------------------- logo
         section = Section(L['logo'])

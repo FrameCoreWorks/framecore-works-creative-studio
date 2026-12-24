@@ -64,6 +64,20 @@ class Compose(unittest.TestCase):
                 self.assertEqual(cover.size, brand_guide.PAGE)
                 self.assertEqual(cover.getpixel((5, 5)), (247, 243, 236))
 
+    def test_brand_dna_gets_its_own_page_without_internal_notes(self):
+        kit = {**KIT, 'fonts': {'headline': KIT['fonts']['headline']}, 'logo': {},
+               'dna': {'essence': 'Miód z numerem ula', 'character': ['spokojna, nigdy senna'], 'used': [{'idea': 'kalendarz'}], 'status': {'character': 'approved'}}}
+        with tempfile.TemporaryDirectory() as temp:
+            plain = json.loads(run({k: v for k, v in kit.items() if k != 'dna'}, temp)[1])['pages']
+        with tempfile.TemporaryDirectory() as temp:
+            code, out, err = run(kit, temp, '--language', 'pl')
+            self.assertEqual(code, 0, err)
+            self.assertEqual(json.loads(out)['pages'], plain + 1)
+        sys.path.insert(0, str(PLUGIN / 'skills/marketing/brand-kit/scripts'))
+        import dna
+        rows = {label: value for label, value, _ in dna.guide_rows(kit, 'pl')}
+        self.assertEqual(rows, {'W jednym zdaniu (niepotwierdzone)': 'Miód z numerem ula', 'Charakter': ['spokojna, nigdy senna']})
+
     def test_template_placeholders_stop_the_run_unless_draft(self):
         with tempfile.TemporaryDirectory() as temp:
             kit = json.loads(TEMPLATE.read_text(encoding='utf-8'))

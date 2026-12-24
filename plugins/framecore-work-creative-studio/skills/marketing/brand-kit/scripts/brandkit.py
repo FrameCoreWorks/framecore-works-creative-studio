@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""brand-kit launcher: website evidence, a draft Studio brand kit, and a local catalog of revisions."""
+"""brand-kit launcher: website evidence, a draft Studio brand kit, the brand's DNA, and a local catalog of revisions."""
 import argparse
 import json
 import pathlib
@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+import dna  # noqa: E402
 import draft as drafting  # noqa: E402
 import site_fetch  # noqa: E402
 import style  # noqa: E402
@@ -84,6 +85,53 @@ def cmd_diff(args):
     print('\n'.join(lines) if lines else 'no changes')
 
 
+def cmd_check(args):
+    errors, gaps, unconfirmed = dna.check(_read(args.kit), pathlib.Path(args.kit).resolve().parent)
+    for title, lines in (('ERROR', errors), ('missing', gaps), ('not confirmed by the user', unconfirmed)):
+        for line in lines:
+            print(f'{title}: {line}')
+    if not errors and not gaps and not unconfirmed:
+        print('PASS')
+    return 1 if errors else 0
+
+
+def cmd_card(args):
+    text = dna.card(_read(args.kit), args.language)
+    if args.out:
+        with open(args.out, 'x', encoding='utf-8') as handle:
+            handle.write(text)
+    else:
+        sys.stdout.write(text)
+
+
+def cmd_passport(args):
+    path, filled, kept, skipped = dna.to_passport(_read(args.kit), args.kit, args.passport, args.title, args.language)
+    print(f'{path}: ' + (f'filled {", ".join(filled)}' if filled else 'nothing to fill'))
+    if kept:
+        print('kept as the project has it, different from the brand: ' + ', '.join(kept))
+    if skipped:
+        print('left out, the user has not confirmed: ' + ', '.join(skipped))
+
+
+def cmd_learn(args):
+    kit = dna.learn(_read(args.kit), args.used, args.where, args.decision, args.reason)
+    if args.brand and catalog.name_mismatch(kit, args.brand, args.root):
+        raise ValueError(f'{args.brand!r} in the catalog is another company than {kit.get("name")!r}; nothing was written')
+    if args.brand:
+        catalog.validate(kit)
+    _write(args.kit, kit)
+    print(f'{args.kit} updated')
+    if args.brand:
+        print(f'saved {catalog.slugify(args.brand)} revision {catalog.save(kit, args.brand, args.root, note=args.used or args.decision)}')
+
+
+def cmd_pack(args):
+    names, left_out = dna.pack(_read(args.kit), args.kit, args.out, args.language, not args.without_notes)
+    print(f'{args.out}: ' + ', '.join(names))
+    for line in left_out:
+        print(f'left out: {line}')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='brandkit.py', description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -117,13 +165,38 @@ def main(argv=None):
             else:
                 p.add_argument('a', type=int)
                 p.add_argument('b', type=int)
+    for name, func, text in (('check', cmd_check, 'what the brand DNA lacks and what the user has not confirmed'),
+                             ('card', cmd_card, 'the brand on one page, for a person or another tool'),
+                             ('passport', cmd_passport, 'start a project passport from the brand, or fill its empty fields'),
+                             ('learn', cmd_learn, 'remember an idea that was made or a decision of the client'),
+                             ('pack', cmd_pack, 'one ZIP with the kit, card, DESIGN.md, logo and shareable fonts')):
+        p = sub.add_parser(name, help=text)
+        p.add_argument('kit')
+        p.set_defaults(func=func)
+        if name in ('card', 'pack'):
+            p.add_argument('--language', choices=sorted(dna.LABELS), default='en')
+        if name == 'card':
+            p.add_argument('--out')
+        elif name == 'pack':
+            p.add_argument('--out', required=True)
+            p.add_argument('--without-notes', action='store_true', help='leave out ideas already made and decisions')
+        elif name == 'passport':
+            p.add_argument('--title', default='')
+            p.add_argument('--language', default='', help="the audience's language")
+            p.add_argument('--passport', default='framecore-passport.json')
+        elif name == 'learn':
+            p.add_argument('--used', default='')
+            p.add_argument('--where', default='')
+            p.add_argument('--decision', default='')
+            p.add_argument('--reason', default='')
+            p.add_argument('--brand', help='also save a new revision in the catalog')
+            p.add_argument('--root')
     args = parser.parse_args(argv)
     try:
-        args.func(args)
+        return args.func(args) or 0
     except (ValueError, OSError, json.JSONDecodeError) as exc:
         print(f'brandkit: {exc}', file=sys.stderr)
         return 2
-    return 0
 
 
 if __name__ == '__main__':

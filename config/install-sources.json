@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.195.7",
+  "version": "1.196.0",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 1071,
-      "sha256": "1346b8b47a473fc0835024643b28ec4855216a241f4b920c60083b9a545cd3d6"
+      "sha256": "637f08df4971f6213fd2d688bd4ffdc6fa0454b0d3229e70991eb1909fdc5531"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2465,
-      "sha256": "a26106b2196fc845689e3e645c048f0061c2f3d4695da4f94372efe880989c61"
+      "sha256": "1790cb7b083a5eb7f69641ebc988425c31c53fb413beba976bb6c2ac9efe51be"
     },
     {
       "path": "LICENSE",
@@ -64,8 +64,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7530,
-      "sha256": "d10e9c82f54bdfa0e796489dd654bdc6006fce93e2185f3034f1a4d3d4ebb244"
+      "bytes": 8131,
+      "sha256": "a4f66ee09a3e48ac022f49d15ac279b179f4e1dcd9b96d8d28b08278a3b9d4b8"
     },
     {
       "path": "assets/logo.png",
@@ -94,8 +94,8 @@
     },
     {
       "path": "docs/knowledge-map.md",
-      "bytes": 18947,
-      "sha256": "82df86f0e4ecde7638310db984a8b6410eafda4221fe404a8cf201f9b90a3957"
+      "bytes": 19184,
+      "sha256": "1cc350c83ed71e0c8f62a5d3e6a0a22cf3d72bf275686b8567bf994b945d8618"
     },
     {
       "path": "docs/learning-mode.md",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "ce7c8c1ae89aedb89567c59c3bb1cf7f53b0a5eeb361e6a648a69205e050981d"
+      "sha256": "7f2a7aae34ef8e0b615ba22836e9a8f6ff3e02c63bce6fe2af7cd6c2b48c2195"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 414367,
-      "sha256": "fe752e66d6b34ea016d6a39861719a251620d44af4c89cc97ae590229330bb56"
+      "bytes": 416760,
+      "sha256": "f495a6d2bc2049f5dfa8a5ca665da51a73f870d4dbd6fbb658b252d822d556cc"
     },
     {
       "path": "docs/research-ledger.json",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2576,
-      "sha256": "f5537e1a951d39c66ea581d3d0b6f5230ae3e22d7261477946afb180fa0e525b"
+      "sha256": "89b0c3fa9d6c6ccd035b711906dc604037db1546b7c140970b0978fa1acfac23"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -814,8 +814,8 @@
     },
     {
       "path": "skills/audio-production-director/SKILL.md",
-      "bytes": 14835,
-      "sha256": "e8086fa2889f8fe79875339e73d725eb99fd095323cacd4186bffd914bf36767"
+      "bytes": 15503,
+      "sha256": "79db8b3cd8e51e20b00108a9e2cf013e0e37196fecd3e89efb1ce89922143648"
     },
     {
       "path": "skills/audio-production-director/agents/openai.yaml",
@@ -1019,8 +1019,8 @@
     },
     {
       "path": "skills/commercial-video-campaign-director/SKILL.md",
-      "bytes": 12923,
-      "sha256": "ddf4f11f25a83265b44b71c3ca224bade2bbfde8d53ab815bb531854f850d8e2"
+      "bytes": 13590,
+      "sha256": "99e629d4da5fda07b77d6b27e89be28b586f94bb40ccc806eabb285ef608ae7a"
     },
     {
       "path": "skills/commercial-video-campaign-director/agents/openai.yaml",
@@ -1084,8 +1084,8 @@
     },
     {
       "path": "skills/commercial-visual-campaign-director/SKILL.md",
-      "bytes": 7544,
-      "sha256": "e0c24845129bc41771c13f0b2b7587dde5531242d8af716d3272dea819238aa1"
+      "bytes": 8214,
+      "sha256": "f4e44139533aa2a923a096f400fb23c1dcdfa4e6bce6f593d7f9ad21a37403c3"
     },
     {
       "path": "skills/commercial-visual-campaign-director/agents/openai.yaml",
@@ -1244,8 +1244,8 @@
     },
     {
       "path": "skills/creative-music-video-director/SKILL.md",
-      "bytes": 15924,
-      "sha256": "8e67674e5a2369fe1b9f1d4776ef62245856f6690654e311834fcbd0b1125894"
+      "bytes": 16591,
+      "sha256": "27e1d284e7491ed8061c991f92da3bcde2317536ec1bd69f51b51b9d291a3690"
     },
     {
       "path": "skills/creative-music-video-director/agents/openai.yaml",
@@ -1294,8 +1294,8 @@
     },
     {
       "path": "skills/creative-video-producer/SKILL.md",
-      "bytes": 14072,
-      "sha256": "837179af251273b7e51f98fcfe18ceed6a4215d4c4a78f53471f93a05ee556da"
+      "bytes": 14739,
+      "sha256": "0eb2ca8d5abda074700fc1cb30beb39b65664e54fadb134374d8b28cc771dfbe"
     },
     {
       "path": "skills/creative-video-producer/agents/openai.yaml",
@@ -1319,8 +1319,8 @@
     },
     {
       "path": "skills/delivery-documentation/SKILL.md",
-      "bytes": 8797,
-      "sha256": "6c7c793421dfc28a269a41fcf377836c7a6c7f960ed0819e8332d6a6c1b1c881"
+      "bytes": 8828,
+      "sha256": "cc254b92def1d6d8e28af987aa213542d867253697d3eb1f867b08c160c69780"
     },
     {
       "path": "skills/delivery-documentation/agents/openai.yaml",
@@ -1399,8 +1399,8 @@
     },
     {
       "path": "skills/delivery-documentation/scripts/brand_guide.py",
-      "bytes": 22014,
-      "sha256": "6fc0c69917c5b7758baae29ac8c90a3fafb5326b14dc248deb62ad6a998f6af2"
+      "bytes": 22690,
+      "sha256": "8a8c923b4f43bc9f283e4780705f7e4c28a219c8f1b93b81b21b84dfff699c06"
     },
     {
       "path": "skills/delivery-documentation/scripts/companion_intake.py",
@@ -1659,8 +1659,8 @@
     },
     {
       "path": "skills/marketing/SKILL.md",
-      "bytes": 7737,
-      "sha256": "55a4f0bebc8d23359416dd0c42384736016a6f5e73b490f60dda3191d9bd3ce7"
+      "bytes": 8201,
+      "sha256": "74a4b6bca88da1f34c21c5d57e2166d1455d8cd2598ff7c94847b8246138abb8"
     },
     {
       "path": "skills/marketing/agents/openai.yaml",
@@ -1689,13 +1689,18 @@
     },
     {
       "path": "skills/marketing/brand-kit/scripts/brandkit.py",
-      "bytes": 5339,
-      "sha256": "d7be3850299d9dd382d808dcdb7ff972f3fd1f4ee8f9f9734ad2e92313336b33"
+      "bytes": 8910,
+      "sha256": "d8a7bc6ab1f1d0a41e597d03f777475c7db58917de7fcadec0f0018113097237"
     },
     {
       "path": "skills/marketing/brand-kit/scripts/catalog.py",
       "bytes": 4863,
       "sha256": "2b0aa76ec12d83b48e04c4b07466fcce6113892cd11109240491ea9e1317c62d"
+    },
+    {
+      "path": "skills/marketing/brand-kit/scripts/dna.py",
+      "bytes": 17785,
+      "sha256": "fa83e80a6f172b078bcc58ca85e80d0c202782c62a504b97639baa3ea5a4bf9f"
     },
     {
       "path": "skills/marketing/brand-kit/scripts/draft.py",
@@ -1716,6 +1721,11 @@
       "path": "skills/marketing/brand-kit/tests/catalog_test.py",
       "bytes": 5978,
       "sha256": "4c9a153527bbc6af76290decd857a8a78fff3c285603b81e77377e700ea3f9fd"
+    },
+    {
+      "path": "skills/marketing/brand-kit/tests/dna_test.py",
+      "bytes": 9338,
+      "sha256": "f6e238fb6f3d885fcb04c98ac237e390ccac491d7b643c0173467b8b96a6919d"
     },
     {
       "path": "skills/marketing/brand-kit/tests/draft_test.py",
@@ -1743,9 +1753,14 @@
       "sha256": "d591ed5c4ba607e1fe6922c9b6a9517e4f43fd453db0a83918854f4d2cc8b242"
     },
     {
+      "path": "skills/marketing/references/brand-dna.md",
+      "bytes": 5432,
+      "sha256": "5468734d8321b501d873d7863f71c5a910a17e5bad30bea14030a1761b8d151a"
+    },
+    {
       "path": "skills/marketing/references/brand-kit-from-website.md",
-      "bytes": 5417,
-      "sha256": "0946ee2f9e4c6d775aaf2f15cf6bc259e34779985dae634685ee570141702704"
+      "bytes": 5629,
+      "sha256": "b6e43c260f52e6956bac015afca268b72ce8b2a218c2d29306881ba9548df813"
     },
     {
       "path": "skills/marketing/references/positioning-and-audience-research.md",
@@ -1814,8 +1829,8 @@
     },
     {
       "path": "skills/pipeline-core/SKILL.md",
-      "bytes": 26052,
-      "sha256": "4dac7db078e90edfa8e68910bf87372a4b88e838f04d04b91435225d46e58171"
+      "bytes": 26419,
+      "sha256": "b20646be901afb174f1d1bf7166a2958e248d5ac81bea5258e8b3b6fd5fab6ec"
     },
     {
       "path": "skills/pipeline-core/agents/openai.yaml",
@@ -1826,6 +1841,11 @@
       "path": "skills/pipeline-core/assets/artifact-schemas.json",
       "bytes": 10078,
       "sha256": "dd0af65c81389f0aeb1c959d600fbaf76a8665aa6c33890efc354f51e03a1dec"
+    },
+    {
+      "path": "skills/pipeline-core/assets/brand-dna.template.json",
+      "bytes": 752,
+      "sha256": "0b64d1b77621122559630af3bf0efefcc39125a3518293813f83de0aa4415cca"
     },
     {
       "path": "skills/pipeline-core/assets/brand-kit.template.json",
@@ -2079,18 +2099,18 @@
     },
     {
       "path": "skills/pipeline-core/references/brand-kit.md",
-      "bytes": 4256,
-      "sha256": "fe94272abdc15ee51c98ce566caad289fee7ec1ba8e0d5a76fa65725f061ec14"
+      "bytes": 4776,
+      "sha256": "4b36d91bd5534701eb9a93c2cf47190de52467c209d5fa28893d90e7d6bdc1dd"
     },
     {
       "path": "skills/pipeline-core/references/client-projects.md",
-      "bytes": 3316,
-      "sha256": "bff9f6e4c7b3a1b329440faaf6a24649a38a42936023c534dbf61d5a6374bc1b"
+      "bytes": 3423,
+      "sha256": "acb11b9493af25c7da467798bd85bda00b377530dd0550c798c1f77200fdbf82"
     },
     {
       "path": "skills/pipeline-core/references/companion-routing.md",
-      "bytes": 20877,
-      "sha256": "d001d13b6b8423c800f4fa3cccc34ca566a50f46fef22f7af7e8899ed6dde16a"
+      "bytes": 21078,
+      "sha256": "e8deda2a18b7508b1f4422794cd6262754a1c01674a2a01740e7c9cf99904001"
     },
     {
       "path": "skills/pipeline-core/references/craft-rules.md",
@@ -2134,8 +2154,8 @@
     },
     {
       "path": "skills/pipeline-core/references/ideation-method.md",
-      "bytes": 20655,
-      "sha256": "fafa710599dc9aa876960768c3f25a638461edbd0307a600962bf296b5087c1e"
+      "bytes": 21244,
+      "sha256": "cc2a96381bbc9f5f7ce42e244c2355d06312c66c64d1f572ce8dd8203719a79f"
     },
     {
       "path": "skills/pipeline-core/references/inference-reasoning-methods.md",
@@ -2399,8 +2419,8 @@
     },
     {
       "path": "skills/static-graphic-design-creator/SKILL.md",
-      "bytes": 23942,
-      "sha256": "1f722ef091961aa3f6d50a702ad2edf6f01ec393d04cc06d40dfdfaecdb6c97f"
+      "bytes": 24612,
+      "sha256": "6f45c4492f8b6810486a409d46e78821015a389a4812b4274d1b72aa7eb7a375"
     },
     {
       "path": "skills/static-graphic-design-creator/agents/openai.yaml",
@@ -3384,8 +3404,8 @@
     },
     {
       "path": "skills/studio-workstyle-profile/SKILL.md",
-      "bytes": 7798,
-      "sha256": "fa6bec0fddc200e1ff86d7f49f289e9a1662efaa73ff595210f2293367d3fff0"
+      "bytes": 8359,
+      "sha256": "ab1197eb7df1a0735340f6db4103c4d1a5b640de6dc6c27dac1d1eaa8f93c208"
     },
     {
       "path": "skills/studio-workstyle-profile/agents/openai.yaml",
@@ -3396,6 +3416,16 @@
       "path": "skills/studio-workstyle-profile/assets/profile.template.json",
       "bytes": 2121,
       "sha256": "849a3b3ecdd0b9650397aec11241aa536bf8bfe0e8c3a9bf2b9bdf647c3f1eca"
+    },
+    {
+      "path": "skills/studio-workstyle-profile/assets/taste/README.md",
+      "bytes": 3825,
+      "sha256": "068e84b7e679d0e21a36d50d90e99da264ab68776e5f3606dce13812bb5cea43"
+    },
+    {
+      "path": "skills/studio-workstyle-profile/assets/taste/taste.py",
+      "bytes": 15012,
+      "sha256": "3d3bcf7667adeffef23042cabcec17781ce384d567ce39a4fe98f349d8e66e4f"
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste-profile.example.json",
@@ -3409,8 +3439,8 @@
     },
     {
       "path": "skills/studio-workstyle-profile/references/taste-learning.md",
-      "bytes": 5274,
-      "sha256": "47cd06b3362e42c8eff1024968669d89e0a834cbff0221683f928dc752ba9917"
+      "bytes": 5980,
+      "sha256": "1321ccf51e37d13a01c96ec4141ee313ce50e3b65370fd1fa86ccd0971aa49f7"
     },
     {
       "path": "skills/tool-routing-cost/SKILL.md",
@@ -3549,8 +3579,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
-      "bytes": 31921,
-      "sha256": "46fd032529cedf6b6573b220bb680864d92a8858bcdee9c5b2747c153a3ca964"
+      "bytes": 31979,
+      "sha256": "85e8c5d7034f188c69979df78fdc882cd84e6972bf3e05bd2e94d6aebfeea140"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -3564,8 +3594,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/assets/capability-card.json",
-      "bytes": 24077,
-      "sha256": "b546ff2bc4af723522f12aceb33f8ff323df2f18cc1572a2d781be813a7f5f0e"
+      "bytes": 25826,
+      "sha256": "6d05725405a1957c84a4634c8f65aab9af07914c0525fff8693a90b6c3b05cbb"
     },
     {
       "path": "skills/workflow-orchestrator/assets/cross-host-handoff.template.md",
@@ -3834,8 +3864,8 @@
     },
     {
       "path": "tests/brand_guide_test.py",
-      "bytes": 5886,
-      "sha256": "b69b603ea12f1ec939f12a62819698f1325f24e6693829cc4072ba6c5162dc3b"
+      "bytes": 6896,
+      "sha256": "af0623be9f9da5a934a605c742fd75ea522d6d565ed328a87c8e30babdca6330"
     },
     {
       "path": "tests/clip_review_test.py",
@@ -3899,8 +3929,8 @@
     },
     {
       "path": "tests/knowledge_wiring_test.py",
-      "bytes": 7885,
-      "sha256": "fd9158405d9a3d57361bae2f00fbdb7016f76f95bdcb3ed64ced1e42a567da8b"
+      "bytes": 8796,
+      "sha256": "ea8b02198ff362bfda6cc97a0a02acb1b6d793350dca40e61d1e6fc25fcb5b13"
     },
     {
       "path": "tests/learning-mode.test.mjs",
@@ -4001,6 +4031,11 @@
       "path": "tests/svg_wordmark_test.py",
       "bytes": 8348,
       "sha256": "c1775093d7a9fef414f54ac8a8e70402e5ca53b97026044ed39d6afe085f142a"
+    },
+    {
+      "path": "tests/taste_test.py",
+      "bytes": 7743,
+      "sha256": "9cb85861c6a1bbc3da38ad40942903c2cfac109673ff13bc070d3bdfe22958e6"
     },
     {
       "path": "tests/team_test.py",

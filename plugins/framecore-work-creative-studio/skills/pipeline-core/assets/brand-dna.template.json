@@ -1,0 +1,16 @@
+{
+  "essence": "{what the brand is and changes, in one sentence}",
+  "audience": "{who, in which situation}",
+  "difference": "{a true fact only this brand can state}",
+  "belief": "{what it stands for}",
+  "character": ["{a trait and its limit: calm, never sleepy}"],
+  "signatures": [{"what": "{what is recognised with the logo covered}", "kind": "visual"}],
+  "imagery": {"show": "{subjects}", "light": "{light and colour treatment}", "avoid": "{what never appears}"},
+  "movement": "{how things move: speed, start, stop}",
+  "sound": "{music, voice, silence}",
+  "sounds_like": ["{a sentence this brand would say}"],
+  "never_sounds_like": ["{a sentence it would never say}"],
+  "used": [],
+  "decisions": [],
+  "status": {"essence": "proposed"}
+}

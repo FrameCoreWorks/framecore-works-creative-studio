@@ -14,6 +14,8 @@ WIRING = {
     # Motion-module rows moved to FrameMotion with Studio 1.178.0.
     'pipeline-core/references/craft-rules.md': ['static-graphic-design-creator/SKILL.md', 'pipeline-core/SKILL.md', 'output-critic-iteration/SKILL.md', 'workflow-orchestrator/references/routing-boundaries.md'],
     'pipeline-core/assets/passport/README.md': ['pipeline-core/SKILL.md', 'workflow-orchestrator/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'pipeline-core/references/companion-routing.md', 'pipeline-core/references/ideation-method.md'],
+    'studio-workstyle-profile/assets/taste/README.md': ['studio-workstyle-profile/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'audio-production-director/SKILL.md', 'pipeline-core/references/ideation-method.md'],
+    'marketing/references/brand-dna.md': ['marketing/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/SKILL.md', 'creative-video-producer/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'pipeline-core/references/brand-kit.md', 'pipeline-core/references/ideation-method.md', 'pipeline-core/references/companion-routing.md'],
     'workflow-orchestrator/references/production-team.md': ['workflow-orchestrator/SKILL.md', 'workflow-orchestrator/references/startup-and-creative-menus.md', 'pipeline-core/SKILL.md'],
     'creative-video-producer/references/shoot-day.md': ['creative-video-producer/SKILL.md'],
     'cinematography/references/production-design.md': ['cinematography/SKILL.md'],
@@ -65,7 +67,7 @@ class KnowledgeWiring(unittest.TestCase):
     def test_the_capability_card_names_every_wired_tool(self):
         card = (PLUGIN / S / 'workflow-orchestrator/assets/capability-card.json').read_text(encoding='utf-8')
         for tool in ('craft_lint.py', 'contrast_check.py', 'design_md.py', 'prompt_examples.py', 'ai_writing_check.py',
-                     'web_reach.py'):
+                     'web_reach.py', 'taste.py', 'dna.py'):
             self.assertIn(tool, card)
 
 

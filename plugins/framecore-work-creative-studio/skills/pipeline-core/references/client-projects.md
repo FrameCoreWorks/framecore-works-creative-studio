@@ -6,7 +6,7 @@ The business side of creative work for a client, from enquiry to acceptance. Eac
 | --- | --- | --- |
 | Enquiry | [Client intake](../../brief-architect/assets/client-intake.pl.md) ([English](../../brief-architect/assets/client-intake.en.md)), only the open questions | Brief Architect |
 | Offer | Brief Contract with commercial fields, [offer and quote](../../brief-architect/references/client-offer-and-quote.md) priced by `quote_calc.py` from the user's rates | Brief Architect |
-| Brand | [Brand kit](brand-kit.md): colours, fonts and their licences, logo files, tone, banned claims, legal lines | Studio Core, read by every owner |
+| Brand | [Brand kit](brand-kit.md): colours, fonts and their licences, logo files, tone, banned claims, legal lines, and its [DNA](../../marketing/references/brand-dna.md) with ideas already used and the client's decisions | Studio Core, read by every owner |
 | Concepts | [Concept presentation](../templates/concept-presentation.template.md): two or three directions in context, a recommendation and a numbered decision | the domain owner (static, video, motion, campaign) |
 | Feedback | [Revision tracker](../templates/revision-tracker.md): consolidated feedback, revision, our error or change of scope | FrameCore Studio Guide with the domain owner |
 | Delivery | [Client handoff](../../delivery-documentation/references/client-handoff.md): files, naming, rights, AI-assistance line, acceptance protocol | Delivery Pack |
