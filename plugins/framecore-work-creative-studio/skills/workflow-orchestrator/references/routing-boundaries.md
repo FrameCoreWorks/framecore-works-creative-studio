@@ -47,6 +47,10 @@ A film from code is not limited to the ready engines (owner decision 2026-12-22)
 
 FrameMotion owns the choice and the build (its page `skills/framemotion/references/own-engine.md`): the hardest parts from tested open libraries and only the rest written for this film, licence read and download size agreed before any code is fetched, a small test scene that gives seconds per frame before a promise, then three finished frames for the user's yes before the whole film. Without FrameMotion, plan the film this way, say that building it needs the plugin and offer it once; Studio builds no engine itself.
 
+## A word that acts
+
+In a reel, ad or launch film from code, a verb, a choice, a price or a "before and after" does not have to be a caption. FrameMotion's gesture kit (engine `word-gestures`, page `skills/framemotion/references/word-acts.md`) lets a glass control act the word out: a key is pressed, a bar is pushed from old to new, a price rolls in, a padlock springs open. The touch then opens the next scene, which may be drawn by any other engine or be the user's own clip or photo. Propose it without being asked when the brief has two or more such words or when the medium changes between beats and needs a reason; leave it out when no word acts. Studio picks the words with Copy Voice and says which gesture each one gets; FrameMotion builds the film with its beat and touch sounds.
+
 ## Reel plan from designed graphics
 
 For a reel or ad made from designed graphics for a service, product or before-and-after, FrameMotion's plan needs pictures: the client's photos or footage, Open Assets photos, or generated stills and clips. Never draw the client's product or another realistic object in code as a stand-in for a missing picture; with no pictures, say before building that a type-only reel is a weaker fallback. The plan names what fills the screen in the first second, the one big moment and a reason to choose this business.
