@@ -1,9 +1,7 @@
-# Creative Studio 1.197.0
+# Creative Studio 1.198.0
 
-- **Trial frames:** with an open brief for a film, reel, ad, music video, poster or campaign, Studio now draws one picture of each direction and puts them side by side on one sheet. Each picture is the wow moment, the second people will retell, named in one sentence. You choose, or mix: "the picture of 2 with the ending of 3".
-- **A check before you see them:** a new small tool refuses a direction without a concrete moment, two directions with the same moment, empty or repeated pictures and pages that load from the network. Studio looks at the sheet and corrects it before showing it.
-- **When it stays with words:** a quick list of ideas, a direction already chosen, a precise brief, a story to read, or a place without a browser.
-- **The cost:** in the trial, directions with pictures took 1.5 to 2.5 minutes and three to six times the output tokens of directions in words. The pictures are drawn in code, so no paid generator is used without your yes.
-- **Scripts and short films** now also read taste memory before ideas; 1.196.0 had left that owner out.
-- **Tried** ([trial](verification/host-evals/2026-12-24-1.197.0-trial-frames-trial.json)): nine conversations with invented briefs. The first wording was skipped for a reel; after the fix pictures came in three of three open briefs. One model, small numbers, no judgement of quality by people.
+- **One wild direction, every time:** when Studio proposes directions for a graphic, campaign, film, reel or music video, one of them breaks a named rule that every piece in the category obeys, and says which. The others stay the clearest answers to the brief. Ask for safe work and it is left out.
+- **The logo swap:** before showing ideas, Studio puts a competitor's logo on each one. If the idea would still work, it is replaced. Each direction says which words of your brief it grows from. When the brief says nothing a competitor could not say, Studio tells you so and asks for one fact.
+- **The tool checks it:** the trial-frames sheet is not made without exactly one wild direction and an answer to the swap.
+- **Tried** ([trial](verification/host-evals/2026-12-24-1.198.0-wild-and-swap-trial.json)): 36 conversations with invented briefs, compared blind with 1.197.0 by a model. The wild direction came every time. An overall gain was not shown: the judge preferred the new set in 15 of 32 for surprise, 18 of 32 for fit and 13 of 32 for "would present". An earlier wording that fitted the brief worse was dropped. No people judged the ideas.
 - No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.197.0",
+  "version": "1.198.0",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 1071,
-      "sha256": "4a46b1999c432f27ceb7d31afcda4bd101047e2fcd2f14241eb332a9ffdcb8fd"
+      "sha256": "65dd715aba9b61ccc3338e94bc8a37afa3fcc9554b1f7c29814abd0d292aecee"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2465,
-      "sha256": "8fc23c4ce8ecbf67c4bdbc651db804c0c4d34aa5a2a75f65516f72f4bd43ffb1"
+      "sha256": "0ea973537bdcc509ed8c3e04a32e8e87f2356fe1b3b3b613ee8819ea46a75c9a"
     },
     {
       "path": "LICENSE",
@@ -64,8 +64,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8316,
-      "sha256": "52171a3601d7346fd740e3379bdb31a53e1499af3bb9bb197b8483583244bcd3"
+      "bytes": 8376,
+      "sha256": "a90426f0915e2295048b2a23f6e3c9331dad68889b4996eaecade0f39694b840"
     },
     {
       "path": "assets/logo.png",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "d25b093e7e4f3555fe6a12006aababd98a2fde5bcf912ef3fa5b56a60c57e9fa"
+      "sha256": "25d9b4ec49ed55dc7283713312ab367114006155691f0d1434d42f826336c328"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 418523,
-      "sha256": "9eb705ed22eb3c67e9bcbc85160208d8aca69df0cb410060260f85f1141ac924"
+      "bytes": 420067,
+      "sha256": "a46bbaf4cb30423359cdc57a912aaedb91a71d7bb983232f22febb0af1c6333c"
     },
     {
       "path": "docs/research-ledger.json",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2576,
-      "sha256": "6d0a5307caf85a691d6e89bcb42046c6970ed6cc2dc4f225999845807e920890"
+      "sha256": "e8650e241e11277909504bab3b09b07e9d11fcbdb659003312d65390b33b7e03"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -1019,8 +1019,8 @@
     },
     {
       "path": "skills/commercial-video-campaign-director/SKILL.md",
-      "bytes": 14559,
-      "sha256": "35828197bae66a1618262928210c2aa7ebdd705fe906a08abf6cbf290e1e5261"
+      "bytes": 16292,
+      "sha256": "df06a4f5653493282ab7c4c19a48051e7f0bce7e3a02abf261797f3ed9b912ee"
     },
     {
       "path": "skills/commercial-video-campaign-director/agents/openai.yaml",
@@ -1084,8 +1084,8 @@
     },
     {
       "path": "skills/commercial-visual-campaign-director/SKILL.md",
-      "bytes": 9182,
-      "sha256": "1086c809352f75d22dce3396a29411541ae1a557666b7a7cfb22bb6291a2af9c"
+      "bytes": 10915,
+      "sha256": "350a595ab19a00d457bb2999c6b4e191dc2e5d41a379b9db793389aecc192a94"
     },
     {
       "path": "skills/commercial-visual-campaign-director/agents/openai.yaml",
@@ -1244,8 +1244,8 @@
     },
     {
       "path": "skills/creative-music-video-director/SKILL.md",
-      "bytes": 17560,
-      "sha256": "78980330c025b08fa2aebd2ab11f7b939904c514ef8f2c9df21bd66a21076e6a"
+      "bytes": 18984,
+      "sha256": "f7e62ddb94f4436812e534d3b4ae9cda46091eddb3440dbb1c06f45a507fa40c"
     },
     {
       "path": "skills/creative-music-video-director/agents/openai.yaml",
@@ -1294,8 +1294,8 @@
     },
     {
       "path": "skills/creative-video-producer/SKILL.md",
-      "bytes": 15708,
-      "sha256": "58bdfaf786b182e196b79285f9649d48bbb46d7510574718f591037897645fac"
+      "bytes": 17441,
+      "sha256": "fe6af50697fea671ae0aa90507a0d70478f0e395cb48ee9b9fcdc011fa3ef496"
     },
     {
       "path": "skills/creative-video-producer/agents/openai.yaml",
@@ -2089,13 +2089,13 @@
     },
     {
       "path": "skills/pipeline-core/assets/trial-frames/README.md",
-      "bytes": 3467,
-      "sha256": "4beb96cd13af0d86bce729f433196267f659cf411adc2d68a4fbf918a30ba57b"
+      "bytes": 3877,
+      "sha256": "688aeb7d86828a2ee839ecb175a5c5aa982d3d7dc47cbb316ffaf687caab7942"
     },
     {
       "path": "skills/pipeline-core/assets/trial-frames/frames.py",
-      "bytes": 12117,
-      "sha256": "1d5c56232c11bcfc421d7ae199c19ec29a744185e7b9a4033d5d532f4970db26"
+      "bytes": 13614,
+      "sha256": "b340a9491b5a174a848565310de9124d9e58f80d57a475d27ee9c9ee95780d2b"
     },
     {
       "path": "skills/pipeline-core/references/account-free-creative-production.md",
@@ -2164,8 +2164,8 @@
     },
     {
       "path": "skills/pipeline-core/references/ideation-method.md",
-      "bytes": 21846,
-      "sha256": "443f37042d6bb6eb0d59455eb8f45cd888beaaaeebdf84654abe96a92a65c095"
+      "bytes": 24252,
+      "sha256": "7d2339e3e2735219cf826734befeab84012a1304c61f254cd56ade41d1e1c77e"
     },
     {
       "path": "skills/pipeline-core/references/inference-reasoning-methods.md",
@@ -2374,8 +2374,8 @@
     },
     {
       "path": "skills/screenplay-story-architect/SKILL.md",
-      "bytes": 8925,
-      "sha256": "c734e66676f2ded7304729b447c79f80ecc2e5b6b4de60795ed54568da5469f3"
+      "bytes": 10725,
+      "sha256": "9bb9cf8489c6d7d1626d7e681776e0cb1c37c2702a3a921f5382c5d9b2ebac48"
     },
     {
       "path": "skills/screenplay-story-architect/agents/openai.yaml",
@@ -2429,8 +2429,8 @@
     },
     {
       "path": "skills/static-graphic-design-creator/SKILL.md",
-      "bytes": 25638,
-      "sha256": "34900ee72ddd08f3dbdeff0d7969b99feb2e4fd605e8d6344cbc306a5f23b9a4"
+      "bytes": 27371,
+      "sha256": "d0b945f0b3e9f3889b7e4e8851874c397896dca157f634fb920ce2d3f67c04be"
     },
     {
       "path": "skills/static-graphic-design-creator/agents/openai.yaml",
@@ -3590,7 +3590,7 @@
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 31979,
-      "sha256": "ff618a14d5107f02aade122cf740f85ccecbede8e7f7d48043ad3fd207d2159d"
+      "sha256": "8ea3b1b7cc4753e98b2c4d0656d1ba3170b05837a05970680687424c68704cfe"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -4054,8 +4054,8 @@
     },
     {
       "path": "tests/trial_frames_test.py",
-      "bytes": 4657,
-      "sha256": "3504d69dbbabadec4d55ad0b46f8791cf63aaa02c595f647b1a574628ec3981d"
+      "bytes": 5727,
+      "sha256": "824e30c512dac34910d3d1825487798dc7f308062eeda7f3d72efbc4ed99df5f"
     },
     {
       "path": "tests/vo_budget_test.py",
