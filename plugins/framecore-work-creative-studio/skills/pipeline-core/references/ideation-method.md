@@ -69,15 +69,26 @@ An idea becomes a direction when it has a mechanism: something changes, and the 
 
 - Three by default; respect a number the user gives. Directions differ in mechanism (what happens) and in source (which lens), not in palette, font or effect.
 - They differ in argument too: for each, write in one sentence what the viewer concludes. If two of these sentences could swap places, rebuild one around another truth of the brief; a new metaphor, name or reveal order on the same argument is not a new direction.
-- At most one direction uses the category's defaults, and it is labelled as the deliberate classic. At least one breaks them: nothing from the step 1 list in its motif, palette or move.
+- At most one direction uses the category's defaults, and it is labelled as the deliberate classic. One is the [wild one](#the-wild-one), always.
 - Each in one sentence: what we see, what happens, why it fits this client. The look (palette, type, style) follows from the idea, never from the category.
 - For several assets (a poster, a reel and a logo animation), each direction covers all of them, so the user chooses one idea for the whole campaign.
+
+### The wild one
+
+One of the directions breaks a rule of the category on purpose. It is there every time, so the user always sees how far the idea can go. The others do not turn strange with it: they are the clearest, strongest answers to the brief, with the offer in the picture.
+
+1. **Name the rule.** Not a motif but a habit nobody questions: the product is always shown, the customer is always happy, the expert always speaks, the problem is always solved, the ad always hurries, the place is always clean. Write three such rules of this category, sketch the break of each in a line, and take the one you would hesitate to show that still says something true about this offer.
+2. **Break it completely.** Half a break looks like a mistake. The broken rule is the event itself: cover every word and it still shows. A surprising headline over an ordinary scene is a line, not a wild direction.
+3. **Keep one thing solid.** The viewer still knows what is offered and by whom, and wants it more than before. A break that makes the business look empty, unwanted or unskilled works against it. When the break hides the offer, choose another rule.
+4. **Check that it is not a costume.** Neon, chaos, a talking animal, a shock or a parody of another genre leaves the rule in place and only decorates it. In health, death, money trouble, faith or work for children, break the form (silence, length, who speaks), never the dignity of people.
+
+Show it at full strength and equal effort, with the rule it breaks in one line. Recommend it when it also serves the offer best; otherwise say plainly what the user would gain and risk. A user who asks for safe work, or whose rules in the taste card exclude it, gets none, said in one line.
 
 ## 6. Test before showing
 
 When several rounds converge on the same argument despite different styling, optionally explore a wider spread of mechanisms within the existing candidate/QA budget. Ask for distinct source material, premises or transformations, then compare brief fit. Verbalized Sampling is an optional research-informed prompting technique, not a default quality gate: any model-stated probabilities are exploratory estimates, never a measured chance another model would produce the idea or proof of originality. Do not expose invented percentage rankings. Prefer fewer defensible directions to a forced quota. See [creative judgment and sources](quality-improvement-methods.md#creative-judgment-with-external-evidence).
 
-- **Swap test.** Put a competitor's name on it. If the direction still works unchanged, it is generic: rework or drop it.
+- **Swap test, the one that removes ideas.** Put an ordinary competitor's logo on the picture and ask what breaks. Something must: words of the brief that the picture is built on. A library that lends tools gives "a drill makes the I in SILENCE"; a tool rental could not sign it. The name in the last frame does not count, nor do "our own staff, hands or street", which anyone can film. Built only on the category: replace the direction, not its wording. When the brief names nothing beyond the category ("a removals company"), no idea can pass honestly: keep the strongest ones, say once that they would fit others too and ask for the one fact that would change that. Do not build directions on facts you do not have: in a small blind comparison with a model as judge (2026-12-24) sets built that way were rated a worse fit to the brief.
 - **Brand test.** Tell apart what fits the category, what uses a true trait of this product and what only this brand could own. When the brief gives no fact that sets the brand apart, ask for one, or say plainly that this part stays open; never invent a history, a patent or an advantage to pass the swap test.
 - **Removal test.** For every effect, and above all one added when the user asks for "stronger": what does the viewer stop understanding if it is removed? If nothing, find a better event or relation instead of adding particles, moves or transitions.
 - **Retell test.** Could someone describe it in one sentence after seeing it once? For a film, tell it in three sentences without the sound: a stranger must know what it is, what it changes for them and what to do next. What needs the voice-over to be understood is not yet in the picture.
