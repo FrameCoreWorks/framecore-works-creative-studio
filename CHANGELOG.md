@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.199.6, 2026-12-25
+
+Trigger: a fresh-install test (48 runs from an empty home folder, simulated lay users) in which the plugins stayed silent for everyday requests, the message after installation was too technical, and logos lost blind comparisons to plain Claude.
+
+- **After installation:** a short message for someone who has never seen a plugin: what to do now, one example, what is optional and what happens with their files. The technical list comes only when asked for. A wish sent together with the installation is made with the installed plugins at once, not without them.
+- **Logos:** every direction is one compact mark in which two things from different worlds share a shape, chosen from ten such pairs and looked at in 48 pixels before it is shown. In a blind comparison by another model the new method beat the old one in both pairs (two orders each); against plain Claude it won one pair, split one and lost two. The line about showing the service, not only its subject, was added after that comparison.
+- Companion versions checked with: FrameMotion 0.53.8, FrameCut 0.28.0, Toolbox 1.25.4, Open Assets 0.15.4. All three editing, motion and asset companions now start for small everyday requests.
+- No new skill, no welcome change. Tried in Claude Code on Linux only. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
+## 1.199.5, 2026-12-25
+
+Trigger: the owner's request to put the frame-rate research into the plugins.
+
+- **Frame rate chosen for you:** Studio names the film's frame rate in the plan, in one sentence with the reason and the other option. A recording keeps its own rate or exactly twice it under fast graphics; quiet graphics run at 30, fast movement at 60, Instagram at 30 or more. The user's own choice wins and an accepted film keeps its rate.
+- FrameCut and FrameMotion make the same choice themselves (FrameCut 0.27.0, FrameMotion 0.53.7). Published platform limits were read at the source on 2026-12-25.
+- Companion versions checked with: FrameMotion 0.53.7, FrameCut 0.27.0, Toolbox 1.25.4, Open Assets 0.15.3.
+- No new skill, no welcome change. No host behaviour test of the new text yet. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
+## 1.199.4, 2026-12-25
+
+Trigger: the owner's blind taste test (six pairs, 3:3 between the old and the new method) and a repeat study where 16 runs of one brief recommended 8 different ideas.
+
+- **No repeats:** asked for more, Studio compares what happens, not the words, with everything already shown, keeps the list in the project passport and shows fewer rather than pass a repeat off as new.
+- **One detail, two jobs:** for posters, graphics and product shots, one of the sketches may give a detail a second meaning; stories, music videos and slogans are unchanged.
+- Companion versions checked with: FrameMotion 0.53.6, FrameCut 0.26.5, Toolbox 1.25.4, Open Assets 0.15.3.
+- No new skill, no welcome change. No host behaviour test of the new text yet. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
 ## 1.199.3, 2026-12-25
 
 Trigger: item A10 of the plugin audit.

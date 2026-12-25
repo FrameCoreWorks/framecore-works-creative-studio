@@ -4,7 +4,7 @@
 
 Creative Studio is a plugin for Claude, Codex and ChatGPT that works with you on creative projects: ideas, ads, videos, motion graphics, graphics, writing, music and sound. You choose and direct; Studio plans the work with you, and where your assistant can run code it also makes the finished file.
 
-**Install:** paste this repository's link into your assistant and ask it to install Studio; see [Install](#install) for each host's guide.
+**Install:** paste this repository's link into your assistant, ask it to install Studio and to tell you in five plain sentences what it can do for you and what to write first; see [Install](#install) for each host's guide.
 
 ## Watch it
 
@@ -66,9 +66,9 @@ Each guide also holds the step-by-step terminal procedure, checks and updates fo
 
 ## For advanced users
 
-Companion versions Studio was checked with (25 December 2026): FrameMotion 0.53.6, FrameCut 0.26.5, Toolbox 1.25.4 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.3 (pinned by this marketplace).
+Companion versions Studio was checked with (25 December 2026): FrameMotion 0.53.8, FrameCut 0.28.0, Toolbox 1.25.4 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.4 (pinned by this marketplace).
 
-Source version: **1.199.3**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
+Source version: **1.199.6**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
 
 [![Check Studio sources](https://github.com/FrameCoreWorks/framecore-works-creative-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/FrameCoreWorks/framecore-works-creative-studio/actions/workflows/checks.yml)
 

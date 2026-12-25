@@ -33,10 +33,12 @@ The simplest route, for anyone who has never used a terminal (owner request 2026
 ```text
 Install FrameCore Works Creative Studio for me from
 https://github.com/FrameCoreWorks/framecore-works-creative-studio
-Read its installation guide for this app first, then explain each step in plain words.
+Read its installation guide for this app first. When it is done,
+tell me in five plain sentences, without technical words, what it
+can do for me and what I should write first.
 ```
 
-In Polish: „Zainstaluj mi FrameCore Works Creative Studio z https://github.com/FrameCoreWorks/framecore-works-creative-studio. Najpierw przeczytaj jego instrukcję instalacji dla tej aplikacji, potem wytłumacz krok po kroku, co robisz.” The request is the installation consent. The assistant then follows this guide by itself: it says in one plain sentence what each step does before doing it, shows no command unless asked, asks only where this guide asks, and after installing runs the first
+In Polish: „Zainstaluj mi FrameCore Works Creative Studio z https://github.com/FrameCoreWorks/framecore-works-creative-studio. Najpierw przeczytaj jego instrukcję instalacji dla tej aplikacji, a na koniec powiedz mi w pięciu prostych zdaniach, bez technicznych słów, w czym mi pomoże i co mam napisać jako pierwsze.” The request is the installation consent. The assistant then follows this guide by itself: it says in one plain sentence what each step does before doing it, shows no command unless asked, asks only where this guide asks, and after installing runs the first
 companion setup in the same conversation (Open Assets first, then FrameMotion and FrameCut, then Toolbox with a numbered list to pick from). Users who prefer the terminal follow the numbered sections below.
 
 ## 1. Confirm intent and host
@@ -48,7 +50,7 @@ companion setup in the same conversation (Open Assets first, then FrameMotion an
 
 ## 2. Choose the source
 
-Add the marketplace from the default branch, without a tag (2026-10-31). `main` always carries a released, installable version, and the plugin manifest carries that version: an installed copy stays on it until the user updates, and `claude plugin marketplace update` plus `claude plugin update` then bring the next release ([update](#6-update-and-remove)). A tag pin (`#v1.199.3`, the latest `tag_name` from `https://api.github.com/repos/FrameCoreWorks/framecore-works-creative-studio/releases/latest`; [releases page](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases)) freezes the installation on that release; use one only when the user asks to stay on a version. Claude Code cannot move a pinned marketplace to a newer tag in place: adding it again with another tag fails with "its source doesn't match its extraKnownMarketplaces entry" (observed with Claude Code 2.1.316 on 2026-10-31), so a pinned installation moves through the [pinned-marketplace step](#6-update-and-remove).
+Add the marketplace from the default branch, without a tag (2026-10-31). `main` always carries a released, installable version, and the plugin manifest carries that version: an installed copy stays on it until the user updates, and `claude plugin marketplace update` plus `claude plugin update` then bring the next release ([update](#6-update-and-remove)). A tag pin (`#v1.199.6`, the latest `tag_name` from `https://api.github.com/repos/FrameCoreWorks/framecore-works-creative-studio/releases/latest`; [releases page](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases)) freezes the installation on that release; use one only when the user asks to stay on a version. Claude Code cannot move a pinned marketplace to a newer tag in place: adding it again with another tag fails with "its source doesn't match its extraKnownMarketplaces entry" (observed with Claude Code 2.1.316 on 2026-10-31), so a pinned installation moves through the [pinned-marketplace step](#6-update-and-remove).
 
 ## 3. Take inventory before installing
 
@@ -109,9 +111,34 @@ Open **Customize > Plugins**, choose **Add > Add marketplace**, enter `FrameCore
    - In Claude Code, if this attempt added a requested companion but left it disabled, enable just that copy, for example `claude plugin enable framecut@framecore-works --scope user`. Preserve earlier opt-outs. If the history is unclear, ask before enabling. Report which work remains unavailable.
    - In Claude Code, list again and check discovery before claiming recovery. `claude plugin details framecore-work-creative-studio@framecore-works` should list 32 skills. Check each repaired companion by its full ID too.
 2. A running session keeps the plugins it loaded: start a new conversation (in the terminal CLI, `/reload-plugins` also works) before testing. Send the Studio name alone, for example `@FrameCore Works Creative Studio`, or `/framecore-work-creative-studio:workflow-orchestrator` in Claude Code. With the default guided style the complete welcome must appear in the user's language with its seven numbered options; a greeting in Polish gives the Polish welcome. Then send the name together with a question or pasted content: Studio must answer it directly. For example, try “Our bakery opens at 5 am when the first tram arrives. Show two poster ideas.”
-3. Finish with the [complete runtime check](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/assets/environment-check/README.md#final-check-at-installation): `python3 <plugin>/skills/workflow-orchestrator/assets/environment-check/check_environment.py --final --host claude_code --json`; use `--host claude_apps` in an actual Claude app execution sandbox. Check all 59 components, including isolated interpreters and models. Show the missing/broken/Unknown list and name the tools, target environments and download/admin requirements before installation. Reuse authorization that covers the disclosed plan; otherwise ask once. Install only where permitted, preserve working versions and locks, then recheck. Lack of shell/network is a specific blocker, not proof that another Claude environment can or cannot install the tools.
+3. Finish with the [complete runtime check](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/assets/environment-check/README.md#final-check-at-installation): `python3 <plugin>/skills/workflow-orchestrator/assets/environment-check/check_environment.py --final --host claude_code --json`; use `--host claude_apps` in an actual Claude app execution sandbox. Check all 59 components, including isolated interpreters and models. The result is for you, not for the answer of step 4: keep the missing/broken/Unknown list, and show it with the tools, target environments and download/admin requirements only when the user asks for details, or before installing something the user's own wish needs. Reuse authorization that covers the disclosed plan; otherwise ask once. Install only where permitted, preserve working versions and locks, then recheck. Lack of shell/network is a specific blocker, not proof that another Claude environment can or cannot install the tools.
    Report the inventory separately from what works for the current task. The browser check reads a version. For a picture comparison, inspect the actual sheet before promising pictures. If capture fails, give the directions in words and keep the choices for later. Never add a render test to the welcome.
-4. Report what was installed or updated (copy and version), what remains (for example a synced copy still to remove in claude.ai), and what the environment lacks. Report saved files, discovery and actual startup separately: a successful install command is not proof that a conversation starts Studio correctly.
+4. **Close in about 150 plain words**, like this example, translated and with examples that fit the person. Your own findings that the user should know belong in it too, in everyday words; the technical inventory comes when they ask:
+
+   ```text
+   Done, Creative Studio is installed.
+
+   What to do now: open a new conversation and write, for example:
+   "Use Creative Studio. Make a post about our new cheesecake."
+
+   It helps you make posts, posters, logos, short films, texts and
+   sound. You say what you need and choose; it plans and makes the
+   file.
+
+   It works on your computer and has no server of its own. It goes
+   online when it looks something up or downloads, and it asks before
+   anything paid. After each answer it checks whether there is a new
+   finished file that still needs a check; it changes and sends
+   nothing.
+
+   I have not tried it in a new conversation yet.
+
+   Shall I add free photos and music you may use commercially?
+   (yes / no) For the technical list write "details".
+   ```
+
+   Change only what is not true here: say what is still missing when the installation is not complete. Name a missing program only when the person's own wish needs it, by what it is for ("to write down speech I need one more program"). A successful install command is not proof that a conversation starts Studio correctly.
+5. **A wish sent together with the installation.** The running conversation does not list the new skills yet. Do not make the thing without them and do not send the person away: open the installed `SKILL.md` of the plugin that owns the job with the file tool (the folder is `installPath` in `claude plugin list --json`; films and animation: FrameMotion, own recordings: FrameCut, the rest: Studio's `workflow-orchestrator`), follow it from there, and say so in one sentence. Do this before the companion questions.
 
 ## Delivery gate hook
 

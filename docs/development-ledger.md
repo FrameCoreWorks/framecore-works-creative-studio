@@ -2504,3 +2504,87 @@ Cross-host state:
 - GitHub: synchronized. `main` at `91c2057`; workflows Refresh current release notes 51732041524, Check Studio sources 51732041504, Publish verified Studio release 51732041570: success; [v1.199.3](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.3) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.3.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261225-09
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-9d9bx3`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `99e71e4` (main, package 1.199.3); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.199.4)
+- Package version: 1.199.3 -> 1.199.4
+- Scope: Studio keeps the list of ideas already shown and does not offer them again; stills and product shots may get one sketch where a detail does two jobs.
+- Shared package changed: yes; 10 changed, 0 added, 0 removed ([scope](../verification/scope-1.199.4.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 skipped), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 15 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 23 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 20 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 5 suite 30, 6 suite 31, 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 4 suite 37, 26 suite 38, 4 suite 39, 12 suite 40, 8 suite 41, 27 suite 42, 4 suite 43, 8 suite 44, 57 suite 45, 17 suite 46, 17 suite 47, 6 suite 48, 10 suite 49, 11 suite 50, 43 suite 51: PASS ([record](../verification/release-1.199.4.json))
+
+Cross-host state:
+
+- GitHub: synchronized. `main` at `99fedab`; workflows Refresh current release notes 51750863451, Check Studio sources 51750863453, Publish verified Studio release 51750863456: success; [v1.199.4](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.4) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.4.json))
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run
+
+## CC-20261225-10
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-a40z2q`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `e66011d` (main, package 1.199.4); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.199.5)
+- Package version: 1.199.4 -> 1.199.5
+- Scope: Studio names the film's frame rate in the plan, with the reason and the other option; FrameCut and FrameMotion make the same choice.
+- Shared package changed: yes; 14 changed, 0 added, 0 removed ([scope](../verification/scope-1.199.5.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 skipped), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 15 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 23 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 20 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 5 suite 30, 6 suite 31, 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 4 suite 37, 26 suite 38, 4 suite 39, 12 suite 40, 8 suite 41, 27 suite 42, 4 suite 43, 8 suite 44, 57 suite 45, 17 suite 46, 17 suite 47, 6 suite 48, 10 suite 49, 11 suite 50, 43 suite 51: PASS ([record](../verification/release-1.199.5.json))
+
+Cross-host state:
+
+- GitHub: synchronized. `main` at `adc042e`; workflows Refresh current release notes 51763041792, Check Studio sources 51763041762, Publish verified Studio release 51763041760: success; [v1.199.5](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.5) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.5.json))
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run
+
+## CC-20261225-11
+
+- Origin: cloud-code
+- Branch: `studio-fix`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `e49cdb9` (main, package 1.199.5); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.199.6)
+- Package version: 1.199.5 -> 1.199.6
+- Scope: Studio 1.199.6 answers a fresh-install test: the message after installation is written for someone who has never seen a plugin, a wish sent with the installation is made with the installed plugins, and logo directions are one compact mark in which two things share a shape. Open Assets is pinned at 0.15.4. Hosted plugin pending; the Claude apps, ChatGPT and Codex NOT_RUN.
+- Shared package changed: yes; 11 changed, 0 added, 0 removed ([scope](../verification/scope-1.199.6.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 skipped), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 15 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 23 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 20 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 5 suite 30, 6 suite 31 (6 skipped; see the suite log for reasons), 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 4 suite 37, 26 suite 38, 4 suite 39, 12 suite 40, 8 suite 41, 27 suite 42, 4 suite 43, 8 suite 44, 57 suite 45, 17 suite 46, 17 suite 47, 6 suite 48, 10 suite 49, 11 suite 50, 43 suite 51: PASS ([record](../verification/release-1.199.6.json))
+
+Cross-host state:
+
+- GitHub: synchronized. `main` at `2c86bc6`; workflows Refresh current release notes 51771089840, Publish verified Studio release 51771089681, Check Studio sources 51771089768: success; [v1.199.6](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.6) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.6.json))
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run
+
+## CC-20261225-12
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-6oiiqo`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: main after the 1.199.6 publication record; full SHA in the commit trailer
+- Result: the commit carrying this entry (package unchanged)
+- Package version: unchanged (1.199.6)
+- Scope: trigger: the fresh-install repeat on the released 1.199.6. The message after installation stayed technical in 5 of 5 runs, although the assistant had read the new rule: it treats a cloned guide as information, not as the user's wish. The sentence the user pastes now asks for five plain sentences and what to write first; 3 of 3 runs then closed in plain words. Step 3 no longer asks for the technical list that step 4 leaves out. Installation guides, README and one test phrase only.
+- Shared package changed: no
+
+Verification:
+
+- canonical validator: PASS; `scripts/check_all.sh`: PASS (full run, cloud container)
+- Claude Code on Linux with simulated users only. The Claude apps, ChatGPT and Codex: `NOT_RUN`
+
+Cross-host state:
+
+- GitHub: pending until merge
+- ChatGPT Work: not_run (no package change)
+- Codex: not_run
