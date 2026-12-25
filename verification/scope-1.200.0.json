@@ -1,0 +1,30 @@
+{
+  "version": "1.200.0",
+  "baseline_tag": "v1.199.6",
+  "baseline": "2c86bc6d251af1467315f895343ae54f74f162b2",
+  "change_id": "CC-20261225-13",
+  "origin": "cloud-code",
+  "files": 809,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/pipeline-core/references/companion-routing.md",
+    "skills/storyboard-sequence-architect/SKILL.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json",
+    "skills/workflow-orchestrator/references/routing-boundaries.md"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 797,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.200.0 marks words that name an action in a coded film as word gestures and hands them to FrameMotion's kit of a hundred gestures, which joins them with scenes of its other engines. No new skill."
+}
