@@ -206,6 +206,96 @@ class Intake(unittest.TestCase):
                 self.assertEqual((code, report['status'], report['ledger_entry']), (1, 'FAIL', None), report)
                 self.assertIn(code_name, [e['code'] for e in report['errors']])
 
+    def test_explicit_request_must_validate_even_when_empty(self):
+        result, _ = self.result()
+        path = self.dir / 'request.json'
+        for value in ({}, None, [], {'provider': 'toolbox'}, {'inputs': [{}]}):
+            path.write_text(json.dumps(value))
+            code, out, _ = run('check', str(result), '--request', str(path), '--json')
+            self.assertEqual(code, 1, value)
+            self.assertEqual(json.loads(out)['errors'][0]['code'], 'REQUEST_SCHEMA')
+        for task in (None, '', '  '):
+            result, _ = self.result(task_id=task)
+            self.assertEqual(run('check', str(result), '--request', str(self.request(task_id=task)))[0], 1)
+        self.assertEqual(run('check', str(result))[0], 0)
+
+    def test_request_inputs_use_the_same_base_and_current_bytes(self):
+        source = self.dir / 'source.txt'
+        source.write_bytes(b'original')
+        item = {'path': 'source.txt', 'sha256': intake.sha256(source)}
+        request = self.request(inputs=[item])
+        result, _ = self.result(inputs=[dict(item, path=str(source))])
+        args = ('check', str(result), '--base', str(self.dir), '--request', str(request), '--json')
+        self.assertEqual(run(*args)[0], 0)
+        source.write_bytes(b'changed')
+        self.assertIn('INPUT_MISMATCH', run(*args)[1])
+        source.unlink()
+        self.assertEqual(run(*args)[0], 1)
+
+    def test_open_assets_requires_a_matching_production_pair(self):
+        _, doc = self.result('open-assets-result.json')
+        media = doc['outputs'][0]
+        media['role'] = 'media'
+        sidecar = self.dir / media['sidecar']
+        licence = {'name': 'CC0', 'url': 'https://example.org/licence', 'rights_status': 'eligible',
+                   'technical_test_only': False}
+        doc['asset'] = {'provider': 'fixture', 'asset_id': 'x', 'licence': licence}
+        row = {'provider': 'fixture', 'id': 'x', 'license': licence['name'], 'license_url': licence['url'],
+               'rights_status': 'eligible', 'technical_test_only': False, 'saved_path': media['path'],
+               'sha256': media['sha256'], 'bytes': media['bytes'], 'task_id': doc['task_id']}
+        record = {'path': sidecar.name, 'media_kind': 'source_record', 'role': 'sidecar',
+                  'derived_from': [media['sha256']]}
+
+        def ledger(**change):
+            sidecar.write_text(json.dumps({**row, **change}))
+            record.update(sha256=intake.sha256(sidecar), bytes=sidecar.stat().st_size)
+            result = intake.check(doc, self.dir)
+            self.assertEqual(result['status'], 'PASS', result)
+            return result['ledger_entry']
+
+        self.assertFalse(ledger()['placeable'])
+        doc['outputs'].append(record)
+        entry = ledger()
+        self.assertTrue(entry['placeable'], entry)
+        self.assertEqual(entry['outputs'][0]['review'], 'not_reviewed')
+        self.assertEqual(entry['outputs'][1]['role'], 'sidecar')
+        for change in ({'technical_test_only': True}, {'rights_status': 'blocked'}, {'sha256': '0' * 64},
+                       {'saved_path': 'other.wav'}, {'id': 'other'}, {'license': 'other'}):
+            self.assertFalse(ledger(**change)['placeable'], change)
+        licence['technical_test_only'] = True
+        self.assertFalse(ledger()['placeable'])
+        licence['technical_test_only'] = False
+        licence.update(rights_status='review_sa', share_alike_accepted=True)
+        self.assertFalse(ledger(rights_status='review_sa')['placeable'])
+        self.assertTrue(ledger(rights_status='review_sa', share_alike_accepted=True)['placeable'])
+        licence.update(rights_status='eligible', share_alike_accepted=False)
+        media['sidecar'] = None
+        self.assertFalse(ledger()['placeable'])
+        media['sidecar'] = sidecar.name
+        doc['status'] = 'partial'
+        self.assertFalse(ledger()['placeable'])
+        doc['status'] = 'succeeded'
+        doc['provider']['operation'] = 'search'
+        self.assertFalse(ledger()['placeable'])
+
+    def test_malformed_paths_do_not_crash_intake(self):
+        _, doc = self.result()
+        doc['outputs'][0]['path'] = 'bad\x00path'
+        self.assertEqual(intake.check(doc, self.dir)['status'], 'FAIL')
+
+    def test_open_assets_helpers_do_not_return_task_results(self):
+        _, doc = self.result('open-assets-result.json')
+        for name in ('reach', 'domains', 'sheet', 'slice'):
+            doc['provider']['operation'] = name
+            self.assertEqual(intake.check(doc, self.dir)['status'], 'FAIL', name)
+
+    def test_unchecked_motion_is_inspectable_only(self):
+        provider = {'plugin': 'framemotion', 'capability': 'framemotion', 'operation': 'render'}
+        for evidence in ([], [{'check': 'frames', 'result': 'not_run'}], [{'check': 'frames', 'result': 'pass'}]):
+            _, doc = self.result(provider=provider, verification_evidence=evidence)
+            entry = intake.check(doc, self.dir)['ledger_entry']
+            self.assertEqual(entry['placeable'], bool(evidence and evidence[0]['result'] == 'pass'))
+
     def test_a_plan_result_may_answer_a_request_for_its_operation(self):
         path, doc = self.result(provider={**self.result()[1]['provider'], 'operation': 'plan_install', 'command': None},
                                 status='needs_consent', outputs=[])

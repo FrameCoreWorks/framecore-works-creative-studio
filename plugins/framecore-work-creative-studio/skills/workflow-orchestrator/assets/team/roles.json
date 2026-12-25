@@ -396,7 +396,7 @@
    "department": "post",
    "does": "Finds free pictures, textures, footage and sounds with a clear licence",
    "owner": "plugin:framecore-open-assets",
-   "hands_in": "files with licences"
+   "hands_in": "a shortlist from the supplied results with source links and licence notes for the lead to verify"
   },
   {
    "id": "pr-manager",

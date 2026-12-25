@@ -1,8 +1,8 @@
 {
-  "version": "1.200.0",
-  "date": "2026-12-24",
+  "version": "1.199.1",
+  "date": "2026-12-25",
   "baseline": "2f260835a98fac2e552fd8dd0b3973bae9335c18",
-  "change_id": "CC-20261224-05",
+  "change_id": "CC-20261225-01",
   "origin": "cloud-code",
   "environment": "Development environment not reported",
   "checks": [
@@ -54,7 +54,7 @@
           "skipped": 0
         },
         "suite 8": {
-          "tests": 13,
+          "tests": 15,
           "skipped": 0
         },
         "suite 9": {
@@ -78,7 +78,7 @@
           "skipped": 0
         },
         "suite 14": {
-          "tests": 22,
+          "tests": 23,
           "skipped": 0
         },
         "suite 15": {
@@ -110,7 +110,7 @@
           "skipped": 0
         },
         "suite 22": {
-          "tests": 19,
+          "tests": 20,
           "skipped": 0
         },
         "suite 23": {
@@ -142,7 +142,7 @@
           "skipped": 0
         },
         "suite 30": {
-          "tests": 4,
+          "tests": 5,
           "skipped": 0
         },
         "suite 31": {
@@ -170,11 +170,11 @@
           "skipped": 0
         },
         "suite 37": {
-          "tests": 3,
+          "tests": 4,
           "skipped": 0
         },
         "suite 38": {
-          "tests": 19,
+          "tests": 25,
           "skipped": 0
         },
         "suite 39": {
@@ -182,11 +182,11 @@
           "skipped": 0
         },
         "suite 40": {
-          "tests": 10,
+          "tests": 12,
           "skipped": 0
         },
         "suite 41": {
-          "tests": 6,
+          "tests": 8,
           "skipped": 0
         },
         "suite 42": {
@@ -194,15 +194,15 @@
           "skipped": 0
         },
         "suite 43": {
-          "tests": 8,
+          "tests": 4,
           "skipped": 0
         },
         "suite 44": {
-          "tests": 57,
+          "tests": 8,
           "skipped": 0
         },
         "suite 45": {
-          "tests": 17,
+          "tests": 57,
           "skipped": 0
         },
         "suite 46": {
@@ -210,18 +210,22 @@
           "skipped": 0
         },
         "suite 47": {
-          "tests": 6,
+          "tests": 17,
           "skipped": 0
         },
         "suite 48": {
-          "tests": 10,
+          "tests": 6,
           "skipped": 0
         },
         "suite 49": {
-          "tests": 11,
+          "tests": 10,
           "skipped": 0
         },
         "suite 50": {
+          "tests": 11,
+          "skipped": 0
+        },
+        "suite 51": {
           "tests": 43,
           "skipped": 0
         }
@@ -232,8 +236,8 @@
       "status": "PASS"
     }
   ],
-  "review": "Studio 1.200.0 marks words that name an action in a coded film as word gestures and hands them to FrameMotion's gesture kit, which joins them with scenes of its other engines. No new skill.",
-  "source": "Release 1.200.0: a word that acts",
+  "review": "Fixes from the owner's full plugin audit: fractional frame rates, locked copy, outside viewer, companion intake, install detection; newer companion versions.",
+  "source": "Reviewed fixes from the plugin audit",
   "github_publication": "NOT_RUN",
   "host_behavior": "NOT_RUN"
 }

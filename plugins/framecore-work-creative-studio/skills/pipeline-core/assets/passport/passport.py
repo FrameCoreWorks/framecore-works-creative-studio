@@ -82,9 +82,22 @@ def lock_on(doc, where):
     return None
 
 
-def guard(doc, where, user_said):
+def guard(doc, where, user_said, new_copy=None):
     lock = lock_on(doc, where)
-    if lock and not user_said:
+    if where == 'copy' and new_copy is not None:
+        # Preserve each locked line, even in older passports without IDs. A
+        # second line with the same ID could silently replace it for a reader.
+        remaining = list(new_copy)
+        for line in doc.get('copy', []):
+            if not isinstance(line, dict) or not line.get('locked'):
+                continue
+            if line not in remaining:
+                lock = 'copy'
+                break
+            remaining.remove(line)
+            if line.get('id') and any(isinstance(row, dict) and row.get('id') == line['id'] for row in remaining):
+                raise PassportError('duplicate locked copy id: ' + str(line['id']))
+    if lock and not (user_said or '').strip():
         raise PassportError(f'"{lock}" is locked by the user\'s decision; change it only when the user asks, with --user-said "their words"')
     return lock
 
@@ -260,16 +273,17 @@ def main(argv=None):
         if args.command == 'show':
             print(show(doc))
         elif args.command == 'set':
-            lock = guard(doc, args.where, args.user_said)
-            put(doc, args.where, value_of(args.value))
+            value = value_of(args.value)
+            lock = guard(doc, args.where, args.user_said, value if isinstance(value, list) else None)
+            put(doc, args.where, value)
             if lock:
                 note(doc, args.user_said, args.where)
             save(path, doc)
         elif args.command == 'add':
-            lock = guard(doc, args.where, args.user_said)
             value = value_of(args.value)
             if not isinstance(value, dict):
                 raise PassportError('add needs a JSON object')
+            lock = guard(doc, args.where, args.user_said, [*doc.get('copy', []), value])
             doc.setdefault(args.where, []).append(value)
             if lock:
                 note(doc, args.user_said, args.where)

@@ -24,6 +24,15 @@ def clip(folder, name, size, seconds, fps, audio=False):
 
 @unittest.skipUnless(READY, 'ffmpeg, ffprobe and Pillow are needed')
 class Review(unittest.TestCase):
+    def test_fractional_fps_is_compared_before_display_rounding(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = clip(temp, 'a.mp4', '160x90', 1, '30000/1001')
+            for i, (fps, status) in enumerate((('30000/1001', 0), ('2997/100', 1), ('29.97', 0), ('30/0', 2))):
+                with self.subTest(fps=fps):
+                    result = subprocess.run([sys.executable, str(TOOL), str(path), '--fps', fps, '--out-dir', str(pathlib.Path(temp, str(i)))],
+                                            capture_output=True, text=True, timeout=120)
+                    self.assertEqual(result.returncode, status, result.stderr)
+
     def test_clips_are_measured_and_checked_against_the_plan(self):
         with tempfile.TemporaryDirectory() as temp:
             plan = pathlib.Path(temp, 'plan.json')

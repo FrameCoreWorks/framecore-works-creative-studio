@@ -103,6 +103,7 @@ class InstallationChecks(unittest.TestCase):
         existing = self.skills / 'my-custom-folder/SKILL.md'
         existing.parent.mkdir(parents=True)
         declarations = [
+            'name: framecore-work-creative-studio # renamed wrapper',
             'name: workflow-orchestrator # user preference',
             '"name": "workflow-orchestrator"',
             "'name': 'workflow-orchestrator' # personal",

@@ -52,7 +52,11 @@ class OutsideViewer(unittest.TestCase):
         self.assertEqual(code, 0, text)
         self.assertLess(text.index('mends umbrellas'), text.index('colours change'))
         self.assertIn('Would leave: 2.5 s: nothing happens', text)
-        self.assertIn('stayed to the end', self.answered(leave=None)[1])
+        self.assertIn('no shift reported', self.answered(leave=None)[1])
+        self.assertIn('Would leave: unknown', self.answered(leave='unknown')[1])
+        self.assertIn('Historical only', text)
+        for change in ({'leave': False}, {'leave': 0}, {'leave': {}}, {'story': ' '}, {'about': []}, {'weak': 1}):
+            self.assertEqual(self.answered(**change)[0], 2)
 
     def test_an_answer_that_cannot_be_true_is_refused(self):
         self.assertEqual(self.answered(leave={'second': 40, 'why': 'x'})[0], 2)
@@ -73,6 +77,24 @@ class OutsideViewer(unittest.TestCase):
         for secret in ('parasole', 'klient', 'umbrella', str(self.folder)):
             self.assertNotIn(secret, task + str(view))
         self.assertEqual(run('report', self.record)[0], 2)
+        self.assertNotIn('Start ONE', text)
+        self.assertIn('explicit team choice and crew cost approval', text)
+        self.assertNotIn('most videos', task)
+        data = json.loads(self.record.read_text())
+        answer = view / 'answer.json'
+        answer.write_text(json.dumps({**SEEN, 'view': 'different'}))
+        self.assertEqual(run('report', self.record)[0], 2)
+        answer.write_text(json.dumps({**SEEN, 'view': data['view']}))
+        self.assertEqual(run('report', self.record)[0], 0)
+        extra = view / 'words.txt'
+        extra.write_text('A transcript added after the viewing was prepared')
+        self.assertIn('changed', run('report', self.record)[1])
+        extra.unlink()
+        for source in (view / '1.png', view / 'task.txt', film):
+            original = source.read_bytes()
+            source.write_bytes(b'changed')
+            self.assertIn('changed', run('report', self.record)[1])
+            source.write_bytes(original)
         self.assertEqual(run('look', film, '--meant', 'other', '--record', self.record)[0], 2)
 
 

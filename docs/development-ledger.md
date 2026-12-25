@@ -2351,23 +2351,114 @@ Cross-host state:
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
 
-## CC-20261224-05
+## CX-20261225-01
+
+- Origin codex, local integration review. Baseline `2f260835a98fac2e552fd8dd0b3973bae9335c18`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- Clip review rejected fractional rate inputs. Compare explicit fractions exactly and keep decimal tolerance.
+- Verification passed the canonical validator and the clip review suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-02
+
+- Origin codex, local integration review. Baseline `c0b12992c96d50442dc08cfe4efee65426bc6016`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The delivery check tried to convert rational frame rates directly to floats. Accept fractions and numerator and denominator pairs, and report invalid specifications.
+- Verification passed the canonical validator and the Studio gate suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-03
+
+- Origin codex, local integration review. Baseline `a6fa472d26c4a454e596ea5bd9765f741f038ea7`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed no.
+- The native installer checked individual skill names but missed its own wrapper name. Check both before writing.
+- Verification passed the canonical validator and the native installation suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-04
+
+- Origin codex, local integration review. Baseline `6309653b0b666507653090b9b7132e27ec12796d`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed no.
+- The driver omitted outside viewer tests and the release runner could call an absent motion suite. Cover the active suites exactly once and report actual skips.
+- Verification passed the canonical validator and the release suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-05
+
+- Origin codex, local integration review. Baseline `96b786a680905ff6c2bc5f4dab8d7a2a3767c9ae`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- A list replacement could discard approved words and an append could shadow them. Require a recorded user instruction for changes and refuse conflicting IDs.
+- Verification passed the canonical validator and the passport suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-06
+
+- Origin codex, local integration review. Baseline `cc66587d52618136c8c2e5819609ce3840b85d51`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- References still assigned learning to option 2 or listed five choices. Defer to the active menu and restrict the optional one-line reply to a bare invocation.
+- Verification passed the canonical validator and the knowledge wiring suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-07
+
+- Origin codex, local integration review. Baseline `e1dab5cd99c38e9319da86ab8c3fa34f04cf0ae1`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The environment check only ran the browser version command. Say what was verified and require an actual picture before promising images.
+- Verification passed the canonical validator and the runtime inventory suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-08
+
+- Origin codex, local integration review. Baseline `ef7409e11840573aecfb3efdda2b68d50c5dc890`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The scout was asked for multiple downloads despite a one-file brief. Keep downloads with the lead and require approval for all helpers at each stage.
+- Verification passed the canonical validator and the team suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-09
+
+- Origin codex, local integration review. Baseline `ee613bca2e222ad78b12992b3ff0cff98f49ce12`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- Stale inputs, a search list and technical-only downloads could count as usable. Check request bytes, a matching asset pair and reported render evidence while retaining receipts for inspection.
+- Verification passed the canonical validator and the intake suite plus offline Open Assets handoff cases. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-10
+
+- Origin codex, local integration review. Baseline `c2681dc2cc2dde13af0d0b33f6ba3ad3afc40243`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed no.
+- Retrying a Studio install could leave a companion missing or disabled. Check the original scope after every attempt and preserve existing choices.
+- Verification passed the canonical validator and the applicable installation guide tests. The external Claude validator could not start on the baseline or this branch. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-11
+
+- Origin codex, local integration review. Baseline `454ef03f2249379106f7392aa3eab9d1ed868c37`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The trial sheet accepted a rule-breaking idea even with wild set to false. Refuse that contradiction and clarify the existing opt-out.
+- Verification passed the canonical validator and the safe and wild direction test. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-12
+
+- Origin codex, local integration review. Baseline `349336aa4d28005094756b38c906e761573ac421`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- Several film instructions and the viewer command requested a helper automatically. Label the default self-check and require explicit crew and cost approval for a cold viewer.
+- Verification passed the canonical validator and the outside viewer suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-13
+
+- Origin codex, local integration review. Baseline `e458024abbe502d9687aff39f2fef2e6b9c79b6b`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- A stale answer could be reused after the film or materials changed. Bind the reading to its viewing ID and file hashes and allow honest uncertainty.
+- Verification passed the canonical validator and the outside viewer suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CC-20261225-01
 
 - Origin: cloud-code
-- Branch: `claude/project-thread-pt8mmw`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Branch: `claude/project-thread-9d9bx3`, merged into `main` through a pull request on green CI (owner 2026-11-18)
 - Baseline: `2f26083` (main, package 1.199.0); full SHA in the commit trailer
-- Result: the release commit carrying this entry (package 1.200.0)
-- Package version: 1.199.0 -> 1.200.0
-- Scope: Studio 1.200.0 marks words that name an action in a coded film as word gestures and hands them to FrameMotion's gesture kit, which joins them with scenes of its other engines. No new skill.
-- Shared package changed: yes; 10 changed, 0 added, 0 removed ([scope](../verification/scope-1.200.0.json))
+- Result: the release commit carrying this entry (package 1.199.1)
+- Package version: 1.199.0 -> 1.199.1
+- Scope: Fixes from the owner's full plugin audit: fractional frame rates, locked copy, outside viewer, companion intake, install detection; newer companion versions.
+- Shared package changed: yes; 43 changed, 0 added, 0 removed ([scope](../verification/scope-1.199.1.json))
 
 Verification:
 
 - canonical validator: PASS; `claude plugin validate --strict`: PASS
-- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 opt-in browser tests skipped there), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 13 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 22 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 19 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 4 suite 30, 6 suite 31 (6 skipped; see the suite log for reasons), 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 3 suite 37, 19 suite 38, 4 suite 39, 10 suite 40, 6 suite 41, 16 suite 42, 8 suite 43, 57 suite 44, 17 suite 45, 17 suite 46, 6 suite 47, 10 suite 48, 11 suite 49, 43 suite 50: PASS ([record](../verification/release-1.200.0.json))
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 skipped), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 15 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 23 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 20 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 5 suite 30, 6 suite 31 (6 skipped; see the suite log for reasons), 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 4 suite 37, 25 suite 38, 4 suite 39, 12 suite 40, 8 suite 41, 16 suite 42, 4 suite 43, 8 suite 44, 57 suite 45, 17 suite 46, 17 suite 47, 6 suite 48, 10 suite 49, 11 suite 50, 43 suite 51: PASS ([record](../verification/release-1.199.1.json))
 
 Cross-host state:
 
-- GitHub: pending (release commit, tag workflow and readback follow)
+- GitHub: synchronized. `main` at `d3d02be`; workflows Refresh current release notes 51698154857, Check Studio sources 51698154839, Publish verified Studio release 51698154891: success; [v1.199.1](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.1) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.1.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run

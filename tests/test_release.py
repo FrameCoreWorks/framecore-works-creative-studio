@@ -43,6 +43,33 @@ class Release(unittest.TestCase):
         self.assertEqual(release.parse_checks('# tests 5\n# pass 4\n# skipped 1\n')['node'], {'tests': 5, 'pass': 4, 'skipped': 1})
         self.assertEqual(release.parse_checks('ℹ tests 218\nℹ pass 208\nℹ fail 2\n')['node'], {'tests': 218, 'pass': 208, 'fail': 2})
 
+    def test_current_suites_are_scheduled_once(self):
+        # Exercise both branches of the real driver with inert runners.
+        shell = 'python3() { echo "$@"; }; node() { echo "$@"; }; source "$0"'
+        tests = release.PLUGIN / 'tests'
+        expected = [p.name for p in tests.glob('*_test.py')]
+        expected += [p.name for p in tests.glob('*.test.mjs') if p.name != 'package.test.mjs']
+        expected += [p.name for p in (ROOT / 'tests').glob('test_*.py')]
+        for options in ([], ['--fast']):
+            lines = subprocess.check_output(['bash', '-c', shell, 'scripts/check_all.sh', *options],
+                                            text=True, cwd=ROOT)
+            actual = [pathlib.Path(word).name for word in lines.split()
+                      if word.endswith('.test.mjs') or word.startswith(release.PACKAGE + '/tests/')
+                      or (word.startswith('test_') and word.endswith('.py'))]
+            self.assertCountEqual(actual, [name for name in expected
+                                           if not options or name != 'test_gepa_studio_pilot.py'])
+
+    def test_motion_browser_variable_does_not_invoke_a_removed_suite(self):
+        fake = types.SimpleNamespace(stdout='{"status":"PASS","canonical":{}}', stderr='', returncode=1)
+        with mock.patch.dict(release.os.environ, MOTION_REVIEW_BROWSER='/opt/browser'), \
+                mock.patch.object(release, 'run', return_value=fake) as run:
+            release.run_checks()
+        for call in run.call_args_list:
+            self.assertNotIn('motion-toolkit.test.mjs', ' '.join(call.args))
+        text = release.summary_text({'node': {'tests': 2, 'pass': 1, 'skipped': 1}, 'python': {}})
+        self.assertIn('1 skipped', text)
+        self.assertNotIn('browser', text)
+
     def test_a_dirty_tree_stops_before_anything_is_written(self):
         original = release.git
         release.git = lambda *args, **kwargs: '?? unfinished-user-draft.txt' if args[:1] == ('status',) else original(*args, **kwargs)

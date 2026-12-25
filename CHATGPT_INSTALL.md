@@ -72,6 +72,8 @@ ChatGPT Work does not run plugin hooks, so Studio's Stop hook (`hooks/hooks.json
 
 ## After installation: Open Assets, then Toolbox
 
+Respect a narrower request throughout setup and retries. Skip any companion the user declined and report each save separately from activation in a new chat.
+
 **In ChatGPT Work both companions come with Studio** (owner request 2026-10-31). Work has no dependency between plugins, so saving Studio cannot pull them in by itself; instead the request that installs or updates Studio also covers both, and the assistant runs them in the same conversation without a question: right after the final check, Open Assets and then Toolbox, each from the latest `main` of its own repository, created when missing, updated when older, left alone when current, each built from files read as text with its repository's "Update without a ZIP" steps. It reports each in one line and then shows Toolbox's numbered list. A failed companion leaves Studio installed; "Configure Studio" retries it.
 
 Right after the final check, in the same conversation and before providers or other add-ons, follow [first companion setup](plugins/framecore-work-creative-studio/skills/workflow-orchestrator/references/extensions.md#first-companion-setup). It is the same on every host (owner request 2026-10-30), in plain words for a user who knows nothing about plugins:

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Every current check, in one place: the release workflow, the checks workflow and a local run use this same list.
-# `--fast` runs the quick subset for the edit loop: it skips the media determinism suite
-# (motion-toolkit.test.mjs), and the GEPA pilot. Releases and CI always run the full list.
+# `--fast` skips the GEPA pilot. Releases and CI always run the full list.
 # The historical validate-package.mjs / package.test.mjs suite was retired on 2026-10-10.
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
@@ -55,6 +54,7 @@ python3 "$P/tests/idea_seeds_test.py"
 python3 "$P/tests/passport_test.py"
 python3 "$P/tests/team_test.py"
 python3 "$P/tests/taste_test.py"
+python3 "$P/tests/outside_viewer_test.py"
 python3 "$P/tests/trial_frames_test.py"
 python3 "$P/skills/audio-production-director/narration/tests/runtime_test.py"
 for t in site style draft catalog dna; do python3 "$P/skills/marketing/brand-kit/tests/${t}_test.py"; done

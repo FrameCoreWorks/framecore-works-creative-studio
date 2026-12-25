@@ -1,6 +1,10 @@
-# Creative Studio 1.200.0
+# Creative Studio 1.199.1
 
-- **A word that acts:** in a reel, ad or launch film made from code, a verb, a choice, a price or a "before and after" no longer has to be a caption. Studio marks such words in the storyboard, and FrameMotion 0.54.0 lets a glass control act each one out: a key is pressed, a bar is pushed from old to new, a price rolls in, a padlock springs open.
-- **The touch joins the scenes:** the same gesture opens the next scene, which may come from any other FrameMotion engine or be your own clip or photo.
-- **When it stays out:** when no word names an action. Studio proposes it unasked only with two or more such words, or when the look changes between scenes and needs a reason.
+Trigger: the owner's full review of the plugins (Codex GPT-6.3 Astra analysis, reviewed patch by patch).
+
+- **Frame rates:** clip review and delivery checks handle fractional rates such as 29.97 and flag invalid specifications.
+- **Locked words stay:** editing project text keeps approved lines unless you ask to change them.
+- **Outside viewer:** Studio reviews by itself by default and asks before starting a helper; a fresh reading is tied to the film it saw.
+- **Intake and setup:** a companion result is placed only with its matching source record, and the installer finds a renamed copy of Studio.
+- Open Assets pin moved to 0.15.2.
 - No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.

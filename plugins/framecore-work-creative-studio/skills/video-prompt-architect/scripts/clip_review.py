@@ -44,7 +44,7 @@ def probe(path, ffprobe):
     rate = Fraction(video.get('avg_frame_rate') or video.get('r_frame_rate') or '0/1') if (video.get('avg_frame_rate') or '0/0') != '0/0' else Fraction(video.get('r_frame_rate', '0/1'))
     frames = int(video.get('nb_read_frames') or video.get('nb_frames') or 0)
     duration = float(data.get('format', {}).get('duration') or video.get('duration') or 0)
-    return {'width': int(video['width']), 'height': int(video['height']), 'fps': round(float(rate), 3) if rate else None, 'frames': frames,
+    return {'width': int(video['width']), 'height': int(video['height']), 'fps': round(float(rate), 3) if rate else None, 'fps_ratio': str(rate) if rate else None, 'frames': frames,
             'seconds': round(duration, 3), 'audio': any(s.get('codec_type') == 'audio' for s in data.get('streams', [])), 'codec': video.get('codec_name'),
             'pix_fmt': video.get('pix_fmt')}
 
@@ -120,11 +120,18 @@ def main(argv=None):
     parser.add_argument('clips', nargs='+')
     parser.add_argument('--plan', help='shot plan JSON (shots with id, start_s, end_s)')
     parser.add_argument('--aspect', choices=sorted(RATIOS), help='expected frame ratio')
-    parser.add_argument('--fps', type=float, help='expected frame rate')
+    parser.add_argument('--fps', help='expected frame rate, e.g. 30 or 30000/1001')
     parser.add_argument('--expect-silent', action='store_true', help='generator sound must be stripped: a sound track is a finding')
     parser.add_argument('--start-tolerance', type=float, default=12.0, help='largest mean difference (0-255) between a first frame and its approved start frame')
     parser.add_argument('--out-dir', required=True)
     args = parser.parse_args(argv)
+    if args.fps is not None:
+        try:
+            expected = Fraction(args.fps)
+            if expected <= 0:
+                raise ValueError
+        except (ValueError, ZeroDivisionError):
+            parser.error('--fps must be positive, e.g. 30 or 30000/1001')
     try:
         ffmpeg, ffprobe = shutil.which('ffmpeg'), shutil.which('ffprobe')
         if not ffmpeg or not ffprobe:
@@ -162,8 +169,12 @@ def main(argv=None):
                         entry['findings'].append(f"shorter than its shot: {info['seconds']} s for {need} s")
                 if args.aspect and abs(info['width'] / info['height'] - RATIOS[args.aspect]) > 0.01:
                     entry['findings'].append(f"frame {info['width']} x {info['height']} is not {args.aspect}")
-                if args.fps and info['fps'] and abs(info['fps'] - args.fps) > 0.01:
-                    entry['findings'].append(f"{info['fps']} fps, not {args.fps:g}")
+                if args.fps:
+                    if '/' in args.fps:
+                        if not info['fps_ratio'] or Fraction(info['fps_ratio']) != expected:
+                            entry['findings'].append(f"{info['fps_ratio']} fps, not {args.fps}")
+                    elif info['fps'] and abs(info['fps'] - expected) > 0.01:
+                        entry['findings'].append(f"{info['fps']} fps, not {args.fps}")
                 if shots and not shot:
                     entry['findings'].append('no shot ID from the plan in its file name')
                 if args.expect_silent and info['audio']:
