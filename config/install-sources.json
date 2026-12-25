@@ -1860,7 +1860,7 @@
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
       "bytes": 3705,
-      "sha256": "0e23b07f807d3fc9a996ec422fc0eae3bc0ba60e95553dc3ab01f1763c685be2"
+      "sha256": "65beb71dd53268de4d61246f08ee8d1ffdf75b9c20b137a872cf894b27be3614"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -3439,13 +3439,13 @@
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste/README.md",
-      "bytes": 5254,
-      "sha256": "6739f3ea36fb51257fbdb1742dc114698de95d9f7cf1cbafc8bf10487420bf5c"
+      "bytes": 5681,
+      "sha256": "725dc18ebb9c75b30779ae9c57108e3f118ac73289c3d4de1495609ac0fbf08a"
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste/taste.py",
-      "bytes": 18825,
-      "sha256": "d0df5bd4960f84b649210c01c8b6ed5fe6c34aabe312010fddb9f4775827d15b"
+      "bytes": 23360,
+      "sha256": "480df7f01d6cb66d03c30f10786fbf7fc0a778faedb24b16919c74db778c82a8"
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste-profile.example.json",
@@ -3650,7 +3650,7 @@
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.json",
       "bytes": 43949,
-      "sha256": "533f50f8f9a7a0bc0d98557d965470b54bbb75c0ddbac4534edbd5f1dc2bc6ba"
+      "sha256": "0d20aefc7a801ff15ff307018a693ca59b659a57277431cc640e58b6a358b1d6"
     },
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.py",
@@ -4059,8 +4059,8 @@
     },
     {
       "path": "tests/taste_test.py",
-      "bytes": 9667,
-      "sha256": "2962eb3a319cfa9353358eea0f38393eec279d2972153caaf14d7e0b424b4eba"
+      "bytes": 19042,
+      "sha256": "4c37357302a17778b3b9a270da6f65056815c8a137236ef363c18d2018303577"
     },
     {
       "path": "tests/team_test.py",

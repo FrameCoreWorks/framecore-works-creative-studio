@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Taste memory: consent first, scopes kept apart, no pattern from one choice, nothing private or shared."""
+import importlib.util
 import json
 import os
 import subprocess
@@ -7,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SKILL = Path(__file__).resolve().parents[1] / 'skills/studio-workstyle-profile'
 SCRIPT = SKILL / 'assets/taste/taste.py'
@@ -21,6 +23,7 @@ class TasteTest(unittest.TestCase):
 
     def run_it(self, *args, code=0, file=None):
         env = {k: v for k, v in os.environ.items() if k != 'CLAUDE_CODE_REMOTE'}
+        env.update(HOME=str(self.dir), USERPROFILE=str(self.dir))
         env['FRAMECORE_TASTE'] = str(file or self.file)
         done = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True, env=env, cwd=self.dir)
         self.assertEqual(done.returncode, code, done.stdout + done.stderr)
@@ -175,7 +178,8 @@ class TasteTest(unittest.TestCase):
         self.assertLess(text.index('Below the bar'), text.index('six styles'))
         self.assertLess(text.index('six styles'), text.index('Chosen:'))
         self.assertIn('not said by the user: one unbroken move', text)
-        kept = self.file.parent / 'bar/t1.png'
+        name = json.loads(self.file.read_text(encoding='utf-8'))['notes'][0]['picture']
+        kept = self.file.parent / 'bar' / name
         self.assertIn(str(kept), text)
         self.assertTrue(kept.is_file())
         self.assertNotIn('other media', text)
@@ -186,11 +190,193 @@ class TasteTest(unittest.TestCase):
         self.run_it('remove', 't1')
         self.assertFalse(kept.exists())
 
+    def add_picture(self):
+        self.agree()
+        source = self.dir / 'original.png'
+        source.write_bytes(b'fake still')
+        self.run_it('add', 'liked', 'scene', '--bar', '--picture', source)
+        doc = json.loads(self.file.read_text(encoding='utf-8'))
+        return doc, self.file.parent / 'bar' / doc['notes'][0]['picture']
+
+    def test_only_the_last_reference_releases_a_picture(self):
+        doc, picture = self.add_picture()
+        doc['notes'].append(dict(doc['notes'][0], id='t2', what='other'))
+        self.file.write_text(json.dumps(doc), encoding='utf-8')
+        self.run_it('remove', 't1')
+        self.assertIn(str(picture), self.run_it('card'))
+        self.run_it('remove', 't2')
+        self.assertFalse(picture.exists())
+        self.assertNotIn(picture.name, self.file.read_text(encoding='utf-8'))
+        self.assertEqual((self.dir / 'original.png').read_bytes(), b'fake still')
+
+    def test_a_copy_or_raw_import_cannot_claim_another_profiles_picture(self):
+        doc, picture = self.add_picture()
+        other = self.file.with_name('other.json')
+        other.write_text(json.dumps(doc), encoding='utf-8')
+        self.assertNotIn(str(picture), self.run_it('card', file=other))
+        self.assertIn('unverified', self.run_it('forget', '--yes', file=other))
+        self.run_it('on', '--user-said', 'yes', file=other)
+        self.run_it('import', self.file, file=other)
+        imported = json.loads(other.read_text(encoding='utf-8'))
+        self.assertTrue(imported['notes'][0]['bar'])
+        self.assertNotIn('picture', imported['notes'][0])
+        self.assertNotIn('_pictures', imported)
+        self.run_it('forget', '--yes', file=other)
+        self.assertTrue(picture.exists())
+
+    def test_legacy_and_unsafe_references_never_authorize_delete(self):
+        self.agree()
+        bar = self.file.parent / 'bar'
+        bar.mkdir()
+        old = bar / 't1.png'
+        old.write_bytes(b'old')
+        neighbour = bar / 'other.png'
+        neighbour.write_bytes(b'not a picture')
+        doc = json.loads(self.file.read_text(encoding='utf-8'))
+        for index, name in enumerate(('t1.png', '../other.png', str(neighbour), 'other.png'), 1):
+            doc['notes'].append(dict(id=f't{index}', verdict='liked', what='old', bar=True, picture=name))
+        self.file.write_text(json.dumps(doc), encoding='utf-8')
+        self.assertNotIn('open it:', self.run_it('card'))
+        self.assertIn('unverified', self.run_it('remove', 't1'))
+        self.assertIn('unverified', self.run_it('forget', '--yes'))
+        self.assertEqual(old.read_bytes(), b'old')
+        self.assertEqual(neighbour.read_bytes(), b'not a picture')
+
+    def test_broken_or_unrelated_profiles_survive_forget(self):
+        self.agree()
+        for text in ('{', '{}', '{"schema":"other","notes":[]}',
+                     '{"schema":"framecore-taste/1","notes":[{"what":"x","verdict":"liked","picture":true}]}'):
+            self.file.write_text(text, encoding='utf-8')
+            self.run_it('forget', '--yes', code=2)
+            self.assertEqual(self.file.read_text(encoding='utf-8'), text)
+
+    def test_replaced_picture_is_left_alone(self):
+        _, picture = self.add_picture()
+        replacement = self.dir / 'other'
+        replacement.write_bytes(picture.read_bytes())
+        replacement.replace(picture)
+        self.assertIn('unverified', self.run_it('forget', '--yes'))
+        self.assertEqual(picture.read_bytes(), b'fake still')
+
+    def test_export_cannot_replace_a_file_through_a_path_alias(self):
+        self.agree()
+        before = self.file.read_bytes()
+        self.run_it('export', self.file.parent / 'absent' / '..' / self.file.name, code=2)
+        self.assertEqual(self.file.read_bytes(), before)
+
+    def test_forget_preserves_hard_links_and_rejects_ambiguous_profiles(self):
+        _, picture = self.add_picture()
+        alias = self.dir / 'alias'
+        os.link(self.file, alias)
+        self.run_it('forget', '--yes', code=2)
+        self.assertTrue(self.file.exists())
+        alias.unlink()
+        os.link(picture, alias)
+        self.assertIn('unverified', self.run_it('forget', '--yes'))
+        self.assertEqual(picture.read_bytes(), alias.read_bytes())
+
+    def test_one_forget_handles_multiple_pictures_and_a_missing_copy(self):
+        _, missing = self.add_picture()
+        missing.unlink()
+        for name in ('next', 'last'):
+            self.run_it('add', 'liked', name, '--bar', '--picture', self.dir / 'original.png')
+        self.assertEqual(len(list(missing.parent.iterdir())), 2)
+        self.run_it('off')
+        self.assertIn('missing', self.run_it('forget', '--yes'))
+        self.assertFalse(self.file.exists())
+        self.assertEqual(list(missing.parent.iterdir()), [])
+
+    @unittest.skipIf(os.name == 'nt', 'requires permission to create symlinks')
+    def test_linked_files_and_folders_are_not_followed(self):
+        doc, picture = self.add_picture()
+        alias = self.file.with_name('alias.json')
+        alias.symlink_to(self.file)
+        self.run_it('forget', '--yes', file=alias, code=2)
+        self.assertTrue(alias.is_symlink())
+        dangling = self.dir / 'out'
+        dangling.symlink_to(self.dir / 'missing')
+        self.run_it('export', dangling, code=2)
+        self.assertFalse(dangling.exists())
+        other = self.dir / 'other.png'
+        picture.rename(other)
+        picture.symlink_to(other)
+        self.assertIn('unverified', self.run_it('remove', 't1'))
+        self.assertTrue(picture.is_symlink())
+        self.assertTrue(other.exists())
+        bar = picture.parent
+        moved = self.dir / 'moved'
+        bar.rename(moved)
+        bar.symlink_to(moved, target_is_directory=True)
+        self.run_it('add', 'liked', 'new', '--bar', '--picture', other, code=2)
+        self.assertEqual(list(moved.iterdir()), [moved / picture.name])
+        self.file.write_text(json.dumps(doc), encoding='utf-8')
+        self.assertIn('unverified', self.run_it('forget', '--yes'))
+        self.assertTrue(bar.is_symlink())
+        self.assertTrue(other.exists())
+
+    def test_a_failed_save_does_not_drop_a_picture_or_leave_a_new_copy(self):
+        _, picture = self.add_picture()
+        before = self.file.read_bytes()
+        spec = importlib.util.spec_from_file_location('taste', SCRIPT)
+        taste = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(taste)
+        with mock.patch.object(taste, 'save', side_effect=OSError('save failed')):
+            with self.assertRaisesRegex(OSError, 'save failed'):
+                taste.discard(self.file, taste.load(self.file), [])
+            with self.assertRaisesRegex(OSError, 'save failed'):
+                taste.save_with_picture(self.file, taste.load(self.file), {}, self.dir / 'original.png')
+        self.assertEqual(self.file.read_bytes(), before)
+        self.assertEqual(list(picture.parent.iterdir()), [picture])
+
     def test_the_bar_is_set_only_by_judged_work(self):
         self.agree()
         self.run_it('add', 'rule', 'no neon', '--bar', code=2)
         self.run_it('add', 'liked', 'x', '--seen', 'y', code=2)
         self.run_it('add', 'liked', 'x', '--bar', '--picture', 'nowhere.png', code=2)
+
+    def test_two_profiles_can_keep_the_same_picture_and_forget_one(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            first, second = root / 'one.json', root / 'two.json'
+            env = {**os.environ, 'HOME': folder, 'USERPROFILE': folder, 'FRAMECORE_TASTE': str(first)}
+
+            def run(*args, code=0):
+                result = subprocess.run([sys.executable, '-B', str(SCRIPT), *args], capture_output=True,
+                                        text=True, cwd=folder, env=env)
+                self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+                return result.stdout
+
+            source = root / 'still.png'
+            source.write_bytes(b'original')
+            bar = root / 'bar'
+            bar.mkdir()
+            neighbour = bar / 't1.png'
+            neighbour.write_bytes(b'neighbour')
+            copies = []
+            for profile in (first, second):
+                run('--file', profile, 'on', '--user-said', 'yes')
+                run('--file', profile, 'add', 'liked', 'scene', '--bar', '--picture', source)
+                note = json.loads(profile.read_text(encoding='utf-8'))['notes'][0]
+                copies.append(bar / note['picture'])
+            self.assertNotEqual(*copies)
+            exported = root / 'out.json'
+            run('export', exported)
+            text = exported.read_text(encoding='utf-8')
+            self.assertNotIn(copies[0].name, text)
+            self.assertNotIn('_pictures', json.loads(text))
+            self.assertNotIn('picture', json.loads(text)['notes'][0])
+            run('forget', code=2)
+            run('forget', '--y', code=2)
+            self.assertTrue(first.exists() and copies[0].exists())
+            run('forget', '--yes')
+            self.assertFalse(first.exists())
+            self.assertFalse(copies[0].exists())
+            self.assertEqual(copies[1].read_bytes(), b'original')
+            self.assertIn(str(copies[1]), run('--file', second, 'card'))
+            run('--file', second, 'remove', 't1')
+            self.assertFalse(copies[1].exists())
+            self.assertEqual(neighbour.read_bytes(), b'neighbour')
+            self.assertEqual(source.read_bytes(), b'original')
 
 
 if __name__ == '__main__':
