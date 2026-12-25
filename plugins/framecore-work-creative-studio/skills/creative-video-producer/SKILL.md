@@ -18,7 +18,7 @@ Use this skill to turn a rough video request and available source material into 
 
 ## Shared timing
 
-Every stage of a multi-part video uses one set of timing numbers, the [short-form timing card](../pipeline-core/references/short-form-timing.md), so script, storyboard, prompts, captions and edit plan the same seconds.
+Every stage of a multi-part video uses one set of timing numbers, the [short-form timing card](../pipeline-core/references/short-form-timing.md), so script, storyboard, prompts, captions and edit plan the same seconds. Choose the film's [frame rate](../pipeline-core/references/short-form-timing.md#frame-rate) yourself and say it in the plan in one sentence with the reason and the other option; an accepted film keeps its rate.
 
 ## Project passport
 

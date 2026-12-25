@@ -45,7 +45,7 @@ Check a structured plan with `scripts/check_shot_plan.py` (the same rules and re
 
 ## Timing targets
 
-Opening targets per placement, spoken-word budgets and end-card holds come from the [short-form timing card](../pipeline-core/references/short-form-timing.md); a beat map that needs more words or seconds says so instead of compressing the read.
+Opening targets per placement, spoken-word budgets and end-card holds come from the [short-form timing card](../pipeline-core/references/short-form-timing.md); a beat map that needs more words or seconds says so instead of compressing the read. The same card gives the film's [frame rate](../pipeline-core/references/short-form-timing.md#frame-rate): name it with the timed shots, with its reason in one sentence.
 
 ## Deliver the requested structure
 

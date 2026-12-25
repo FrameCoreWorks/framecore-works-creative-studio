@@ -1,0 +1,32 @@
+{
+  "version": "1.199.5",
+  "baseline_tag": "v1.199.4",
+  "baseline": "99fedab940b66c29c3198ab0987a98262a2fee14",
+  "change_id": "CC-20261225-10",
+  "origin": "cloud-code",
+  "files": 809,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/creative-music-video-director/references/music-video-editing.md",
+    "skills/creative-video-producer/SKILL.md",
+    "skills/delivery-documentation/references/delivery-gate.md",
+    "skills/pipeline-core/references/short-form-timing.md",
+    "skills/storyboard-sequence-architect/SKILL.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/references/studio-contract.md",
+    "tests/knowledge_wiring_test.py"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 795,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio names the film's frame rate in the plan, with the reason and the other option; FrameCut and FrameMotion make the same choice."
+}

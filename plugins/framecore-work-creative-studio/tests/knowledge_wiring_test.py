@@ -44,6 +44,7 @@ WIRING = {
     'output-critic-iteration/references/review-and-repair.md#authored-design-review': ['static-graphic-design-creator/SKILL.md'],
     'research-evidence/references/subject-research.md': ['research-evidence/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'workflow-orchestrator/SKILL.md', 'pipeline-core/references/ideation-method.md'],
     'pipeline-core/assets/trial-frames/README.md': ['pipeline-core/SKILL.md', 'pipeline-core/references/ideation-method.md', 'workflow-orchestrator/references/studio-contract.md', 'creative-video-producer/SKILL.md', 'screenplay-story-architect/SKILL.md', 'static-graphic-design-creator/SKILL.md', 'creative-music-video-director/SKILL.md', 'commercial-video-campaign-director/SKILL.md', 'commercial-visual-campaign-director/SKILL.md'],
+    'pipeline-core/references/short-form-timing.md#frame-rate': ['creative-video-producer/SKILL.md', 'storyboard-sequence-architect/SKILL.md', 'workflow-orchestrator/references/studio-contract.md'],
     'pipeline-core/assets/idea-seeds/README.md': ['pipeline-core/SKILL.md', 'pipeline-core/references/ideation-method.md'],
     'research-evidence/assets/web-reach/README.md': ['research-evidence/SKILL.md'],
     'creative-music-video-director/references/generative-production.md': ['creative-music-video-director/SKILL.md', 'pipeline-core/references/workflow-blueprints.md', 'workflow-orchestrator/references/routing-boundaries.md', 'character-design/SKILL.md', 'image-prompt-architect/references/visual-subject-craft.md', 'output-critic-iteration/references/review-and-repair.md', 'video-prompt-architect/references/narrative-video-prompts.md', 'storyboard-sequence-architect/references/sequence-contract-and-continuity.md', 'creative-video-producer/references/production-worksheets.md'],
@@ -83,7 +84,7 @@ class KnowledgeWiring(unittest.TestCase):
 
 # The music-video editing page is shared byte for byte with FrameCut (skills/framecut/references/music-video-editing.md),
 # whose tools/check.py pins the same hash: change both copies and both pins in the same release.
-MUSIC_VIDEO_EDITING_SHA256 = 'a6173ed5da81024871194ae22a76130cc6314c7113f8209b7cbc9fc11333ec1d'
+MUSIC_VIDEO_EDITING_SHA256 = 'c758eb58789e2412e1edf80c1f2a99d1e57412f02f2fe66836ca0fad07c1d092'
 
 
 class SharedPagesTest(unittest.TestCase):

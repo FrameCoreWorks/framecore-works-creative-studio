@@ -211,6 +211,7 @@ None of the reviewed music-video skills or repositories (13c) covers joining fra
 - Exception: retiming a dance clip so the movement hits the beat is our rule (section 10). Speeding up is safer than slowing down (no invented frames). [W]
 - When needed, optical flow gives the smoothest motion but can melt hands and edges; check frames at 100%. [F] S23 (Adobe), [P] S20
 - 60 fps smoothness: interpolate (for example RIFE) per shot, never across cuts. [W]
+- Rate of the film: footage that is not interpolated runs at its own rate, or at exactly twice that rate when fast graphics move over it (24 to 48, 25 to 50, 30 to 60), so every picture is shown the same number of times. Lyrics and graphics without footage: 30, or 25 when they join 25 fps material. Say the choice and the reason in one sentence; an accepted film keeps its rate. [W]
 - 24 fps clips on a 25 or 30 fps timeline judder; run the timeline at the clips' rate and confirm it with `ffprobe` on the first clip. [P] FrameCut, S24
 - A generator that returns 25 fps in some modes: conform frame for frame to 24 fps (×0.96 speed), do not interpolate (it looks "stretched"). Slow motion through RIFE (for example ×0.5), not ffmpeg `minterpolate` (artefacts). [W] Toolbox's `rife-interpolate` runs RIFE locally.
 
