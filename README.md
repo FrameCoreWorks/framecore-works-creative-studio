@@ -43,7 +43,7 @@ The [full feature list](docs/features.md) describes every part in detail.
 
 ## Install
 
-**No terminal needed.** Paste this repository's link into Claude Code (desktop, web, cloud or phone), Codex or ChatGPT and ask it to install Studio and explain each step; the [prompt at the top of each guide](CLAUDE_INSTALL.md#paste-this-prompt) says it in one sentence. The assistant installs Studio, asks whether to add FrameCore Open Assets, makes sure the other companions are there and shows a numbered list of recommended tools, split into those that work right away and those that also install programs.
+Choose your host below. The [Claude setup prompt](CLAUDE_INSTALL.md#paste-this-prompt) starts guided installation. See [Claude verification](CLAUDE_INSTALL.md#5-verify) if a retry leaves a companion missing or disabled. The [ChatGPT Work guide](CHATGPT_INSTALL.md#after-installation-open-assets-then-toolbox) explains which companions are included and how to skip one.
 
 **ChatGPT: install Plugin Creator first (one time).** ChatGPT saves plugins only through OpenAI's Plugin Creator. If you have never added a plugin in ChatGPT: open the side menu > **Plugins** (Wtyczki) > search `Plugin Creator` > pick the one by **OpenAI** > **+** or **Install**. Then, in a new Work conversation, type `@`, select **Plugin Creator** from the menu and paste the install request. [Full steps](CHATGPT_INSTALL.md#before-you-start-install-plugin-creator-one-time). Codex needs nothing extra: Plugin Creator is built in there (`$plugin-creator`).
 

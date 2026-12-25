@@ -2413,3 +2413,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - Stale inputs, a search list and technical-only downloads could count as usable. Check request bytes, a matching asset pair and reported render evidence while retaining receipts for inspection.
 - Verification passed the canonical validator and the intake suite plus offline Open Assets handoff cases. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-10
+
+- Origin codex, local integration review. Baseline `c2681dc2cc2dde13af0d0b33f6ba3ad3afc40243`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed no.
+- Retrying a Studio install could leave a companion missing or disabled. Check the original scope after every attempt and preserve existing choices.
+- Verification passed the canonical validator and the applicable installation guide tests. The external Claude validator could not start on the baseline or this branch. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
