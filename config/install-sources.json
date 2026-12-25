@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.199.5",
+  "version": "1.199.6",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 1071,
-      "sha256": "e5269fa47bc6c00b898f7a1901115e20fba570e8b7f0da2287afbaad721870f4"
+      "sha256": "392db7c0c193c3aeeebe4692fb35b2410d0e9b3ed61c8b4830f1e13560468f51"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2465,
-      "sha256": "7e0064bc647ac63353dbfcaff007cab591edc557418504d4579846f172d73140"
+      "sha256": "a7953999bf0a0a9afbd28e8234dbbe182a216391442e902cc553be268c875e29"
     },
     {
       "path": "LICENSE",
@@ -65,7 +65,7 @@
     {
       "path": "README.md",
       "bytes": 8644,
-      "sha256": "dace95e677b26fcc18cb442dff068d8cdc54fef3467e7ca44d950834bf83dce0"
+      "sha256": "36c4ae63e50d4f4e9b2187a12124ac86c3a13bc8e50ec23f868146e4b1890a79"
     },
     {
       "path": "assets/logo.png",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "2ab66b4180b96b465cc14b71be46e8ab75ff3c831e3c85a44c504e34b8ad5788"
+      "sha256": "025efac88c8b32e62b0b1db8b53c0ab3d3c75afdd7bef07aa15ba7f634deeed8"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 425041,
-      "sha256": "5aa6d48a8a9b8b563eda42cc7a2a4d80f25cdea5990071db0614b9833e0f51e2"
+      "bytes": 426376,
+      "sha256": "2693075fc2d561be0b913ab77705ebba8812eb896e012478df1cd5d3ad7301da"
     },
     {
       "path": "docs/research-ledger.json",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2576,
-      "sha256": "a03e1c0d113c7eaa6db36bd1ec6b15ee97a1fafbfc4d274959f119e2a6d65898"
+      "sha256": "b533f75ca668fe2f5821dd5d2366da9f07bb78a549a7a5f8486776a55205747a"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -1860,7 +1860,7 @@
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
       "bytes": 3705,
-      "sha256": "65beb71dd53268de4d61246f08ee8d1ffdf75b9c20b137a872cf894b27be3614"
+      "sha256": "d16aa2074e4567baecf0b182edab26989d5e46767d2ae6e2c2b73b5a53f7cebf"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -2439,8 +2439,8 @@
     },
     {
       "path": "skills/static-graphic-design-creator/SKILL.md",
-      "bytes": 27966,
-      "sha256": "dd0e7324bb53f3d4cf0fa66136725d451298e18ac6610f53923097157f8985d7"
+      "bytes": 29326,
+      "sha256": "46f4f83b1b1a47386bdd335f209950351539c67134b06785a2f8223e53ad243c"
     },
     {
       "path": "skills/static-graphic-design-creator/agents/openai.yaml",
@@ -3600,7 +3600,7 @@
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 31979,
-      "sha256": "2504876a659b71d99403da326f5abbc38df50714dee61bb5206fec099a04e7bf"
+      "sha256": "19c6d6c7acc6726c4cdfa2e2bd9a246a02ca862d37e58e145fca31d4282397fc"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -3650,7 +3650,7 @@
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.json",
       "bytes": 43949,
-      "sha256": "0d20aefc7a801ff15ff307018a693ca59b659a57277431cc640e58b6a358b1d6"
+      "sha256": "cbc60457854f69c00214b8df338aab5d5dbaea0d89d95ca0feba101b4e2e789b"
     },
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.py",
@@ -3769,8 +3769,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/references/extensions.md",
-      "bytes": 37485,
-      "sha256": "3fe6820d115d23c412fa64fd4e8d56aaffd47362a0fe3ce0819e482408955bcf"
+      "bytes": 37853,
+      "sha256": "98639a6a98cf3954863085b12e6e9166e4ebd70e1e12a821ce2a8a9c00e09a52"
     },
     {
       "path": "skills/workflow-orchestrator/references/intake-and-reference-authority.md",

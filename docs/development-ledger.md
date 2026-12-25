@@ -2546,3 +2546,24 @@ Cross-host state:
 - GitHub: synchronized. `main` at `adc042e`; workflows Refresh current release notes 51763041792, Check Studio sources 51763041762, Publish verified Studio release 51763041760: success; [v1.199.5](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.5) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.5.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261225-11
+
+- Origin: cloud-code
+- Branch: `studio-fix`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `e49cdb9` (main, package 1.199.5); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.199.6)
+- Package version: 1.199.5 -> 1.199.6
+- Scope: Studio 1.199.6 answers a fresh-install test: the message after installation is written for someone who has never seen a plugin, a wish sent with the installation is made with the installed plugins, and logo directions are one compact mark in which two things share a shape. Open Assets is pinned at 0.15.4. Hosted plugin pending; the Claude apps, ChatGPT and Codex NOT_RUN.
+- Shared package changed: yes; 11 changed, 0 added, 0 removed ([scope](../verification/scope-1.199.6.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 skipped), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 15 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 23 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 20 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 5 suite 30, 6 suite 31 (6 skipped; see the suite log for reasons), 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 4 suite 37, 26 suite 38, 4 suite 39, 12 suite 40, 8 suite 41, 27 suite 42, 4 suite 43, 8 suite 44, 57 suite 45, 17 suite 46, 17 suite 47, 6 suite 48, 10 suite 49, 11 suite 50, 43 suite 51: PASS ([record](../verification/release-1.199.6.json))
+
+Cross-host state:
+
+- GitHub: pending (release commit, tag workflow and readback follow)
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run
