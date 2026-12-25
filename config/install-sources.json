@@ -99,8 +99,8 @@
     },
     {
       "path": "docs/learning-mode.md",
-      "bytes": 8419,
-      "sha256": "4c3a965649a101eaf42080719f89db10bbe0a2f9616c900bc881cf2532164785"
+      "bytes": 8065,
+      "sha256": "94cf5e86856e7cf26c1138b2fe5804b2a0029a77cf633f5e766a35ebe41d3ced"
     },
     {
       "path": "docs/migration-status.md",
@@ -2234,8 +2234,8 @@
     },
     {
       "path": "skills/pipeline-core/references/studio-integration-policy.md",
-      "bytes": 15142,
-      "sha256": "03d7a9715623b17b990932e64ffd15d858273c56bfd7c8050e4a3f628de62cc2"
+      "bytes": 15134,
+      "sha256": "b42fe5ad6117fd8ae4b7401e5d2e76ca861156b3e2aaa73174749a0c1d80b94b"
     },
     {
       "path": "skills/pipeline-core/references/superpowers-native-routing.md",
@@ -3774,8 +3774,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/references/intake-and-reference-authority.md",
-      "bytes": 15128,
-      "sha256": "e2472d899f1fda02a0a37e9e264409501dc5eb16849072207e24c8c96cd7e34c"
+      "bytes": 15146,
+      "sha256": "a6aeb0c8457aeac69f091c75a13b4acb8ced6e760b7f530a63c17900e16a508f"
     },
     {
       "path": "skills/workflow-orchestrator/references/learning-mode.md",
@@ -3949,8 +3949,8 @@
     },
     {
       "path": "tests/knowledge_wiring_test.py",
-      "bytes": 9283,
-      "sha256": "6ec5e5c54090bb700a0243d4778f5eca57c6cb6a596c1111abe59b4610526cb6"
+      "bytes": 9888,
+      "sha256": "a4be54221a5a2070c62f4f4566b54f3abeccadec23729f273094059bc3678608"
     },
     {
       "path": "tests/learning-mode.test.mjs",

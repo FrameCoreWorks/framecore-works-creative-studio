@@ -2385,3 +2385,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - A list replacement could discard approved words and an append could shadow them. Require a recorded user instruction for changes and refuse conflicting IDs.
 - Verification passed the canonical validator and the passport suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-06
+
+- Origin codex, local integration review. Baseline `cc66587d52618136c8c2e5819609ce3840b85d51`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- References still assigned learning to option 2 or listed five choices. Defer to the active menu and restrict the optional one-line reply to a bare invocation.
+- Verification passed the canonical validator and the knowledge wiring suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
