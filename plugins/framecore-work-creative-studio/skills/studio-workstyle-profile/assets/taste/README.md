@@ -40,8 +40,9 @@ The card opens with it when it exists. Hold every direction beside it **before s
 
 - The file is created only after a yes, is readable by its owner only, and holds no contacts, prices, files or conversations; the tool refuses e-mail addresses, phone numbers and long texts, and refuses to write inside a plugin.
 - A note with `--brand` shows only for that brand, and work for one brand never learns what another one decided. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
-- `remove` and `forget` delete the bar pictures too; `export` leaves them out.
-- `forget --yes` deletes everything when the user asks. `export` and `import` carry it to another computer; `--without-brands` leaves clients out. Nothing synchronizes by itself.
+- Each `--bar --picture` keeps a separate local copy in `bar/` beside the selected profile. Only attach a still the user wants to keep. The original stays where it is.
+- `remove t3` deletes a verified copy after its last note goes away. Use `forget --yes` only when the user asks to delete that profile and its verified copies. If a warning appears, tell the user that pictures may remain. Old copies such as `bar/t1.png`, moved or changed files and links need manual review. Never clear the directory.
+- `export` and `import` transfer notes without picture names or local ownership records. Use `export out.json --without-brands` to omit client notes. Nothing synchronizes by itself.
 - A cloud or chat computer is deleted after the session. There, keep the file in a private folder the user names (`--file` or `FRAMECORE_TASTE`), or give them the export to add to their Project. Never in a public repository.
 
 ## For maintainers

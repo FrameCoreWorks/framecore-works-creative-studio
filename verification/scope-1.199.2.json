@@ -1,8 +1,8 @@
 {
-  "version": "1.200.0",
+  "version": "1.199.2",
   "baseline_tag": "v1.199.1",
   "baseline": "d3d02be3f3ea9b486895c4cc6f302c42b71bdaaa",
-  "change_id": "CC-20261225-03",
+  "change_id": "CC-20261225-04",
   "origin": "cloud-code",
   "files": 809,
   "skills": 32,
@@ -13,16 +13,17 @@
     "docs/migration-status.md",
     "docs/release-history.md",
     "plugin.json",
-    "skills/pipeline-core/references/companion-routing.md",
-    "skills/storyboard-sequence-architect/SKILL.md",
+    "skills/delivery-documentation/scripts/companion_intake.py",
+    "skills/pipeline-core/assets/companion-registry.json",
     "skills/workflow-orchestrator/SKILL.md",
-    "skills/workflow-orchestrator/references/routing-boundaries.md"
+    "skills/workflow-orchestrator/assets/extensions/extensions.json",
+    "tests/companion_intake_test.py"
   ],
   "added": [],
   "removed": [],
-  "unchanged_count": 799,
+  "unchanged_count": 798,
   "welcome": "byte_identical",
   "menus": "byte_identical",
   "vendored_snapshots": "byte_identical",
-  "note": "Studio 1.200.0 marks words that name an action in a coded film as word gestures and hands them to FrameMotion's gesture kit, which joins them with scenes of its other engines. No new skill."
+  "note": "Studio 1.199.2 places an Open Assets result only when its credit matches the source record, and pins Open Assets 0.15.3."
 }

@@ -1,8 +1,8 @@
 {
-  "version": "1.200.0",
+  "version": "1.199.2",
   "date": "2026-12-25",
   "baseline": "7f57021ec98a19462a6288f95f2978188146ee5d",
-  "change_id": "CC-20261225-03",
+  "change_id": "CC-20261225-04",
   "origin": "cloud-code",
   "environment": "Development environment not reported",
   "checks": [
@@ -147,7 +147,7 @@
         },
         "suite 31": {
           "tests": 6,
-          "skipped": 6
+          "skipped": 0
         },
         "suite 32": {
           "tests": 7,
@@ -174,7 +174,7 @@
           "skipped": 0
         },
         "suite 38": {
-          "tests": 25,
+          "tests": 26,
           "skipped": 0
         },
         "suite 39": {
@@ -236,8 +236,8 @@
       "status": "PASS"
     }
   ],
-  "review": "Studio 1.200.0 marks words that name an action in a coded film as word gestures and hands them to FrameMotion's gesture kit, which joins them with scenes of its other engines. No new skill.",
-  "source": "Release 1.200.0: a word that acts",
+  "review": "Studio 1.199.2 places an Open Assets result only when its credit matches the source record, and pins Open Assets 0.15.3.",
+  "source": "Matching asset credit and companion pins",
   "github_publication": "NOT_RUN",
   "host_behavior": "NOT_RUN"
 }

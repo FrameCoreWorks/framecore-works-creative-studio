@@ -1,12 +1,19 @@
 # Changelog
 
-## 1.200.0, 2026-12-25
+## 1.199.3, 2026-12-25
 
-Trigger: owner request 2026-12-24 that the new FrameMotion gesture kit also works from Studio. Before: Studio did not know the kit, so a storyboard kept such words as captions.
+Trigger: item A10 of the plugin audit.
 
-- **A word that acts:** in a reel, ad or launch film made from code, a verb, a choice, a price or a "before and after" no longer has to be a caption. Studio marks such words in the storyboard, and FrameMotion 0.54.0 lets a glass control act each one out: a key is pressed, a bar is pushed from old to new, a price rolls in, a padlock springs open.
-- **The touch joins the scenes:** the same gesture opens the next scene, which may come from any other FrameMotion engine or be your own clip or photo.
-- **When it stays out:** when no word names an action. Studio proposes it unasked only with two or more such words, or when the look changes between scenes and needs a reason.
+- **Taste memory:** forgetting or removing a note deletes only the picture Studio saved for it, never a neighbouring file, and picture paths are no longer exported or imported.
+- Companion versions checked with: FrameMotion 0.53.6, FrameCut 0.26.5, Toolbox 1.25.4, Open Assets 0.15.3.
+- No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+
+## 1.199.2, 2026-12-25
+
+Trigger: hostile post-release review of 1.199.1.
+
+- **Asset credit:** an Open Assets result is placed only when its credit line, source and rendition match the saved source record.
+- Companion versions checked with: FrameMotion 0.53.5, Toolbox 1.25.4, Open Assets 0.15.3 (pin moved), FrameCut 0.26.2.
 - No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
 
 ## 1.199.1, 2026-12-25

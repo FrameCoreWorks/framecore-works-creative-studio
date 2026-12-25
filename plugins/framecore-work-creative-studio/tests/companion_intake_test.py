@@ -58,6 +58,17 @@ class Intake(unittest.TestCase):
             self.assertEqual(entry['outputs'][0]['review'], 'not_reviewed')
             self.assertEqual(entry['outputs'][0]['sha256'], hashlib.sha256(b'wav').hexdigest())
 
+    def test_framecut_bundle_cannot_answer_a_transcription_request(self):
+        provider = dict(plugin='framecut', version='0.26.2', capability='framecut', operation='transcribe')
+        _, doc = self.result(provider=provider, status='partial', commands_run=[
+            {'argv': ['framecut.py', 'verify', '--bundle', 'cut'], 'exit_code': 0}])
+        self.assertEqual(intake.check(doc, self.dir)['errors'][0]['code'], 'OPERATION_MISMATCH')
+        provider['operation'] = 'render'
+        self.assertEqual(intake.check(doc, self.dir)['status'], 'PASS')
+        provider['operation'] = 'transcribe'
+        doc['commands_run'][0]['argv'] = ['framecut.py', 'transcribe', 'project.json']
+        self.assertEqual(intake.check(doc, self.dir)['status'], 'PASS')
+
     def test_changed_or_missing_output_bytes_fail(self):
         path, _ = self.result()
         (self.dir / 'hit.wav').write_bytes(b'changed')
@@ -261,6 +272,14 @@ class Intake(unittest.TestCase):
         self.assertEqual(entry['outputs'][1]['role'], 'sidecar')
         for change in ({'technical_test_only': True}, {'rights_status': 'blocked'}, {'sha256': '0' * 64},
                        {'saved_path': 'other.wav'}, {'id': 'other'}, {'license': 'other'}):
+            self.assertFalse(ledger(**change)['placeable'], change)
+        doc['asset'].update(source_url='https://example.org/x', attribution='X by A',
+                            credits={'creator': 'A'}, selected_variant={'url': 'https://example.org/x.wav'})
+        row.update(source_page=doc['asset']['source_url'], attribution='X by A', creator='A',
+                   selected_variant=doc['asset']['selected_variant'])
+        self.assertTrue(ledger()['placeable'])
+        for change in ({'creator': 'B'}, {'attribution': 'X by B'}, {'source_page': 'https://example.org/y'},
+                       {'selected_variant': {'url': 'https://example.org/y.wav'}}):
             self.assertFalse(ledger(**change)['placeable'], change)
         licence['technical_test_only'] = True
         self.assertFalse(ledger()['placeable'])

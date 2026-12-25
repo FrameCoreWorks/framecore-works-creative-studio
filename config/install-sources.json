@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.200.0",
+  "version": "1.199.3",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 1071,
-      "sha256": "46dce894eea829e0c097251a7e987af86e70c8165e871ad162bf2efc4564a343"
+      "sha256": "15c44206e3fe409bcab55932fea26d686397eef4b61e681d44520e3529c30413"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2465,
-      "sha256": "108a35c49831d7fd3ee5fdad89a75e66ede316ef108fefc97b0fbdefe3563474"
+      "sha256": "6c624f49c6f7dadceafecb08da8359b8dc6fcdc3373a5c3423e317b297d676cb"
     },
     {
       "path": "LICENSE",
@@ -65,7 +65,7 @@
     {
       "path": "README.md",
       "bytes": 8644,
-      "sha256": "6000be531c732abac790ba7eecdabb74b959312d5eb3cde84eed87d67348bcb0"
+      "sha256": "09588c5fdd951a41138886977b01003b41746aa2d1919b517155c6cce96076d6"
     },
     {
       "path": "assets/logo.png",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "0c42bc1fabcdfee5f9773620a215a8f88b795c7ef6f6bca479cdb4287af4c015"
+      "sha256": "0dea516c2920d4444d41237b31f6e07673a8c20d836e3f02e13394e46b41b390"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 423514,
-      "sha256": "0dadb38302bb75ddc16abf188546a27bfaac22e96392f0fb7f6a8bcc4d42f820"
+      "bytes": 423393,
+      "sha256": "c778fc44222153a52e9532c8fb0631c28d87dbc9c1e5dd0a2733d0de5e89c7ac"
     },
     {
       "path": "docs/research-ledger.json",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2576,
-      "sha256": "22f3cc3d6ebe778bb2e1d32f9b4b13107c83534c91524047f9796f4b69f5e381"
+      "sha256": "2c3bc1f0776b24d017c431e47502be61e1da4da02c83816399f70bb35451d45e"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -1404,8 +1404,8 @@
     },
     {
       "path": "skills/delivery-documentation/scripts/companion_intake.py",
-      "bytes": 13240,
-      "sha256": "864930be2135defed989a4508fdd39602e72b94f1fdbebcdfb5599b8a7c8d401"
+      "bytes": 14219,
+      "sha256": "6fc339f50b547aa7c08c632973876b557a7261187644bb2cffae14c31f0ff0f9"
     },
     {
       "path": "skills/delivery-documentation/scripts/flash_check.py",
@@ -1860,7 +1860,7 @@
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
       "bytes": 3705,
-      "sha256": "5acbaf6d7ceefa78ba08ca39d37570a2ad230ddbc3161bb8fd471d312929c0ab"
+      "sha256": "65beb71dd53268de4d61246f08ee8d1ffdf75b9c20b137a872cf894b27be3614"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -2129,8 +2129,8 @@
     },
     {
       "path": "skills/pipeline-core/references/companion-routing.md",
-      "bytes": 22062,
-      "sha256": "111c886ef62833a4dec5cda5a4175cb01930c54be68d7e972f313e6f2b2d0feb"
+      "bytes": 21932,
+      "sha256": "c3b3ed0d4e99324c35c483cd7032a8819ba3c12f3dde50b1e5660d0c54a72b57"
     },
     {
       "path": "skills/pipeline-core/references/craft-rules.md",
@@ -3349,8 +3349,8 @@
     },
     {
       "path": "skills/storyboard-sequence-architect/SKILL.md",
-      "bytes": 12376,
-      "sha256": "a8c40d24201c464febc604bbf21a7d1f4fe7b123385e07c4cdd53f437445c16c"
+      "bytes": 12057,
+      "sha256": "e6d3cc20b55f48a1871244fb8883c1538a820d21b6563f9f48ee17458d00fcc4"
     },
     {
       "path": "skills/storyboard-sequence-architect/agents/openai.yaml",
@@ -3439,13 +3439,13 @@
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste/README.md",
-      "bytes": 5254,
-      "sha256": "6739f3ea36fb51257fbdb1742dc114698de95d9f7cf1cbafc8bf10487420bf5c"
+      "bytes": 5681,
+      "sha256": "725dc18ebb9c75b30779ae9c57108e3f118ac73289c3d4de1495609ac0fbf08a"
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste/taste.py",
-      "bytes": 18825,
-      "sha256": "d0df5bd4960f84b649210c01c8b6ed5fe6c34aabe312010fddb9f4775827d15b"
+      "bytes": 23360,
+      "sha256": "480df7f01d6cb66d03c30f10786fbf7fc0a778faedb24b16919c74db778c82a8"
     },
     {
       "path": "skills/studio-workstyle-profile/assets/taste-profile.example.json",
@@ -3600,7 +3600,7 @@
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 31979,
-      "sha256": "d506b72033ba8709f926d047a39c744f41b07dabe51e91214f2c05fe274fca73"
+      "sha256": "5e4f2842c3548603221987a1d75e71aad9e1d88aa86f2b9a0afb1cf4f50f5eb6"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -3650,7 +3650,7 @@
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.json",
       "bytes": 43949,
-      "sha256": "f0250c38cffa07edfa84ed6d08bd073d70612a9abb1fde65b220c604b3b70575"
+      "sha256": "0d20aefc7a801ff15ff307018a693ca59b659a57277431cc640e58b6a358b1d6"
     },
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.py",
@@ -3794,8 +3794,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/references/routing-boundaries.md",
-      "bytes": 19865,
-      "sha256": "212cd3cf8cca2e5b1fc92788a9a73fefe26ead38762e828b46d2da36fc6780b5"
+      "bytes": 19073,
+      "sha256": "ba57dafb11b13ea3151d7799bd299cc9aae121a4be80d94f0fa329878297c08a"
     },
     {
       "path": "skills/workflow-orchestrator/references/skill-finder.md",
@@ -3894,8 +3894,8 @@
     },
     {
       "path": "tests/companion_intake_test.py",
-      "bytes": 17455,
-      "sha256": "9a64b8ae637b1a3569a08b1f4d70f34e4c91675744c16bd90e213235b30d4fad"
+      "bytes": 18886,
+      "sha256": "ef7f2e77ece651e5a1f533406dedb1a1a6504fe8873d375188cf620461f64123"
     },
     {
       "path": "tests/craft_lint_test.py",
@@ -4059,8 +4059,8 @@
     },
     {
       "path": "tests/taste_test.py",
-      "bytes": 9667,
-      "sha256": "2962eb3a319cfa9353358eea0f38393eec279d2972153caaf14d7e0b424b4eba"
+      "bytes": 19042,
+      "sha256": "4c37357302a17778b3b9a270da6f65056815c8a137236ef363c18d2018303577"
     },
     {
       "path": "tests/team_test.py",
