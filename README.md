@@ -66,7 +66,7 @@ Each guide also holds the step-by-step terminal procedure, checks and updates fo
 
 ## For advanced users
 
-Companion versions Studio was checked with (25 December 2026): FrameMotion 0.53.6, FrameCut 0.26.5, Toolbox 1.25.4 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.3 (pinned by this marketplace).
+Companion versions Studio was checked with (25 December 2026): FrameMotion 0.53.8, FrameCut 0.28.0, Toolbox 1.25.4 (these three follow their repository's `main` in this marketplace, so you may get a newer one), Open Assets 0.15.4 (pinned by this marketplace).
 
 Source version: **1.199.5**. [Release status](RELEASE_STATUS.md) · [Changelog](CHANGELOG.md) · [Full Studio documentation](plugins/framecore-work-creative-studio/README.md) · [Maintaining the repository](docs/maintaining.md) (layout, checks and packaging) · [Verification record](VERIFICATION.md)
 

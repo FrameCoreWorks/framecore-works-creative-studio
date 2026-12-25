@@ -198,10 +198,10 @@
       "id": "framecore-open-assets",
       "name": "FrameCore Open Assets",
       "repository": "https://github.com/FrameCoreWorks/framecore-open-assets",
-      "reviewed_commit": "971aa91ca52e301e16c14a578eb39ccfcae7f341",
+      "reviewed_commit": "fafdf05969b8c4ca51e045a6276dbce2cb6881a4",
       "package": {
         "name": "framecore-open-assets",
-        "version": "0.15.3"
+        "version": "0.15.4"
       },
       "license": "Apache-2.0 (plugin); per-asset rights",
       "kind": "native plugin",
@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "5926fcb461f401b601d723a03e04ef9dbcab8bd0",
+      "reviewed_commit": "7af7ec4eeb1eb927c44b398b30fbc995caa11c50",
       "package": {
         "name": "framemotion",
-        "version": "0.53.6"
+        "version": "0.53.8"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
@@ -323,10 +323,10 @@
       "id": "framecut",
       "name": "FrameCut",
       "repository": "https://github.com/FrameCoreWorks/framecut",
-      "reviewed_commit": "70beb9737857b62961259bb3e359bddd83180fac",
+      "reviewed_commit": "706a091aa4a393848f82710e79c91e17d8356bdc",
       "package": {
         "name": "framecut",
-        "version": "0.26.5"
+        "version": "0.28.0"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",
