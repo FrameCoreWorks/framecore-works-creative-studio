@@ -1,0 +1,36 @@
+{
+  "version": "1.199.5",
+  "change_id": "CC-20261225-10",
+  "origin": "cloud-code",
+  "commit": "adc042efd4d68d4a83d92a13998ed6db73514e5a",
+  "package_commit": "adc042efd4d68d4a83d92a13998ed6db73514e5a",
+  "release_url": "https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.5",
+  "workflows": [
+    {
+      "id": 51763041792,
+      "name": "Refresh current release notes",
+      "branch": "main",
+      "conclusion": "success"
+    },
+    {
+      "id": 51763041762,
+      "name": "Check Studio sources",
+      "branch": "main",
+      "conclusion": "success"
+    },
+    {
+      "id": 51763041760,
+      "name": "Publish verified Studio release",
+      "branch": "main",
+      "conclusion": "success"
+    }
+  ],
+  "plugin_zip_sha256": "bac4ad5883354f302eb66697d71858c3b7a9b5ba5b2d3ddb12db3a6e13418818",
+  "plugin_zip_matches_local": true,
+  "plugin_zip_matches_tag_tree": "809 of 809 files byte-identical to v1.199.5:plugins/framecore-work-creative-studio/",
+  "plugin_inventory_sha256": "8a9ee0a2b4c8fc5e5c94c9acd79e98ca23c8eb86cc7703042b98d5bcf5265e8d",
+  "plugin_inventory_matches_local": true,
+  "published_skill_yaml": "32 SKILL.md frontmatters in the downloaded plugin ZIP parse with PyYAML",
+  "hosted_plugin": "pending (separate guarded update and readback required)",
+  "host_behavior": "NOT_RUN"
+}
