@@ -1860,7 +1860,7 @@
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
       "bytes": 3705,
-      "sha256": "0878434e0cc8def0d20a447490b1bb7cf6c962c1b28fdd08408d3cbb1add4d23"
+      "sha256": "5acbaf6d7ceefa78ba08ca39d37570a2ad230ddbc3161bb8fd471d312929c0ab"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -3650,7 +3650,7 @@
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.json",
       "bytes": 43949,
-      "sha256": "55e63fc5fdbb408e382ae870651548d74aeed4e4ec20513af9d8fecae9ef019f"
+      "sha256": "f0250c38cffa07edfa84ed6d08bd073d70612a9abb1fde65b220c604b3b70575"
     },
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.py",
