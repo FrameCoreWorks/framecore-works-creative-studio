@@ -2350,3 +2350,10 @@ Cross-host state:
 - GitHub: synchronized. `main` at `64f5551`; workflows Refresh current release notes 51614130967, Check Studio sources 51614130930, Publish verified Studio release 51614130947: success; [v1.199.0](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.0) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.0.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CX-20261225-01
+
+- Origin codex, local integration review. Baseline `2f260835a98fac2e552fd8dd0b3973bae9335c18`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- Clip review rejected fractional rate inputs. Compare explicit fractions exactly and keep decimal tolerance.
+- Verification passed the canonical validator and the clip review suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

@@ -3589,8 +3589,8 @@
     },
     {
       "path": "skills/video-prompt-architect/scripts/clip_review.py",
-      "bytes": 13329,
-      "sha256": "7ec4246de8d1e3d70325e551b8fdb16da50a7ec166cc6e023a6282d5aedae1ec"
+      "bytes": 13905,
+      "sha256": "9980ee0d175a84981f96b407818408d88ea67e64a41e47ff605a4fa414aa70ee"
     },
     {
       "path": "skills/video-prompt-architect/scripts/prompt_pack.py",
@@ -3889,8 +3889,8 @@
     },
     {
       "path": "tests/clip_review_test.py",
-      "bytes": 6833,
-      "sha256": "afc89340f715cb455df728304235921dad71df5a2d0b18b68f360e387035708e"
+      "bytes": 7491,
+      "sha256": "02d5be7d1dc4bb81b10cc91fd2590c61c6d6e0baf7442a9d563ed58e97e74bac"
     },
     {
       "path": "tests/companion_intake_test.py",
