@@ -19,6 +19,8 @@ Describe the first state, the action that changes it, and the viewer's resulting
 
 Use the [premise/proof worksheet](../assets/premise-proof-worksheet.md) only when the ambiguity is material. A missing exclusive selling point does not prevent an authored composition. A missing claimed capability does prevent treating that capability as fact.
 
+For one open concept of a product shot, try making the physical proof and the human stake share a detail ([one detail, two jobs](../../pipeline-core/references/ideation-method.md#one-detail-two-jobs-stills-and-product-shots)). Put it beside the simplest direct demonstration and prefer the direct one when the second reading hides the operating step. Never give the product an unverified capability to complete the idea.
+
 ## Give each requested asset a different job
 
 Retain the campaign's memory cue, truth limits and exact selected copy. Then decide what each actual requested asset lets its viewer notice or do. A close-detail version can establish an observable mechanism; a contextual version can establish use; a static key visual can hold the memorable relation. Do not invent a funnel, placement, duration or extra deliverable.

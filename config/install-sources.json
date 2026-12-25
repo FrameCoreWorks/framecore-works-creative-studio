@@ -1064,8 +1064,8 @@
     },
     {
       "path": "skills/commercial-video-campaign-director/references/applied-premise-and-proof.md",
-      "bytes": 3621,
-      "sha256": "bf0f03d5d436063c1dd8c1f82ef40a78983a2bc82667b368eb914ebd2afc48cb"
+      "bytes": 4043,
+      "sha256": "38e844fb0ccf7d5dc703d037f61870afaa7bc62cd7e16b223a0d2d84166c5310"
     },
     {
       "path": "skills/commercial-video-campaign-director/references/campaign-direction-method.md",
@@ -2174,8 +2174,8 @@
     },
     {
       "path": "skills/pipeline-core/references/ideation-method.md",
-      "bytes": 24402,
-      "sha256": "f1d952ae3233b6da825fced2be7d709479596b184cc03ad4d0bd65f22c9a0498"
+      "bytes": 26244,
+      "sha256": "a28b872feb00c7ac33502bbf1cd43273e3171d17b61572cc369bcce98a9a2bf4"
     },
     {
       "path": "skills/pipeline-core/references/inference-reasoning-methods.md",
@@ -2439,8 +2439,8 @@
     },
     {
       "path": "skills/static-graphic-design-creator/SKILL.md",
-      "bytes": 27518,
-      "sha256": "dada7d561ba06511bc55f9ac574d2a9cae032d4a0d330235b0d30e3696d43d40"
+      "bytes": 27966,
+      "sha256": "dd0e7324bb53f3d4cf0fa66136725d451298e18ac6610f53923097157f8985d7"
     },
     {
       "path": "skills/static-graphic-design-creator/agents/openai.yaml",
