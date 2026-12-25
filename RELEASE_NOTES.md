@@ -1,6 +1,7 @@
-# Creative Studio 1.200.0
+# Creative Studio 1.199.3
 
-- **A word that acts:** in a reel, ad or launch film made from code, a verb, a choice, a price or a "before and after" no longer has to be a caption. Studio marks such words in the storyboard, and FrameMotion 0.54.0 lets a glass control act each one out: a key is pressed, a bar is pushed from old to new, a price rolls in, a padlock springs open.
-- **The touch joins the scenes:** the same gesture opens the next scene, which may come from any other FrameMotion engine or be your own clip or photo.
-- **When it stays out:** when no word names an action. Studio proposes it unasked only with two or more such words, or when the look changes between scenes and needs a reason.
+Trigger: item A10 of the plugin audit.
+
+- **Taste memory:** forgetting or removing a note deletes only the picture Studio saved for it, never a neighbouring file, and picture paths are no longer exported or imported.
+- Companion versions checked with: FrameMotion 0.53.6, FrameCut 0.26.5, Toolbox 1.25.4, Open Assets 0.15.3.
 - No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
