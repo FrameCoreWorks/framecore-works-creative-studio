@@ -21,10 +21,10 @@
       "recommendation_priority": "second",
       "name": "FrameCore Works Toolbox",
       "repository": "https://github.com/FrameCoreWorks/framecore-works-toolbox",
-      "reviewed_commit": "63baa275bcbdb15286f93268f953e77d4bf3c51b",
+      "reviewed_commit": "bd83b603cf2889800e3504885a29c2b435d6ddf5",
       "package": {
         "name": "toolbox",
-        "version": "1.25.3"
+        "version": "1.25.4"
       },
       "license": "Toolbox: FrameCore Works; Earshot engine MIT (Leon Lin); each catalog entry its own",
       "kind": "native plugin",
@@ -198,10 +198,10 @@
       "id": "framecore-open-assets",
       "name": "FrameCore Open Assets",
       "repository": "https://github.com/FrameCoreWorks/framecore-open-assets",
-      "reviewed_commit": "3c3d662badddbdac49f2870204c74f20ea326c88",
+      "reviewed_commit": "971aa91ca52e301e16c14a578eb39ccfcae7f341",
       "package": {
         "name": "framecore-open-assets",
-        "version": "0.15.2"
+        "version": "0.15.3"
       },
       "license": "Apache-2.0 (plugin); per-asset rights",
       "kind": "native plugin",
@@ -259,10 +259,10 @@
       "id": "framemotion",
       "name": "FrameMotion",
       "repository": "https://github.com/FrameCoreWorks/framemotion",
-      "reviewed_commit": "ed3f3fcf7ba313535845c170f518468f865a992b",
+      "reviewed_commit": "56a8679cfd48d608c5d6d5a2f9d9c16395c73ce1",
       "package": {
         "name": "framemotion",
-        "version": "0.53.4"
+        "version": "0.53.5"
       },
       "license": "Apache-2.0",
       "kind": "native plugin",

@@ -122,6 +122,15 @@ def production_pair(doc, outputs, base):
         return False
     if not isinstance(row, dict) or row.get('technical_test_only') is not False:
         return False
+    # The same item can have multiple renditions. Do not use a credit or rendition
+    # from a different receipt, even if the media and sidecar hashes both match.
+    credits = asset.get('credits', {})
+    if not isinstance(credits, dict) or credits.get('creator') != row.get('creator'):
+        return False
+    for key, field in (('source_url', 'source_page'), ('attribution', 'attribution'),
+                       ('selected_variant', 'selected_variant')):
+        if asset.get(key) != row.get(field):
+            return False
     rights = licence.get('rights_status')
     if rights != 'eligible' and not (rights == 'review_sa' and licence.get('share_alike_accepted') is True
                                      and row.get('share_alike_accepted') is True):
@@ -160,6 +169,12 @@ def check(doc, base, request=None):
             fail('UNKNOWN_PROVIDER', f'{provider["operation"]!r} is not a {provider["plugin"]}/{provider["capability"]} task operation')
     for code, detail in request_mismatches(doc, request, base) if request is not None else ():
         fail(code, detail)
+    # FrameCut 0.26.2 copied the requested operation onto its render-only receipt.
+    commands = doc['commands_run']
+    if (provider['plugin'] == 'framecut' and provider['operation'] != 'render'
+            and doc['status'] in ('succeeded', 'partial') and len(commands) == 1
+            and commands[0]['argv'][:3] == ['framecut.py', 'verify', '--bundle']):
+        fail('OPERATION_MISMATCH', 'A FrameCut render bundle only verifies a render')
     # Whoever builds does not grade: a success over the result's own failed check is refused (K-1).
     failed = [e.get('check') for e in doc.get('verification_evidence') or [] if e.get('result') == 'fail']
     if failed and doc['status'] in ('succeeded', 'partial'):

@@ -1404,8 +1404,8 @@
     },
     {
       "path": "skills/delivery-documentation/scripts/companion_intake.py",
-      "bytes": 13240,
-      "sha256": "864930be2135defed989a4508fdd39602e72b94f1fdbebcdfb5599b8a7c8d401"
+      "bytes": 14219,
+      "sha256": "6fc339f50b547aa7c08c632973876b557a7261187644bb2cffae14c31f0ff0f9"
     },
     {
       "path": "skills/delivery-documentation/scripts/flash_check.py",
@@ -1860,7 +1860,7 @@
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
       "bytes": 3705,
-      "sha256": "5acbaf6d7ceefa78ba08ca39d37570a2ad230ddbc3161bb8fd471d312929c0ab"
+      "sha256": "0e23b07f807d3fc9a996ec422fc0eae3bc0ba60e95553dc3ab01f1763c685be2"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -3650,7 +3650,7 @@
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.json",
       "bytes": 43949,
-      "sha256": "f0250c38cffa07edfa84ed6d08bd073d70612a9abb1fde65b220c604b3b70575"
+      "sha256": "533f50f8f9a7a0bc0d98557d965470b54bbb75c0ddbac4534edbd5f1dc2bc6ba"
     },
     {
       "path": "skills/workflow-orchestrator/assets/extensions/extensions.py",
@@ -3894,8 +3894,8 @@
     },
     {
       "path": "tests/companion_intake_test.py",
-      "bytes": 17455,
-      "sha256": "9a64b8ae637b1a3569a08b1f4d70f34e4c91675744c16bd90e213235b30d4fad"
+      "bytes": 18886,
+      "sha256": "ef7f2e77ece651e5a1f533406dedb1a1a6504fe8873d375188cf620461f64123"
     },
     {
       "path": "tests/craft_lint_test.py",
