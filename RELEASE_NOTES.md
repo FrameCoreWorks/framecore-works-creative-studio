@@ -1,10 +1,7 @@
-# Creative Studio 1.199.1
+# Creative Studio 1.199.2
 
-Trigger: the owner's full review of the plugins (Codex GPT-6.3 Astra analysis, reviewed patch by patch).
+Trigger: hostile post-release review of 1.199.1.
 
-- **Frame rates:** clip review and delivery checks handle fractional rates such as 29.97 and flag invalid specifications.
-- **Locked words stay:** editing project text keeps approved lines unless you ask to change them.
-- **Outside viewer:** Studio reviews by itself by default and asks before starting a helper; a fresh reading is tied to the film it saw.
-- **Intake and setup:** a companion result is placed only with its matching source record, and the installer finds a renamed copy of Studio.
-- Open Assets pin moved to 0.15.2.
+- **Asset credit:** an Open Assets result is placed only when its credit line, source and rendition match the saved source record.
+- Companion versions checked with: FrameMotion 0.53.5, Toolbox 1.25.4, Open Assets 0.15.3 (pin moved), FrameCut 0.26.2.
 - No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.

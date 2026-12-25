@@ -1,6 +1,6 @@
 # FrameCore Works Creative Studio
 
-Version: 1.199.1.
+Version: 1.199.2.
 
 Creative Studio is a plugin for Claude, Codex and ChatGPT that works with you on ideas, ads, video, motion graphics, graphics, writing, music and sound. You choose and direct. Studio plans the work, writes it, and where the assistant can run code it also makes the file. This page is the map of the package; the [repository README](https://github.com/FrameCoreWorks/framecore-works-creative-studio#readme) introduces the product and the [full feature list](https://github.com/FrameCoreWorks/framecore-works-creative-studio/blob/main/docs/features.md) describes every part.
 
