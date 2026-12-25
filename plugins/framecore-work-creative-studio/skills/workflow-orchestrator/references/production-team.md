@@ -2,8 +2,8 @@
 
 Studio and its companions cover the jobs of a full advertising, film and publicity company. Two ways to use them, one at a time:
 
-- **One agent (default).** You do every job yourself, one after another, with the owner skill of each job. Nothing to switch on, no extra cost. Never start helpers in this mode because a task looks big.
-- **Team mode.** Several agents work at once, each with one role. Only on the user's explicit wish: option `7` of the welcome, "team mode", "tryb zespołu", "use several agents", "uruchom agentów". It ends with "one agent" / "jeden agent", and at the end of the project. Both can be said at any moment; the work done so far stays.
+- **One agent (default).** You do every job yourself, one after another, with the owner skill of each job. Nothing to switch on, no extra cost. Start no helpers in this mode. Review the work yourself and call it a self-check.
+- **Team mode.** Only on the user's explicit wish and after cost approval do several agents work together, each with one role. Option `7` explains the cost and starts nobody. Team requests include "team mode", "tryb zespołu", "use several agents", "uruchom agentów". It ends with "one agent" / "jeden agent", and at the end of the project. Both can be said at any moment; the work done so far stays.
 
 ## Who does what
 
@@ -28,11 +28,11 @@ With one agent, still think through the roles a project needs and say in one lin
 
 1. **Check the host.** Team mode needs a tool that starts helpers (in Claude Code the Agent or Task tool). When there is none, or the user's settings forbid it, say so and play the roles one after another: "Here I can only play the roles in turn. It is one voice, so treat the review as a self-check." Never describe a role you played as a separate agent.
 2. **Settle the brief alone.** Ask what is missing and write the [project passport](../../pipeline-core/assets/passport/README.md) (`passport.py init`, then `set`; do not write the file by hand) before anyone starts; helpers know only what is written.
-3. **Show the crew card and wait for yes:** which helpers (three to five for one stage), what each hands in, how many run in all, and the cost in plain words: "about four to five times the usage of one agent for one round of ideas, more for a whole production". When the user already named the team and accepted the cost in the same message, show the card and go on. A new stage gets a new card, in one line.
+3. **Show the crew card and wait for yes:** which helpers (three to five for one stage), what each hands in, how many run in all, and the cost in plain words: "about four to five times the usage of one agent for one round of ideas, more for a whole production". When the user already named the team and accepted the cost in the same message, show the card and go on. A new stage gets a new card and its own yes. Include every reviewer in the count and cost. A decline or "one agent" means no more starts.
 4. **Pick the room.** `team.py rooms` lists small crews: idea, music video, film preparation, campaign, shoot, launch, second opinion. `team.py plan <room>` prints the crew and how that room works; follow its note. Take away every role whose result nobody will use. More people than five at once, or more than one round of repairs, only when the user asks for it.
-5. **Give each helper a written brief** with `team.py brief <role> --task "..." --out <file> --passport <file>`, one file per helper. Helpers of one wave start together and never edit the same file. The host's default model is fine; a cheaper one suits collecting facts, not writing.
+5. **Give each helper a written brief** with `team.py brief <role> --task "..." --out <file> --passport <file>`, one file per helper. For an asset scout, supply search results and ask for a shortlist. The lead handles verification and keeps each downloaded asset with its source record. Helpers of one wave start together and never edit the same file. The host's default model is fine; a cheaper one suits collecting facts, not writing.
 6. **You are the lead.** You alone talk to the user, change the passport and decide. Read every result yourself, choose, and join them into one voice; do not paste five reports. For ideas, write your own first, then compare all of them; an idea does not win because a helper made it or because it is the easiest to explain. When two helpers disagree, name it and decide by the brief. Check their facts and open their files: "done" is a claim.
-7. **Fresh eyes last.** The cold viewer gets the finished thing without author or explanation, and somebody who did not make it. For a film, prepare it with the [outside viewer](../../pipeline-core/assets/outside-viewer/README.md).
+7. **Fresh eyes last.** Only a cold viewer included in the approved crew gets the finished work, without author or explanation. For a film, prepare it with the [outside viewer](../../pipeline-core/assets/outside-viewer/README.md).
 8. **Report** in a few lines: the result, who changed what, what was thrown away, how many helpers ran, the tokens when the host shows them, and what nobody checked.
 
 ## When a team helps

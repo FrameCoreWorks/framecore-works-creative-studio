@@ -1,7 +1,10 @@
-# Creative Studio 1.199.0
+# Creative Studio 1.199.1
 
-- **Outside viewer:** when a film is finished, or when you ask how strangers will see it, Studio shows it to a fresh agent that was told nothing: no title, no brief, only timed frames. You get what it understood, the second at which it would scroll on and why, and what it remembers, beside what you meant. Then at most two proposed changes; you decide.
-- **The bar:** tell Studio that a finished piece amazed you and it keeps it in taste memory as the level, with your reason and a picture. Before you see new directions, each is held beside it: the level is taken, never the subject or the look. Work that disappointed you can mark the other end. All of it stays on your own computer, after your yes.
-- **The cost:** one viewer reads about 30,000 tokens in a quarter of a minute. Ideas made against a bar took about 1.6 times the output tokens and nearly twice the time.
-- **Tried** ([trial](verification/host-evals/2026-12-24-1.199.0-outside-viewer-and-bar-trial.json)): eight films with two viewers each, who told the same story every time; the second of leaving is a place to look, not a forecast. In a blind comparison on four invented briefs a model judge would present the set made with the bar in 15 of 16 judgements; on fit to the brief the sets were level (7 of 16). No people judged the ideas.
+Trigger: the owner's full review of the plugins (Codex GPT-6.3 Astra analysis, reviewed patch by patch).
+
+- **Frame rates:** clip review and delivery checks handle fractional rates such as 29.97 and flag invalid specifications.
+- **Locked words stay:** editing project text keeps approved lines unless you ask to change them.
+- **Outside viewer:** Studio reviews by itself by default and asks before starting a helper; a fresh reading is tied to the film it saw.
+- **Intake and setup:** a companion result is placed only with its matching source record, and the installer finds a renamed copy of Studio.
+- Open Assets pin moved to 0.15.2.
 - No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.

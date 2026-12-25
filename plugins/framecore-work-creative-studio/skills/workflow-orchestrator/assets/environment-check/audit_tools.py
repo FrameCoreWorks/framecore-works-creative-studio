@@ -354,7 +354,11 @@ def probe(tool, args, interpreters, roots, npm_results):
         return absent('unknown' if any(p.get('error') for p in interpreters) else 'missing',
                       'imageio-ffmpeg did not expose a verified bundled executable.')
     if kind == 'browser':
-        return probe_binary(tool, browser_paths(tool, args, npm_results))
+        result = probe_binary(tool, browser_paths(tool, args, npm_results))
+        if result['status'] == 'ok':
+            result['evidence'] = ('Browser version only. Check the first rendered image before promising pictures. '
+                                  'If capture fails, describe the directions in words.')
+        return result
     if kind == 'animate':
         return probe_animate(args)
     return absent('unknown', 'No implemented probe for this kind.')
@@ -424,5 +428,6 @@ def text(data):
         lines.append('Compatibility review: ' + item['reason'])
     if data['final']['verdict'] == 'limited':
         lines.append('Missing tools are not a fault here: Studio installs them for the current conversation when a task needs them (README: Session installs on demand).')
+    lines.append('This verdict covers the full tool inventory. Check which tools the current task needs. No render was tested.')
     lines.append('FINAL: ' + data['final']['verdict'].upper())
     return '\n'.join(lines)

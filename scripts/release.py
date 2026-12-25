@@ -139,10 +139,10 @@ def parse_checks(log):
     return {'node': node, 'python': {name: {'tests': n, 'skipped': skipped} for name, (n, skipped) in zip(names, ran)}}
 
 
-def summary_text(checks, browser):
+def summary_text(checks):
     node = checks['node']
     skipped = node.get('skipped', 0)
-    parts = [f"{node.get('tests')} Node tests ({node.get('pass')} passing" + (f", {skipped} opt-in browser tests skipped there" + (f" and run separately: {browser} passing in the browser run" if browser else '') if skipped else '') + ')']
+    parts = [f"{node.get('tests')} Node tests ({node.get('pass')} passing, {skipped} skipped)"]
     parts += [f"{c['tests']} {name}" + (f" ({c['skipped']} skipped; see the suite log for reasons)" if c['skipped'] else '') for name, c in checks['python'].items()]
     return ', '.join(parts)
 
@@ -152,16 +152,9 @@ def run_checks():
     canonical = validator['canonical']
     if validator['status'] != 'PASS':
         raise ReleaseError('canonical validator: ' + json.dumps(canonical.get('errors'))[:1500])
-    env = {key: value for key, value in os.environ.items() if key != 'MOTION_REVIEW_BROWSER'}  # browser suite runs once, below
-    log = run('bash', 'scripts/check_all.sh', env=env, timeout=3600)
+    log = run('bash', 'scripts/check_all.sh', timeout=3600)
     checks = parse_checks(log.stdout + '\n' + log.stderr)
-    browser = None
-    if os.environ.get('MOTION_REVIEW_BROWSER'):
-        done = run('node', '--test', '--test-concurrency=1', f'{PACKAGE}/tests/motion-toolkit.test.mjs', timeout=3600)
-        stats = parse_checks(done.stdout)['node']
-        if stats.get('fail'):
-            raise ReleaseError(f'browser run: {stats}')
-        browser = stats.get('pass')
+    browser = None  # Keep the release JSON field. The motion suite now belongs to FrameMotion.
     claude = None
     if run('which', 'claude', check=False).returncode == 0:
         run('claude', 'plugin', 'validate', PACKAGE, '--strict')
@@ -208,7 +201,7 @@ def scope_record(old, new, change_id, note, owner_removed=()):
 
 
 def update_records(old, new, change_id, args, canonical, checks, browser, claude, scope, baseline):
-    summary = summary_text(checks, browser)
+    summary = summary_text(checks)
     release = {
         'version': new, 'date': today(), 'baseline': baseline, 'change_id': change_id, 'origin': origin_agent(),
         'environment': os.environ.get('STUDIO_RELEASE_ENVIRONMENT', 'Development environment not reported'),
@@ -216,8 +209,7 @@ def update_records(old, new, change_id, args, canonical, checks, browser, claude
             {'command': f'node {PACKAGE}/scripts/validate-studio.mjs', 'status': 'PASS', 'files': canonical['files'], 'owners': canonical['owners'],
              'planned_cases': canonical['evaluations']['total_planned'], 'executed': canonical['evaluations']['executed'], 'warnings': canonical.get('warnings')},
             {'command': 'bash scripts/check_all.sh', 'status': 'PASS', 'node': checks['node'], 'python': checks['python']},
-        ] + ([{'command': 'MOTION_REVIEW_BROWSER=<local chromium> node --test motion-toolkit.test.mjs', 'status': 'PASS', 'tests': browser}] if browser else [])
-          + ([{'command': f'claude plugin validate --strict (plugin and marketplace, Claude Code {claude})', 'status': 'PASS'}] if claude else []),
+        ] + ([{'command': f'claude plugin validate --strict (plugin and marketplace, Claude Code {claude})', 'status': 'PASS'}] if claude else []),
         'review': args.summary, 'source': args.title, 'github_publication': 'NOT_RUN', 'host_behavior': 'NOT_RUN',
     }
     write(f'verification/release-{new}.json', json.dumps(release, indent=2, ensure_ascii=False) + '\n')

@@ -69,7 +69,7 @@ An idea becomes a direction when it has a mechanism: something changes, and the 
 
 - Three by default; respect a number the user gives. Directions differ in mechanism (what happens) and in source (which lens), not in palette, font or effect.
 - They differ in argument too: for each, write in one sentence what the viewer concludes. If two of these sentences could swap places, rebuild one around another truth of the brief; a new metaphor, name or reveal order on the same argument is not a new direction.
-- At most one direction uses the category's defaults, and it is labelled as the deliberate classic. One is the [wild one](#the-wild-one), always.
+- At most one direction uses the category's defaults, and it is labelled as the deliberate classic. Include the [wild one](#the-wild-one) unless excluded below.
 - Each in one sentence: what we see, what happens, why it fits this client. The look (palette, type, style) follows from the idea, never from the category.
 - For several assets (a poster, a reel and a logo animation), each direction covers all of them, so the user chooses one idea for the whole campaign.
 
@@ -123,13 +123,13 @@ Many people do not invent from nothing but are very good at joining, swapping an
 Use when the user asks to look at an idea from the side, to check it or to find another way ("spójrz na to z boku"); on your own recommended direction before a costly build; and when work has gone round in circles. Not on every small task, and never to reopen an idea the user has settled: then only flag what will not work.
 
 1. **Strip it.** Write the idea as a card of at most 60 words: what is seen, what happens, how it ends. No author, no title, no reasons, no praise. Everything that lives only in your explanation is now gone; if the card is dull, the explanation was the good part.
-2. **Read it cold.** Where the host has subagents and the user's settings allow one, give a fresh one only the card and the questions, without saying whose it is; a named author shifts a model's verdict ([EMNLP Findings 2026](https://aclanthology.org/2026.findings-emnlp.1571.pdf)). Otherwise do it yourself and call it a self-check, not an independent opinion. Questions: What did I just see? What is it for? Where would I stop watching? Have I seen it before, and where? What do I remember tomorrow?
+2. **Read it cold.** Only after the user chooses a team and approves the crew and cost, give an assigned cold viewer only the card and the questions, without saying whose it is; a named author shifts a model's verdict ([EMNLP Findings 2026](https://aclanthology.org/2026.findings-emnlp.1571.pdf)). Otherwise do it yourself and call it a self-check, not an independent opinion. Questions: What did I just see? What is it for? Where would I stop watching? Have I seen it before, and where? What do I remember tomorrow?
 3. **Solve it another way.** From three positions, one sentence each: someone from a distant trade who has the same problem (how does a lighthouse, a goalkeeper or a baker do it?); the opposite, which gets the effect by removing the strongest element; the poor version, with a tenth of the budget and one evening. One of these often exposes what the idea really needs.
 4. **Decide.** Say one of three things plainly: *keep it* (and the one thing to protect), *turn it* (the same idea with one change, named), or *replace it* (the better solution in two sentences and what would be lost). Do not invent a flaw to look thorough; "keep it" is a full answer. The user decides.
 
 Comparing several ideas blind: put them on cards of equal length, in random order, without numbers of preference, and read them again in the reverse order; an order change that flips the winner means there is no winner yet. A model judging ideas prefers its own polish and agrees with people only in part, so the result is advice, and the user's choice is the evidence.
 
-A finished film is read cold in the same way with the [outside viewer](../assets/outside-viewer/README.md): timed frames, no title, no brief.
+For a finished film follow the [outside viewer](../assets/outside-viewer/README.md): timed frames, no title, no brief.
 
 ## Build it in the medium
 

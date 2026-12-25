@@ -51,6 +51,15 @@ WIRING = {
 
 
 class KnowledgeWiring(unittest.TestCase):
+    def test_startup_references_follow_the_entry_style_and_current_menu(self):
+        for name in ('skills/workflow-orchestrator/references/intake-and-reference-authority.md',
+                     'skills/pipeline-core/references/studio-integration-policy.md', 'docs/learning-mode.md'):
+            page = (PLUGIN / name).read_text(encoding='utf-8')
+            for phrase in ('`guided`', '`workflow`', 'one ready line', 'menu request'):
+                self.assertIn(phrase, page, name)
+            self.assertNotIn('2. Learning mode', page)
+            self.assertNotIn('five numbered choices', page)
+
     def test_every_integrated_reference_is_linked_from_its_owners(self):
         missing = []
         for target, entries in WIRING.items():

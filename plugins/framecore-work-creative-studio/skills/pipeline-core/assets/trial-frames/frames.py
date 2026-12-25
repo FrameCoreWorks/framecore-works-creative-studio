@@ -114,6 +114,8 @@ def problems(folder, data):
             found.append(f'{number}: {file} loads something from the network; put it next to the page')
         elif 'DRAW THE WOW MOMENT HERE' in content.decode('utf-8', 'replace'):
             found.append(f'{number}: {file} is still the empty page')
+    if data.get('wild') is False and wild:
+        found.append('safe-only sheet: leave "breaks" empty on every direction')
     if data.get('wild') is not False and len(wild) != 1:
         found.append('no wild direction; one of them must break a rule of the category, named in "breaks"' if not wild else
                      f'{len(wild)} wild directions ({", ".join(map(str, wild))}); keep one, so the user can compare')

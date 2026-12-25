@@ -84,6 +84,9 @@ class TrialFrames(unittest.TestCase):
             item['breaks'] = ''
         self.refused(data, 'no wild direction')
         data['wild'] = False
+        data['directions'][0]['breaks'] = 'Hidden product'
+        self.refused(data, 'safe-only sheet')
+        data['directions'][0]['breaks'] = ''
         self.assertEqual(frames.problems(self.folder, data), [])
 
     def test_a_missing_repeated_or_remote_picture_is_refused(self):

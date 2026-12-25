@@ -30,7 +30,7 @@ Keep it to one screen: decisions, not discussion. No prices, contacts, passwords
 ## Rules
 
 1. **The user's newest words win** over the file. Update the file, then work.
-2. **Only the user locks.** Record a choice in the user's words: `python3 passport.py decide "Direction 2 with the ending of 3" --about idea --reason "..." --lock idea`. A locked field changes only with `--user-said "..."`, which leaves a trace. Never invent that sentence.
+2. **Only the user locks.** Record a choice in the user's words: `python3 passport.py decide "Direction 2 with the ending of 3" --about idea --reason "..." --lock idea`. A locked field changes only with `--user-said "..."`, which leaves a trace. Never invent that sentence. When replacing `copy`, keep each locked line intact or quote the requested change with `--user-said`. Give new lines distinct IDs.
 3. **Propose, do not overwrite.** A plugin that needs another colour or word says so and asks; a detail inside its own craft it settles alone (`--by framemotion`).
 4. **Use the values.** `python3 passport.py look` prints the colours the way FrameMotion's film plan and `--look` take them; FrameCut puts the same `look` into its look card. In footage the frame decides first, and the colours picked from it go into the passport.
 5. **Compare before delivery.** `python3 passport.py compare plan.json page.html` lists colours outside the palette and locked words that are missing. A tint may be right; a second red usually is not. It reads text files, not pixels: the finished frames are still looked at.

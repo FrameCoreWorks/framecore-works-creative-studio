@@ -46,6 +46,30 @@ class PassportTest(unittest.TestCase):
         self.assertIn('Światła portu', self.run_it('show', cwd=deep))
         self.assertIn('already has a passport', self.run_it('init', '--title', 'Second', cwd=deep, code=2))
 
+    def test_locked_words_survive_list_edits_and_cannot_be_shadowed(self):
+        self.start()
+        title = {'id': 't', 'text': 'Harbour', 'locked': True}
+        self.run_it('add', 'copy', json.dumps(title))
+        before = self.doc()
+        for rows in ([], [dict(title, text='Port')], [dict(title, locked=False)],
+                     [dict(title, id='x')], [title, {'id': 't', 'text': 'Other'}]):
+            self.run_it('set', 'copy', json.dumps(rows), code=2)
+        self.run_it('add', 'copy', '{"id":"t","text":"Other"}', code=2)
+        self.run_it('set', 'copy', '[]', '--user-said', '   ', code=2)
+        self.assertEqual(self.doc(), before)
+        self.run_it('add', 'copy', '{"id":"end","text":"Draft"}')
+        self.run_it('set', 'copy', json.dumps([{'id': 'end', 'text': 'New'}, title]))
+        self.assertEqual(self.doc()['copy'][1], title)
+        self.run_it('set', 'copy', '[]', '--user-said', 'Remove both lines')
+        self.assertEqual(self.doc()['copy'], [])
+        self.assertEqual(self.doc()['decisions'][-1]['choice'], 'Remove both lines')
+
+    def test_locked_words_without_an_id_remain_protected(self):
+        self.start()
+        self.run_it('add', 'copy', '{"text":"Stay","locked":true}')
+        self.run_it('set', 'copy', '[]', code=2)
+        self.run_it('add', 'copy', '{"text":"More"}')
+
     def test_user_lock_holds_in_both_directions(self):
         self.start()
         self.run_it('decide', 'Kierunek 2', '--about', 'idea', '--lock', 'idea', '--lock', 'look.colors')
