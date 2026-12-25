@@ -1419,8 +1419,8 @@
     },
     {
       "path": "skills/delivery-documentation/scripts/studio_gate.py",
-      "bytes": 23649,
-      "sha256": "0d135d7ed86dae7fa5612f965d7b879e3dbb006d59640f7a505291e89c47ca89"
+      "bytes": 24576,
+      "sha256": "66c21cf88729faee993abc2aae02b4176c583de7747ef2c3dcd877d9ff9cba5b"
     },
     {
       "path": "skills/ecommerce-campaign-strategy-director/SKILL.md",
@@ -4049,8 +4049,8 @@
     },
     {
       "path": "tests/studio_gate_test.py",
-      "bytes": 12904,
-      "sha256": "2b200efafbcc8929a184b8a2a4e283b6fcda6c4656bb481d5e041e22c49ea08a"
+      "bytes": 13608,
+      "sha256": "330b051e3f3aa379d75e9368dc2bc7d33626d690560ad5d315279aecf937d8d2"
     },
     {
       "path": "tests/svg_wordmark_test.py",

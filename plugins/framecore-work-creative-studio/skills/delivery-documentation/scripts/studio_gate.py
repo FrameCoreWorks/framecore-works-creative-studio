@@ -30,6 +30,7 @@ import re
 import shutil
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 SCHEMA = 'studio-gate/1'
@@ -176,8 +177,24 @@ def check_format(info, spec, kind):
             problems.append(f'height {h}, spec {spec["height"]}')
         if spec.get('aspect') and h and abs(w / h - ratio_of(spec['aspect'])) > 0.01:
             problems.append(f'ratio {w}:{h}, spec {spec["aspect"]}')
-        if spec.get('fps') and abs(fps - float(spec['fps'])) > 0.01:
-            problems.append(f'{fps:.3f} fps, spec {spec["fps"]}')
+        if spec.get('fps') is not None:
+            wanted = spec['fps']
+            try:
+                # Explicit fractions specify an exact clock. Retain the tolerance for decimal labels.
+                if isinstance(wanted, dict):
+                    if any(type(wanted.get(k)) is not int or wanted[k] <= 0 for k in ('num', 'den')):
+                        raise ValueError
+                    wanted = f"{wanted['num']}/{wanted['den']}"
+                expected = Fraction(str(wanted))
+                if expected <= 0:
+                    raise ValueError
+                if '/' in str(wanted):
+                    if not fps or Fraction(video['avg_frame_rate']) != expected:
+                        problems.append(f"{video.get('avg_frame_rate')} fps, spec {wanted}")
+                elif abs(fps - float(expected)) > 0.01:
+                    problems.append(f'{fps:.3f} fps, spec {wanted}')
+            except (ValueError, ZeroDivisionError, OverflowError):
+                problems.append(f'invalid fps spec {wanted}')
         # H.264/HEVC in 4:4:4 or 4:2:2 (ffmpeg's xfade can produce it) plays as a black picture in QuickTime and some cloud
         # previews; a master in another codec (ProRes) or a spec that names its pix_fmt is left alone.
         pix = video.get('pix_fmt') or ''

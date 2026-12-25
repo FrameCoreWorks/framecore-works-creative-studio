@@ -2357,3 +2357,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - Clip review rejected fractional rate inputs. Compare explicit fractions exactly and keep decimal tolerance.
 - Verification passed the canonical validator and the clip review suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-02
+
+- Origin codex, local integration review. Baseline `c0b12992c96d50442dc08cfe4efee65426bc6016`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The delivery check tried to convert rational frame rates directly to floats. Accept fractions and numerator and denominator pairs, and report invalid specifications.
+- Verification passed the canonical validator and the Studio gate suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

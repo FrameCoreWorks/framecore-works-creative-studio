@@ -42,6 +42,17 @@ def good_video(path, size='540x960', seconds=4):
            '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', str(path))
 
 
+class FrameRate(unittest.TestCase):
+    def test_exact_rates_decimal_compatibility_and_bad_specs(self):
+        info = {'streams': [{'codec_type': 'video', 'avg_frame_rate': '30000/1001'}], 'format': {'duration': '1'}}
+        for fps in ('30000/1001', '60000/2002', 29.97, '29.97', {'num': 30000, 'den': 1001}):
+            with self.subTest(fps=fps):
+                self.assertEqual(gate.check_format(info, {'fps': fps}, 'video')[0][0]['result'], 'PASS')
+        for fps in (30, '2997/100', 0, '0/0', 'NaN', 'wrong', {'num': 30}, {'num': 30, 'den': 0}):
+            with self.subTest(fps=fps):
+                self.assertEqual(gate.check_format(info, {'fps': fps}, 'video')[0][0]['result'], 'FAIL')
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
