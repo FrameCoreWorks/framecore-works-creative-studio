@@ -61,6 +61,10 @@ A lens is a question that turns material into an event. Push the material throug
 | Constraint | Which single rule would give a strong style? | Choose one limit (one line, one colour, one material, one camera move) and make every frame obey it |
 | Material swap | Which other material could tell it? | Tell it in a material tied to a fact of the brief instead of the product's own surface |
 
+### One detail, two jobs (stills and product shots)
+
+For a poster, a graphic or a product shot, let **one** of the sketches, not all three, give a single detail two jobs: it does its practical work and at once shows the other thing at stake (a ticket that folds into the seat it reserves; parking lines that branch into the tree planned there). Drop the second reading if it needs a sentence of explanation, hides the offer or gives a product something it cannot do. Do not use it by default for stories, music videos or slogans, where the owner's blind picks on 2026-12-25 leaned to the plainer idea (six pairs, one person: a hint, not proof).
+
 ## 4. Build the mechanism
 
 An idea becomes a direction when it has a mechanism: something changes, and the change means something for this client. Write it in one sentence: "X becomes Y, because Z" for video and motion, "X meets Y, which shows Z" for a still. If you cannot write the sentence, you have a mood or a look, not an idea yet.
@@ -83,6 +87,12 @@ One of the directions breaks a rule of the category on purpose. It is there ever
 4. **Check that it is not a costume.** Neon, chaos, a talking animal, a shock or a parody of another genre leaves the rule in place and only decorates it. In health, death, money trouble, faith or work for children, break the form (silence, length, who speaks), never the dignity of people.
 
 Show it at full strength and equal effort, with the rule it breaks in one line. Recommend it when it also serves the offer best; otherwise say plainly what the user would gain and risk. A user who asks for safe work, or whose rules in the taste card exclude it, gets none, said in one line.
+
+### Do not show the same idea twice
+
+A new set of words is often the same idea (measured 2026-12-25: 16 runs of one poster brief recommended 8 different ideas). When the user asks for more, or comes back to a brief, compare each candidate with **every** direction already shown, chosen or not: what acts, what changes and what follows; for copy, what is promised and who does what. Other words, props or colours over the same answer count once. Prefer a sound unused idea. When nothing new is left, show fewer, say what repeated and ask for the one fact that would open a new way; never pass a repeat off as fresh. Replays, edits, a chosen direction and a wanted recurring motif are exempt.
+
+Across sessions, keep the list in the project passport: `passport.py set project.shown_ideas '["a ticket folds into a seat", "..."]'`, one short line per direction, the earlier lines included. Read it with `passport.py show` before new ideas. Without a passport, start one only where the work has its own project folder, and say so in one line. It is not taste: never add unchosen sketches to the taste memory. With no files or history, compare only with what you can see and promise no more than that.
 
 ## 6. Test before showing
 
