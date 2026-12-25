@@ -47,8 +47,8 @@
       },
       "min_contract": 1,
       "reviewed": {
-        "version": "0.15.1",
-        "commit": "ddc58b7240cfdbede30979a16db63b9f9048ea79"
+        "version": "0.15.2",
+        "commit": "3c3d662badddbdac49f2870204c74f20ea326c88"
       },
       "capabilities": {
         "open-assets": {
