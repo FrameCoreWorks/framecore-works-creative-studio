@@ -56,11 +56,13 @@
             "status",
             "domains",
             "reach",
+            "sheet",
             "search",
             "verify",
             "download",
             "slice"
           ],
+          "envelope_operations": ["status", "search", "verify", "download"],
           "fallback_owner": "research-evidence"
         }
       }

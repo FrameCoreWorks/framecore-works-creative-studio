@@ -2406,3 +2406,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - The scout was asked for multiple downloads despite a one-file brief. Keep downloads with the lead and require approval for all helpers at each stage.
 - Verification passed the canonical validator and the team suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-09
+
+- Origin codex, local integration review. Baseline `ee613bca2e222ad78b12992b3ff0cff98f49ce12`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- Stale inputs, a search list and technical-only downloads could count as usable. Check request bytes, a matching asset pair and reported render evidence while retaining receipts for inspection.
+- Verification passed the canonical validator and the intake suite plus offline Open Assets handoff cases. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

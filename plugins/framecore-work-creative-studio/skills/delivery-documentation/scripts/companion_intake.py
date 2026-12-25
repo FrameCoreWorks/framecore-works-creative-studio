@@ -2,7 +2,7 @@
 """Check a companion's framecore-task-result/1 before Studio uses it: shared schema, companion registry, output bytes.
 
 With --request, the result must also answer that request (task id, operation or its plan, command, input hashes).
-Re-hashes every declared output and records each one as not_reviewed; it never opens media or judges quality.
+Re-hashes requested local inputs on success and every declared output and records each one as not_reviewed; it never opens media or judges quality.
 """
 import argparse
 import hashlib
@@ -68,7 +68,7 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def request_mismatches(doc, request):
+def request_mismatches(doc, request, base):
     """Why this result does not answer the request Studio sent: task, provider operation and command, inputs."""
     problems = []
     if doc.get('task_id') != request.get('task_id'):
@@ -81,23 +81,72 @@ def request_mismatches(doc, request):
         problems.append(('OPERATION_MISMATCH', f'result operation {got.get("operation")!r}, request {asked.get("operation")!r}'))
     if asked.get('command') is not None and got.get('command') != asked['command']:
         problems.append(('OPERATION_MISMATCH', f'result command {got.get("command")!r}, request {asked["command"]!r}'))
-    wanted = {(str(Path(i['path']).resolve()), i['sha256']) for i in request.get('inputs') or []}
-    given = {(str(Path(i['path']).resolve()), i['sha256']) for i in doc.get('inputs') or []}
-    if wanted - given:
-        problems.append(('INPUT_MISMATCH', 'requested inputs missing or with other bytes: '
-                         + ', '.join(sorted(p for p, _ in wanted - given))))
+
+    def pairs(files):
+        return {((base / item['path']).resolve(), item['sha256']) for item in files}
+
+    try:
+        wanted = pairs(request.get('inputs', []))
+        given = pairs(doc['inputs'])
+        for path, digest in wanted:
+            if (path, digest) not in given:
+                problems.append(('INPUT_MISMATCH', f'input missing or with other bytes in result: {path}'))
+            elif doc['status'] in ('succeeded', 'partial') and (not path.is_file() or sha256(path) != digest):
+                problems.append(('INPUT_MISMATCH', f'input missing or changed on disk: {path}'))
+    except (OSError, ValueError, RuntimeError) as exc:
+        problems.append(('INPUT_MISMATCH', f'cannot verify requested inputs: {exc}'))
     return problems
+
+
+def production_pair(doc, outputs, base):
+    """Open Assets v1 returns one file and its checked source record. Other receipts stay inspectable."""
+    if doc['provider']['operation'] not in ('verify', 'download') or doc['status'] != 'succeeded':
+        return False
+    asset = doc.get('asset') or {}
+    licence = asset.get('licence')
+    if len(outputs) != 2 or not isinstance(licence, dict) or licence.get('technical_test_only') is not False:
+        return False
+    by_role = {item.get('role'): item for item in outputs}
+    media, record = by_role.get('media'), by_role.get('sidecar')
+    if not media or not record or not media.get('sidecar'):
+        return False
+    if record.get('derived_from') != [media['sha256']] or record['bytes'] > 1024 * 1024:
+        return False
+    # Read only the already verified sibling, never an arbitrary sidecar pointer.
+    try:
+        path = Path(record['path'])
+        if str(path) != media['path'] + '.asset.json' or (base / media['sidecar']).resolve() != path:
+            return False
+        row = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError, RuntimeError):
+        return False
+    if not isinstance(row, dict) or row.get('technical_test_only') is not False:
+        return False
+    rights = licence.get('rights_status')
+    if rights != 'eligible' and not (rights == 'review_sa' and licence.get('share_alike_accepted') is True
+                                     and row.get('share_alike_accepted') is True):
+        return False
+    expected = {'sha256': media['sha256'], 'bytes': media['bytes'], 'saved_path': media['path'],
+                'provider': asset.get('provider'), 'id': asset.get('asset_id'), 'rights_status': rights,
+                'license': licence.get('name'), 'license_url': licence.get('url')}
+    return row.get('task_id') == doc['task_id'] and all(
+        value and row.get(key) == value for key, value in expected.items())
 
 
 def check(doc, base, request=None):
     """request: the framecore-task-request/1 Studio sent; with it, a result for another task, operation, command
-    or input bytes fails. Without it only shape, provider and output bytes are checked."""
+    or input bytes fails. Omitting it skips request binding."""
     errors = []
     def fail(code, detail):
         errors.append({'code': code, 'detail': detail})
     root = json.loads(SCHEMA.read_text(encoding='utf-8'))
     for problem in schema_errors(doc, root['$defs']['result'], root):
         fail('SCHEMA', problem)
+    if request is not None:
+        for problem in schema_errors(request, root['$defs']['request'], root, 'request'):
+            fail('REQUEST_SCHEMA', problem)
+        if not errors and request['origin'] == 'studio' and not (request['task_id'] or '').strip():
+            fail('REQUEST_SCHEMA', 'Studio requests need a nonempty task_id')
     if errors:
         return {'status': 'FAIL', 'errors': errors, 'ledger_entry': None}
     provider = doc['provider']
@@ -105,9 +154,11 @@ def check(doc, base, request=None):
     capability = (companion or {}).get('capabilities', {}).get(provider.get('capability'))
     if not capability:
         fail('UNKNOWN_PROVIDER', f'{provider["plugin"]}/{provider.get("capability")} is not a registered companion capability')
-    elif provider.get('operation') not in capability['operations'] + capability.get('separate_tools', []):
-        fail('UNKNOWN_PROVIDER', f'{provider.get("operation")!r} is not a {provider["plugin"]}/{provider["capability"]} operation')
-    for code, detail in request_mismatches(doc, request) if request else ():
+    else:
+        operations = capability.get('envelope_operations', capability['operations'] + capability.get('separate_tools', []))
+        if provider['operation'] not in operations:
+            fail('UNKNOWN_PROVIDER', f'{provider["operation"]!r} is not a {provider["plugin"]}/{provider["capability"]} task operation')
+    for code, detail in request_mismatches(doc, request, base) if request is not None else ():
         fail(code, detail)
     # Whoever builds does not grade: a success over the result's own failed check is refused (K-1).
     failed = [e.get('check') for e in doc.get('verification_evidence') or [] if e.get('result') == 'fail']
@@ -119,14 +170,14 @@ def check(doc, base, request=None):
         notes.append(f'{provider["plugin"]} {provider.get("version")} ran; Studio reviewed {reviewed}')
     outputs = []
     for item in doc['outputs']:
-        path = Path(item['path'])
-        path = (path if path.is_absolute() else base / path).resolve()
-        if not path.is_file():
-            fail('OUTPUT_MISSING', str(path))
-            continue
+        path = base / item['path']
         try:
+            path = path.resolve()
+            if not path.is_file():
+                fail('OUTPUT_MISSING', str(path))
+                continue
             actual, size = sha256(path), path.stat().st_size
-        except OSError as exc:
+        except (OSError, ValueError, RuntimeError) as exc:
             fail('OUTPUT_UNREADABLE', f'{path}: {exc}')
             continue
         if actual != item['sha256']:
@@ -136,14 +187,23 @@ def check(doc, base, request=None):
             fail('SIZE_MISMATCH', f'{path}: declared {item["bytes"]} bytes, actual {size}')
             continue
         outputs.append({'path': str(path), 'sha256': actual, 'bytes': size,
-                        'media_kind': item.get('media_kind'), 'review': 'not_reviewed'})
+                        'media_kind': item.get('media_kind'), 'review': 'not_reviewed',
+                        **{key: item[key] for key in ('role', 'sidecar', 'derived_from') if key in item}})
+    placeable = doc['status'] in ('succeeded', 'partial') and bool(outputs) and not errors
+    if placeable and provider['capability'] == 'open-assets' and not production_pair(doc, outputs, base):
+        placeable = False
+        notes.append('Inspection only. Production needs an eligible file and its matching Open Assets source record.')
+    if placeable and provider['capability'] == 'framemotion' and provider['operation'] == 'render':
+        if not any(item['result'] == 'pass' for item in doc['verification_evidence']):
+            placeable = False
+            notes.append('Inspection only. No passing motion render checks were reported.')
     entry = {'task_id': doc['task_id'], 'provider': provider, 'status': doc['status'],
-             'placeable': doc['status'] in ('succeeded', 'partial') and bool(outputs) and not errors,
+             'placeable': placeable,
              'readiness': doc['readiness']['state'], 'outputs': outputs, 'warnings': doc['warnings'],
              'errors': doc['errors'], 'unexecuted_checks': doc['unexecuted_checks'], 'intake_warnings': notes}
     return {'status': 'FAIL' if errors else 'PASS',
             'scope': ('Contract shape, registered provider, ' + ('the request it answers, ' if request else 'no request binding, ')
-                      + 'and output bytes only; no media inspection or quality review.'),
+                      + 'and file checks only. No media inspection, rights clearance or quality review.'),
             'errors': errors, 'ledger_entry': None if errors else entry}
 
 
@@ -152,7 +212,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='cmd', required=True)
     one = sub.add_parser('check', help='check one result file')
     one.add_argument('result')
-    one.add_argument('--base', help='folder the companion ran in; relative output paths resolve against it '
+    one.add_argument('--base', help='folder the companion ran in; relative input and output paths resolve against it '
                      '(default: the folder holding the result file)')
     one.add_argument('--request', help='the framecore-task-request/1 Studio sent; the result must answer it')
     one.add_argument('--json', action='store_true')
@@ -164,12 +224,14 @@ def main(argv=None):
         print(f'companion_intake: cannot read {path}: {exc}', file=sys.stderr)
         return 2
     request = None
-    if args.request:
+    if args.request is not None:
         try:
             request = json.loads(Path(args.request).read_text(encoding='utf-8'))
         except (OSError, ValueError) as exc:
             print(f'companion_intake: cannot read {args.request}: {exc}', file=sys.stderr)
             return 2
+        if request is None:  # Explicit JSON null must not disable binding.
+            request = {}
     report = check(doc, Path(args.base).resolve() if args.base else path.resolve().parent, request)
     if args.json:
         print(json.dumps(report, indent=2))

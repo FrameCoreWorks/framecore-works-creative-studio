@@ -1404,8 +1404,8 @@
     },
     {
       "path": "skills/delivery-documentation/scripts/companion_intake.py",
-      "bytes": 9646,
-      "sha256": "5215aa5580f4fff2c8ca2f3496f403d541ec7a7e35f0ad7c078630925fa2dc66"
+      "bytes": 13240,
+      "sha256": "864930be2135defed989a4508fdd39602e72b94f1fdbebcdfb5599b8a7c8d401"
     },
     {
       "path": "skills/delivery-documentation/scripts/flash_check.py",
@@ -1859,8 +1859,8 @@
     },
     {
       "path": "skills/pipeline-core/assets/companion-registry.json",
-      "bytes": 3607,
-      "sha256": "0565243bdf2f7e36d03deef1bc1ee35c7a7ed35a3b51137e32d90b5273dc8f5a"
+      "bytes": 3705,
+      "sha256": "0878434e0cc8def0d20a447490b1bb7cf6c962c1b28fdd08408d3cbb1add4d23"
     },
     {
       "path": "skills/pipeline-core/assets/craft-lint/README.md",
@@ -2129,8 +2129,8 @@
     },
     {
       "path": "skills/pipeline-core/references/companion-routing.md",
-      "bytes": 21078,
-      "sha256": "e8deda2a18b7508b1f4422794cd6262754a1c01674a2a01740e7c9cf99904001"
+      "bytes": 21932,
+      "sha256": "c3b3ed0d4e99324c35c483cd7032a8819ba3c12f3dde50b1e5660d0c54a72b57"
     },
     {
       "path": "skills/pipeline-core/references/craft-rules.md",
@@ -3894,8 +3894,8 @@
     },
     {
       "path": "tests/companion_intake_test.py",
-      "bytes": 12406,
-      "sha256": "d0d5e335fd428a8c5d08cf51578c17d6ad79be747f2f372b759a93e1adbbd8d2"
+      "bytes": 17455,
+      "sha256": "9a64b8ae637b1a3569a08b1f4d70f34e4c91675744c16bd90e213235b30d4fad"
     },
     {
       "path": "tests/craft_lint_test.py",
