@@ -2399,3 +2399,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - The environment check only ran the browser version command. Say what was verified and require an actual picture before promising images.
 - Verification passed the canonical validator and the runtime inventory suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-08
+
+- Origin codex, local integration review. Baseline `ef7409e11840573aecfb3efdda2b68d50c5dc890`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The scout was asked for multiple downloads despite a one-file brief. Keep downloads with the lead and require approval for all helpers at each stage.
+- Verification passed the canonical validator and the team suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

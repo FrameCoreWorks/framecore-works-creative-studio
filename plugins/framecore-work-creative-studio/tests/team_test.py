@@ -48,6 +48,17 @@ class TeamTest(unittest.TestCase):
             self.assertIn(part, text)
         self.assertIn('skill `framecut`', run('brief', 'editor', '--task', 'Cut', '--out', 'b.md'))
 
+    def test_scout_can_deliver_one_file_without_downloading_assets(self):
+        text = run('brief', 'asset-scout', '--task', 'Rank the supplied results', '--out', 'sources.md')
+        for part in ('shortlist', 'licence', 'Write no other file', 'Start no helpers'):
+            self.assertIn(part, text)
+        self.assertNotIn('files with licences', text)
+
+    def test_team_card_includes_reviewers_and_menu_is_not_consent(self):
+        rules = (FOLDER.parent.parent / 'references/production-team.md').read_text()
+        for part in ('Option `7` explains the cost and starts nobody', 'every reviewer', 'self-check'):
+            self.assertIn(part, rules)
+
     def test_cold_viewer_gets_no_background(self):
         text = run('brief', 'cold-viewer', '--task', 'Look', '--out', 'c.md', '--passport', 'p.json')
         self.assertNotIn('Read first', text)

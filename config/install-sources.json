@@ -3734,8 +3734,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/assets/team/roles.json",
-      "bytes": 17999,
-      "sha256": "5b84a818f4e2fa453c9bb50caafad1f47a2a5892b0a12feca74a01acad320554"
+      "bytes": 18076,
+      "sha256": "b8f8b24981dd5d4915b77c53aae42a8ce7993f2ea47f7c01a91f59f793b10a32"
     },
     {
       "path": "skills/workflow-orchestrator/assets/team/team.py",
@@ -3789,8 +3789,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/references/production-team.md",
-      "bytes": 6825,
-      "sha256": "af98259fc14862bddd2e7359194b66e96c2436e3569b7283e434226e0745aa57"
+      "bytes": 7166,
+      "sha256": "d45043ac72f94766ecd0c5f75afe789280b1c061539f6047569a4044b600a6f0"
     },
     {
       "path": "skills/workflow-orchestrator/references/routing-boundaries.md",
@@ -4064,8 +4064,8 @@
     },
     {
       "path": "tests/team_test.py",
-      "bytes": 3007,
-      "sha256": "57e8b24ce09b8c3d41308427fe7e2f82e4c4f8938f87361c33d14d8093837c9a"
+      "bytes": 3670,
+      "sha256": "cdacfe57267ab58d066a37ad2da99e73464a58514f3bf678ec87dd68627ae27e"
     },
     {
       "path": "tests/trial_frames_test.py",
