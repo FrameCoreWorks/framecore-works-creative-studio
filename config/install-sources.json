@@ -2039,13 +2039,13 @@
     },
     {
       "path": "skills/pipeline-core/assets/outside-viewer/README.md",
-      "bytes": 2107,
-      "sha256": "3f4fc1c5abfc6ae1cabe45104cff386b3aafb5bf56d456e3dde7f4f641045a74"
+      "bytes": 2167,
+      "sha256": "4e3dd53ffa555751be58a6573bf552c20e72549aad0990ed19eab1b5ed2011e8"
     },
     {
       "path": "skills/pipeline-core/assets/outside-viewer/viewer.py",
-      "bytes": 11180,
-      "sha256": "e765e938f4ecdb58c09c79e95ffae2fee82755e736bba54c16e0a0110a00f7a0"
+      "bytes": 12776,
+      "sha256": "2c41f4fb7faa5748519b933fd67c359528f3942e88d59497164427870c83e69f"
     },
     {
       "path": "skills/pipeline-core/assets/passport/README.md",
@@ -3969,8 +3969,8 @@
     },
     {
       "path": "tests/outside_viewer_test.py",
-      "bytes": 4090,
-      "sha256": "d65b69c1614161c1c750e09ce5697b7ece79225e6761db67b5c098c8a0403928"
+      "bytes": 5245,
+      "sha256": "c2b2cb1b2b6ce8cc72708989c13000ed7fe11d7e0262ed94a359e4025e2221b5"
     },
     {
       "path": "tests/package.test.mjs",

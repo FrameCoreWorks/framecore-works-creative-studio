@@ -2434,3 +2434,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - Several film instructions and the viewer command requested a helper automatically. Label the default self-check and require explicit crew and cost approval for a cold viewer.
 - Verification passed the canonical validator and the outside viewer suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-13
+
+- Origin codex, local integration review. Baseline `e458024abbe502d9687aff39f2fef2e6b9c79b6b`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- A stale answer could be reused after the film or materials changed. Bind the reading to its viewing ID and file hashes and allow honest uncertainty.
+- Verification passed the canonical validator and the outside viewer suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
