@@ -3629,8 +3629,8 @@
     },
     {
       "path": "skills/workflow-orchestrator/assets/environment-check/audit_tools.py",
-      "bytes": 23199,
-      "sha256": "789e716c81f0e0a6c95d3b66e733f6e8813d4df4443cf71a8167a14752283536"
+      "bytes": 23595,
+      "sha256": "773853132b684608b63ba61bcc753bb3dd80453310286c3d83e823be4bb23a76"
     },
     {
       "path": "skills/workflow-orchestrator/assets/environment-check/check_environment.py",
@@ -4019,8 +4019,8 @@
     },
     {
       "path": "tests/runtime_inventory_test.py",
-      "bytes": 11550,
-      "sha256": "c1055a0d596afa51613b21128a968ac58a2c09ea08e0c7ae58bfe83d884d0f7c"
+      "bytes": 12315,
+      "sha256": "e6edb0530db95d80ab208fe3bcba9d4fdf5de5bf85632b55868ab38d301d1ddc"
     },
     {
       "path": "tests/sheet_export_test.py",

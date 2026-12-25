@@ -89,6 +89,17 @@ class Inventory(unittest.TestCase):
         plan=audit.installation_plan([{'status':'unknown','note':'hash differs'}],[TOOLS['ocr_pol']])
         self.assertEqual(plan[0]['action'],'verify')
 
+    def test_browser_version_alone_never_promises_a_picture(self):
+        answer = {'exit_code': 0, 'stdout': 'Chrome 155.0.1', 'stderr': ''}
+        for name in ('browser', 'browser_animate'):
+            with mock.patch.object(audit, 'browser_paths', return_value=['fixture']), \
+                    mock.patch.object(audit, 'execute', return_value=answer) as run:
+                result = audit.probe(TOOLS[name], args(), [], [], {})
+            run.assert_called_once_with(['fixture', '--version'])
+            self.assertEqual(result['status'], 'ok')
+            self.assertIn('Browser version only', result['evidence'])
+            self.assertIn('describe the directions', result['evidence'])
+
     def test_failed_binary_does_not_count_as_installed(self):
         with mock.patch.object(audit,'execute',return_value={'exit_code':127,'stdout':'','stderr':'missing shared library'}):
             self.assertEqual(audit.probe_binary(TOOLS['ffmpeg'],['/fixture/ffmpeg'])['status'],'broken')
@@ -117,6 +128,7 @@ class Inventory(unittest.TestCase):
             data=audit.report(args(update=True),'chatgpt_work','given')
         self.assertEqual(data['final']['verdict'],'limited')
         self.assertIn('installs them for the current conversation when a task needs them',audit.text(data))
+        self.assertIn('No render was tested', audit.text(data))
         self.assertTrue(data['installs_nothing'])
 
     def test_remotion_family_drift_requires_review_without_upgrading(self):

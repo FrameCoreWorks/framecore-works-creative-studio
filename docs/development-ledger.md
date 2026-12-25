@@ -2392,3 +2392,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - References still assigned learning to option 2 or listed five choices. Defer to the active menu and restrict the optional one-line reply to a bare invocation.
 - Verification passed the canonical validator and the knowledge wiring suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-07
+
+- Origin codex, local integration review. Baseline `e1dab5cd99c38e9319da86ab8c3fa34f04cf0ae1`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The environment check only ran the browser version command. Say what was verified and require an actual picture before promising images.
+- Verification passed the canonical validator and the runtime inventory suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
