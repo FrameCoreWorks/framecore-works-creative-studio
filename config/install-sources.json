@@ -2049,8 +2049,8 @@
     },
     {
       "path": "skills/pipeline-core/assets/passport/README.md",
-      "bytes": 4125,
-      "sha256": "aec67130f8c63e68f00fb0db19035aac09450be3f780ee76a8cf8ca182604559"
+      "bytes": 4256,
+      "sha256": "1485bed306de45eb38b2bdbbfafca76a7759b88270bd6138d56e5c013990ca13"
     },
     {
       "path": "skills/pipeline-core/assets/passport/example.json",
@@ -2059,8 +2059,8 @@
     },
     {
       "path": "skills/pipeline-core/assets/passport/passport.py",
-      "bytes": 14053,
-      "sha256": "5e775a91195cea589423b01b725de34c2f10eb7f9e6aaa7629d97cae6c773acc"
+      "bytes": 14883,
+      "sha256": "ae74baa7b967e3efd95bf1393e9a2e31be1519f09c05133b0321b0210ca5c211"
     },
     {
       "path": "skills/pipeline-core/assets/project-state.md",
@@ -3979,8 +3979,8 @@
     },
     {
       "path": "tests/passport_test.py",
-      "bytes": 6560,
-      "sha256": "39b770fbfdcaea89162409a8a3c33c930bca13d5ba280d4938b8c183c9a1ad1d"
+      "bytes": 7896,
+      "sha256": "926a2c88ac9a51851e5b77385697d341f5c662d5aa34804a0a863d40971d7c34"
     },
     {
       "path": "tests/pl_copy_check_test.py",

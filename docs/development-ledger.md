@@ -2378,3 +2378,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed no.
 - The driver omitted outside viewer tests and the release runner could call an absent motion suite. Cover the active suites exactly once and report actual skips.
 - Verification passed the canonical validator and the release suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-05
+
+- Origin codex, local integration review. Baseline `96b786a680905ff6c2bc5f4dab8d7a2a3767c9ae`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- A list replacement could discard approved words and an append could shadow them. Require a recorded user instruction for changes and refuse conflicting IDs.
+- Verification passed the canonical validator and the passport suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
