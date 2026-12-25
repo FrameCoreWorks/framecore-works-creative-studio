@@ -45,6 +45,25 @@ These rates are Studio planning values from common broadcast and dubbing practic
 - **Subtitles:** characters per second by language and audience from the Netflix Timed Text Style Guide (Polish adult 17, English adult 20), at most two lines of 42 characters (readability defaults (FrameCut: `skills/framecut/references/readability-defaults.md`)).
 - **One idea per scene:** at most about 10 words on screen at once in a vertical frame and 14 in a wide one (the critique's text-amount warning).
 
+## Frame rate
+
+Studio chooses the frame rate of a film from the task; the user does not have to know the number. Name it once in the plan, in one plain sentence with the reason and the other option ("25 frames a second, because that is how the interview was recorded; 50 if you want the graphics to move more smoothly"), do not stop to ask, and change it when the user says so. FrameCut (`plan-assembly`) and FrameMotion (`menu.py cast`) make the same choice themselves and return the sentence; pass on what they return.
+
+| The film | Frames a second |
+| --- | --- |
+| Cut from recordings or generated clips | The rate of the material seen longest |
+| Recordings with fast graphics or interface animation over them | Exactly double: 24 to 48, 25 to 50, 30 to 60, so every recorded picture is shown twice |
+| Graphics, lyrics and titles that mostly stand | 30; 25 when they join 25 fps material |
+| A hand, cursor, swipe, scrolling or travelling type, without a recording | 60; 50 when they join 25 fps material |
+| Drawn poses, cut paper, stop motion | 24 |
+| Instagram | At least 30, so 25 becomes 50 and 24 becomes 48; drawn poses 30 |
+| Television, or an order that names a rate | The station's or the client's own specification |
+| A film already accepted | Its own rate; another one is a new version |
+
+The user's own choice wins, also over this table: say what it costs and do it. Times are planned in seconds, so the choice never changes how long anything lasts. More pictures do not make a recording sharper, and twice the rate is about twice the rendering. A generator returns its own rate, whatever the prompt says, so choose the film's rate after the material is known, or say that it is a plan.
+
+Published limits, read on 2026-12-25: Instagram reels at least 30 ([Instagram Help](https://help.instagram.com/1038071743007909)); Facebook reels 24 to 60 ([Meta](https://developers.facebook.com/docs/video-api/guides/reels-publishing)); TikTok 23 to 60 ([TikTok](https://developers.tiktok.com/docs/en/content-posting-api-media-requirements)); YouTube the rate it was recorded at ([YouTube Help](https://support.google.com/youtube/answer/1722171)). They describe the upload, not the playback.
+
 ## End card and call to action
 
 - Hold the final brand or call to action at least 1.5 s with nothing moving (the critique's warning level); 2 to 3 s when it carries an address, a code or a price.

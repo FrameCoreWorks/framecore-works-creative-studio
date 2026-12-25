@@ -64,7 +64,8 @@ feels right; that stays with the output review and the user.
 }
 ```
 
-Keys: `width`, `height`, `aspect` ("9:16"), `fps`, `duration_min`,
+Keys: `width`, `height`, `aspect` ("9:16"), `fps` (the rate accepted with
+the plan; 30 above is an example), `duration_min`,
 `duration_max`, `audio` (`required`, `silent`, `any`), `lufs`,
 `lufs_tolerance` (default 2), `true_peak_max`, `holds` ("start-end" seconds),
 `max_still_share`, `max_still_seconds`, `preset` (an `image_probe` preset),
