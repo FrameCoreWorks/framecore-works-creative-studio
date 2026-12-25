@@ -2364,3 +2364,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - The delivery check tried to convert rational frame rates directly to floats. Accept fractions and numerator and denominator pairs, and report invalid specifications.
 - Verification passed the canonical validator and the Studio gate suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-03
+
+- Origin codex, local integration review. Baseline `a6fa472d26c4a454e596ea5bd9765f741f038ea7`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed no.
+- The native installer checked individual skill names but missed its own wrapper name. Check both before writing.
+- Verification passed the canonical validator and the native installation suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

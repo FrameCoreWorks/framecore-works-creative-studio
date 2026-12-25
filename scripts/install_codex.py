@@ -167,7 +167,7 @@ def main():
             return
         raise ValueError('Existing or partial installation; inspect it with CODEX_UPDATE.md')
     collisions = [p for p in skills.glob('*/SKILL.md')
-                  if frontmatter_name(p) in declared['entrypoints']]
+                  if frontmatter_name(p) in [NAME, *declared['entrypoints']]]
     if collisions:
         raise ValueError('Existing Studio/Workflow Kit skill identities require review: ' + ', '.join(map(str, collisions)))
     if args.action == 'plan':
