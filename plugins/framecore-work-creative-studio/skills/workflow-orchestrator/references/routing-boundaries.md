@@ -49,7 +49,7 @@ FrameMotion owns the choice and the build (its page `skills/framemotion/referenc
 
 ## A word that acts
 
-In a reel, ad or launch film from code, a verb, a choice, a price or a "before and after" does not have to be a caption. FrameMotion's gesture kit (engine `word-gestures`, page `skills/framemotion/references/word-acts.md`) lets a glass control act the word out: a key is pressed, a bar is pushed from old to new, a price rolls in, a padlock springs open. The touch then opens the next scene, which may be drawn by any other engine or be the user's own clip or photo. Propose it without being asked when the brief has two or more such words or when the medium changes between beats and needs a reason; leave it out when no word acts. Studio picks the words with Copy Voice and says which gesture each one gets; FrameMotion builds the film with its beat and touch sounds.
+In a reel, ad or launch film from code, a verb, a choice, a price or a "before and after" does not have to be a caption. FrameMotion's gesture kit (engine `word-gestures`, page `skills/framemotion/references/word-acts.md`) has a hundred gestures that act the word out, on the film's colours or on plain white: a key is pressed, a bar is pushed from old to new, a padlock springs open, scissors cut the ribbon. The touch then opens the next scene, which may be drawn by any other engine or be the user's own clip or photo. Propose it without being asked when the brief has two or more such words or when the medium changes between beats and needs a reason; leave it out when no word acts. Studio picks the words with Copy Voice and says which gesture each one gets; FrameMotion builds the film with its beat and touch sounds.
 
 ## Reel plan from designed graphics
 
