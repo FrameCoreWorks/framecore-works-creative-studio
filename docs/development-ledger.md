@@ -2427,3 +2427,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - The trial sheet accepted a rule-breaking idea even with wild set to false. Refuse that contradiction and clarify the existing opt-out.
 - Verification passed the canonical validator and the safe and wild direction test. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-12
+
+- Origin codex, local integration review. Baseline `349336aa4d28005094756b38c906e761573ac421`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- Several film instructions and the viewer command requested a helper automatically. Label the default self-check and require explicit crew and cost approval for a cold viewer.
+- Verification passed the canonical validator and the outside viewer suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

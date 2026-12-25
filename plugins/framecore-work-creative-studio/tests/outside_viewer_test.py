@@ -69,6 +69,8 @@ class OutsideViewer(unittest.TestCase):
         view = pathlib.Path(json.loads(self.record.read_text(encoding='utf-8'))['folder'])
         self.addCleanup(shutil.rmtree, view, True)
         self.assertEqual(sorted(p.name for p in view.iterdir()), ['1.png', '2.png', 'task.txt'])
+        self.assertNotIn('Start ONE', text)
+        self.assertIn('explicit team choice and crew cost approval', text)
         task = (view / 'task.txt').read_text(encoding='utf-8')
         for secret in ('parasole', 'klient', 'umbrella', str(self.folder)):
             self.assertNotIn(secret, task + str(view))

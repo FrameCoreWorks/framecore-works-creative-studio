@@ -3,7 +3,7 @@
 
   viewer.py look film.mp4 --meant "People see that the shop repairs umbrellas and bring theirs"
         cuts the film into numbered sheets of timed frames in a fresh folder that carries no title and no brief,
-        writes the questions there, and prints the one line to give to a fresh agent
+        writes the questions there, and prints the one line to give to an authorized reader
   viewer.py report viewing-film.json
         puts what was meant beside what was seen, with the second where the viewer would leave
 
@@ -193,8 +193,8 @@ def main(argv=None):
         if args.command == 'look':
             record, task, count = look(args.film, args.meant, args.out, args.words, args.language, args.record)
             print(f'{count} sheets. Record: {record}')
-            print('Start ONE fresh agent that does not share this conversation (never a fork) and give it only this line, without the film\'s name or a hint:')
-            print(f'Read {task} and do exactly what it says.')
+            print('Default to a self-check. No helper without explicit team choice and crew cost approval.')
+            print(f'For an authorized unbriefed reader only: read {task} and use files beside it.')
             print(f'Then: viewer.py report {record}')
         else:
             print(report(args.record))
