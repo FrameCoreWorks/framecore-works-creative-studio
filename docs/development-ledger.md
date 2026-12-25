@@ -2441,3 +2441,24 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed yes.
 - A stale answer could be reused after the film or materials changed. Bind the reading to its viewing ID and file hashes and allow honest uncertainty.
 - Verification passed the canonical validator and the outside viewer suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CC-20261225-01
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-9d9bx3`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: `2f26083` (main, package 1.199.0); full SHA in the commit trailer
+- Result: the release commit carrying this entry (package 1.199.1)
+- Package version: 1.199.0 -> 1.199.1
+- Scope: Fixes from the owner's full plugin audit: fractional frame rates, locked copy, outside viewer, companion intake, install detection; newer companion versions.
+- Shared package changed: yes; 43 changed, 0 added, 0 removed ([scope](../verification/scope-1.199.1.json))
+
+Verification:
+
+- canonical validator: PASS; `claude plugin validate --strict`: PASS
+- `scripts/check_all.sh`: 148 Node tests (147 passing, 1 skipped), 13 suite 1, 4 suite 2, 6 suite 3, 6 suite 4, 13 suite 5, 16 suite 6, 2 suite 7, 15 suite 8, 6 suite 9, 7 suite 10, 8 suite 11 (3 skipped; see the suite log for reasons), 23 suite 12, 19 suite 13, 23 suite 14, 14 suite 15, 37 suite 16, 6 suite 17, 17 suite 18, 12 suite 19 (12 skipped; see the suite log for reasons), 8 suite 20, 8 suite 21, 20 suite 22, 17 suite 23, 12 suite 24, 6 suite 25, 6 suite 26, 4 suite 27, 2 suite 28, 2 suite 29, 5 suite 30, 6 suite 31 (6 skipped; see the suite log for reasons), 7 suite 32, 13 suite 33, 20 suite 34, 3 suite 35, 8 suite 36, 4 suite 37, 25 suite 38, 4 suite 39, 12 suite 40, 8 suite 41, 16 suite 42, 4 suite 43, 8 suite 44, 57 suite 45, 17 suite 46, 17 suite 47, 6 suite 48, 10 suite 49, 11 suite 50, 43 suite 51: PASS ([record](../verification/release-1.199.1.json))
+
+Cross-host state:
+
+- GitHub: pending (release commit, tag workflow and readback follow)
+- ChatGPT Work: pending (guarded hosted update and affected-file readback required)
+- Codex: not_run
