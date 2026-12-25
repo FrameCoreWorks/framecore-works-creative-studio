@@ -1,0 +1,29 @@
+{
+  "version": "1.199.6",
+  "baseline_tag": "v1.199.5",
+  "baseline": "adc042efd4d68d4a83d92a13998ed6db73514e5a",
+  "change_id": "CC-20261225-11",
+  "origin": "cloud-code",
+  "files": 809,
+  "skills": 32,
+  "changed": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "docs/migration-status.md",
+    "docs/release-history.md",
+    "plugin.json",
+    "skills/pipeline-core/assets/companion-registry.json",
+    "skills/static-graphic-design-creator/SKILL.md",
+    "skills/workflow-orchestrator/SKILL.md",
+    "skills/workflow-orchestrator/assets/extensions/extensions.json",
+    "skills/workflow-orchestrator/references/extensions.md"
+  ],
+  "added": [],
+  "removed": [],
+  "unchanged_count": 798,
+  "welcome": "byte_identical",
+  "menus": "byte_identical",
+  "vendored_snapshots": "byte_identical",
+  "note": "Studio 1.199.6 answers a fresh-install test: the message after installation is written for someone who has never seen a plugin, a wish sent with the installation is made with the installed plugins, and logo directions are one compact mark in which two things share a shape. Open Assets is pinned at 0.15.4. Hosted plugin pending; the Claude apps, ChatGPT and Codex NOT_RUN."
+}
