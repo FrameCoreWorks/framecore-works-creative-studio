@@ -130,7 +130,7 @@ class Manifests(unittest.TestCase):
         guide = (ROOT / 'CLAUDE_INSTALL.md').read_text()
         prompt = guide.split('## Paste this prompt', 1)[1].split('```text', 1)[1].split('```', 1)[0]
         # Owner request 2026-10-30: one plain sentence for non-technical users; the guide carries the procedure.
-        for phrase in ('https://github.com/FrameCoreWorks/framecore-works-creative-studio', 'installation guide', 'explain each step'):
+        for phrase in ('https://github.com/FrameCoreWorks/framecore-works-creative-studio', 'installation guide', 'five plain sentences'):
             self.assertIn(phrase, prompt)
         for phrase in ('claude plugin list', 'Synced from claude.ai', '32 skills', 'CLAUDE_CODE_REMOTE', 'Customize > Plugins',
                        'command -v claude', 'framecore-work-creative-studio@synced', 'claude plugin disable framecore-work-creative-studio@synced',

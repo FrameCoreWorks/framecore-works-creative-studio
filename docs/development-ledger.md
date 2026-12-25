@@ -2567,3 +2567,24 @@ Cross-host state:
 - GitHub: synchronized. `main` at `2c86bc6`; workflows Refresh current release notes 51771089840, Publish verified Studio release 51771089681, Check Studio sources 51771089768: success; [v1.199.6](https://github.com/FrameCoreWorks/framecore-works-creative-studio/releases/tag/v1.199.6) assets read back: plugin ZIP, inventory and player match the local build, ZIP byte-identical to the tag tree (809 of 809) ([record](../verification/github-publication-1.199.6.json))
 - ChatGPT Work: pending (guarded hosted update and affected-file readback required)
 - Codex: not_run
+
+## CC-20261225-12
+
+- Origin: cloud-code
+- Branch: `claude/project-thread-6oiiqo`, merged into `main` through a pull request on green CI (owner 2026-11-18)
+- Baseline: main after the 1.199.6 publication record; full SHA in the commit trailer
+- Result: the commit carrying this entry (package unchanged)
+- Package version: unchanged (1.199.6)
+- Scope: trigger: the fresh-install repeat on the released 1.199.6. The message after installation stayed technical in 5 of 5 runs, although the assistant had read the new rule: it treats a cloned guide as information, not as the user's wish. The sentence the user pastes now asks for five plain sentences and what to write first; 3 of 3 runs then closed in plain words. Step 3 no longer asks for the technical list that step 4 leaves out. Installation guides, README and one test phrase only.
+- Shared package changed: no
+
+Verification:
+
+- canonical validator: PASS; `scripts/check_all.sh`: PASS (full run, cloud container)
+- Claude Code on Linux with simulated users only. The Claude apps, ChatGPT and Codex: `NOT_RUN`
+
+Cross-host state:
+
+- GitHub: pending until merge
+- ChatGPT Work: not_run (no package change)
+- Codex: not_run

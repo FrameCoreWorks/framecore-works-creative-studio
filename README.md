@@ -4,7 +4,7 @@
 
 Creative Studio is a plugin for Claude, Codex and ChatGPT that works with you on creative projects: ideas, ads, videos, motion graphics, graphics, writing, music and sound. You choose and direct; Studio plans the work with you, and where your assistant can run code it also makes the finished file.
 
-**Install:** paste this repository's link into your assistant and ask it to install Studio; see [Install](#install) for each host's guide.
+**Install:** paste this repository's link into your assistant, ask it to install Studio and to tell you in five plain sentences what it can do for you and what to write first; see [Install](#install) for each host's guide.
 
 ## Watch it
 

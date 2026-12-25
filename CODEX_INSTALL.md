@@ -9,10 +9,12 @@ The simplest route, for anyone who has never used a terminal (owner request 2026
 ```text
 Install FrameCore Works Creative Studio for me from
 https://github.com/FrameCoreWorks/framecore-works-creative-studio
-Read its installation guide for this app first, then explain each step in plain words.
+Read its installation guide for this app first. When it is done,
+tell me in five plain sentences, without technical words, what it
+can do for me and what I should write first.
 ```
 
-In Polish: „Zainstaluj mi FrameCore Works Creative Studio z https://github.com/FrameCoreWorks/framecore-works-creative-studio. Najpierw przeczytaj jego instrukcję instalacji dla tej aplikacji, potem wytłumacz krok po kroku, co robisz.” The request is the installation consent. The assistant then follows this guide by itself: it says in one plain sentence what each step does before doing it, shows no command unless asked, asks only where this guide asks, and after installing runs the first
+In Polish: „Zainstaluj mi FrameCore Works Creative Studio z https://github.com/FrameCoreWorks/framecore-works-creative-studio. Najpierw przeczytaj jego instrukcję instalacji dla tej aplikacji, a na koniec powiedz mi w pięciu prostych zdaniach, bez technicznych słów, w czym mi pomoże i co mam napisać jako pierwsze.” The request is the installation consent. The assistant then follows this guide by itself: it says in one plain sentence what each step does before doing it, shows no command unless asked, asks only where this guide asks, and after installing runs the first
 companion setup in the same conversation (Open Assets first, then Toolbox with a numbered list to pick from). Users who prefer the terminal follow the numbered sections below.
 
 ## 1. Confirm intent and host capabilities
