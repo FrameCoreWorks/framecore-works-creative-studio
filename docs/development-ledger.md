@@ -2371,3 +2371,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed no.
 - The native installer checked individual skill names but missed its own wrapper name. Check both before writing.
 - Verification passed the canonical validator and the native installation suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-04
+
+- Origin codex, local integration review. Baseline `6309653b0b666507653090b9b7132e27ec12796d`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed no.
+- The driver omitted outside viewer tests and the release runner could call an absent motion suite. Cover the active suites exactly once and report actual skips.
+- Verification passed the canonical validator and the release suite. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
