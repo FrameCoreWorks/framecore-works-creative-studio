@@ -2420,3 +2420,10 @@ Cross-host state:
 - Studio 1.199.0 unchanged. Shared package changed no.
 - Retrying a Studio install could leave a companion missing or disabled. Check the original scope after every attempt and preserve existing choices.
 - Verification passed the canonical validator and the applicable installation guide tests. The external Claude validator could not start on the baseline or this branch. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.
+
+## CX-20261225-11
+
+- Origin codex, local integration review. Baseline `454ef03f2249379106f7392aa3eab9d1ed868c37`. Result is the commit carrying this entry.
+- Studio 1.199.0 unchanged. Shared package changed yes.
+- The trial sheet accepted a rule-breaking idea even with wild set to false. Refuse that contradiction and clarify the existing opt-out.
+- Verification passed the canonical validator and the safe and wild direction test. GitHub and hosted Work pending. Client behavior on Claude, ChatGPT, Work and Codex not_run.

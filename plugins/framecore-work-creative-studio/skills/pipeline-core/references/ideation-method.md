@@ -69,7 +69,7 @@ An idea becomes a direction when it has a mechanism: something changes, and the 
 
 - Three by default; respect a number the user gives. Directions differ in mechanism (what happens) and in source (which lens), not in palette, font or effect.
 - They differ in argument too: for each, write in one sentence what the viewer concludes. If two of these sentences could swap places, rebuild one around another truth of the brief; a new metaphor, name or reveal order on the same argument is not a new direction.
-- At most one direction uses the category's defaults, and it is labelled as the deliberate classic. One is the [wild one](#the-wild-one), always.
+- At most one direction uses the category's defaults, and it is labelled as the deliberate classic. Include the [wild one](#the-wild-one) unless excluded below.
 - Each in one sentence: what we see, what happens, why it fits this client. The look (palette, type, style) follows from the idea, never from the category.
 - For several assets (a poster, a reel and a logo animation), each direction covers all of them, so the user chooses one idea for the whole campaign.
 
