@@ -546,6 +546,11 @@ def main(argv=None):
             return 1
         for w in warnings:
             print(f'warning: {w}', file=sys.stderr)
+        if args.to in ('kling', 'sora'):
+            print(f'warning: {args.to} is an archive format only. Use kling3 for current Kling 3.0 text-to-video.', file=sys.stderr)
+        if args.to == 'ideogram' and (r.get('edit') or r.get('references')):
+            print('warning: this generation caption is a layout draft. With images, attach the sources and '
+                  'give an edit instruction in prose or the verified edit format for your surface.', file=sys.stderr)
         if r['kind'] == 'image':
             print({'ideogram': compile_ideogram, 'flux2': compile_flux2, 'prose': compile_image_prose}[args.to](r))
         else:

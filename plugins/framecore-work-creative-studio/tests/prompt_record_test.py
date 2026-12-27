@@ -362,6 +362,43 @@ class Cli(unittest.TestCase):
     def run_tool(self, *args):
         return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True)
 
+    def test_ideogram_export_labels_an_edit_as_a_layout_draft(self):
+        with tempfile.TemporaryDirectory() as d:
+            record = pathlib.Path(d, 'design.json')
+            for data in ({'edit': {'change': 'Repaint the wall'}}, {'references': [{'role': 'product'}]}, {}):
+                with self.subTest(data=data):
+                    record.write_text(json.dumps(dict(kind='image', summary='A painted wall', **data)))
+                    run = self.run_tool('compile', str(record), '--to', 'ideogram')
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertIn('high_level_description', json.loads(run.stdout))
+                    if data:
+                        self.assertIn('generation caption', run.stderr)
+                        self.assertIn('instruction', run.stderr)
+                    else:
+                        self.assertFalse(run.stderr)
+                    self.assertFalse(self.run_tool('compile', str(record), '--to', 'prose').stderr)
+
+    def test_kling3_request_and_archival_exports(self):
+        with tempfile.TemporaryDirectory() as d:
+            record = pathlib.Path(d, 'film.json')
+            record.write_text(json.dumps(pr.EXAMPLES['video']))
+            run = self.run_tool('compile', str(record), '--to', 'kling3')
+            self.assertEqual(run.returncode, 0, run.stderr)
+            body = json.loads(run.stdout)
+            self.assertEqual(set(body), {'prompt', 'settings'})
+            self.assertEqual(body['settings'], dict(duration=8, multi_shot=True, aspect_ratio='9:16', audio='native'))
+            segments = body['prompt'].split(';')
+            self.assertEqual(len(segments), 3)
+            self.assertTrue(segments[0].startswith('shot 1, 4, '))
+            self.assertTrue(segments[1].strip().startswith('shot 2, 4, '))
+            self.assertEqual(segments[2], '')
+            self.assertIn('"First batch is ready."', segments[1])
+            self.assertNotIn('9:16', body['prompt'])
+            for old in ('kling', 'sora'):
+                run = self.run_tool('compile', str(record), '--to', old)
+                self.assertEqual(run.returncode, 0)
+                self.assertIn('archive', run.stderr)
+
     def test_kling_does_not_round_each_cut_independently(self):
         r = copy.deepcopy(pr.EXAMPLES['video'])
         r['settings']['duration_s'] = r['shots'][1]['end_s'] = 5
