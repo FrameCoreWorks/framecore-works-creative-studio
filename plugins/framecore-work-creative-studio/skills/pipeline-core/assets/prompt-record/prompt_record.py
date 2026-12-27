@@ -157,11 +157,8 @@ def check_image(r, model):
         warnings.append('avoid stays out of the image prompt: rephrase or use a verified exclusion field')
     errors.extend(check_references(r.get('references') or [], image=True))
     edit = r.get('edit')
-    mode = (r.get('target') or {}).get('mode')
-    wants_edit = edit is not None or (isinstance(mode, str) and mode.strip().lower() == 'edit')
-    if wants_edit and not (isinstance(edit, dict) and has_words(edit.get('change'))):
-        errors.append('edit needs "change": the target and what changes')
-    elif edit and len(text_of(edit.get('preserve'))) > 300:
+    errors.extend(edit_errors(r))
+    if isinstance(edit, dict) and len(text_of(edit.get('preserve'))) > 300:
         warnings.append('the preserve text is long: a detailed description of what must stay tends to make it drift; keep a short blanket clause')
     if not errors and model == 'ideogram' and len(compile_ideogram(r)) > 10000:
         warnings.append('above the 10,000 character prompt box in Ideogram 4.5/4.6: shorten descriptions before pasting')
@@ -258,9 +255,35 @@ def check_video(r, model):
     return errors, warnings
 
 
+def task_modes(r):
+    """The planning contract and static design notes use task_mode. Records use target.mode."""
+    target = r.get('target') or {}
+    modes = set()
+    for value in (target.get('mode'), target.get('task_mode'), r.get('task_mode')):
+        if value is not None:
+            mode = value.strip().lower() if isinstance(value, str) else ''
+            if r.get('kind') == 'video' and mode in ('text', 't2v'):
+                mode = 'text-to-video'
+            modes.add(mode)
+    return modes
+
+
 def target_errors(r):
     if r.get('target') is not None and not isinstance(r['target'], dict):
         return ['target must be an object']
+    modes = task_modes(r)
+    if '' in modes:
+        return ['mode and task_mode must be non-empty text when supplied']
+    if len(modes) > 1:
+        return ['mode and task_mode disagree: choose one operation']
+    return []
+
+
+def edit_errors(r):
+    edit = r.get('edit')
+    if edit is not None or 'edit' in task_modes(r):
+        if not (isinstance(edit, dict) and has_words(edit.get('change'))):
+            return ['edit needs "change": the target and what changes']
     return []
 
 
@@ -280,7 +303,7 @@ def check(r, model=None):
 
 def image_request(r):
     """Put source roles and the edit in the prompt itself, never file paths or invented API keys."""
-    errors = misplaced_assets(r)
+    errors = target_errors(r) or edit_errors(r) or misplaced_assets(r)
     if errors:
         raise RecordError(' '.join(errors))
     parts = []
@@ -462,7 +485,7 @@ def kling3_request(r):
     errors, warnings = [], []
     shots = r['shots']
     multi = len(shots) > 1
-    if r.get('references') or (r.get('target') or {}).get('mode') not in (None, 'text', 't2v', 'text-to-video'):
+    if r.get('references') or task_modes(r) - {'text-to-video'}:
         errors.append('kling3 is text-to-video only: use the matching attachment or editing endpoint')
     source = r.get('settings') or {}
     settings = {'duration': int(shots[-1]['end_s']), 'multi_shot': multi, 'audio': 'off'}

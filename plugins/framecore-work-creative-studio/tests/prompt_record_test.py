@@ -113,6 +113,24 @@ class ImageRecords(unittest.TestCase):
         self.r['target']['mode'] = 'generate'
         self.assertFalse(pr.check(dict(self.r, edit=None))[0])
 
+    def test_shared_task_mode_cannot_drop_an_image_edit(self):
+        for fields in (dict(target={'task_mode': 'edit'}), dict(task_mode='edit'),
+                       dict(target={'mode': 'EDIT', 'task_mode': 'edit'})):
+            data = dict(self.r, **fields)
+            for target, compile_ in (('ideogram', pr.compile_ideogram), ('flux2', pr.compile_flux2),
+                                     ('prose', pr.compile_image_prose)):
+                with self.subTest(fields=fields, target=target):
+                    self.assertTrue(any('change' in e for e in pr.check(data, target)[0]))
+                    with self.assertRaisesRegex(pr.RecordError, 'change'):
+                        compile_(data)
+                    updated = dict(data, edit={'change': 'Move the stamp left'})
+                    self.assertFalse(pr.check(updated, target)[0])
+                    self.assertIn('Move the stamp left', compile_(updated))
+        conflict = dict(self.r, target={'mode': 'generate', 'task_mode': 'edit'})
+        self.assertTrue(any('disagree' in e for e in pr.check(conflict)[0]))
+        with self.assertRaisesRegex(pr.RecordError, 'disagree'):
+            pr.compile_image_prose(conflict)
+
     def test_an_omitted_background_cannot_erase_the_described_setting(self):
         record = dict(kind='image', summary='A moon in a black, crowded sky.')
         caption = json.loads(pr.compile_ideogram(record))
@@ -306,6 +324,24 @@ class VideoRecords(unittest.TestCase):
                     with self.assertRaisesRegex(pr.RecordError, 'target must be an object'):
                         pr.compile_video(record, export)
         for target in (None, {}, {'model': 'kling3'}):
+            self.assertEqual(pr.compile_video(dict(self.r, target=target), 'kling3'),
+                             pr.compile_video(self.r, 'kling3'))
+
+    def test_kling3_checks_the_operation_from_the_shared_contract(self):
+        for mode in ('image-to-video', 'extension', 'source-video edit', 'interpolation', 'reference input'):
+            item = dict(self.r, target={'task_mode': mode})
+            with self.subTest(mode=mode):
+                self.assertTrue(any('text-to-video' in e for e in pr.check(item, 'kling3')[0]))
+                with self.assertRaisesRegex(pr.RecordError, 'text-to-video'):
+                    pr.compile_video(item, 'kling3')
+                self.assertIn('baker', pr.compile_video(item, 'timestamps'))
+        for mode in ([], {}, 0, ' ', 'image-to-video'):
+            item = dict(self.r, target={'mode': 'text-to-video', 'task_mode': mode})
+            with self.subTest(mixed=mode):
+                self.assertTrue(pr.check(item, 'kling3')[0])
+                with self.assertRaises(pr.RecordError):
+                    pr.compile_video(item, 'kling3')
+        for target in ({'task_mode': 'text-to-video'}, {'mode': 't2v', 'task_mode': 'text-to-video'}):
             self.assertEqual(pr.compile_video(dict(self.r, target=target), 'kling3'),
                              pr.compile_video(self.r, 'kling3'))
 
