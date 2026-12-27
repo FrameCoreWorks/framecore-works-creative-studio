@@ -4,9 +4,14 @@ One small file, `framecore-passport.json`, in the project's folder. Creative Stu
 
 ## When
 
-- **Read it first.** At the start of any creative task look for the file here and up to four folders above (`python3 passport.py show`). What it answers is not asked again and not designed again. No file means nothing changes.
+- **Read it first.** At the start of any creative task look for the file here and up to four folders above (`python3 passport.py show`). If `show` reports an inherited file, verify that the parent folder belongs to this project before using any values. For a different project ignore that file, start in the new project's own folder with `python3 passport.py --file framecore-passport.json init --title "New title"` when appropriate, and pass its explicit path. Reuse confirmed answers. No file means nothing changes.
 - **Start one** when the work goes on after the first answer: a direction is chosen, several pieces belong together, or another plugin takes over. Not for one prompt, one correction or a question. Say it in one line: "I am keeping the decisions in `framecore-passport.json` in this project's folder." When the user does not want the file, do not write it.
-- **Hand it on.** A companion gets the path in its task, not a retelling. In a host without files, paste the JSON into the handoff.
+- **Hand it on.** Check the project title and folder before reusing a parent's file. Give the companion the path and revision. For delegated work one lead writes, others return proposed changes. Without files pass only the relevant agreed values inline.
+- **On return** run `python3 passport.py --file PATH show`. Apply only the changes still needed, e.g. `python3 passport.py --file PATH --expect-revision 7 set sound.direction dry` for revision 7. Use the new revision for each subsequent `set`, `add` or `decide`. If busy or stale, reread and reconcile before retrying. Never replay an old list over newer work.
+
+## Change one line
+
+Read the current copy first. For a wording correction prefer `python3 passport.py set copy.end.text "Until tomorrow" --user-said "Change the closing title to Until tomorrow"` with the actual ID, new text and user request. Here `end` identifies one row by ID, never by position. The value stays literal text, including numbers and quotes. Missing or ambiguous IDs stop the edit. Other rows, timing and locks stay intact.
 
 ## What goes in
 
@@ -30,12 +35,14 @@ Keep it to one screen: decisions, not discussion. No prices, contacts, passwords
 ## Rules
 
 1. **The user's newest words win** over the file. Update the file, then work.
-2. **Only the user locks.** Record a choice in the user's words: `python3 passport.py decide "Direction 2 with the ending of 3" --about idea --reason "..." --lock idea`. A locked field changes only with `--user-said "..."`, which leaves a trace. Never invent that sentence. When replacing `copy`, keep each locked line intact or quote the requested change with `--user-said`. Give new lines distinct IDs.
+2. **Only the user locks.** Record a choice in the user's words: `python3 passport.py decide "Direction 2 with the ending of 3" --about idea --reason "..." --lock idea`. A locked field changes only with `--user-said "..."`, which leaves a trace. Never invent that sentence. When replacing `copy`, keep each locked line intact or quote the requested change with `--user-said`. Give new lines distinct IDs. This command replaces the whole list. Approval does not check which words changed. Compare against the current revision and preserve every other row, ID and lock.
 3. **Propose, do not overwrite.** A plugin that needs another colour or word says so and asks; a detail inside its own craft it settles alone (`--by framemotion`).
 4. **Use the values.** `python3 passport.py look` prints the colours the way FrameMotion's film plan and `--look` take them; FrameCut puts the same `look` into its look card. In footage the frame decides first, and the colours picked from it go into the passport.
 5. **Compare before delivery.** `python3 passport.py compare plan.json page.html` lists colours outside the palette and locked words that are missing. A tint may be right; a second red usually is not. It reads text files, not pixels: the finished frames are still looked at.
 
 `python3 passport.py check` tests the structure, the contrast of ink on ground and the files named. Python's standard library only, no network.
+
+Writes check the revision under an exclusive staging file (`.framecore-passport.json.writing`). If a writer crashes, confirm it has stopped and inspect both files before moving the staging file aside. Manual changes without a revision increase and older tools can bypass this protection.
 
 ## For maintainers
 

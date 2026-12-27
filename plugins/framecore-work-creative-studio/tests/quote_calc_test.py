@@ -40,6 +40,26 @@ class Pricing(unittest.TestCase):
         package = quote.price(offer(vat={'exempt': True, 'basis': 'art. 113 ust. 1 ustawy o VAT'}))['packages'][0]
         self.assertEqual((package['vat'], package['net'], package['gross']), ('0.00', '3250.00', '3250.00'))
 
+    def test_missing_revision_count_is_not_a_promise_of_zero_rounds(self):
+        for language, phrase in [('pl', 'Rundy poprawek w cenie'), ('en', 'Revision rounds included')]:
+            data = offer(language=language)
+            package = data['packages'][0]
+            del package['revisions']
+            totals = quote.price(data)
+            self.assertIsNone(totals['packages'][0]['revisions'])
+            self.assertNotIn(phrase, quote.markdown(data, totals))
+            package['revisions'] = 0
+            self.assertIn(phrase + ': 0', quote.markdown(data, quote.price(data)))
+
+    def test_no_exemption_from_an_ambiguous_or_conflicting_answer(self):
+        for vat in [{'exempt': True, 'basis': basis} for basis in (None, 0, False, [], ' ')] + [
+            {'exempt': 'false', 'basis': 'draft', 'rate': 23},
+            {'exempt': True, 'basis': 'user supplied', 'rate': 23}
+        ]:
+            with self.subTest(vat=vat):
+                self.assertTrue(quote.validate(offer(vat=vat)))
+        self.assertEqual(quote.validate(offer(vat={'exempt': False, 'rate': 0})), [])
+
     def test_discount_rounds_each_line_half_up(self):
         package = quote.price(offer(discount={'pct': 10}, packages=[{'name': 'A', 'items': [{'name': 'X', 'price': 99.99}]}]))['packages'][0]
         self.assertEqual(package['net'], '89.99')  # 89.991 -> 89.99

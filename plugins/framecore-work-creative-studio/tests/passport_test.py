@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parents[1] / 'skills/pipeline-core/assets/passport'
@@ -34,6 +35,47 @@ class PassportTest(unittest.TestCase):
         self.run_it('set', 'look.colors', '{"ground": "#0b1420", "ink": "#f2ead8", "accent": "#e8a13a"}')
         self.run_it('set', 'idea.sentence', 'Latarnik gasi światło na jedną piosenkę.')
 
+    def test_authorized_edit_still_needs_one_answer_per_copy_id(self):
+        self.start()
+        opening = {'id': 'open', 'text': 'Last Ferry Home', 'locked': True}
+        end = {'id': 'end', 'text': 'See you tomorrow', 'locked': True}
+        self.run_it('set', 'copy', json.dumps([opening, end]))
+        before = self.doc()
+        new = dict(end, text='Until tomorrow')
+        draft = {'id': 'end', 'text': 'Old draft'}
+        request = ['--user-said', 'Change the closing title to Until tomorrow']
+        for rows in ([opening, new, draft], [new, draft], [opening, new, new]):
+            self.assertIn('duplicate', self.run_it('set', 'copy', json.dumps(rows), *request, code=2))
+            self.assertEqual(self.doc(), before)
+        self.run_it('set', 'copy', json.dumps([opening, new]), *request)
+        self.assertEqual(self.doc()['copy'], [opening, new])
+        self.assertEqual(self.doc()['decisions'][-1]['choice'], request[-1])
+
+    def test_duplicate_ids_in_an_imported_passport_are_reported_and_repairable(self):
+        self.start()
+        line = {'id': 'title', 'text': 'One'}
+        rows = [line, dict(line, text='Two')]
+        path = self.dir / passport.NAME
+        path.write_text(json.dumps(dict(self.doc(), copy=rows)), encoding='utf-8')
+        self.assertIn('duplicate copy id: title', self.run_it('check', code=1))
+        self.run_it('set', 'copy', json.dumps([line]))
+        self.run_it('add', 'copy', json.dumps(rows[1]), code=2)
+        zero = dict(line, id=0)
+        self.run_it('set', 'copy', json.dumps([zero, dict(zero, text='Other')]), code=2)
+        self.run_it('check')
+
+    def test_one_printed_id_cannot_name_two_different_lines(self):
+        self.start()
+        a, b = {'id': 0, 'text': 'July'}, {'id': '0', 'text': 'August'}
+        self.run_it('add', 'copy', json.dumps(a))
+        before = self.doc()
+        for action, value in [('add', b), ('set', [a, b])]:
+            with self.subTest(action=action):
+                self.assertIn('duplicate copy id: 0', self.run_it(action, 'copy', json.dumps(value), code=2))
+        self.assertEqual(self.doc(), before)
+        errors, _ = passport.check(dict(before, copy=[a, b]), self.dir)
+        self.assertIn('duplicate copy id: 0', errors)
+
     def test_example_is_valid(self):
         doc = passport.load(FOLDER / 'example.json')
         self.assertEqual(passport.check(doc, FOLDER)[0], [])
@@ -45,6 +87,54 @@ class PassportTest(unittest.TestCase):
         deep.mkdir(parents=True)
         self.assertIn('Światła portu', self.run_it('show', cwd=deep))
         self.assertIn('already has a passport', self.run_it('init', '--title', 'Second', cwd=deep, code=2))
+
+    def test_stale_handoff_cannot_undo_a_later_choice(self):
+        self.start()
+        path = self.dir / passport.NAME
+        editor = passport.load(path)
+        self.run_it('decide', 'Keep the lighthouse', '--lock', 'idea')
+        before = path.read_bytes()
+        editor['assets'] = [{'path': 'cue.wav'}]
+        with self.assertRaisesRegex(passport.PassportError, 'revision'):
+            passport.save(path, editor)
+        self.assertEqual(editor['revision'], 3)
+        for operation in [('set', 'sound.direction', 'dry'), ('add', 'assets', '{"path":"cue.wav"}'),
+                          ('decide', 'Use dry sound')]:
+            self.assertIn('revision', self.run_it('--expect-revision', '3', *operation, code=2))
+        self.assertEqual(path.read_bytes(), before)
+        self.run_it('--file', str(path), '--expect-revision', '4', 'add', 'assets', '{"path":"cue.wav"}')
+        self.assertEqual(self.doc()['locked'], ['idea'])
+        self.assertEqual(self.doc()['revision'], 5)
+
+    def test_only_one_writer_can_pass_the_revision_check(self):
+        self.start()
+        path = self.dir / passport.NAME
+        a, b = passport.load(path), passport.load(path)
+        a['sound'] = {'direction': 'quiet'}
+        b['sound'] = {'direction': 'loud'}
+        replace = passport.os.replace
+
+        def interleave(src, dest):
+            with self.assertRaisesRegex(passport.PassportError, 'busy'):
+                passport.save(path, b)
+            replace(src, dest)
+
+        with mock.patch.object(passport.os, 'replace', interleave):
+            passport.save(path, a)
+        self.assertEqual(self.doc()['sound'], a['sound'])
+        self.assertEqual(list(self.dir.iterdir()), [path])
+
+    def test_failed_save_leaves_original_revision_and_releases_writer(self):
+        self.start()
+        path = self.dir / passport.NAME
+        doc = passport.load(path)
+        with mock.patch.object(passport.os, 'replace', side_effect=OSError('disk full')):
+            with self.assertRaises(OSError):
+                passport.save(path, doc)
+        self.assertEqual(doc, self.doc())
+        passport.save(path, doc)
+        self.assertEqual(self.doc()['revision'], 4)
+        self.assertEqual(list(self.dir.iterdir()), [path])
 
     def test_locked_words_survive_list_edits_and_cannot_be_shadowed(self):
         self.start()
@@ -70,6 +160,19 @@ class PassportTest(unittest.TestCase):
         self.run_it('set', 'copy', '[]', code=2)
         self.run_it('add', 'copy', '{"text":"More"}')
 
+    def test_show_identifies_an_inherited_passport_without_leaking_the_local_root(self):
+        self.start()
+        child = self.dir / 'next-client'
+        child.mkdir()
+        out = self.run_it('show', cwd=child)
+        self.assertIn('../' + passport.NAME, out)
+        self.assertNotIn(str(self.dir), out)
+        self.run_it('--file', passport.NAME, 'init', '--title', 'New job', cwd=child)
+        out = self.run_it('show', cwd=child)
+        self.assertIn('New job', out)
+        self.assertNotIn('../', out)
+        self.assertEqual(self.doc()['revision'], 3)
+
     def test_user_lock_holds_in_both_directions(self):
         self.start()
         self.run_it('decide', 'Kierunek 2', '--about', 'idea', '--lock', 'idea', '--lock', 'look.colors')
@@ -91,6 +194,33 @@ class PassportTest(unittest.TestCase):
         out = json.loads(self.run_it('look'))
         self.assertEqual(out['arg'], '#0b1420,#f2ead8,#e8a13a')
         self.assertEqual(set(out['look']), {'ground', 'ink', 'accent'})
+
+    def test_change_one_approved_line_by_id_preserves_every_other_field(self):
+        self.start()
+        a = {'id': 'open', 'text': 'Harbour', 'locked': True}
+        b = {'id': 'end.en', 'text': 'See you tomorrow', 'locked': True, 'start': 27}
+        self.run_it('set', 'copy', json.dumps([a, b]))
+        before = self.doc()
+        self.run_it('set', 'copy.end.en.text', 'Until tomorrow', code=2)
+        self.run_it('set', 'copy.1.text', 'Until tomorrow', '--user-said', 'End title', code=2)
+        self.assertEqual(self.doc(), before)
+        self.run_it('set', 'copy.end.en.text', 'Until tomorrow', '--user-said', 'Just the closing line')
+        doc = self.doc()
+        self.assertEqual(doc['copy'], [a, dict(b, text='Until tomorrow')])
+        self.assertEqual(doc['decisions'][-1]['choice'], 'Just the closing line')
+        self.assertEqual(doc['revision'], before['revision'] + 1)
+
+    def test_named_line_never_coerces_copy_or_guesses_between_ids(self):
+        self.start()
+        a = {'id': 0, 'text': 'April'}
+        self.run_it('add', 'copy', json.dumps(a))
+        self.run_it('set', 'copy.0.text', '2028')
+        self.assertEqual(self.doc()['copy'], [dict(a, text='2028')])
+        self.run_it('decide', 'Keep wording', '--lock', 'copy')
+        self.run_it('set', 'copy.0.text', '2029', code=2)
+        path = self.dir / passport.NAME
+        path.write_text(json.dumps(dict(self.doc(), copy=[a, dict(a, id='0')])), encoding='utf-8')
+        self.run_it('set', 'copy.0.text', '2029', '--user-said', 'Change April', code=2)
 
     def test_compare_names_foreign_colours_and_missing_words(self):
         self.start()

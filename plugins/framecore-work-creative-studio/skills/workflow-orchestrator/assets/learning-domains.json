@@ -328,17 +328,18 @@
         "Each sound supports action or meaning.",
         "Estimated cues, actual listening and verified rights are distinguished."
       ],
-      "support_boundary": "Support covers voice intent, pace, pauses, emphasis and music planning; it does not cover voice diagnosis, professional vocal training or license certification.",
+      "support_boundary": "When picture is locked and only a sound cue moves, use audio-production-director alone for paper practice. Use copy-voice for words. Voice intent, pace, pauses, emphasis and music planning exclude voice diagnosis, professional vocal training and license certification.",
       "exercise_with_render": "Where code execution exists, mix the same motion video with and without hits on its scene changes and compare them by ear; the paper cue map stays available."
     },
     {
       "id": "editing_motion",
       "title": "Editing, captions and animation",
       "owners": [
-        "video-prompt-architect"
+        "storyboard-sequence-architect"
       ],
       "sources": [
-        "skills/video-prompt-architect/SKILL.md",
+        "skills/storyboard-sequence-architect/SKILL.md",
+        "skills/pipeline-core/references/companion-routing.md",
         "skills/pipeline-core/references/short-form-timing.md"
       ],
       "topics": [
@@ -357,8 +358,8 @@
         "Timing and transitions are consistent.",
         "Caption readability and protected segments have explicit criteria."
       ],
-      "support_boundary": "VFX covers effect planning and its role in a transition, not a complete compositing, simulation or application course. Code execution requires an available environment.",
-      "exercise_with_render": "Where code execution exists, render the same short title twice with one change, an ease-out against a linear move or a 1 s against a 2.5 s hold, and say which reads better and why; the paper exercise stays available."
+      "support_boundary": "Use FrameCut for editing and captions, FrameMotion for coded animation. Without them teach on paper. VFX covers effect planning and its role in a transition, not a complete compositing, simulation or application course. Code execution requires an available environment.",
+      "exercise_with_render": "After a prediction and explicit authorization, use FrameMotion where available to render the same short title twice with one change, an ease-out against a linear move or a 1 s against a 2.5 s hold, and say which reads better and why; the paper exercise stays available."
     },
     {
       "id": "campaign_workflow",
