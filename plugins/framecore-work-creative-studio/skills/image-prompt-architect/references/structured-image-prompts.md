@@ -95,7 +95,9 @@ Bind a colour and its lettering to the same subject. Use `position` and `action`
 
 ## Bria Fibo 2
 
-- [Generation](https://docs.bria.ai/image-generation/generation/image-generate.md). Supply `prompt` and/or `structured_prompt`. The latter contains serialized JSON. Start from the returned structure, then reuse the seed and change the intended attribute. “Make the paper a warm grey. Keep the perforation and both printed halves.”
+- [Generation](https://docs.bria.ai/image-generation/generation/image-generate.md). Start with `prompt` alone. Alternatively send one image in `images` or a serialized `structured_prompt`, each optionally with `prompt`. For a variation change one attribute in the returned structure and reuse the seed.
+- For a wide ticket use `{"prompt":"A warm grey return ticket. One row of pinholes splits a printed circle down the middle.","aspect_ratio":"21:9","resolution":"1MP"}`. The endpoint allows `4MP` only with `sync:false`. The twelve Fibo 2 extra ratios (16:10, 2:1, 21:9, 3:1, 4:1, 5:1 and their reverses) reject `4MP` even then. They also reject `style_id`, `prompt` plus `structured_prompt`, and `images` without `prompt`.
+- For a photographic `style` use text alone at `1MP`. Leave out `style_id`, `structured_prompt` and `images`.
 - [Editing](https://docs.bria.ai/image-editing/editing/edit-image.md). Attach the base under `images`. Use plain text in `instruction` or send the returned `structured_instruction` as a JSON string. With a mask use exactly one same-size source and **white to edit**. Describe the new content in the white area, for example “Rebuild the missing corner in pale unprinted stock. Continue the outer rule to the edge.”
 - An older [checkpoint caption](https://raw.githubusercontent.com/Bria-AI/FIBO/main/default_json_caption.json) is useful for studying image description. Do not send its keys as a current edit body. Write the Fibo request by hand. The Studio compiler has no Fibo export.
 

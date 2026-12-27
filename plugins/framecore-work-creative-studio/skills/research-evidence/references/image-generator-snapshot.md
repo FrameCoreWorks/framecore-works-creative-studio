@@ -78,7 +78,7 @@ Check the leading zero and the overlap. [4.6 generation API](https://developer.i
 
 ### Bria Fibo
 
-[Fibo 2](https://docs.bria.ai/llms.txt) [generation](https://docs.bria.ai/image-generation/generation/image-generate.md) takes prose or `structured_prompt` (serialized JSON) and up to one image. 1 MP or async 4 MP. Reuse the returned structure and seed to vary one item. [Edit](https://docs.bria.ai/image-editing/editing/edit-image.md) uses `instruction` or `structured_instruction` with 1–4 images, one with a mask.
+[Generation](https://docs.bria.ai/image-generation/generation/image-generate.md) takes `prompt` alone, or one image or serialized `structured_prompt` with optional prose. Keep images and structure separate. For [Fibo 2](https://docs.bria.ai/llms.txt) extra ratios like 21:9 start with text at `1MP`. Even async `4MP` fails there. [Check combinations](../../image-prompt-architect/references/structured-image-prompts.md#bria-fibo-2). [Edit](https://docs.bria.ai/image-editing/editing/edit-image.md) uses `instruction` or `structured_instruction` with 1–4 images, one with a mask.
 
 Edit instruction for a packaging variant. “Replace just the lemon cutout in the carton with a pear-shaped window. Reveal the same green soap inside and keep the surrounding print flat.” Check that soap appears through the opening and that no fruit was added.
 
