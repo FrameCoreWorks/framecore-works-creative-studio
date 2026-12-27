@@ -19,7 +19,12 @@ For a protected edge choose one of these.
 - **Mask.** Guide the replacement on image 1 with alpha zero over the editable region, opaque elsewhere. Use matching PNGs and dimensions. The guide gives a 50 MB ceiling, the [Python reference](https://developers.openai.com/api/reference/python/resources/images/methods/edit) specifies a mask under 4 MB. Stay under the stricter limit. Check the worn edge after generation. Composite the change over the original for pixel locks.
 - **Markup.** Show location with a transparent PNG of matching oriented dimensions. Image 1 and overlay each ≤16,777,216 pixels, overlay ≤50 MB. “Replace only the knob inside the circle. Remove the circle. Keep the adjacent flaking varnish.” Never combine markup with a mask.
 
-**Continuing an edit.** For the [edit state workflow](https://developers.openai.com/api/docs/guides/image-generation), keep the latest image paired with its matching `encrypted_edit_state`, unchanged. Return image 1 and that state together. Resend at most one additional reference as needed. Same organization, region and project, one raster output, no masks, markup, streaming or partials. Keep state private. A standard masked repair needs its own request. Never advance from a rejected result.
+**[Continue an accepted edit](https://developers.openai.com/api/docs/guides/image-generation).** For “make the same knob smaller” keep the prompt to that change. Choose the continuation the project allows. Keep IDs and state private and out of prompts.
+
+- **Stored JSON edit**, where enabled. Eligible first Sunburst edits and ID follow-ups can save by default. Use `store:false` to skip saving. In the same project send the new prompt with the latest saved `x-request-id` as `previous_request_id`. Omit `images` to reuse stored inputs. All IDs expire 30 days from the **first** save. A day-28 edit cannot restart the clock.
+- **Client-held state.** Zero Data Retention ignores the storage switch and previous ID. Return the unchanged image first with the matching `encrypted_edit_state` from the same response. At most one extra reference. Same organization, region and project, one raster output, no masks, markup, streaming or partials.
+
+For an expired sequence, a missing state or a new masked repair, start a standard edit from the approved image. Never advance from a rejected result.
 
 ## SVG
 
