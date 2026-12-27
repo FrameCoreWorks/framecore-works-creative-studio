@@ -158,8 +158,8 @@ def check_video(r, model):
     ids = set()
     for subject in r.get('subjects') or []:
         name = subject.get('id')
-        if not isinstance(name, str) or not name.strip() or name in ids:
-            errors.append('each subject needs a unique non-empty string id')
+        if not isinstance(name, str) or not name or name != name.strip() or name in ids:
+            errors.append('each subject needs a unique non-empty string id without surrounding spaces')
         else:
             ids.add(name)
     t = 0
@@ -173,9 +173,10 @@ def check_video(r, model):
         t = end
         if isinstance(s.get('camera_move'), list) and len(s['camera_move']) > 1:
             warnings.append(f'shot {i + 1}: {len(s["camera_move"])} camera moves; one per shot reads better')
-        beats = s.get('beats')
-        if beats is not None and beats != [] and not has_words(beats):
-            errors.append(f'shot {i + 1}: write beats as ordered text cues, including any intended time ranges')
+        for key in ('framing', 'angle', 'lens', 'action', 'beats', 'camera_move', 'sfx', 'transition_in'):
+            cue = s.get(key)
+            if cue is not None and cue != [] and not has_words(cue):
+                errors.append(f'shot {i + 1}: write {key} as text or a list of text cues, including any intended time ranges')
         dialogue = s.get('dialogue') if s.get('dialogue') is not None else []
         if not isinstance(dialogue, list) or not all(isinstance(d, dict) and isinstance(d.get('line'), str)
                                                     and d['line'].strip() for d in dialogue):
@@ -390,6 +391,8 @@ def video_head(r):
     for subject in r.get('subjects') or []:
         if subject.get('anchors'):
             head.append(subject['id'] + ': ' + sentence(subject['anchors']))
+        else:
+            head.append('Subject: ' + sentence(subject['id']))
     for k in ('setting', 'lighting'):
         if r.get(k):
             head.append(f'{k.capitalize()}: ' + sentence(r[k]))

@@ -295,6 +295,24 @@ class VideoRecords(unittest.TestCase):
         self.assertIn('[00:00-00:04]', stamps)
         self.assertNotIn('{', pr.compile_video(self.r, 'prose'))
 
+    def test_a_silent_subject_needs_no_costume_to_survive(self):
+        record = dict(kind='video', settings=dict(duration_s=5), subjects=[dict(id='porter')],
+                      shots=[dict(start_s=0, end_s=5, action='He waits.')])
+        for target in ('prose', 'timestamps', 'kling', 'kling3'):
+            with self.subTest(target=target):
+                self.assertFalse(pr.check(record, target)[0])
+                self.assertIn('porter', pr.compile_video(record, target))
+        record['subjects'].append(dict(id=' porter'))
+        self.assertTrue(any('id' in e for e in pr.check(record, 'prose')[0]))
+
+    def test_a_valid_framing_cannot_hide_time_fields_in_other_cues(self):
+        shot = dict(start_s=0, end_s=5, framing='Locked', action='He waits.')
+        for field in ('action', 'camera_move', 'sfx', 'framing', 'transition_in', 'beats', 'angle', 'lens'):
+            with self.subTest(field=field):
+                bad = dict(shot, **{field: dict(start_s=0, end_s=5, action='He waits.')})
+                record = dict(kind='video', settings=dict(duration_s=5), shots=[bad])
+                self.assertTrue(any(field in e for e in pr.check(record, 'timestamps')[0]))
+
     def test_a_silent_subject_and_the_handoff_survive_both_video_formats(self):
         self.r.update(subjects=[{'id': 'porter', 'anchors': ['square lapel pin', 'ecru tunic']}],
                       references=[{'id': 'private/path', 'label': '@Image1', 'role': 'identity only'}],
