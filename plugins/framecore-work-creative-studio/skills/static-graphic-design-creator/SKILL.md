@@ -36,7 +36,7 @@ The Studio integration contract below governs routing, shared research, work mod
 
 ## Work mode and selection
 
-For a named brand, product, artist, venue or event, first open [know the subject](../research-evidence/references/subject-research.md) and research it without being asked: its last campaigns or works, its own channels, the look of its field and neighbours. Give a short sourced portrait, then name under each direction the finding it grows from.
+Before proposing concepts for a named public brand, product, artist, venue or event, open [know the subject](../research-evidence/references/subject-research.md). Reuse existing research. Otherwise check recent work, official channels and peers. Give a short sourced portrait and connect each direction to a finding. Skip that survey for a private or fictional subject, a settled concept, a mechanical change or a no-browse request. Keep separate checks for material claims and named generators within the user's research limits.
 
 **Project passport.** Read `framecore-passport.json` first when the folder has one: what it says is not asked or designed again. When the user has picked a direction and work goes on in a place with files, write the idea, look, exact words and the user's choice there with the [passport tool](../pipeline-core/assets/passport/README.md), say so in one line, and give FrameMotion or FrameCut its path.
 
