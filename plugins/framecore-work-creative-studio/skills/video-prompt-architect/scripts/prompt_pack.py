@@ -10,7 +10,9 @@ pack.json (reference paths are relative to it):
               "seed": 12, "notes": "..."}]}
 
 Findings: a repeated or missing shot ID, an empty prompt, a duration that is not positive, a reference file that does not
-exist, and with --plan a prompt shorter than its shot's edit interval or a planned shot without a prompt. The Markdown
+exist, and with --plan missing or short durations, planned shots without prompts and unbound reference aliases.
+In a Studio shot plan compare required_refs with bound_refs per shot. A path in the pack cannot prove which
+alias it supplies. Check the actual attachments separately. Plan IDs and intervals must be unambiguous. The Markdown
 holds each prompt in its own block exactly as written; the CSV and JSONL suit bulk tools. Nothing is sent to a
 generator. Exit codes: 0 written without findings, 1 written with findings, 2 bad input or an output that exists.
 """
@@ -19,12 +21,51 @@ import argparse
 import csv
 import io
 import json
+import math
 import sys
 from pathlib import Path
 
 
 class InputError(Exception):
     pass
+
+
+def copy_block(text):
+    longest = max((len(run) for run in re.findall(r'`+', text)), default=0)
+    fence = '`' * max(3, longest + 1)
+    return [fence + 'text', text, fence, '']
+
+
+def finite(n):
+    return type(n) is int or (type(n) is float and math.isfinite(n))
+
+
+def plan_lengths(path, findings):
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    shots = data.get('shots') if isinstance(data, dict) else None
+    if not isinstance(shots, list) or not shots:
+        raise InputError('the plan needs a nonempty list of shots')
+    lengths = {}
+    for i, shot in enumerate(shots, 1):
+        sid = shot.get('id') if isinstance(shot, dict) else None
+        if not isinstance(sid, str) or not sid.strip() or sid.strip() in lengths:
+            raise InputError(f'plan shot {i}: missing or repeated shot ID')
+        start, end = shot.get('start_s'), shot.get('end_s')
+        if not finite(start) or not finite(end) or start < 0 or end <= start:
+            raise InputError(f'{sid}: invalid plan interval, check start_s and end_s')
+        for key in ('required_refs', 'bound_refs'):
+            refs = shot.get(key, [])
+            if not isinstance(refs, list) or any(
+                    not isinstance(r, str) or r.strip().lower() in ('', 'unknown', 'unverified') for r in refs):
+                raise InputError(f'{sid}: plan {key} must list known reference aliases')
+        required = shot.get('required_refs', [])
+        if shot.get('continuity_requirement') == 'strict' and not required:
+            findings.append(f'{sid}: strict continuity needs a reference in required_refs')
+        missing = [r for r in required if r not in shot.get('bound_refs', [])]
+        if missing:
+            findings.append(f'{sid}: unbound plan references: {", ".join(missing)}')
+        lengths[sid.strip()] = end - start
+    return lengths
 
 
 def main(argv=None):
@@ -36,29 +77,38 @@ def main(argv=None):
     try:
         source = Path(args.pack)
         pack = json.loads(source.read_text(encoding='utf-8'))
-        shots = pack.get('shots')
+        shots = pack.get('shots') if isinstance(pack, dict) else None
         if not isinstance(shots, list) or not shots:
             raise InputError('the pack needs a list of shots')
-        plan = {s.get('id'): s for s in (json.loads(Path(args.plan).read_text(encoding='utf-8')).get('shots') or [])} if args.plan else {}
         findings, seen = [], set()
+        plan = plan_lengths(args.plan, findings) if args.plan else {}
         for i, shot in enumerate(shots, 1):
+            if not isinstance(shot, dict):
+                raise InputError(f'shot {i} must be an object')
             sid = str(shot.get('id') or '').strip()
             if not sid or sid in seen:
                 findings.append(f'shot {i}: ID missing or repeated ({sid or "none"})')
             seen.add(sid)
-            if not str(shot.get('prompt') or '').strip():
+            for key in ('prompt', 'negative'):
+                if shot.get(key) is not None and not isinstance(shot[key], str):
+                    raise InputError(f'{sid or i}: {key} must be the pasteable text, separate from the request settings')
+            if not (shot.get('prompt') or '').strip():
                 findings.append(f'{sid or i}: empty prompt')
             duration = shot.get('duration_s')
-            if duration is not None and not (isinstance(duration, (int, float)) and not isinstance(duration, bool) and duration > 0):
+            if duration is not None and not (finite(duration) and duration > 0):
                 findings.append(f'{sid or i}: duration_s must be a positive number of seconds')
-            for ref in shot.get('references') or []:
+            refs = shot.get('references')
+            if refs is not None and (not isinstance(refs, list) or not all(isinstance(r, str) for r in refs)):
+                raise InputError(f'{sid or i}: references must be a list of paths or URLs')
+            for ref in refs or []:
                 if '://' not in str(ref) and not (source.parent / str(ref)).is_file():
                     findings.append(f'{sid or i}: reference not found: {ref}')
-            planned = plan.get(sid)
-            if planned and isinstance(planned.get('start_s'), (int, float)) and isinstance(planned.get('end_s'), (int, float)) and isinstance(duration, (int, float)):
-                need = round(planned['end_s'] - planned['start_s'], 3)
-                if duration + 1e-9 < need:
-                    findings.append(f'{sid}: {duration} s of video for a {need} s shot')
+            if sid in plan:
+                need = plan[sid]
+                if duration is None:
+                    findings.append(f'{sid}: missing duration_s for a {need:.12g} s shot')
+                elif finite(duration) and duration > 0 and duration + 1e-9 < need:
+                    findings.append(f'{sid}: {duration} s of video for a {need:.12g} s shot')
         for sid in plan:
             if sid and sid not in seen:
                 findings.append(f'{sid}: planned shot without a prompt')
@@ -72,10 +122,10 @@ def main(argv=None):
         md = [f"# {pack.get('project', stem)}: prompts", '', f"Generator: {pack.get('model', 'not named')}. Aspect: {aspect or 'per shot'}. Shots: {len(shots)}.", '']
         for shot in shots:
             meta = [f"{shot['duration_s']} s" if shot.get('duration_s') else '', shot.get('aspect', aspect), f"seed {shot['seed']}" if shot.get('seed') is not None else '']
-            md += [f"## {shot.get('id', '')}", '', ' · '.join(m for m in meta if m), '']
-            md += ['```text', str(shot.get('prompt', '')).rstrip(), '```', '']
+            md += [f"## {shot.get('id', '')}", '', ' · '.join(str(m) for m in meta if m), '']
+            md += copy_block(shot.get('prompt') or '')
             if shot.get('negative'):
-                md += ['Negative:', '', '```text', str(shot['negative']).rstrip(), '```', '']
+                md += ['Negative:', ''] + copy_block(shot['negative'])
             if shot.get('references'):
                 md += ['References: ' + ', '.join(str(r) for r in shot['references']), '']
             if shot.get('notes'):

@@ -21,6 +21,86 @@ def run(folder, pack, *extra):
 
 
 class Pack(unittest.TestCase):
+    def test_example_carries_each_unbound_reference_through_to_the_pack(self):
+        plan = PLUGIN / 'skills/storyboard-sequence-architect/assets/shot-plan.example.json'
+        shots = json.loads(plan.read_text(encoding='utf-8'))['shots']
+        pack = {'shots': [dict(id=s['id'], prompt=s['action'], duration_s=s['end_s'] - s['start_s'])
+                          for s in shots]}
+        with tempfile.TemporaryDirectory() as temp:
+            code, out, err = run(temp, pack, '--plan', plan)
+            self.assertEqual(code, 1, err)
+            findings = json.loads(out)['findings']
+            self.assertEqual(len(findings), 5)
+            md = pathlib.Path(temp, 'out/pack-prompts.md').read_text(encoding='utf-8')
+            for finding, shot in zip(findings, shots):
+                self.assertIn(shot['id'], finding)
+                for ref in shot['required_refs']:
+                    self.assertIn(ref, finding)
+                self.assertIn(finding, md)
+
+    def test_only_unresolved_plan_aliases_need_attention(self):
+        shot = dict(id='S1', start_s=0, end_s=4, continuity_requirement='strict')
+        pack = {'shots': [dict(id='S1', prompt=PROMPT, duration_s=4, references=['photo.png'])]}
+        for required, bound, expected in [([], [], 'strict'), (['A', 'B'], ['A'], 'B'),
+                                          (['A'], ['A'], None), (['B'], [], 'B')]:
+            with self.subTest(required=required, bound=bound), tempfile.TemporaryDirectory() as temp:
+                pathlib.Path(temp, 'photo.png').write_bytes(b'photo')
+                plan = pathlib.Path(temp, 'plan.json')
+                plan.write_text(json.dumps({'shots': [dict(shot, required_refs=required, bound_refs=bound)]}))
+                code, out, err = run(temp, pack, '--plan', plan)
+                self.assertEqual(code, int(bool(expected)), err)
+                findings = json.loads(out)['findings']
+                if expected:
+                    self.assertIn(expected, findings[0])
+                    self.assertNotIn('A, B', findings[0])
+                else:
+                    self.assertEqual(findings, [])
+
+    def test_malformed_bindings_cannot_look_resolved(self):
+        pack = {'shots': [dict(id='S1', prompt=PROMPT, duration_s=4)]}
+        for bad in ('AB', [None], ['unknown'], [' '], [1], [{}]):
+            with self.subTest(bad=bad), tempfile.TemporaryDirectory() as temp:
+                plan = pathlib.Path(temp, 'plan.json')
+                plan.write_text(json.dumps({'shots': [dict(id='S1', start_s=0, end_s=4,
+                                                             required_refs=['A'], bound_refs=bad)]}))
+                code, _, err = run(temp, pack, '--plan', plan)
+                self.assertEqual(code, 2, err)
+                self.assertIn('bound_refs', err)
+                self.assertNotIn('Traceback', err)
+
+    def test_the_plan_needs_a_duration_to_check_coverage(self):
+        pack = {'shots': [{'id': 'S01', 'prompt': 'Paper curls.'}]}
+        with tempfile.TemporaryDirectory() as temp:
+            self.assertEqual(run(temp, pack)[0], 0, 'a standalone prompt needs no timing')
+        with tempfile.TemporaryDirectory() as temp:
+            plan = pathlib.Path(temp, 'plan.json')
+            plan.write_text(json.dumps({'shots': [dict(id='S01', start_s=1, end_s=6)]}))
+            code, out, err = run(temp, pack, '--plan', plan)
+            self.assertEqual(code, 1, err)
+            self.assertIn('duration_s', json.loads(out)['findings'][0])
+            self.assertIn('5 s', pathlib.Path(temp, 'out', 'pack-prompts.md').read_text(encoding='utf-8'))
+
+    def test_an_ambiguous_plan_cannot_overwrite_a_longer_interval(self):
+        first = dict(id='S01', start_s=0, end_s=8)
+        pack = {'shots': [{'id': 'S01', 'prompt': PROMPT, 'duration_s': 4}]}
+        for shots in ([first, dict(first, end_s=4)], [dict(first, start_s=False)], [dict(first, end_s=0)],
+                      [dict(first, end_s=None)], [dict(first, id='')], [], [None]):
+            with self.subTest(shots=shots), tempfile.TemporaryDirectory() as temp:
+                plan = pathlib.Path(temp, 'plan.json')
+                plan.write_text(json.dumps({'shots': shots}))
+                code, _, err = run(temp, pack, '--plan', plan)
+                self.assertEqual(code, 2, err)
+                self.assertNotIn('Traceback', err)
+                self.assertFalse(pathlib.Path(temp, 'out').exists())
+
+    def test_a_sub_millisecond_shortfall_survives_the_comparison(self):
+        with tempfile.TemporaryDirectory() as temp:
+            plan = pathlib.Path(temp, 'plan.json')
+            plan.write_text(json.dumps({'shots': [dict(id='S1', start_s=1, end_s=5.0004)]}))
+            code, out, err = run(temp, {'shots': [dict(id='S1', prompt=PROMPT, duration_s=4)]}, '--plan', plan)
+            self.assertEqual(code, 1, err)
+            self.assertIn('4.0004', out)
+
     def test_prompts_are_kept_exactly_and_checked(self):
         with tempfile.TemporaryDirectory() as temp:
             pathlib.Path(temp, 'refs').mkdir()
@@ -50,6 +130,31 @@ class Pack(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertEqual(json.loads(out)['findings'], ['S01: empty prompt', 'shot 2: ID missing or repeated (S01)', 'S01: duration_s must be a positive number of seconds'])
             self.assertEqual(run(temp, {'shots': []})[0], 2)
+
+    def test_each_copy_block_survives_inner_fences_and_trailing_space(self):
+        prompt = 'Keep this exact sign:\n```\nWe are open!  \n'
+        negative = '字幕  '
+        with tempfile.TemporaryDirectory() as temp:
+            code, _, err = run(temp, {'shots': [dict(id='S1', prompt=prompt, negative=negative)]})
+            self.assertEqual(code, 0, err)
+            folder = pathlib.Path(temp, 'out')
+            md = (folder / 'pack-prompts.md').read_text(encoding='utf-8')
+            self.assertIn('````text\n' + prompt + '\n````', md)
+            self.assertIn('```text\n' + negative + '\n```', md)
+            row = json.loads((folder / 'pack-prompts.jsonl').read_text(encoding='utf-8'))
+            self.assertEqual((row['prompt'], row['negative']), (prompt, negative))
+            rows = list(csv.reader(io.StringIO((folder / 'pack-prompts.csv').read_text(encoding='utf-8-sig'))))
+            self.assertEqual(rows[1][3:5], [prompt, negative])
+
+    def test_a_request_object_cannot_be_pasted_as_python_text(self):
+        for item in [dict(id='S1', prompt={'prompt': 'turn', 'settings': {'multi_shot': False}}),
+                     dict(id='S1', prompt='turn', negative=['text']), dict(id='S1', prompt='turn', references='picture'),
+                     None]:
+            with self.subTest(item=item), tempfile.TemporaryDirectory() as temp:
+                code, _, err = run(temp, {'shots': [item]})
+                self.assertEqual(code, 2)
+                self.assertNotIn('Traceback', err)
+                self.assertFalse(pathlib.Path(temp, 'out').exists())
 
 
 if __name__ == '__main__':
