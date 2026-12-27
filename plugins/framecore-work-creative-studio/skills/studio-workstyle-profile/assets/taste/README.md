@@ -4,7 +4,7 @@ One small file, `taste.json`, in the user's own home folder: what they chose, wh
 
 ## When
 
-1. **Before ideas** (directions, a look, a hook, a headline, music): `python3 taste.py card --medium film` (`motion`, `graphic`, `text`, `sound`), with `--brand "Name"` when the work is for a brand. No code in this host: use the notes the user keeps in the Project or in the host's memory. Skip it for an exact edit or a finished concept.
+1. **Before ideas** (directions, a look, a hook, music): `python3 taste.py card --medium film` (`motion`, `graphic`, `text`, `sound`), with `--brand "Name"` when the work is for a brand. For standalone slogans or headlines, [Copy Voice](../../../copy-voice/SKILL.md) checks the card after private drafts and before choosing. Known rules apply throughout. No code in this host: use the notes the user keeps in the Project or in the host's memory. Skip it for an exact edit or a finished concept.
 2. **After a real choice or rejection**, add it at once, in the same turn, in a few neutral words, with the user's own reason:
 
 ```sh
@@ -27,7 +27,7 @@ python3 taste.py add rejected "six styles shown one after another" --bar --about
 
 ## The bar
 
-The card opens with it when it exists. Hold every direction beside it **before showing**: is there an event as strong, and a reason for it, in this subject? Say it in one line per direction ("beside your bar: ..."); rework or drop what has none. Look at the pictures it names, then at your trial frames or your finished frames: the weaker one tells you what to repair. Take the level and never the subject, plot or look; two films that resemble the bar are two copies. The bar does not decide the size of the job: a quick sketch stays a sketch.
+The card opens with it when it exists. For text read the lines aloud and compare them privately against the user’s reasons. Keep taste notes out of the copy. For pictures and film hold every direction beside it **before showing**: is there an event as strong, and a reason for it, in this subject? Say it in one line per direction ("beside your bar: ..."); rework or drop what has none. Look at the pictures it names, then at your trial frames or your finished frames: the weaker one tells you what to repair. Take the level and never the subject, plot or look; two films that resemble the bar are two copies. The bar does not decide the size of the job: a quick sketch stays a sketch.
 
 ## How to use the card
 

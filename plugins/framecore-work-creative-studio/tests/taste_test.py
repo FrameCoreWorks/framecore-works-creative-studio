@@ -260,6 +260,24 @@ class TasteTest(unittest.TestCase):
         self.assertIn('"idea 19"', text)
         self.assertNotIn('"idea 3"', text)
 
+    def test_slogan_command_loads_used_lines_and_a_text_bar(self):
+        owner = SKILL.parent / 'copy-voice'
+        instructions = (owner / 'SKILL.md').read_text(encoding='utf-8')
+        command = next(c for c in instructions.split("`") if 'taste.py card' in c)
+        tool, *args = command.removeprefix("python3 <this skill's folder>/").split()
+        self.assertEqual((owner / tool).resolve(), SCRIPT)
+        self.agree()
+        self.run_it('add', 'liked', 'Change the seat', '--medium', 'text', '--bar', '--why', 'easy to say')
+        self.run_it('add', 'used', 'Take a seat', '--medium', 'text')
+        self.run_it('add', 'liked', 'Tracking shot', '--medium', 'film', '--bar')
+        text = self.run_it(*args)
+        self.assertIn('easy to say', text)
+        self.assertIn('Take a seat', text)
+        self.assertIn('aloud', text)
+        self.assertNotIn('Tracking shot', text)
+        self.assertNotIn('trial frame', text)
+        self.assertIn('trial frame', self.run_it('card', '--medium', 'film'))
+
     def test_the_bar_leads_the_card_and_keeps_the_users_words_apart(self):
         self.agree()
         picture = self.file.parent / 'sheet.png'

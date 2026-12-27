@@ -29,6 +29,8 @@ Humanizer. Use it
 after the brief, audience, claim boundaries, and output format are clear enough
 to write without inventing missing facts.
 
+For open slogans and headlines, privately draft a few lines from the brief. Before choosing, run `python3 <this skill's folder>/../studio-workstyle-profile/assets/taste/taste.py card --medium text` where available, adding `--brand "Name"` for a named brand. Follow [taste memory](../studio-workstyle-profile/assets/taste/README.md) for consent and scope. Drop repeats and respect the user's rules. Keep the strongest surprise that still makes the offer clear. Skip this for exact copy and edits.
+
 For static graphic headlines, support lines, labels and concept/copy pairing,
 read [static graphic copy](references/copy-development-and-human-voice.md).
 Keep wording selection separate from typography feasibility and claim evidence.

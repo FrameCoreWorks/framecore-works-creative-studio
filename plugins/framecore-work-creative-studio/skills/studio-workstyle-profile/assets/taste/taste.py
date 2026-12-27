@@ -291,7 +291,7 @@ def tags(notes):
     return repeated, mixed
 
 
-def bar(notes, path, records):
+def bar(notes, path, records, medium='any'):
     """The user's own examples of level; both ends when they gave both."""
     out = []
     for verdict, title in (('liked', 'This level or better:'), ('rejected', 'Below the bar:')):
@@ -304,7 +304,11 @@ def bar(notes, path, records):
                 picture = owned_picture(path, note['picture'], records.get(note['picture']))
                 out.append(f'    picture, open it: {picture}' if picture else '    its picture is missing or unverified')
     if out:
-        out = ['THE BAR (finished work that set the level for this user):'] + out + [HOLD]
+        advice = ('Read the lines aloud. Honour the reasons behind these choices without copying the wording or rhythm. '
+                  'For a set, keep the clearest line and try one that a reader would repeat to a friend. '
+                  'What could they say only about this offer? Keep the facts, voice and locked words.'
+                  if medium == 'text' else HOLD)
+        out = ['THE BAR (finished work that set the level for this user):'] + out + [advice]
     return out
 
 
@@ -325,7 +329,7 @@ def card(doc, medium='any', brand='', path=Path('taste.json')):
     notes = distinct_examples(notes)
     if not notes:
         out.append('Nothing here yet. Work normally and add the next real choice.')
-    out += bar(notes, path, doc.get('_pictures', {}))
+    out += bar(notes, path, doc.get('_pictures', {}), medium)
     rest = [n for n in notes if not n.get('bar')]
     for title, lines in (
             ('Rules the user stated:', [line(n) for n in rest if n['verdict'] == 'rule']),
