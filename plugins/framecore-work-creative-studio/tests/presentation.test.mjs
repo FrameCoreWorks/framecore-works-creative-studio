@@ -9,6 +9,17 @@ import {presentationPolicy, presentationCases} from '../scripts/validate-present
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relative, root = source) => fs.readFileSync(path.join(root, relative), 'utf8');
+test('the first enquiry can ask what is happening without committing to an offer', () => {
+  for (const [lang, fact, outcome] of [['en', 'What is already planned', 'who should take what action'],
+                                      ['pl', 'Co już wiadomo', 'kto ma co zrobić']]) {
+    const first = read('skills/copy-voice/assets/client-emails.' + lang + '.md').split('## 1.')[1].split('## 2.')[0];
+    assert.ok(first.includes(fact));
+    assert.ok(first.includes(outcome));
+    assert.doesNotMatch(first, /I will send the offer|Odpowiem ofertą|\{X\}/);
+    assert.doesNotMatch(first, /^\d+\. /m);
+  }
+});
+
 function fixture(run) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-presentation-test-'));
   try { fs.cpSync(source, root, {recursive: true}); return run(root); }

@@ -2,16 +2,18 @@
 
 Short emails for each step of a client project, the English source version of the [Polish kit](client-emails.pl.md). Fill the braces, keep one tone of address for the whole thread, check the result against the [AI writing patterns](../references/ai-writing-patterns.md), and never promise what the offer does not say. Signatures, terms and prices are the user's. For another language, translate from this version and follow that language's conventions for formality.
 
-## 1. Questions before the offer
+## 1. Clarifying an enquiry
 
-Subject: {Project}: a few questions before I quote
+Subject: {Project} — {the decision we need to make}
 
 Hello {name},
-thank you for your message. To prepare an accurate offer I need a little more information. Short answers in a reply or in the attached brief are enough:
-1. {the most important open question}
-2. {the second}
-3. {the third}
-I will send the offer within {X} working days of your answers.
+thank you for getting in touch about {use the client's own words for the occasion}.
+
+What is already planned for {occasion}, and where would you like our help?
+{If unclear, ask who should take what action and when.}
+{If there is a deadline, ask what the recipient needs to see by then and what they will decide.}
+
+{Keep only unanswered questions. Remove any example that assumes a venue, medium or deliverable. Give a turnaround only if agreed.}
 {signature}
 
 ## 2. Offer
