@@ -45,8 +45,41 @@ def text_of(value):
     return str(value) if value is not None else ''
 
 
+def has_words(value):
+    items = value if isinstance(value, list) else [value]
+    return bool(items) and all(isinstance(item, str) and item.strip() for item in items)
+
+
+def input_label(ref, number, image):
+    """Only stills have a generic, one-based fallback. Explicit host labels keep their spelling."""
+    if image and 'label' not in ref:
+        index = ref.get('index', number)
+        return f'Image {index}' if re.fullmatch('[1-9][0-9]*', str(index)) else ''
+    label = ref.get('label')
+    return label.strip() if isinstance(label, str) else ''
+
+
+def check_references(refs, image=False):
+    errors = []
+    labels = set()
+    for i, ref in enumerate(refs):
+        if not isinstance(ref, dict) or not has_words(ref.get('role')):
+            errors.append(f'references[{i}] needs a role, for example product or finish')
+            continue
+        label = input_label(ref, i + 1, image)
+        if not label:
+            errors.append(f'references[{i}] needs a target label' + (' or positive index' if image else ''))
+        elif label in labels:
+            errors.append(f'references[{i}] repeats {label}: use one label per input and combine its roles')
+        labels.add(label)
+    return errors
+
+
 def check_image(r, model):
     errors, warnings = [], []
+    for key in ('subjects', 'text', 'references', 'color_palette'):
+        if r.get(key) is not None and not isinstance(r[key], list):
+            return [f'{key} must be a list'], warnings
     if not str(r.get('summary', '')).strip():
         errors.append('summary is required: one sentence with subject, action, setting and medium')
     for i, t in enumerate(r.get('text') or []):
@@ -66,21 +99,31 @@ def check_image(r, model):
             errors.append(f'element {i}: bbox must be [y_min, x_min, y_max, x_max] on a 0 to 1000 scale')
     if r.get('avoid') and model == 'flux2':
         warnings.append('FLUX.2 has no negative prompt: describe the wanted result instead of the avoid list')
-    edit = r.get('edit') or {}
-    if edit and not edit.get('change'):
+    elif r.get('avoid'):
+        warnings.append('avoid stays out of the image prompt: rephrase or use a verified exclusion field')
+    errors.extend(check_references(r.get('references') or [], image=True))
+    edit = r.get('edit')
+    if edit is not None and not (isinstance(edit, dict) and has_words(edit.get('change'))):
         errors.append('edit needs "change": the target and what changes')
-    if edit and len(text_of(edit.get('preserve'))) > 300:
+    elif edit and len(text_of(edit.get('preserve'))) > 300:
         warnings.append('the preserve text is long: a detailed description of what must stay tends to make it drift; keep a short blanket clause')
     return errors, warnings
 
 
 def check_video(r, model):
     errors, warnings = [], []
-    settings = r.get('settings') or {}
+    settings = r.get('settings', {})
+    if not isinstance(settings, dict):
+        return ['settings must be an object'], warnings
+    for key in ('shots', 'subjects', 'references'):
+        items = r.get(key)
+        if items is not None and (not isinstance(items, list) or not all(isinstance(s, dict) for s in items)):
+            return [f'{key} must be a list of objects'], warnings
     shots = r.get('shots') or []
     duration = settings.get('duration_s')
     if not shots:
         errors.append('shots[] is empty: at least one shot is needed')
+    errors.extend(check_references(r.get('references') or []))
     t = 0.0
     for i, s in enumerate(shots):
         start, end = s.get('start_s'), s.get('end_s')
@@ -120,6 +163,8 @@ def check_video(r, model):
 
 
 def check(r, model=None):
+    if r.get('target') is not None and not isinstance(r['target'], dict):
+        return ['target must be an object'], []
     model = model or (r.get('target') or {}).get('model')
     return (check_image if r['kind'] == 'image' else check_video)(r, model)
 

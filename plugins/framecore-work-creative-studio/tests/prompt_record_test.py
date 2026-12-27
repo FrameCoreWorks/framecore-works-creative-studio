@@ -97,6 +97,16 @@ class VideoRecords(unittest.TestCase):
         self.assertIn('[00:00-00:04]', stamps)
         self.assertNotIn('{', pr.compile_video(self.r, 'prose'))
 
+    def test_reference_labels_are_not_guessed_from_file_names(self):
+        self.r['references'] = [{'id': 'some/file.jpg', 'role': 'background'}]
+        self.assertTrue(any('label' in e for e in pr.check(self.r, 'prose')[0]))
+
+    def test_two_attachments_do_not_share_a_video_input_label(self):
+        self.r['references'] = [dict(label='@Image1', role='face'), dict(label='@Image1 ', role='set')]
+        self.assertTrue(any('references[1]' in e for e in pr.check(self.r, 'timestamps')[0]))
+        self.r['references'][1]['label'] = '@Image2'
+        self.assertEqual(pr.check(self.r, 'prose'), ([], []))
+
 
 class Cli(unittest.TestCase):
     def run_tool(self, *args):
