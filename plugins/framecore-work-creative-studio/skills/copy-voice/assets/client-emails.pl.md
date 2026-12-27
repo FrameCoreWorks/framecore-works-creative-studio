@@ -26,11 +26,22 @@ Chętnie odpowiem na pytania.
 
 ## 3. Prezentacja koncepcji
 
+### Jedna koncepcja
+
+Temat: {Projekt} — {koncepcja}
+
+Dzień dobry {imię},
+przesyłam koncepcję „{nazwa}” pokazaną {gdzie}. {Jedno zdanie o tym, jak pomysł realizuje cel.}
+{Pytanie z prezentacji. Tylko jedna kwestia do rozstrzygnięcia.} {Jeśli ustalono termin odpowiedzi, podaj go.}
+{podpis}
+
+### Warianty
+
 Temat: {Projekt}: kierunki do wyboru
 
 Dzień dobry {imię},
-przesyłam {dwa / trzy} kierunki. Każdy pokazuję w miejscu, w którym będzie użyty. Moja rekomendacja: {kierunek}, bo {powód}.
-Proszę o odpowiedź jednym numerem (1, 2, 3 lub 4 z opisem zmiany) do {data}, żeby utrzymać termin {data}.
+przesyłam propozycje. Każdą pokazuję w miejscu, w którym będzie użyty. Moja rekomendacja: {kierunek}, bo {powód}.
+Proszę o numer wybranego kierunku z prezentacji. Jeśli potrzebna jest zmiana, proszę dopisać przy numerze, co mamy poprawić. {Jeśli ustalono termin odpowiedzi, podaj go.}
 {podpis}
 
 ## 4. Podsumowanie uwag przed rundą poprawek

@@ -86,3 +86,26 @@ test('the startup welcome stays byte-checked after the presentation change', () 
   edit(root, 'skills/workflow-orchestrator/SKILL.md', text => text.replace('1. **Creative mode**', '1. **Creative**'));
   assert.notEqual(validateStudio(root).canonical.status, 'PASS');
 }));
+
+test('every presented concept can be chosen by its own number in the deck and both emails', () => {
+  const deck = read('skills/pipeline-core/templates/concept-presentation.template.md');
+  const numbers = [...deck.matchAll(/^### (\d+)\. /gm)].map(m => m[1]);
+  assert.deepEqual(numbers, ['1', '2', '3']);
+  assert.match(read('skills/pipeline-core/references/client-projects.md'), /selected concept and its open decision/);
+  const decision = deck.split('## Decision needed')[1];
+  assert.match(decision, /One concept.*open decision/);
+  const choices = [...decision.matchAll(/^- \*\*(\d+)\*\* \{Direction (\d+)\} as shown/gm)];
+  assert.deepEqual(choices.map(m => [m[1], m[2]]), numbers.map(n => [n, n]));
+  // An ordered Markdown list silently renumbers 3 to 2 when a client drops the middle idea.
+  const shortlist = decision.split('\n').filter(line => !line.includes('{Direction 2}')).join('\n');
+  assert.deepEqual([...shortlist.matchAll(/^- \*\*(\d+)\*\*/gm)].map(m => m[1]), ['1', '3']);
+  for (const language of ['en', 'pl']) {
+    const email = read('skills/copy-voice/assets/client-emails.' + language + '.md').split('## 3.')[1].split('## 4.')[0];
+    const [one, many] = email.split(language === 'en' ? '### Alternatives' : '### Warianty');
+    assert.match(one, language === 'en' ? /open decision/ : /kwestia do rozstrzygnięcia/);
+    assert.doesNotMatch(one, /number|numer/);
+    assert.match(many, language === 'en' ? /number shown/ : /numer wybranego/);
+    // Reply codes come from the attached deck. Do not assign a new meaning to 3 or 4.
+    assert.doesNotMatch(email, /\b[34]\b/);
+  }
+});

@@ -26,11 +26,22 @@ I am happy to answer any questions.
 
 ## 3. Presenting concepts
 
+### One concept
+
+Subject: {Project} — {concept}
+
+Hello {name},
+here is {concept} as it will appear in {setting}. It addresses {goal} by {reason}.
+{Ask about the one open decision in the deck.} {If agreed, give the reply deadline.}
+{signature}
+
+### Alternatives
+
 Subject: {Project}: directions to choose from
 
 Hello {name},
-here are {two / three} directions, each shown where it will be used. My recommendation is {direction}, because {reason}.
-Please reply with one number (1, 2, 3, or 4 with a description of the change) by {date}, so we keep the {date} deadline.
+here are the directions, each shown where it will be used. My recommendation is {direction}, because {reason}.
+Please reply with the number shown beside your choice in the deck. For a change, include the number and what you’d like adjusted. {If agreed, give the reply deadline.}
 {signature}
 
 ## 4. Summary of feedback before a revision round
