@@ -170,7 +170,7 @@ Shared design tools (Python standard library, run where code runs; each README s
 - Resolve generator prompt fields and negative handling before producing generator-specific prompts. Do not attach a universal negative-prompt block.
 - Treat separately generated images and shots as independent units. Claim strict continuity only when each request has a concrete continuity carrier.
 - For image, edit, or video prompting, use a revisioned Creative Prompt Contract when the work has strict locks, multiple requests, target adaptation, or execution readiness needs. Keep the prompt revision, reference roles, attachment plan, continuity carrier, QA observables, and adapter status together.
-- Treat one primary action and one primary camera move as defaults for a short video unit. Any exception needs a concrete rationale and evidence that QA can inspect.
+- Choose one readable action or held state per short beat. Decide what a fixed viewpoint can show before adding a motivated camera move. More complex beats need a reason and a visible test.
 - Keep model fields, reference limits, edit modes, audio behavior, and target-specific syntax pending until an official source check confirms the active surface.
 - Use rewrite-forward only from an accepted actual output, never from a planned end frame or repeated prose.
 - Do not substitute Python-generated artwork, SVG, HTML/canvas, Sharp/composited PNG, or other coded artwork unless the user explicitly asks for coded, vector, template, or editable source output. The exact-copy route of the [text policy](references/text-image-generation-policy.md), named to the user, is not a substitute: it sets exact text on a generated, supplied or flat background.

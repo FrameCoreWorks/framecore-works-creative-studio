@@ -1,6 +1,6 @@
 # Dynamic model mapping and evidence
 
-Owner: research-evidence. Version: 0.1.0-dev.3. Updated: 2026-09-24. Procedure adapted from selected source packages and corrected to separate historical knowledge, current documentation, observed results and user-specific availability. For image discovery, start with the dated [image-generator snapshot](image-generator-snapshot.md) and then recheck the named target; the snapshot is neither an exhaustive market census nor a permanently current catalog.
+Owner: research-evidence. Version: 0.1.0-dev.3. Updated: 2026-09-24. Procedure adapted from selected source packages and corrected to separate historical knowledge, current documentation, observed results and user-specific availability. For a named target first match the operation and sources in [generator notes](generator-notes-cache.md). Use the research steps below to fill gaps and refresh changed or expired claims.
 
 ## Why an adapter exists
 
@@ -23,7 +23,7 @@ Brand nickname, provider, model and version are separate. Similar names are not 
 3. Read the relevant prompting and reference/input sections. A search-result title is not enough for detailed syntax.
 4. Identify supported input carriers, controls and documented limitations on the named surface.
 5. Check release changes that could invalidate a stored rule.
-6. For every named-generator task, actively search for attributable first-hand practitioner use in addition to owner documentation. Look for both useful results and failures; record exact setup, model/version, surface and uncertainty. If no credible or sufficiently detailed report is found, record that gap rather than filling it with general impressions.
+6. When researching a generator, actively search for attributable first-hand practitioner use in addition to owner documentation. Look for both useful results and failures; record exact setup, model/version, surface and uncertainty. If no credible or sufficiently detailed report is found, record that gap rather than filling it with general impressions.
 7. Compile a conservative request, using only controls actually confirmed for that surface.
 8. State a material uncertainty and the next verification action, rather than hiding it in confident phrasing.
 
@@ -99,7 +99,7 @@ For one task: a concise finding that changes the prompt, a complete prompt and o
 
 For a compendium: scope/date; source register; per-family/version/surface mapping; stable craft; known failure patterns; examples labeled tested/untested; contradiction log; update triggers; remaining gaps. Count actual coverage, not links collected.
 
-For image family, operation, version, surface and evidence boundaries checked on 2026-09-24, consult the [audited image-generator snapshot](image-generator-snapshot.md). For video families, operations and retirements checked on 2026-10-09, consult the [video-generator snapshot](video-generator-snapshot.md). Its cards distinguish T2I, I2I/edit and reference-led operations; a missing field is not support. Recheck any material current claim, and add a newly surfaced family only after applying the same source, practitioner-evidence and uncertainty controls.
+Use the date and evidence on the relevant [image](image-generator-snapshot.md) or [video](video-generator-snapshot.md) card. Check a newer version on its own terms. Missing fields remain unknown.
 
 No absolute “complete know-how of every model” promise. State the market/date boundary and unverified families. Maintain old-version guidance as historical when useful, never silently current.
 

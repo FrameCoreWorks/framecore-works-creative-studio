@@ -640,7 +640,7 @@
       "id": "prompt_record",
       "executed_by": "studio",
       "owner": "image-prompt-architect",
-      "does": "Checks one structured planning record for an image or a video and compiles it into the generator's own form: Ideogram 4.x native JSON, the FLUX.2 JSON template, Kling custom multi-shot fields, Sora headed blocks, timestamped or plain prose",
+      "does": "Checks a Studio record and compiles an Ideogram 4 caption, a FLUX.2 template, a Kling 3.0 text-to-video request, timestamped or plain prose. Older Kling and Sora forms are for archives.",
       "tools": [
         "skills/pipeline-core/assets/prompt-record/prompt_record.py"
       ],

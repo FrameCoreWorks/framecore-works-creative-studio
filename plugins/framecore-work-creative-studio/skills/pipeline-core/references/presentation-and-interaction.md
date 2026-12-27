@@ -103,7 +103,7 @@ Use existing scene IDs and the existing contract (shot cards, the motion contrac
 
 ### Prompts and references
 
-Show the exact prompt text, each reference's role, the scope of a change, locks, missing inputs and readiness. Separate a planned reference ("the product photo, to be attached") from an attached file Studio has actually received. The final prompt always stays a standalone fenced code block that can be copied; any table or checklist around it is supplementary.
+Show the exact prompt text, each reference's role, the scope of a change, locks, missing inputs and readiness. Separate a planned reference ("the product photo, to be attached") from an attached file Studio has actually received. Keep the complete prompt in a standalone fenced block by default. For explicitly requested bare JSON give only the JSON, without a fence, table or notes.
 
 ### Campaigns and QA
 

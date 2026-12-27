@@ -24,13 +24,15 @@ Test: name the one thing the viewer must read; at the delivery size it is readab
 
 ## 2. Lens feel: how should space behave?
 
-Question: should the space around the subject feel open, natural or compressed? Describe the effect, not hardware the user did not supply.
+Choose **distance for perspective**, then the field of view for framing. From one position a tighter crop or ideal zoom keeps the relative sizes. Move closer and the near subject grows faster than the background. See the [projection model](https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html), checked 2026-12-27. Describe the desired relation in words.
+
+Two equal signs stand 2 m and 8 m away. The near one looks four times as tall. Back up 4 m and frame the near one at its old size. The signs are now 6 m and 12 m away. The far one looks half as tall as the near one. For a series, preserve the viewpoint if those proportions matter.
 
 | Feel | Effect | Use when | Risk |
 | --- | --- | --- | --- |
-| Wide-angle feel | Depth exaggerated, near objects loom, closeness | Immersion, energy, small spaces, point of view | Distorts faces and product proportions near the edges |
-| Normal feel | Perspective close to the eye | Honest product shape, documentary or UGC tone | Can read as plain if nothing else carries mood |
-| Long-lens feel | Background compressed, subject isolated | Separation, observation, calm premium tone | Flattens depth; movement toward or away reads weakly |
+| Close and wide | Near objects loom over distant ones | Immersion, energy, small spaces, point of view | Distorts faces and product proportions near the edges |
+| Everyday viewing distance | Familiar proportions | How something looks in use | Very small features may disappear |
+| Distant and tight | Background looks larger relative to the subject | Make distant layers crowd together | Flattens depth; movement toward or away reads weakly |
 
 Depth of field follows the same logic: shallow focus isolates one element and hides the rest; deep focus keeps relations readable. Test: the product or face keeps its true proportions, and the element the beat is about is the sharpest one.
 
@@ -51,7 +53,7 @@ Question: what changes in the frame because the camera moves? If nothing is reve
 
 | Move | Job | Use when | Risk |
 | --- | --- | --- | --- |
-| Locked / static | Lets action and text read | Copy on screen, demonstrations, comparisons | Static only works when the subject or light carries change |
+| Locked / static | Lets action and text read | Copy on screen, demonstrations, comparisons | A small gesture can disappear in a wide frame |
 | Push in / pull out | Directs attention toward or away from one element | A reveal, realisation or end card | Too slow wastes a short beat; too fast reads as a zoom |
 | Pan / tilt | Connects two points in one space | Cause and effect, scale, following a gaze | Smears detail and text mid-move |
 | Tracking / follow | Keeps pace with a moving subject | Journeys, use in motion, energy | Needs a stable subject position to stay readable |
@@ -62,12 +64,12 @@ Moves that are easily confused, in a brief and by generators; name what the near
 
 | Pair | Tell them apart |
 | --- | --- |
-| Pan and truck | A pan turns in place: near and far slide together. A truck travels sideways: near objects pass faster than far ones |
+| Pan and truck | A pure pan turns in place. Aligned objects stay aligned. A truck travels sideways and lets the nearer object slide past the farther one |
 | Zoom and dolly | A zoom enlarges everything equally. A dolly moves in: near objects grow faster and the sides open past us |
 | Tilt and pedestal or crane | A tilt turns up or down, so verticals converge. A pedestal or crane rises, and we begin to see over things |
 | Orbit and a turning object | In an orbit the background slides behind the object. When only the object turns, the background and its light stay |
 
-One primary move per short beat (see Decision Rules in the skill). Test: the move starts and ends on readable frames, and the end frame is the state the next shot needs.
+Try the shot held first. If a move helps, name the cue to start, the subject to follow and the stopping point. For example, “Wait until the parcel leaves the counter. Follow it to the open sack. Stop at the rim so it drops out of sight.” If the parcel keeps hovering in the centre, stop the camera at the rim and let the parcel move alone.
 
 ## 5. Light: what must the light make true?
 
@@ -92,12 +94,12 @@ Test: the material reads as the real material, skin tones stay natural unless th
 Question: which colours are locked by brand or product truth, and which are free to carry mood?
 
 - Lock product and brand colours first; build grade and set colours around them, never over them.
-- Use one dominant temperature per scene; change it only on a story turn and say why.
-- Texture (grain, haze, softness, sharpness) is a tone signal; match it to the channel and to the supplied footage the shot must cut with.
+- Follow the actual sources. A cold display and a warm oven can share a room. Keep each cast on the surface it reaches. Carry the source's position in the room through a reverse view even if it switches screen sides.
+- Give texture a cause. For a glossy seal on rough paper, a long window reflection crosses the seal and breaks at its edge. If the paper also looks laminated, localize the reflection before adding grain or changing the palette.
 
 Test: locked colours match the references in neutral light, and adjacent shots cut together without a visible grade jump unless one is intended.
 
-**Generated worlds.** For locations made by a generator (one light source and one time of day in a night scene, a natural moon matched to the exposure, an approved location reused as a crop of its approved frame, the opposite side described in words, period realism from real photographs, a clean foreground) and the look test on one or two frames before any clip, see [generative music-video production](../../creative-music-video-director/references/generative-production.md#3-character-prop-and-location-cards).
+**Generated worlds.** The [music-video location notes](../../creative-music-video-director/references/generative-production.md#3-character-prop-and-location-cards) describe particular productions. Check a proposed angle against approved geography. A crop can isolate a supported view. Words alone can propose a reverse, but strict matching still needs a usable approved reference for the hidden side.
 
 ## 7. Readability check before handoff
 
