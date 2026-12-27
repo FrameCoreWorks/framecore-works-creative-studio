@@ -22,7 +22,7 @@ For a protected edge choose one of these.
 **[Continue an accepted edit](https://developers.openai.com/api/docs/guides/image-generation).** For “make the same knob smaller” keep the prompt to that change. Choose the continuation the project allows. Keep IDs and state private and out of prompts.
 
 - **Stored JSON edit**, where enabled. Eligible first Sunburst edits and ID follow-ups can save by default. Use `store:false` to skip saving. In the same project send the new prompt with the latest saved `x-request-id` as `previous_request_id`. Omit `images` to reuse stored inputs. All IDs expire 30 days from the **first** save. A day-28 edit cannot restart the clock.
-- **Client-held state.** Zero Data Retention ignores the storage switch and previous ID. Return the unchanged image first with the matching `encrypted_edit_state` from the same response. At most one extra reference. Same organization, region and project, one raster output, no masks, markup, streaming or partials.
+- **Client-held state.** Zero Data Retention ignores the storage switch and previous ID. Return the unchanged image first with the matching `encrypted_edit_state` from the same response. One additional reference is allowed. Resend it as image 2 on each turn that needs it, such as another match to the knob sample. Request one PNG, JPEG or WebP per turn in the same organization, project and region. Omit masks, markup, streaming and partials.
 
 For an expired sequence, a missing state or a new masked repair, start a standard edit from the approved image. Never advance from a rejected result.
 
