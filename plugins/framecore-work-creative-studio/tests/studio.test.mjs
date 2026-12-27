@@ -536,3 +536,15 @@ test('knowledge coverage cannot silently lose cases or claim executed outcomes',
     assert.ok(codes(validateStudio(root)).includes('KNOWLEDGE_EVIDENCE'));
   });
 });
+
+test('a project return uses the evidence for that job, without a default video edit or a mode pitch', () => {
+  const entry = fs.readFileSync(path.join(source, 'skills/workflow-orchestrator/SKILL.md'), 'utf8');
+  const routes = entry.split('## Entry response first')[1].split('## Choose the owner')[0];
+  const edit = routes.split('\n').find(line => line.includes('FrameCut answer'));
+  assert.doesNotMatch(edit, /captions or resume/);
+  assert.match(routes, /project-recovery\.md/);
+  assert.match(routes, /passport\.py show/);
+  assert.match(routes, /\bnext (?:action|step)\b/);
+  assert.doesNotMatch(routes, /For a clear deliverable request,.*mention once/);
+  assert.match(routes, /prompt request.*switch/i);
+});
