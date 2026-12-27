@@ -6,9 +6,9 @@ Start at the instant the viewer can understand the change. Write the decisive ac
 
 **Brief.** Show how little force a new self-closing drawer needs. No performance claim beyond the supplied demonstration. The handle has two unequal recesses.
 
-> Worktop height, square to the drawer front. In the morning light from the side window we can see both recesses in the handle, the longer one on the left. A cook nudges the drawer with her elbow and turns back to kneading. Her elbow is already clear when the drawer takes up the last inch by itself. It settles flush. The camera stays on the closing gap. Hear the soft runner under the thud of dough on wood.
+> Worktop height, fixed at a slight angle to the drawer front. The side gap is visible against the cabinet. Morning light from the window catches both recesses in the handle, the longer one on the left. A cook nudges the drawer with her elbow and turns back to kneading. Her elbow is already clear when the drawer takes up the last inch by itself. It settles flush. Hear the soft runner under the thud of dough on wood.
 
-The gap gives us a measure. Going around the counter at this instant would hide the proof. The person already doing something else sells the idea. For a real demonstration verify the travel and the mechanism against source footage. No invented speed, load or miracle silence.
+The cabinet edge gives us a fixed measure. If the last inch disappears in a head-on view, move slightly to one side before the take. The person already doing something else sells the idea. For a real demonstration verify the travel and the mechanism against source footage. No invented speed, load or miracle silence.
 
 **Animate an approved opening still** on a [Runway first-frame route](https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide). Keep the hand clear and the elbow poised in that still. Put sound in the edit.
 

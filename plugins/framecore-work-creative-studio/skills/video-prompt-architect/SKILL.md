@@ -211,7 +211,7 @@ evidence shows it is the cause.
 
 ## Integrated workflow contracts
 
-Use [the integrated workflow-kit method](kit/method.md) for this owner’s artifact fields, bounded review and downstream handoffs. Read [Studio integration authority](../pipeline-core/references/studio-integration-policy.md) for precedence and the single active route. Preserve this owner’s domain craft and the user’s requested stage.
+Use [the integrated workflow-kit method](kit/method.md) for this owner’s artifact fields, bounded review and downstream handoffs. Read [Studio integration authority](../pipeline-core/references/studio-integration-policy.md) for precedence and the single active route. A held frame satisfies the kit's camera choice. Use `"camera_move":"Locked"` in a Studio record. A fixed edge can show how far something moves. Preserve the requested stage.
 
 ## Revisioned prompt handoff
 
