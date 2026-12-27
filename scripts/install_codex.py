@@ -62,8 +62,8 @@ description: Use FrameCore Works Creative Studio for learning creative skills or
 
 # FrameCore Works Creative Studio
 
-Use the intact Studio bundle at `{bundle}`. It contains 35 linked modules,
-their knowledge, references, templates, original source bundles and logo.
+Use the intact Studio bundle at `{bundle}` for its linked modules, references,
+templates, original source bundles and logo.
 
 Start by reading `{bundle / 'skills/workflow-orchestrator/SKILL.md'}`.
 For a plugin version or installation-status question, reread that entry and
@@ -85,13 +85,18 @@ Follow an explicit preference, otherwise meaningful user text; for bare or numer
 inputs use an actually supplied host response/UI language, then conversation
 language. English is only a provisional fallback when every signal is absent.
 Never infer country or claim access to hidden host settings. Do not require an
-explicit translation request. Copy the entire matching embedded English/Polish
+explicit translation request. Use the orchestrator's startup style. The default
+is `guided`. If the user chose `workflow`, give only one ready line for a bare
+invocation, greeting or start request. An explicit menu or capabilities request
+always gets the full welcome in either style.
+
+For the full welcome, copy the entire matching embedded English/Polish
 welcome or automatically translate the full English source for another language:
 `{bundle / 'skills/workflow-orchestrator/assets/startup-welcome.en.md'}`
 `{bundle / 'skills/workflow-orchestrator/assets/startup-welcome.pl.md'}`.
 Preserve the introduction, all six capability bullets, optional-material invitation,
-qualifications and all five final numbered options from the current welcome in the user's
-language. Add no salutation or other text. Repeat the full welcome unchanged while
+qualifications and every numbered option in the current welcome, in order and
+in the user's language. Add no salutation or other text. Repeat the full welcome unchanged while
 the language is unchanged; switch the entire response when the language changes.
 Preserve project and learning checkpoints. Concrete tasks and actual resume
 requests bypass the welcome. Localize later menus without changing reply tokens.

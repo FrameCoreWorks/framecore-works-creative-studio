@@ -53,6 +53,20 @@ class InstallationChecks(unittest.TestCase):
         self.run_helper('install', success=False)
         self.assertTrue(changed.read_text().endswith('Personal addition.\n'))
 
+    def test_native_entry_defers_to_the_current_welcome_and_startup_style(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        try:
+            from install_codex import wrapper
+        finally:
+            sys.path.pop(0)
+        entry = ' '.join(wrapper(self.bundle).split())
+        self.assertIn('every numbered option', entry)
+        self.assertNotRegex(entry, r'\d+ linked modules|five final numbered options')
+        self.assertIn('default is `guided`', entry)
+        self.assertIn('chose `workflow`, give only one ready line', entry)
+        self.assertIn('menu or capabilities request always gets the full welcome', entry)
+        self.assertFalse(self.bundle.exists())
+
     def test_native_entry_carries_automatic_language_and_both_complete_sources(self):
         self.run_helper('install')
         entry = (self.skills / 'framecore-work-creative-studio/SKILL.md').read_text()
