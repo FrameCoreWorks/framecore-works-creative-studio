@@ -112,7 +112,7 @@ Fusion, 8 s. “Use @press for the machine and @leaf for the paper stock. One si
 
 [Q4 Preview map](https://platform.vidu.com/docs/overview/model-map.md) `viduq4-preview` at 24 fps says 1–16 s. [Text](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/text-to-video), [start](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/image-to-video.md) and [reference](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video.md) routes say 3–16 s, default 5. Up to 20,000 characters. 540p to 4K, audio switch, automatic shot changes. References 1–15 pictures, up to three MP3 clips (3–12 s). Numbered `@1` examples. Confirm subject syntax and request bodies for [paired frames](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/start-end-to-video) and [edit](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/video-reference-edit) where parameter descriptions overlap.
 
-First frame, 5 s. “One held close view. The needle sticks in the groove and springs back twice. The same clipped syllable repeats with each jump.” Count the jumps and listen for the restart. Cut the sound by hand for a precise loop.
+First frame, 5 s. **Set `is_rec` to false** on the start route to use your prompt. The default uses a system suggestion. “One held close view. The needle sticks in the groove and springs back twice. The same clipped syllable repeats with each jump.” Count the jumps and listen for the restart. Cut the sound by hand for a precise loop.
 
 ### Grok Imagine
 
