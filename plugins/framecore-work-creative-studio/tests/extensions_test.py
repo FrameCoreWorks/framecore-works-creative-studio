@@ -563,6 +563,20 @@ class Registry(unittest.TestCase):
             self.assertIn(needle, section)
         self.assertIn('(#installed-catalog-entries)', routing)
 
+    def test_offline_asset_request_stops_before_provider_setup(self):
+        root = PLUGIN / 'skills'
+        routing = (root / 'pipeline-core/references/open-assets-native-routing.md').read_text()
+        curator = (root / 'reference-pack-curator/SKILL.md').read_text()
+        self.assertIn('status --brief --host', routing)
+        self.assertIn('`status` rejects `--model`', routing)
+        for text in (routing, curator):
+            self.assertIn('known offline', text)
+            self.assertLess(text.index('known offline'), text.index('`reach`'))
+        self.assertIn('saved item page', routing)
+        self.assertIn('file fingerprint', routing)
+        self.assertIn('SHA-256', routing)
+        self.assertIn('`.asset.json`', routing)
+
     def test_open_assets_checks_the_network_before_searching(self):
         # Real use 2026-10-30: in a Claude Code cloud thread the default network policy blocked every provider host.
         routing = (PLUGIN / 'skills/pipeline-core/references/open-assets-native-routing.md').read_text(encoding='utf-8')
