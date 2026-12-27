@@ -35,6 +35,47 @@ class PassportTest(unittest.TestCase):
         self.run_it('set', 'look.colors', '{"ground": "#0b1420", "ink": "#f2ead8", "accent": "#e8a13a"}')
         self.run_it('set', 'idea.sentence', 'Latarnik gasi światło na jedną piosenkę.')
 
+    def test_authorized_edit_still_needs_one_answer_per_copy_id(self):
+        self.start()
+        opening = {'id': 'open', 'text': 'Last Ferry Home', 'locked': True}
+        end = {'id': 'end', 'text': 'See you tomorrow', 'locked': True}
+        self.run_it('set', 'copy', json.dumps([opening, end]))
+        before = self.doc()
+        new = dict(end, text='Until tomorrow')
+        draft = {'id': 'end', 'text': 'Old draft'}
+        request = ['--user-said', 'Change the closing title to Until tomorrow']
+        for rows in ([opening, new, draft], [new, draft], [opening, new, new]):
+            self.assertIn('duplicate', self.run_it('set', 'copy', json.dumps(rows), *request, code=2))
+            self.assertEqual(self.doc(), before)
+        self.run_it('set', 'copy', json.dumps([opening, new]), *request)
+        self.assertEqual(self.doc()['copy'], [opening, new])
+        self.assertEqual(self.doc()['decisions'][-1]['choice'], request[-1])
+
+    def test_duplicate_ids_in_an_imported_passport_are_reported_and_repairable(self):
+        self.start()
+        line = {'id': 'title', 'text': 'One'}
+        rows = [line, dict(line, text='Two')]
+        path = self.dir / passport.NAME
+        path.write_text(json.dumps(dict(self.doc(), copy=rows)), encoding='utf-8')
+        self.assertIn('duplicate copy id: title', self.run_it('check', code=1))
+        self.run_it('set', 'copy', json.dumps([line]))
+        self.run_it('add', 'copy', json.dumps(rows[1]), code=2)
+        zero = dict(line, id=0)
+        self.run_it('set', 'copy', json.dumps([zero, dict(zero, text='Other')]), code=2)
+        self.run_it('check')
+
+    def test_one_printed_id_cannot_name_two_different_lines(self):
+        self.start()
+        a, b = {'id': 0, 'text': 'July'}, {'id': '0', 'text': 'August'}
+        self.run_it('add', 'copy', json.dumps(a))
+        before = self.doc()
+        for action, value in [('add', b), ('set', [a, b])]:
+            with self.subTest(action=action):
+                self.assertIn('duplicate copy id: 0', self.run_it(action, 'copy', json.dumps(value), code=2))
+        self.assertEqual(self.doc(), before)
+        errors, _ = passport.check(dict(before, copy=[a, b]), self.dir)
+        self.assertIn('duplicate copy id: 0', errors)
+
     def test_example_is_valid(self):
         doc = passport.load(FOLDER / 'example.json')
         self.assertEqual(passport.check(doc, FOLDER)[0], [])

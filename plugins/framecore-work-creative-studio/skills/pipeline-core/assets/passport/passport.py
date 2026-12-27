@@ -99,11 +99,24 @@ def lock_on(doc, where):
     return None
 
 
+def copy_id_error(rows):
+    seen = []
+    for row in rows:
+        if isinstance(row, dict) and row.get('id') not in (None, ''):
+            # A numeric ID and its printed form name the same line at the CLI.
+            if row['id'] in seen or any(str(i) == str(row['id']) for i in seen):
+                return 'duplicate copy id: ' + str(row['id'])
+            seen.append(row['id'])
+
+
 def guard(doc, where, user_said, new_copy=None):
     lock = lock_on(doc, where)
     if where == 'copy' and new_copy is not None:
-        # Preserve each locked line, even in older passports without IDs. A
-        # second line with the same ID could silently replace it for a reader.
+        # User approval changes the wording, never which of two rows a reader sees.
+        error = copy_id_error(new_copy)
+        if error:
+            raise PassportError(error)
+        # Preserve locked lines even in older passports without IDs.
         remaining = list(new_copy)
         for line in doc.get('copy', []):
             if not isinstance(line, dict) or not line.get('locked'):
@@ -112,8 +125,6 @@ def guard(doc, where, user_said, new_copy=None):
                 lock = 'copy'
                 break
             remaining.remove(line)
-            if line.get('id') and any(isinstance(row, dict) and row.get('id') == line['id'] for row in remaining):
-                raise PassportError('duplicate locked copy id: ' + str(line['id']))
     if lock and not (user_said or '').strip():
         raise PassportError(f'"{lock}" is locked by the user\'s decision; change it only when the user asks, with --user-said "their words"')
     return lock
@@ -173,6 +184,9 @@ def check(doc, base):
             errors.append(f'look.colors.{name} is not #rrggbb: {color}')
     if all(HEX.fullmatch(colors.get(k, '')) for k in ('ground', 'ink')) and contrast(colors['ground'], colors['ink']) < 4.5:
         warnings.append(f'ink on ground has contrast {contrast(colors["ground"], colors["ink"]):.1f}:1, under 4.5:1 for small text')
+    error = copy_id_error(doc.get('copy', []))
+    if error:
+        errors.append(error)
     for n, item in enumerate(doc.get('copy', [])):
         if not isinstance(item, dict) or not isinstance(item.get('text'), str):
             errors.append(f'copy[{n}] needs a "text"')
