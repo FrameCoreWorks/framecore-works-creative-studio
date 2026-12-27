@@ -3,13 +3,12 @@
 
   python3 prompt_record.py check record.json              findings: errors (exit 1) and warnings
   python3 prompt_record.py compile record.json --to ideogram|flux2|prose        an image record
-  python3 prompt_record.py compile record.json --to kling|sora|timestamps|prose a video record
+  python3 prompt_record.py compile record.json --to kling3|timestamps|prose   a video record
   python3 prompt_record.py example image|video            a filled example record
 
-A record is a planning object, not a model's API. `compile` writes the model's own form: Ideogram 4.x native JSON,
-the FLUX.2 JSON template, Kling's custom multi-shot request fields, Sora's headed blocks, or ordered prose. Field
-names follow the makers' documentation as read on 2026-10-25 (see structured-image-prompts.md and
-structured-video-prompts.md). Standard library only; nothing is sent anywhere.
+Exports include Ideogram prompt JSON, the FLUX.2 template, the Kling 3.0 text-to-video
+request and ordered prose. See README.md for surfaces and limits. Standard library only.
+Nothing is sent anywhere.
 Exit codes: 0 done, 1 the record has errors, 2 bad input.
 """
 import argparse
@@ -178,14 +177,17 @@ def check_video(r, model):
         warnings.append('avoid stays out of the prompt: rephrase or use the target’s separate negative field')
     if SETTING_WORDS.search(text_of([r.get('summary'), [s.get('action') for s in shots]])):
         warnings.append('duration, size or aspect ratio appear in the prose: set them in settings')
-    if model == 'kling':
-        if len(shots) > 6:
-            errors.append(f'{len(shots)} shots: Kling custom multi-shot takes at most 6')
+    if model in ('kling', 'kling3') and len(shots) > 6:
+        errors.append(f'{len(shots)} shots: Kling custom multi-shot takes at most 6')
+    if model in ('kling', 'kling3') and not errors:
+        total = duration if duration is not None else t
         for i, s in enumerate(shots):
-            if isinstance(s.get('end_s'), (int, float)) and isinstance(s.get('start_s'), (int, float)) and s['end_s'] - s['start_s'] < 1:
+            if s['end_s'] - s['start_s'] < 1:
                 errors.append(f'shot {i + 1}: Kling shots last at least 1 s')
-        if isinstance(duration, (int, float)) and not 3 <= duration <= 15:
-            errors.append(f'duration {duration:g} s: Kling 3.0 takes 3 to 15 s')
+            if s['start_s'] % 1 or s['end_s'] % 1:
+                errors.append(f'shot {i + 1}: use whole seconds for this export or choose timestamps to preserve the cut')
+        if not 3 <= total <= 15 or total % 1:
+            errors.append(f'duration {total:g} s: Kling 3.0 takes 3 to 15 s in whole seconds')
     return errors, warnings
 
 
@@ -193,7 +195,13 @@ def check(r, model=None):
     if r.get('target') is not None and not isinstance(r['target'], dict):
         return ['target must be an object'], []
     model = model or (r.get('target') or {}).get('model')
-    return (check_image if r['kind'] == 'image' else check_video)(r, model)
+    if r['kind'] == 'image':
+        return check_image(r, model)
+    errors, warnings = check_video(r, model)
+    if model == 'kling3' and not errors:
+        _, errors, notes = kling3_request(r)
+        warnings.extend(notes)
+    return errors, warnings
 
 
 def subject_phrase(s):
@@ -313,7 +321,60 @@ def video_parts(r):
     return video_head(r), lines, audio
 
 
+def kling3_request(r):
+    """POST /text-to-video/kling-3.0. Check the assembled strings, including cast, sound and end frame."""
+    errors, warnings = [], []
+    shots = r['shots']
+    multi = len(shots) > 1
+    if r.get('references') or (r.get('target') or {}).get('mode') not in (None, 'text', 't2v', 'text-to-video'):
+        errors.append('kling3 is text-to-video only: use the matching attachment or editing endpoint')
+    source = r.get('settings') or {}
+    settings = {'duration': int(shots[-1]['end_s']), 'multi_shot': multi, 'audio': 'off'}
+    choices = {'resolution': ('720p', '1080p', '4k'), 'aspect_ratio': ('16:9', '9:16', '1:1'),
+               'audio': ('native', 'on', 'off')}
+    for key, value in source.items():
+        if key == 'duration_s':
+            continue
+        if key not in choices:
+            errors.append(f'unsupported Kling 3.0 text-to-video setting: {key}')
+        elif value not in choices[key]:
+            errors.append(f'{key} must be one of {", ".join(choices[key])}')
+        else:
+            settings[key] = 'native' if value == 'on' else value
+    if settings['audio'] == 'off' and (r.get('audio') or any(s.get('dialogue') or s.get('sfx') for s in shots)):
+        warnings.append('Kling audio is off: set settings.audio to native for sound or add it in post')
+    head, lines, audio = video_parts(r)
+    lines[0] = (head + ' ' + lines[0]).strip()
+    lines[-1] = (lines[-1] + ' ' + audio).strip()
+    parts = []
+    for i, (shot, words) in enumerate(zip(shots, lines), 1):
+        if not words:
+            errors.append(f'shot {i} needs a description')
+        if multi:
+            if ';' in words:
+                errors.append(f'shot {i}: semicolons delimit shots, use timestamps or reword the line')
+            if len(words) > 512:
+                errors.append(f'shot {i} uses {len(words)} characters, shorten to 512')
+            words = f"shot {i}, {int(shot['end_s'] - shot['start_s'])}, {words};"
+        parts.append(words)
+    prompt = ' '.join(parts)
+    if len(prompt) > 3072:
+        errors.append(f'Kling 3.0 prompt uses {len(prompt)} characters, limit 3072')
+    elif len(prompt) > 2500:
+        warnings.append('Kling recommends at most 2500 characters')
+    return {'prompt': prompt, 'settings': settings}, errors, warnings
+
+
 def compile_video(r, to):
+    if to in ('kling', 'kling3'):
+        errors, _ = check_video(r, to)
+        if errors:
+            raise RecordError(' '.join(errors))
+    if to == 'kling3':
+        body, errors, _ = kling3_request(r)
+        if errors:
+            raise RecordError(' '.join(errors))
+        return json.dumps(body, ensure_ascii=False, indent=2)
     shots = r['shots']
     head, lines, audio = video_parts(r)
     if to == 'kling':
@@ -356,7 +417,7 @@ EXAMPLES = {
               'color_palette': ['#E8742A', '#2B1B3D', '#F6E7C1'],
               'style': {'art_style': 'flat screen-print illustration with grain', 'medium': 'poster', 'mood': 'warm, unhurried'},
               'use_context': 'A3 event poster and a 4:5 social post', 'params': {'aspect_ratio': '2:3'}},
-    'video': {'kind': 'video', 'target': {'model': 'kling'}, 'settings': {'duration_s': 8, 'aspect_ratio': '9:16', 'audio': 'on'},
+    'video': {'kind': 'video', 'target': {'model': 'kling3'}, 'settings': {'duration_s': 8, 'aspect_ratio': '9:16', 'audio': 'on'},
               'summary': 'A baker opens her small bakery at dawn and sets out the first tray of bread.',
               'subjects': [{'id': 'baker', 'anchors': 'a woman in her forties with short grey hair, flour-dusted navy apron'}],
               'style': 'warm documentary look, soft grain, palette of cream, navy and golden crust',
@@ -377,7 +438,7 @@ def main(argv=None):
     c.add_argument('--json', action='store_true')
     k = sub.add_parser('compile')
     k.add_argument('record')
-    k.add_argument('--to', required=True, choices=['ideogram', 'flux2', 'prose', 'kling', 'sora', 'timestamps'])
+    k.add_argument('--to', required=True, choices=['ideogram', 'flux2', 'prose', 'kling3', 'kling', 'sora', 'timestamps'])
     e = sub.add_parser('example')
     e.add_argument('kind', choices=['image', 'video'])
     args = ap.parse_args(argv)
@@ -393,7 +454,7 @@ def main(argv=None):
             else:
                 print('\n'.join([f'error: {x}' for x in errors] + [f'warning: {x}' for x in warnings]) or 'clean')
             return 1 if errors else 0
-        image_targets, video_targets = ('ideogram', 'flux2', 'prose'), ('kling', 'sora', 'timestamps', 'prose')
+        image_targets, video_targets = ('ideogram', 'flux2', 'prose'), ('kling3', 'kling', 'sora', 'timestamps', 'prose')
         if args.to not in (image_targets if r['kind'] == 'image' else video_targets):
             raise RecordError(f'--to {args.to} does not apply to a {r["kind"]} record')
         errors, warnings = check(r, args.to)

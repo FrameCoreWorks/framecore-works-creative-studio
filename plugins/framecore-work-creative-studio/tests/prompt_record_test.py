@@ -184,6 +184,66 @@ class Cli(unittest.TestCase):
     def run_tool(self, *args):
         return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True)
 
+    def test_kling_does_not_round_each_cut_independently(self):
+        r = copy.deepcopy(pr.EXAMPLES['video'])
+        r['settings']['duration_s'] = r['shots'][1]['end_s'] = 5
+        r['shots'][0]['end_s'] = r['shots'][1]['start_s'] = 2.5
+        self.assertFalse(pr.check(r, 'timestamps')[0])
+        for model in ('kling', 'kling3'):
+            self.assertTrue(any('whole' in e for e in pr.check(r, model)[0]))
+            with self.assertRaises(pr.RecordError):
+                pr.compile_video(r, model)
+            with tempfile.TemporaryDirectory() as d:
+                path = pathlib.Path(d, 'fraction.json')
+                path.write_text(json.dumps(r))
+                run = self.run_tool('compile', str(path), '--to', model)
+                self.assertEqual(run.returncode, 1)
+                self.assertFalse(run.stdout)
+
+    def test_kling3_never_discards_an_attachment_or_unsupported_setting(self):
+        r = copy.deepcopy(pr.EXAMPLES['video'])
+        for key, value in [('audio', 'auto'), ('aspect_ratio', '4:3'), ('resolution', '8k'), ('seed', 9)]:
+            bad = dict(r, settings={**r['settings'], key: value})
+            self.assertTrue(any(key in e for e in pr.check(bad, 'kling3')[0]))
+        bad = dict(r, references=[{'label': 'Image 1', 'role': 'first frame'}])
+        self.assertTrue(any('text-to-video' in e for e in pr.check(bad, 'kling3')[0]))
+        r['target']['mode'] = 'edit'
+        self.assertTrue(pr.check(r, 'kling3')[0])
+
+    def test_kling3_single_shot_controls_and_length(self):
+        r = dict(kind='video', shots=[dict(start_s=0, end_s=15, action='A wick gutters.')],
+                 settings=dict(resolution='4k', duration_s=15))
+        self.assertEqual(pr.check(r, 'kling3'), ([], []))
+        body = json.loads(pr.compile_video(r, 'kling3'))
+        self.assertEqual(body['settings'], dict(multi_shot=False, duration=15, audio='off', resolution='4k'))
+        self.assertEqual(body['prompt'], 'A wick gutters.')
+        r['summary'] = 'a' * 2600
+        self.assertFalse(pr.check(r, 'kling3')[0])
+        self.assertTrue(any('2500' in w for w in pr.check(r, 'kling3')[1]))
+        r['summary'] *= 2
+        self.assertTrue(any('3072' in e for e in pr.check(r, 'kling3')[0]))
+        del r['settings']['duration_s']
+        r['shots'][0]['end_s'] = 16
+        self.assertTrue(any('3 to 15 s' in e for e in pr.check(r, 'kling3')[0]))
+
+    def test_kling3_checks_the_actual_final_shot_strings(self):
+        r = copy.deepcopy(pr.EXAMPLES['video'])
+        r['shots'][1]['dialogue'][0]['line'] = 'Wait; wait.'
+        self.assertTrue(any('semicolon' in e for e in pr.check(r, 'kling3')[0]))
+        r['shots'][1]['dialogue'][0]['line'] = 'x' * 512
+        self.assertTrue(any('512' in e for e in pr.check(r, 'kling3')[0]))
+        r = copy.deepcopy(pr.EXAMPLES['video'])
+        r['settings']['audio'] = 'off'
+        self.assertTrue(any('audio' in w for w in pr.check(r, 'kling3')[1]))
+
+    def test_kling3_whole_prompt_includes_the_shot_delimiters_in_its_limit(self):
+        shots = [dict(start_s=i, end_s=i+1, action='X' * 511) for i in range(6)]
+        r = dict(kind='video', shots=shots)
+        errors = pr.check(r, 'kling3')[0]
+        self.assertTrue(any('3072' in e for e in errors))
+        self.assertFalse(any('512' in e for e in errors))
+        self.assertTrue(any('6' in e for e in pr.check(dict(r, shots=shots+[dict(start_s=6, end_s=7)]), 'kling3')[0]))
+
     def test_exit_codes(self):
         with tempfile.TemporaryDirectory() as d:
             good = pathlib.Path(d, 'v.json')
