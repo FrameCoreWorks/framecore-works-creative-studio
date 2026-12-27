@@ -13,7 +13,9 @@ structured-video-prompts.md). Standard library only; nothing is sent anywhere.
 Exit codes: 0 done, 1 the record has errors, 2 bad input.
 """
 import argparse
+from decimal import Decimal
 import json
+import math
 import re
 import sys
 
@@ -110,6 +112,10 @@ def check_image(r, model):
     return errors, warnings
 
 
+def seconds(value):
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
 def check_video(r, model):
     errors, warnings = [], []
     settings = r.get('settings', {})
@@ -124,31 +130,52 @@ def check_video(r, model):
     if not shots:
         errors.append('shots[] is empty: at least one shot is needed')
     errors.extend(check_references(r.get('references') or []))
-    t = 0.0
+    ids = set()
+    for subject in r.get('subjects') or []:
+        name = subject.get('id')
+        if not isinstance(name, str) or not name.strip() or name in ids:
+            errors.append('each subject needs a unique non-empty string id')
+        else:
+            ids.add(name)
+    t = 0
     for i, s in enumerate(shots):
         start, end = s.get('start_s'), s.get('end_s')
-        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)) or end <= start:
-            errors.append(f'shot {i + 1}: start_s and end_s must be numbers with end after start')
+        if not seconds(start) or not seconds(end) or start < 0 or end <= start:
+            errors.append(f'shot {i + 1}: start_s and end_s must be finite, nonnegative and in order')
             continue
         if abs(start - t) > 1e-6:
             errors.append(f'shot {i + 1} starts at {start} s, the previous ends at {t} s: shots must touch without gaps or overlaps')
         t = end
         if isinstance(s.get('camera_move'), list) and len(s['camera_move']) > 1:
             warnings.append(f'shot {i + 1}: {len(s["camera_move"])} camera moves; one per shot reads better')
-        words = sum(len(str(d.get('line', '')).split()) for d in s.get('dialogue') or [])
+        beats = s.get('beats')
+        if beats is not None and beats != [] and not has_words(beats):
+            errors.append(f'shot {i + 1}: write beats as ordered text cues, including any intended time ranges')
+        dialogue = s.get('dialogue') if s.get('dialogue') is not None else []
+        if not isinstance(dialogue, list) or not all(isinstance(d, dict) and isinstance(d.get('line'), str)
+                                                    and d['line'].strip() for d in dialogue):
+            errors.append(f'shot {i + 1}: dialogue needs a list of speakers with a line each')
+            continue
+        if not dialogue and not any(has_words(s.get(key)) for key in ('framing', 'action', 'beats', 'camera_move', 'sfx')):
+            errors.append(f'shot {i + 1}: describe what we see or hear, even for a hold')
+        for d in dialogue:
+            if not isinstance(d.get('speaker'), str) or d['speaker'] not in ids:
+                errors.append(f'shot {i + 1}: speaker {d.get("speaker")!r} is not in subjects[]')
+        words = sum(len(d['line'].split()) for d in dialogue)
         if words and words > 3 * (end - start):
             warnings.append(f'shot {i + 1}: {words} spoken words in {end - start:g} s is likely too long to sync; shorten or split the shot')
         if NEGATIVE_WORDS.search(text_of([s.get('action'), s.get('beats')])) and model in ('veo', 'runway', 'seedance', 'timestamps', 'sora'):
             warnings.append(f'shot {i + 1}: negative wording in the action; describe what happens instead')
-    if isinstance(duration, (int, float)) and shots and abs(t - duration) > 1e-6:
-        errors.append(f'shots end at {t:g} s but settings.duration_s is {duration:g} s')
     if duration is None:
         warnings.append('settings.duration_s is missing: duration is a generator setting, not prose')
-    ids = {s.get('id') for s in r.get('subjects') or []}
-    for i, s in enumerate(shots):
-        for d in s.get('dialogue') or []:
-            if d.get('speaker') not in ids:
-                errors.append(f'shot {i + 1}: speaker {d.get("speaker")!r} is not in subjects[]')
+    elif not seconds(duration) or duration <= 0:
+        errors.append('settings.duration_s must be a positive finite number')
+    elif shots and abs(t - duration) > 1e-6:
+        errors.append(f'shots end at {t:g} s but settings.duration_s is {duration:g} s')
+    if r.get('on_screen_text'):
+        warnings.append('on_screen_text stays out of the prompt: composite the exact copy after generation')
+    if r.get('avoid'):
+        warnings.append('avoid stays out of the prompt: rephrase or use the target’s separate negative field')
     if SETTING_WORDS.search(text_of([r.get('summary'), [s.get('action') for s in shots]])):
         warnings.append('duration, size or aspect ratio appear in the prose: set them in settings')
     if model == 'kling':
@@ -237,62 +264,84 @@ def compile_image_prose(r):
     return '\n'.join(lines)
 
 
-def cap(text):
-    return text[:1].upper() + text[1:]
-
-
 def ts(seconds):
-    return f'{int(seconds // 60):02d}:{seconds % 60:05.2f}'.replace('.00', '')
+    minutes, whole = divmod(int(seconds), 60)
+    fraction = format(Decimal(str(seconds)), 'f').partition('.')[2].rstrip('0')
+    return f'{minutes:02d}:{whole:02d}' + ('.' + fraction if fraction else '')
 
 
-def shot_prose(s, subjects):
-    """One shot in the narrative order: shot, action as beats, one camera move, sound, then dialogue last."""
-    parts = [', '.join(str(s[k]) for k in ('framing', 'lens') if s.get(k)), s.get('action'), '; then '.join(s.get('beats') or []), s.get('camera_move')]
-    text = '. '.join(cap(p.strip().rstrip('.')) for p in parts if p) + '.'
+def sentence(value):
+    text = text_of(value).strip()
+    return text if text.endswith(('.', '?', '!')) or not text else text + '.'
+
+
+def spoken(d):
+    how = text_of([d.get('language'), d.get('delivery')])
+    return d['speaker'] + (f' ({how})' if how else '') + f': "{d["line"]}"'
+
+
+def shot_prose(s):
+    """Keep transitions, camera instructions, sound and dialogue on the shot they belong to."""
+    beats = s.get('beats')
+    parts = [s.get('transition_in'), [s.get('framing'), s.get('angle'), s.get('lens')], s.get('action'),
+             ' then '.join(text_of(b) for b in beats) if isinstance(beats, list) else beats, s.get('camera_move')]
+    lines = list(map(sentence, parts))
     if s.get('sfx'):
-        text += ' Sound: ' + ', '.join(s['sfx']) + '.'
-    for d in s.get('dialogue') or []:
-        name = subjects.get(d.get('speaker'), d.get('speaker'))
-        text += f' {cap(str(name))}' + (f' ({d["delivery"]})' if d.get('delivery') else '') + f': "{d["line"]}"'
-    return text
+        lines.append('Sound: ' + sentence(s['sfx']))
+    lines.extend(spoken(d) for d in s.get('dialogue') or [])
+    return ' '.join(filter(None, lines))
+
+
+def video_head(r):
+    head = [sentence(r.get('summary')), sentence(r.get('style'))]
+    for ref in r.get('references') or []:
+        head.append(ref['label'].strip() + ': ' + sentence([ref['role'], ref.get('take')]))
+    for subject in r.get('subjects') or []:
+        if subject.get('anchors'):
+            head.append(subject['id'] + ': ' + sentence(subject['anchors']))
+    for k in ('setting', 'lighting'):
+        if r.get(k):
+            head.append(f'{k.capitalize()}: ' + sentence(r[k]))
+    return ' '.join(filter(None, head))
+
+
+def video_parts(r):
+    lines = [shot_prose(s) for s in r['shots']]
+    if r.get('end_frame'):
+        lines[-1] += ' End frame: ' + sentence(r['end_frame'])
+    audio = 'Audio: ' + sentence(r['audio']) if r.get('audio') else ''
+    return video_head(r), lines, audio
 
 
 def compile_video(r, to):
-    subjects = {s.get('id'): s.get('anchors') or s.get('id') for s in r.get('subjects') or []}
-    shots = r.get('shots') or []
-    head = [cap(f'{text_of(r["style"])}.') if r.get('style') else '', r.get('summary', '')]
-    head = [h for h in head if h]
-    for k in ('setting', 'lighting'):
-        if r.get(k):
-            head.append(f'{k.capitalize()}: {text_of(r[k])}.')
+    shots = r['shots']
+    head, lines, audio = video_parts(r)
     if to == 'kling':
         settings = r.get('settings') or {}
         payload = {'multi_shot': len(shots) > 1, 'shot_type': 'customize' if len(shots) > 1 else None,
-                   'multi_prompt': [{'index': i + 1, 'prompt': shot_prose(s, subjects), 'duration': int(round(s['end_s'] - s['start_s']))} for i, s in enumerate(shots)] if len(shots) > 1 else None,
-                   'prompt': ' '.join(head) if len(shots) > 1 else ' '.join(head + [shot_prose(shots[0], subjects)]),
+                   'multi_prompt': [{'index': i + 1, 'prompt': lines[i], 'duration': int(s['end_s'] - s['start_s'])} for i, s in enumerate(shots)] if len(shots) > 1 else None,
+                   'prompt': ' '.join(filter(None, [head, audio, lines[0] if len(shots) == 1 else ''])),
                    'duration': int(settings['duration_s']) if settings.get('duration_s') else None,
                    'aspect_ratio': settings.get('aspect_ratio')}
         return json.dumps({k: v for k, v in payload.items() if v is not None}, ensure_ascii=False, indent=2)
     if to == 'sora':
-        out = [' '.join(head), '', 'Cinematography:']
-        out += [f'- {s.get("framing", "shot")} {ts(s["start_s"])}-{ts(s["end_s"])}: {s.get("lens", "")} {s.get("camera_move", "")}'.rstrip() for s in shots]
-        out += ['', 'Actions:'] + [f'- {s.get("action", "")}' for s in shots if s.get('action')]
-        lines = [(subjects.get(d.get('speaker'), d.get('speaker')), d) for s in shots for d in s.get('dialogue') or []]
-        if lines:
-            out += ['', 'Dialogue:'] + [f'- {n}' + (f' ({d["delivery"]})' if d.get('delivery') else '') + f': "{d["line"]}"' for n, d in lines]
-        audio = text_of(r.get('audio'))
-        if audio:
-            out += ['', f'Background Sound: {audio}']
+        out = [head, '', 'Cinematography:']
+        out += [f'- {s.get("framing", "shot")} {ts(s["start_s"])}-{ts(s["end_s"])}: ' +
+                text_of([s.get('angle'), s.get('lens'), s.get('camera_move')]) for s in shots]
+        out += ['', 'Actions:'] + ['- ' + text_of([s.get('transition_in'), s.get('action'), s.get('beats')]) for s in shots]
+        if r.get('end_frame'):
+            out.append('End frame: ' + sentence(r['end_frame']))
+        dialogue = [spoken(d) for s in shots for d in s.get('dialogue') or []]
+        if dialogue:
+            out += ['', 'Dialogue:'] + ['- ' + line for line in dialogue]
+        sounds = text_of([r.get('audio')] + [s.get('sfx') for s in shots])
+        if sounds:
+            out += ['', f'Background Sound: {sounds}']
         return '\n'.join(out)
     if to == 'timestamps':
-        out = [' '.join(head)] + [f'[{ts(s["start_s"])}-{ts(s["end_s"])}] {shot_prose(s, subjects)}' for s in shots]
-        if r.get('audio'):
-            out.append(f'Audio: {text_of(r["audio"])}.')
-        return '\n'.join(out)
-    text = ' '.join(head) + ' ' + ' Then '.join(shot_prose(s, subjects) for s in shots)
-    if r.get('audio'):
-        text += f' Audio: {text_of(r["audio"])}.'
-    return text
+        lines = [f'[{ts(s["start_s"])}-{ts(s["end_s"])}] {line}' for s, line in zip(shots, lines)]
+        return '\n'.join(filter(None, [head, *lines, audio]))
+    return ' '.join(filter(None, [head, ' Then '.join(lines), audio]))
 
 
 EXAMPLES = {

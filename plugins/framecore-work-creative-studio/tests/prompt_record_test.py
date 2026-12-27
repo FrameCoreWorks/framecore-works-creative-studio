@@ -97,6 +97,46 @@ class VideoRecords(unittest.TestCase):
         self.assertIn('[00:00-00:04]', stamps)
         self.assertNotIn('{', pr.compile_video(self.r, 'prose'))
 
+    def test_a_silent_subject_and_the_handoff_survive_both_video_formats(self):
+        self.r.update(subjects=[{'id': 'porter', 'anchors': ['square lapel pin', 'ecru tunic']}],
+                      references=[{'id': 'private/path', 'label': '@Image1', 'role': 'identity only'}],
+                      end_frame='one corner still free')
+        self.r['shots'] = [{'start_s': 0, 'end_s': 4, 'action': 'aX-5 slips from the pocket',
+                            'camera_move': ['pan right', 'settle'], 'sfx': 'one click'},
+                           {'start_s': 4, 'end_s': 8, 'transition_in': 'cut on contact',
+                            'beats': ['it catches on the pin', 'it stops']}]
+        for target in ('prose', 'timestamps'):
+            out = pr.compile_video(self.r, target)
+            for detail in ('@Image1', 'identity only', 'square lapel pin', 'ecru tunic', 'aX-5', 'pan right',
+                           'settle', 'one click', 'cut on contact', 'it catches', 'it stops', 'one corner still free'):
+                self.assertIn(detail, out)
+            self.assertNotIn('private/path', out)
+            self.assertNotIn('[\'pan', out)
+            self.assertLess(out.index('one click'), out.index('cut on contact'))
+            self.assertTrue(any('2 camera' in w for w in pr.check(self.r, target)[1]))
+
+    def test_dialogue_retains_language_line_and_delivery_without_drawing_supers(self):
+        d = self.r['shots'][1]['dialogue'][0]
+        d.update(language='French', line='Ça y est !')
+        self.r.update(on_screen_text=['SORTIE'], avoid=['watermark'])
+        for target in ('prose', 'timestamps'):
+            out = pr.compile_video(self.r, target)
+            for detail in ('French', 'quietly, pleased', '"Ça y est !"', 'short grey hair'):
+                self.assertIn(detail, out)
+            self.assertNotIn('SORTIE', out)
+            warnings = ' '.join(pr.check(self.r, target)[1])
+            self.assertIn('on_screen_text', warnings)
+            self.assertIn('avoid', warnings)
+
+    def test_timestamps_preserve_the_cut_without_rounding_across_a_minute(self):
+        self.r['shots'][0]['end_s'] = self.r['shots'][1]['start_s'] = 2.125
+        self.assertEqual(pr.compile_video(self.r, 'timestamps').count('00:02.125'), 2)
+        self.assertEqual(pr.ts(59.999), '00:59.999')
+        self.assertEqual(pr.ts(60.0), '01:00')
+        for invalid in (True, float('inf'), float('nan')):
+            self.r['shots'][1]['end_s'] = invalid
+            self.assertTrue(pr.check(self.r, 'timestamps')[0])
+
     def test_reference_labels_are_not_guessed_from_file_names(self):
         self.r['references'] = [{'id': 'some/file.jpg', 'role': 'background'}]
         self.assertTrue(any('label' in e for e in pr.check(self.r, 'prose')[0]))
@@ -106,6 +146,38 @@ class VideoRecords(unittest.TestCase):
         self.assertTrue(any('references[1]' in e for e in pr.check(self.r, 'timestamps')[0]))
         self.r['references'][1]['label'] = '@Image2'
         self.assertEqual(pr.check(self.r, 'prose'), ([], []))
+
+    def test_invalid_cast_or_dialogue_gets_a_finding_instead_of_a_crash(self):
+        for bad in ({'subjects': ['baker']}, {'subjects': self.r['subjects'] * 2},
+                    {'settings': {'duration_s': '8'}}, {'shots': [None]}, {'references': 'actor'}):
+            self.assertTrue(pr.check(dict(self.r, **bad), 'timestamps')[0])
+        for bad in ('line', [{'speaker': 'baker'}], [{'speaker': [], 'line': 'Hello'}]):
+            self.r['shots'][1]['dialogue'] = bad
+            self.assertTrue(pr.check(self.r, 'prose')[0])
+
+    def test_shot_cues_must_survive_independently_of_headings_and_end_frame(self):
+        self.r.update(end_frame='Shutters closed', shots=[dict(start_s=0, end_s=3),
+                                                        dict(start_s=3, end_s=8, transition_in='Cut')])
+        for target in ('prose', 'timestamps', 'kling3'):
+            with self.subTest(target=target):
+                errors = pr.check(self.r, target)[0]
+                for n in (1, 2):
+                    self.assertTrue(any(f'shot {n}' in e for e in errors))
+        self.r['shots'][0]['framing'] = 'Locked view of empty shelves'
+        self.r['shots'][1]['dialogue'] = [dict(speaker='baker', line='Already?')]
+        self.assertFalse(pr.check(self.r, 'timestamps')[0])
+
+    def test_invalid_beats_cannot_turn_into_raw_numbers_or_blank_text(self):
+        first = self.r['shots'][0]
+        for item in (dict(beats=[{'start_s': 0, 'end_s': 4, 'action': 'she waits'}]),
+                     dict(beats=['hold', '']), dict(dialogue={}), dict(start_s=-0.0000001)):
+            with self.subTest(item=item):
+                record = dict(self.r, shots=[dict(first, **item), self.r['shots'][1]])
+                self.assertTrue(any(next(iter(item)) in e for e in pr.check(record, 'timestamps')[0]))
+        first['beats'] = ['0–2 s she looks up', '2–4 s she waits']
+        self.assertFalse(pr.check(self.r, 'timestamps')[0])
+        for cue in first['beats']:
+            self.assertIn(cue, pr.compile_video(self.r, 'timestamps'))
 
 
 class Cli(unittest.TestCase):
