@@ -46,6 +46,43 @@ class PassportTest(unittest.TestCase):
         self.assertIn('Światła portu', self.run_it('show', cwd=deep))
         self.assertIn('already has a passport', self.run_it('init', '--title', 'Second', cwd=deep, code=2))
 
+    def test_shown_appends_every_round_once_without_changing_choices(self):
+        self.start()
+        self.run_it('decide', 'Keep the lighthouse', '--lock', 'idea')
+        self.run_it('set', 'project.shown_ideas', '["Two ships exchange signals"]')
+        before = self.doc()
+        first, second = 'Światło wraca z morza', 'A storm interrupts the count'
+        self.run_it('shown', first, second, first)
+        self.run_it('shown', '  ' + first, second)
+        deep = self.dir / 'boards'
+        deep.mkdir()
+        self.run_it('shown', 'A bell replaces the beam', cwd=deep)
+        after = self.doc()
+        self.assertEqual(after['revision'], before['revision'] + 2)
+        self.assertEqual(after['project']['shown_ideas'],
+                         ['Two ships exchange signals', first, second, 'A bell replaces the beam'])
+        for part in ('idea', 'decisions', 'locked'):
+            self.assertEqual(after[part], before[part])
+        self.assertIn(first, self.run_it('show'))
+
+    def test_shown_does_not_create_overwrite_or_bypass_a_lock(self):
+        self.run_it('shown', 'Sketch', code=2)
+        self.assertFalse((self.dir / passport.NAME).exists())
+        self.start()
+        self.run_it('shown', 'Sketch', '  ', code=2)
+        self.assertNotIn('shown_ideas', self.doc()['project'])
+        for bad in ('"older idea"', '[1]'):
+            self.run_it('set', 'project.shown_ideas', bad)
+            before = self.doc()
+            self.run_it('shown', 'Sketch', code=2)
+            self.assertEqual(self.doc(), before)
+        self.run_it('set', 'project.shown_ideas', '["Older idea"]')
+        for lock in ('project.shown_ideas', 'project'):
+            self.run_it('decide', 'Keep this list', '--lock', lock)
+            before = self.doc()
+            self.assertIn('locked', self.run_it('shown', 'Sketch', code=2))
+            self.assertEqual(self.doc(), before)
+
     def test_locked_words_survive_list_edits_and_cannot_be_shadowed(self):
         self.start()
         title = {'id': 't', 'text': 'Harbour', 'locked': True}

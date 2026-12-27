@@ -6,6 +6,7 @@ One small file, `framecore-passport.json`, in the project's folder. Creative Stu
 
 - **Read it first.** At the start of any creative task look for the file here and up to four folders above (`python3 passport.py show`). What it answers is not asked again and not designed again. No file means nothing changes.
 - **Start one** when the work goes on after the first answer: a direction is chosen, several pieces belong together, or another plugin takes over. Not for one prompt, one correction or a question. Say it in one line: "I am keeping the decisions in `framecore-passport.json` in this project's folder." When the user does not want the file, do not write it.
+- **Remember what was offered.** In an ongoing project run `python3 passport.py shown "first action and result" "second action and result"` with one short description per new direction actually shown, including unchosen ones. Read `python3 passport.py show` before offering more. Compare meaning yourself. The command skips exact retries and appends to the current list, so you never have to copy earlier rounds. Keep the list out of taste memory. Save one round at a time.
 - **Hand it on.** A companion gets the path in its task, not a retelling. In a host without files, paste the JSON into the handoff.
 
 ## What goes in
@@ -14,7 +15,7 @@ Every part is optional; write what is known, leave out what is not. Unknown extr
 
 | Part | Holds | Usually written by |
 | --- | --- | --- |
-| `project` | `title`, `language` of the audience | whoever starts it |
+| `project` | `title`, `language` of the audience, `shown_ideas` (short descriptions of directions already offered) | whoever starts it |
 | `brief` | `goal`, `audience`, `deliverables` (`id`, `format`, `seconds`), `brand_kit` (a path) | Studio |
 | `subject` | `name`, `portrait` (each `line` with its `source`), `already_used` | whoever [researched it](../../../research-evidence/references/subject-research.md) |
 | `idea` | `sentence` (what we see and what changes), `why`, `set_aside` | the owner of the concept |
