@@ -90,7 +90,7 @@ For channel copy limits and placement sizes, begin with the [channel specs snaps
 
 Start with the [image-generator snapshot](references/image-generator-snapshot.md), checked on 2026-12-27. Match the operation as well as the model. A mask, a style reference and an edit instruction give different control over the original.
 
-Use the [video-generator snapshot](references/video-generator-snapshot.md), checked on 2026-12-23, for the exact host and request. Check which inputs can coexist, what controls the length and whether audio is generated. For music, song and voice use [music provider routing](../audio-production-director/references/music-provider-routing-and-rights.md). The [initial source register](references/initial-source-register.md) (2026-09-23) records the original leads.
+Use the [video-generator snapshot](references/video-generator-snapshot.md), checked on 2026-12-27, for the exact host and request. Check which inputs can coexist, what controls the length and whether audio is generated. For music, song and voice use [music provider routing](../audio-production-director/references/music-provider-routing-and-rights.md). The [initial source register](references/initial-source-register.md) (2026-09-23) records the original leads.
 
 Read only the applicable family and, for video, its [dialect](../video-prompt-architect/references/generator-dialects.md). A snapshot guides discovery. Save public notes where permitted after checking the specific source. A newer model needs its own evidence. Without access, keep the supported part of the prompt and isolate the gap.
 

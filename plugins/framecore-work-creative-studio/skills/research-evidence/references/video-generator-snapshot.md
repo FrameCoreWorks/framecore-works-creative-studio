@@ -1,143 +1,185 @@
-# Video-generator families: audited snapshot
+# Video generation, editing and continuation
 
-Snapshot date: 2026-12-23. Owner: `research-evidence`. On that day the coverage table and the cards for Google, Kling, Seedance, Wan and HappyWan, MiniMax, Muse Video, FLUX, Vidu, PixVerse, LTX, Runway, Luma and Grok Imagine were reread on the makers' pages or on Runway's API pages, which list the models of many makers with their limits. Midjourney video, Sora, Adobe Firefly and the names in the watchlist were not reread and keep their older dates. Purpose: a dated starting map for identifying a named video generator, the operations it documents and where to recheck it before a model-specific prompt. It is not a ranking, a price list, a complete census or evidence that a model is exposed in the user's account or in this Studio's host. Music, song and voice generators are mapped separately in [music provider routing and rights](../../audio-production-director/references/music-provider-routing-and-rights.md).
+Snapshot date: 2026-12-27. Owner: `research-evidence`. Linked evidence checked on this date. Limits are for the named operation and surface. Unlisted limits, endpoint combinations, other hosts and account access are unknown. Examples are Studio prompt tests. No footage was generated.
 
 ## How to use this snapshot
 
-How to phrase a prompt for each model (structure, sound, references, settings) is in the [generator dialects card](../../video-prompt-architect/references/generator-dialects.md), read 2026-12-23.
-
-When a user names a video generator, identify the exact product, version and surface they mean (the maker's app, its API, or a multi-model surface such as Runway, Adobe Firefly or an aggregator). Treat the named consumer product as the target when the surface is not named; ask one narrow question only when two plausible versions would change the prompt. A model hosted on another surface can expose fewer controls than its maker documents.
-
-Before delivering a current model-specific prompt, recheck that model's official page. This file supplies identities, operation distinctions and leads, not permission to skip fresh research. Never say a prompt was tested unless that exact prompt was generated and its output inspected.
-
-Operation labels:
-
-- **T2V**: text to video. **I2V**: an image as the first frame.
-- **First-last**: a start and an end frame, with the motion between them generated.
-- **Reference-led**: images, clips or voice samples guide identity, style or sound without being the first frame.
-- **V2V edit**: an existing video is changed (restyle, replace, relight, reframe).
-- **Extension**: a generated clip is continued.
-- **Native audio**: speech, effects or music generated with the picture.
-
-`documented`: the maker's page states it (read on the card's date). `via Runway`: Runway's API pages state it for the model as hosted there; the maker's own surface can differ. `docs via search`: the maker's page states it according to a search summary, but the page did not load here. `secondary`: only news, aggregator or third-party pages say so. `unknown` is not a yes. Sora appears only as a retired target.
-
-## Coverage snapshot
-
-| Family | Variants and IDs recorded 2026-12-23 | T2V | I2V | First-last | Reference-led | V2V edit | Extension | Native audio |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Google Veo | `veo-3.1-generate-001`, `veo-3.1-fast-generate-001` (GA on Google Cloud), `veo-3.1` on Runway and other surfaces. The Gemini API previews were shut down on 2026-10-22; Veo 2 and 3 IDs are deprecated there | documented | documented | documented | documented, asset images | unknown | documented | documented |
-| Google Gemini Omni | `gemini-omni-1.2-flash` (current; 1.1 requests route to it since 2026-12-10) | documented | documented | documented, 3 to 10 s | documented: up to 6 images, up to 3 clips of 3 s; no audio references | documented, by conversation (not for uploads in the EEA, Switzerland and the UK) | documented, to 30 s in total | documented |
-| Kling (Kuaishou) | Kling 4.5 Preview (14 December 2026, 3 to 45 s); Kling 4.0 (October 2026, 3 to 30 s) and 4.0 Flash (3 to 20 s); Video 3.0 and 3.0 Omni (`kling-v3`, `kling-v3-omni`) still documented | documented | documented | documented; 4.0 up to 10 keyframes | documented (4.0: 15 assets) | documented (4.0) | 4.0: announced as coming soon, to 2 minutes | documented |
-| ByteDance Seedance | Seedance 2.6 and 2.6 Flash (16 December 2026), 2.5 and 2.5 Flash, 2.0 with Fast and Mini | documented | documented | documented | documented | documented | documented | documented |
-| Alibaba Wan and HappyWan | `wan3.0-video`, `wan3.0-video-prime`; HappyWan and HappyWan Prime (December 2026, 2 to 45 s) | documented | documented | documented | documented | via Runway | via Runway (HappyWan) | documented |
-| MiniMax | `MiniMax-H3`, `MiniMax-H3-Max` | documented | documented | documented | documented: images, videos, audio | documented (H3) | unknown | documented; `generate_audio` can switch it off |
-| Meta Muse Video | `muse-video-2.0` (16 December 2026, 4 to 30 s, 720p only) | documented | documented | unknown | documented: up to 20 images, 5 videos, 5 audio | documented | documented (`previous_video`) | documented, always on |
-| Runway | `gen4.5`, `aleph2` (Aleph 2.0), `gen4_turbo`, `act_two` | documented | documented | unknown | documented (Aleph 2.0: up to 5 keyframe images) | documented (Aleph 2.0, input 2 to 30 s) | unknown | unknown |
-| Luma | Ray3.2 | documented | documented | documented, up to 16 keyframes | unknown | documented (Modify Video, Reframe) | unknown | documented: none for T2V and I2V |
-| xAI Grok Imagine | `grok-imagine-video-1.5`, `grok-imagine-video-1.5-lite`; `grok-imagine-video` for edits | documented | documented | documented (first, key, last frames) | documented: up to 14 images, 3 voice samples | documented, clips to 8.7 s | documented | documented; `generate_audio=False` for silence |
-| Midjourney | Video V1 (18 June 2025) | through an image | documented | unknown | unknown | unknown | documented | unknown |
-| Lightricks LTX | LTX-2.5 Fast (to 20 s) and Pro (6 to 10 s); open weights | documented | documented | documented | documented: audio to video | documented (Shot Edit and other tools) | unknown | documented |
-| Black Forest Labs FLUX | FLUX 3.1 Video (9 December 2026); FLUX 3 Video (August 2026) | documented | documented | unknown | documented: 1 to 8 images, clips, audio | documented, first 20 s of the clip | documented (continue) | documented |
-| ShengShu Vidu | Vidu Q4 Preview `viduq4-preview` (October 2026), 1 to 16 s, 540p to 4K | documented | documented | documented | documented | documented | unknown | secondary |
-| PixVerse | V7 (15 December 2026), 3 to 60 s, 480p to 2K | documented | documented | no (maker's table; older V6 has it) | documented: up to 30 images, 5 videos, 5 audio | documented | no | documented, can be switched off |
-| OpenAI Sora | Retired: the Sora 2 models and the Videos API were removed from the API on 24 September 2026 with no replacement | retired | retired | retired | retired | retired | retired | retired |
+1. Match the **version, host and task**. Generating from a first frame, taking visual direction from a reference, editing an existing clip and extending one give different control. Check whether the required duration, aspect, audio and inputs work **together**. If they conflict, keep the requested model, explain the trade and offer a feasible cut or finish.
+2. Newer model, different host, conflicting guide or unexpected result? Open that request body and current maker guide, even with recent notes. Record the URL, date and relevant difference. Offline, keep the useful direction, mark the unresolved setting outside the prompt and omit borrowed syntax.
+3. Read the matching [prompt dialect](../../video-prompt-architect/references/generator-dialects.md). Keep settings separate from pasteable words. For an exact line, graphic, beat or endpoint verify the render against the original. Budget a real recording, tracked artwork or cut to the supplied frame where necessary.
 
 ## Family cards
 
+Where a card gives three input counts in order they mean **images / videos / audio**. The numbers are ceilings. Times in prose guide motion. Measure the returned duration and sound before promising an edit point.
+
 ### Google Veo
 
-Veo 3.1 is generally available on Google Cloud as `veo-3.1-generate-001` and `veo-3.1-fast-generate-001` (released 17 November 2025, retirement 4 May 2027 or later): T2V, I2V, first and last frame, asset reference images, extension and sound; 4, 6 or 8 s at 24 fps, 16:9 or 9:16, 720p, 1080p and, for the standard model, 4K; the page lists English as the prompt language ([Google Cloud model page](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate), read 2026-12-23). The Gemini API previews (`veo-3.1-*-generate-preview`) were shut down on 2026-10-22, and the Veo 2 and 3 IDs are deprecated there: in the Gemini API the current video model is Gemini Omni. Veo 3.1 also stays on Runway and other multi-model surfaces. No Veo 4 release was found on 2026-12-23. Genie 4 (`genie-4`) is a different product: interactive worlds in real time, not clips.
+[Gemini API retirements](https://aistudio.google.com/docs/deprecations) include Veo 2 and 3.0 on 30 June and 3.1 previews on 22 Oct 2026. [Google Cloud](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate) lists `veo-3.1-generate-001` and `veo-3.1-fast-generate-001`. English. Text, first or first and last, extension. 4/6/8 s, 24 fps, 16:9 or 9:16, 720p/1080p. Standard [asset route](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references) takes up to three images of one subject, 8 s. Check 4K on the endpoint, absent from [shared parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelParams). Native audio defaults on.
+
+8 s. `The locksmith turns a key until the cylinder catches. She whispers: Wrong house. Her hand freezes. The metal scrape stops. A dog barks behind the door.` Check for drawn words. Follow [Cloud speech guidance](https://docs.cloud.google.com/gemini/platform/models/video/best-practice) over the [earlier quoted example](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1). Use [`negativePrompt`](https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide) for a list such as `subtitles, score`.
 
 ### Google Gemini Omni
 
-`gemini-omni-1.2-flash`, generally available since November 2026: any combination of text, images and video in, video with sound out, edited by conversation, with a SynthID watermark. Clips of 3 to 15 s (10 s by default); 16:9 or 9:16. Up to 6 reference images; up to three reference clips of up to 3 s for outputs of 3 to 10 s, one clip for 11 to 15 s. First and last frame together: 3 to 10 s. Extension adds 3 to 10 s per turn, to 30 s in total; an uploaded clip to extend is at most 15 s. No audio references and no voice editing. In the EEA, Switzerland and the UK uploaded videos cannot be edited or extended, and images of minors are refused. **The control tags of 1.1 (`<FIRST_FRAME>`, `<IMAGE_REF_0>` and so on) are no longer supported**: describe each input's job in plain words. Requests to 1.1 route to 1.2 since 2026-12-10. Source: [Gemini API Omni guide](https://ai.google.dev/gemini-api/docs/omni), read 2026-12-23.
+[Interactions](https://aistudio.google.com/docs/omni) [`gemini-omni-1.2-flash`](https://aistudio.google.com/docs/models/gemini-omni-flash), [1.1 reroutes](https://aistudio.google.com/docs/deprecations) since 10 Dec. 131,072 input tokens. `response_format.duration` from `"3s"` to `"15s"`, default `"10s"`. **First and last together cap at 10 s.** 24 fps, 16:9 or 9:16, 360p/720p, upscaled 1080p/4K. Up to six reference images. For generation up to three visual clips of ≤3 s each, only one above 10 s output. Explain roles in prose. Native sound, no audio references or voice edits.
 
-### Kling
+Edit input up to 15 s. Extension sees the last 10 s, adds 3–10 s up to 30 s. Start its clock at zero. Uploaded video edits and extensions unavailable in EEA, UK and Switzerland. Check model-generated turns separately.
 
-**Kling 4.0** (October 2026; [official guide](https://kling.ai/quickstart/kling-4-model-user-guide) of 4 November, read 2026-12-23): 3 to 30 s (10 s by default), 720p, 1080p or 4K, 10-bit HDR, 21:9, 16:9, 1:1 and 9:16, stereo sound. First and last frames, up to 10 keyframes. Up to 15 reference assets in one task: 10 images, 5 videos (30 s in total), 7 elements of which 3 video elements, 3 voice profiles. Edits a source video. Several shots are on by default. Prompt up to 8,000 tokens. Speech: Chinese, English, Japanese, Korean, Spanish, Portuguese, German, French and Hindi; **Polish is not listed**. Extension to 2 minutes was marked "coming soon". **4.0 Flash** (5 November): 720p, 3 to 20 s, cheaper.
+Two images, 8 s. “Use the first image to open and the second to close. One continuous overhead shot. A draught rolls the blank receipt into a tight curl until its printed reverse faces up. Paper crackle only.” Check for a hidden cut and compare both ends. Add extra hold time from the approved stills in the edit.
 
-**Kling 4.5 Preview** ([Kling blog](https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access), 14 December 2026, read 2026-12-23): up to 45 s, 480p drafts before a 1080p final, prompts up to 16,000 tokens, Precision Mode through the API for a fixed script or storyboard. It adds 18 languages, naming French, Arabic, Italian and Thai; the full list is a picture that was not read, so check Polish there and test one line first. On Runway (`kling_4_5`): 3 to 45 s or automatic length, a first and/or last frame, no video input, sound always on. Preview specifications may change.
+### Kling VIDEO 3.0
 
-**Video 3.0 and 3.0 Omni** (5 February 2026, `kling-v3`, `kling-v3-omni`): 3 to 15 s, native speech in five languages, multi-shot storyboard; their [guide](https://kling.ai/quickstart/klingai-video-3-model-user-guide) is still online.
+[App](https://kling.ai/quickstart/klingai-video-3-model-user-guide) supports Chinese, English, Japanese, Korean and Spanish speech. Other languages translate to English. For another language with fixed wording, block for a supplied recording and time to that track. [API text](https://kling.ai/document-api/api/video/3-0-omni/text-to-video.md) uses `prompt` plus `settings`, 3–15 s, 16:9/9:16/1:1, 720p/1080p/4k. `multi_shot` true and `audio` off by default. Up to six named shots ≥1 s each, 512 characters per description, 3,072 total (≤2,500 advised). [Turbo](https://kling.ai/document-api/api/video/3-0-turbo/text-to-video.md) has separate controls.
+
+5 s, native sound. `shot 1, 2, Side view. A skater taps the tip of her blade on the ice. One sharp tick; shot 2, 3, Tight on the same tip in the fresh pit. She pivots on it and a circle of frost gathers. A low scrape;` Check the 2+3 split and pivot point.
+
+[Image](https://kling.ai/document-api/api/video/3-0-omni/image-to-video.md) and [Omni](https://kling.ai/document-api/api/video/3-0-omni/video-omni.md) use `contents`, first or first plus last. Omni can edit `base_video`. Use its `@image_1` form for reference images. Up to seven pictures plus multi-image Elements combined without video, fewer with video. [Motion Control](https://kling.ai/quickstart/motion-control-user-guide) takes an appearance image and 3–30 s driver. Match orientation to the driver to keep the move.
+
+### Kling 4.0 and Flash
+
+[App](https://kling.ai/quickstart/kling-4-model-user-guide) 8,000 tokens, up to ten keyframes. Direct cuts with times. Speech adds Portuguese, German, French and Hindi to 3.0's list. [Text API](https://kling.ai/document-api/api/video/4-0/text-to-video.md) 3–30 s, 720p/1080p/4k, six ratios. [Flash](https://kling.ai/document-api/api/video/4-0-flash/text-to-video.md) 3–20 s at 720p. English characters / 26,000 plus other characters / 11,000 ≤1.
+
+[4 Omni API](https://kling.ai/document-api/api/video/4-0/video-omni/create-omni-video.md) uses unique IDs in `contents` and `@id` in the prompt. Up to 15 assets, including up to ten images and five reference videos or video characters combined. At most one `base_video`. Clip budget 3–30 s per clip and combined. Sound native by default, original from base or first feature video.
+
+App edit. “Edit @Video1. Replace the frayed pennant with the cloth pattern from @Image1. Follow each gust. Keep the knot, pole, skyline, camera and timing unchanged.” Check the knot when the cloth wraps around it. A reference alone may produce a new shot.
+
+### Kling 4.5 Preview
+
+[Release](https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access) describes 16K tokens and multilingual sound. [Text](https://kling.ai/document-api/api/video/4-5-preview/text-to-video/create-text-to-video.md) and [image](https://kling.ai/document-api/api/video/4-5-preview/image-to-video/create-image-to-video.md) API budget English characters / 52,000 plus other / 22,000 ≤1. 3–45 s, 480p draft or 1080p final. Director default. Precision requires approved enterprise access. First plus last follows the first aspect. Alternatively up to nine `refer_image` with `@id` roles.
+
+12 s draft. “0–5 s. Above the auction floor, one hand lifts a numbered paddle. Cut at full reach. 5–12 s. Reverse down the same aisle as a second paddle rises behind it. Bids overlap, then the hammer falls and the room stops.” Check the first hand stays up across the cut.
 
 ### ByteDance Seedance
 
-**Seedance 2.6 and 2.6 Flash**: see the December update below. **Seedance 2.5** (Dreamina and BytePlus from August 2026): up to 30 s in one generation, up to 50 references, local edits; on Runway with 480p drafts that can be finished at 1080p within 7 days, and 4K. A 2.5 Flash followed on 16 November 2026. **Seedance 2.0** (12 February 2026; Fast and Mini variants): up to 9 images, 3 clips and 3 audio files, up to 15 s of multi-shot output, extension and editing ([Seed blog](https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0)). The [BytePlus guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) for 2.5 and 2.6 covers T2V, first and first-last frame, references, editing and extension; it names 11 spoken languages for the series (Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese, Korean): **no Polish**. BytePlus restricts media with real faces and is not available in the United States. Read 2026-12-23 ([Runway API changelog](https://docs.dev.runwayml.com/changelog)).
+[ModelArk 2.6 / 2.5 families](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api.md), 4–30 s or `-1`. Up to 500 Chinese characters or 1,000 English words recommended. Six ratios including 9:16 and 21:9, or adaptive. 2.6 at 720p/1080p/4K, Flash 480p/720p/1080p. Full 30/10/10 inputs, Flash 10/5/5. Clips 2–30 s each with separate 30 s totals for video and audio. Audio-only references possible. Sound or silent. [Real faces](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide.md) need the approved asset workflow even with permission.
 
-### Alibaba Wan
+[First or first and last](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6.md) require adaptive ratio. For a 4–30 s edit use `reference_video`, explicit intent, `ratio` adaptive and `duration` -1. Set `omni_reference_task_type` to `edit` to validate early. Extension also needs a reference video and adaptive ratio. Name the direction. [Shot guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide.md) uses ordered roles and shots or times. [Runway-hosted 2.6](https://help.runwayml.com/hc/en-us/articles/58708917159315-Creating-videos-with-Seedance-2-6) has its own 15,000-character cap.
 
-`wan3.0-video` combines T2V, I2V from a first frame or first and last frames, and reference-based generation, 2 to 30 s at 480p, 720p or 1080p, with sound; `wan3.0-video-prime` is the faster variant ([Model Studio model page](https://www.alibabacloud.com/help/en/model-studio/wan3-0-video)). **HappyWan** (one word; 7 December 2026) is on Alibaba's own Model Studio list of new models, so the earlier "secondary only" note is closed: 2 to 45 s, 480p to 1080p, sound, first and last frames, up to 50 images, 10 videos and 10 audio files as references, editing and extension; **HappyWan Prime** (18 December) adds native 4K in SDR or HDR. Limits as listed by [Runway API models](https://docs.dev.runwayml.com/guides/models/). Read 2026-12-23.
+“Edit @Video 1. From 2 to 4 s, replace only the falling leaves with torn squares of newsprint. Match their paths. Keep the cyclist, curb, camera and bell unchanged.” Check duration before reusing the cut. Edits can lose about 0.4 s.
 
-### MiniMax
+[2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-0-prompt-guide.md) is a different route. 4–15 s, 9/3/3 inputs and 15 s per time-based type. Include a visual with audio.
 
-`MiniMax-H3`: T2V, I2V with first and/or last frame, references (up to 9 images, 3 videos and 3 audio files, 12 in total) and editing; 4 to 15 s, 768p or 2K, 24 fps; prompts up to 7,000 characters; `generate_audio` can switch the sound off. `MiniMax-H3-Max`: faster, 5 to 15 s; prompts up to 50,000 characters ([API guide](https://platform.minimax.io/docs/guides/video-generation), read 2026-12-23). Weights of H3 are on Hugging Face (`MiniMaxAI/MiniMax-H3`) under the MiniMax H3 Community License ([MiniMax News](https://www.minimax.io/news/minimax-h3-open-source)). The consumer app is Hailuo AI.
+### Black Forest Labs FLUX 3.1 Video
 
-The resolution of H3 Max depends on the provider (480p and 768p in the maker's guide, 1080p at some resellers on 2026-12-15): check the one in use. Practitioner notes from two music-video productions are in the [generator dialects card](../../video-prompt-architect/references/generator-dialects.md#practitioner-notes-from-music-video-productions-2026-12).
+[API](https://docs.bfl.ai/flux_3_1/flux31_video_overview) text, `start_frame` alone **or** 1–8 [references](https://docs.bfl.ai/flux_3_1/flux31_video_references) including video edits. Mixing frame and references fails. First 20 s of a clip used. Fast or quality. Whole 5–20 s or auto. Eight ratios from 21:9 to 9:21, hd to uhd at 24 fps. Verify actual pixels (16:9 hd is 1280×704). [Sound](https://docs.bfl.ai/guides/prompting_video_audio) always generated. No `generate_audio`.
 
-### Meta Muse Video
+[Reference edit](https://docs.bfl.ai/guides/prompting_video_omni_reference). “In video 1 replace the paper fan with the bamboo fan from image 1. Keep the wrist motion, blink, framing, light and timing. Each snap of the fan cuts through a low ceiling hum. No speech or music.” Check the beat at full spread. Replace the mix in post if a supplied track must be exact.
 
-**Muse Video 2** (`muse-video-2.0`, 16 December 2026) is documented by Meta: one clip per request, 4 to 30 s (10 s by default), **720p only**, 24 fps, always with sound; up to 20 reference images, 5 videos and 5 audio files; `previous_video` continues an earlier clip. Input video must have the exact output size, 24 fps, at least 4 s each and 30 s in total. A voice can change between clips, so check joined clips by ear and replace music that runs across the join. Well-known celebrities and iconic characters are blocked ([Meta video docs](https://dev.meta.ai/docs/muse-video), read 2026-12-23). For a 1080p delivery plan an upscale or another model. The first Muse Video stayed in preview; the owner saw 10 s clips at 1248×704. Do not confuse the generator with other products or agents called Muse.
+### MiniMax H3
 
-### Update 2026-12-17: new releases
+[V2 API](https://platform.minimax.io/docs/api-reference/video-generation-v2-create.md) integer seconds. H3 4–15 s at 768P/2K (480P partner route), Max and Max Turbo 5–15 s at 480P/768P/1080P. Check the other variants separately. 7,000 characters except 50,000 for `MiniMax-H3-Max`. Text needs a ratio. First, last or both adapt to the image. Keep frames separate from reference mode (12 files total, 9/3/3, clips 2–15 s and ≤15 s per type). `generate_audio` defaults on.
 
-Rules that held across these releases: one clear camera move per shot with short concrete action verbs and each person described separately; a timed script block for two or more speakers, an inline quote for one short line; exclusions written as sentences (of the models here only Veo 3 and 3.1 have a negative-prompt field); a cheap draft before the paid final; no promise of pixel-identical repeats from a seed. Muse Video 2, Kling 4.0 and 4.5, FLUX 3.1 Video, Vidu Q4, Seedance 2.5, HappyWan, Omni 1.2, PixVerse V7, LTX-2.5 and Grok Imagine 1.5 Lite have moved to their cards above. No source tested Polish dialogue, lip sync or on-screen Polish text: draft a short clip and check before a paid final. How to phrase each model is in the [generator dialects card](../../video-prompt-architect/references/generator-dialects.md#releases-to-december-2026).
-
-- **Seedance 2.6 and 2.6 Flash (added 2026-12-23).** Released 2026-12-16; BytePlus `dreamina-seedance-2-6-261215` and `dreamina-seedance-2-6-flash-261215`, on Runway from 2026-12-18. 4 to 30 s with sound. 2.6: 720p, 1080p and 4K, up to 50 references (30 images, 10 videos, 10 audio). Flash: 720p and 1080p on BytePlus pricing and Runway (480p is listed only on Volcano), 20 references. ByteDance states gains in fast action, camera control, face consistency and following order and timing; no independent test was read ([BytePlus](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6), [Runway help](https://help.runwayml.com/hc/en-us/articles/58708917159315-Creating-videos-with-Seedance-2-6), [Runway API changelog](https://docs.dev.runwayml.com/changelog)).
-- **MAGI-2 (Sand.ai).** MAGI-2 Preview (August 2026) has Apache-2.0 open weights and 10 s clips ([model card](https://huggingface.co/sand-ai/MAGI-2-preview)); the full MAGI-2 (2026-11-24, up to 30 s at 1080p with audio) has no public weights and an invite-only API (secondary).
-- **OmniHuman 2.0 (BytePlus).** One image plus one audio track (and an optional prompt) to a talking or singing person; resellers list 720p and up to 5 minutes. One reseller found only 1.5 in BytePlus's documentation: confirm 2.0 there first.
-- **Built on MiniMax H3.** MiniMax H3 Max is post-trained by fal, not MiniMax (fal and OpenRouter pages). HeyGen Video 1 (`heygen-video-1`, about 2026-09-30, 5 to 15 s with audio) is built on H3 ([HeyGen docs](https://developers.heygen.com/docs/models/heygen-video)); so are Pika H3 Flex (open weights, 480p and 768p native) and Agnes Video 3.0 Preview (text only, up to 15 s, secondary). Start their prompts from the MiniMax H3 dialect.
+[Camera direction](https://platform.minimax.io/docs/guides/video-generation.md) for 6 s at 16:9. `The platform is empty [static]. A single glove skids out from under the train. Follow it to the right [pan]. It catches on the drain. Air brakes sigh.` Check the pan begins with the skid. Avoid assuming Hailuo exposes every API field.
 
 ### Runway
 
-Runway's own models: `gen4.5` (T2V and I2V, 2 to 10 s), `aleph2` (Aleph 2.0, video-to-video editing, input 2 to 30 s, up to 5 keyframe images), `gen4_turbo` (I2V) and `act_two` (performance to video). No newer Runway video model was listed on 2026-12-23. Runway is also a multi-model surface, and its [Runway API models](https://docs.dev.runwayml.com/guides/models/) and [changelog](https://docs.dev.runwayml.com/changelog) are the quickest single place to see dates and limits for many makers (89 models on 2026-12-23); exposed controls may differ from the makers' own. Gen-4.5 audio output is not stated.
+[Gen-4.5 web](https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5) 2–10 s at 720p, 24 or 25 fps. [API](https://docs.dev.runwayml.com/api.md) `gen4.5` `promptText` up to 1,000 UTF-16 units. Text ratios 1280:720 or 720:1280. Image input adds four ratios and takes one first frame. No end position or audio switch listed there. [Text](https://help.runwayml.com/hc/en-us/articles/42460036199443-Text-to-Video-Prompting-Guide) sets the scene and movement. [Image](https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide) supplies appearance. [Phrase the motion positively](https://help.runwayml.com/hc/en-us/articles/46182941379347-Introduction-to-Prompting).
 
-### Luma
+From a still of a laden rack, 5 s. “A coat slides off its peg. The sudden loss of weight makes the rack spring left, sway twice, then settle upright. Locked view throughout.” Check the rack moves after the slip. Plan effects separately.
 
-Ray3.2: T2V and I2V in 5 or 10 s clips with up to 16 keyframes, Modify Video (restyle footage while keeping motion and timing, up to 20 s at 24 fps) and Reframe; 360p drafts to 1080p in every mode, 16-bit HDR and EXR export; no native audio for T2V and I2V, while Modify Video and Reframe keep the original audio ([Luma Ray](https://lumalabs.ai/ray), read 2026-12-23). Earlier Ray3 and Ray3.14 remain on partner surfaces such as Adobe Firefly.
+[Runway Dev retirement](https://docs.dev.runwayml.com/changelog/) of `gen3a_turbo` and `gen4_aleph` on 30 July 2026. For an edit `aleph2` takes 2–30 s and up to five optional keyframes. [Act-Two](https://help.runwayml.com/hc/en-us/articles/42311337895827-Performance-Capture-with-Act-Two) takes a 3–30 s driving performance, target image or video. Use an image for gestures. [Kling motion on Runway](https://help.runwayml.com/hc/en-us/articles/50280558448147-Creating-with-Kling-3-0-Motion-Control) has different duration limits by orientation.
 
-### xAI Grok Imagine
+### Alibaba Wan
 
-`grok-imagine-video-1.5`: T2V and I2V at 480p, 720p or native 1080p, 1 to 15 s (8 s by default); reference-to-video with up to 14 images, up to 3 voice references and pinned first, key or last frames, up to 720p. Sound with lip-synced speech is on by default; `generate_audio=False` gives a silent clip. Text to video first makes a still, then animates it. `grok-imagine-video-1.5-lite`: the cheap tier, 1080p by upscaling. `grok-imagine-video` edits an existing clip of up to 8.7 s at up to 720p. Source: [Grok video generation docs](https://docs.grok.com/developers/model-capabilities/video/generation), read 2026-12-23.
+[Model Studio](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide) `wan3.0-video` and `wan3.0-video-prime` preview. [API](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference) English or Chinese to 20,000 characters. 2–30 s or -1. **Video in plus out ≤30 s.** 30 fps, 480P/720P/1080P, six ratios or adaptive. First or both ends, separately from references (10/5/5, 15 s total per time-based type). Audio and prompt expansion default on. Name the task for an edit or extension with `reference_video`. [Shot guide](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-prompt-guide) uses type and number, continuous ranges, optional exclusions in prose.
 
-### Midjourney
+“Use Image 1 for the cart and Video 1 for the gait. 0–4 s, the porter limps toward the hill. 4–7 s, cut beside the wheel as his steps shorten. Each squeak follows the bent spoke.” Check stride and direction together. [Wan-Animate-2](https://github.com/Wan-Video/Wan-Animate-2) is a separate motion transfer project.
 
-Video V1, announced 18 June 2025: image to video only, from a Midjourney image or an uploaded start frame, automatic or manual motion prompts, high or low motion, four 5 s videos per job, extension by about 4 s up to four times ([announcement](https://updates.midjourney.com/introducing-our-v1-video-model/), read 2026-10-09). Audio is not mentioned. The current help page did not load.
+### HappyWan
+
+[Guide](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) and [API](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference). English or Chinese up to 25,000 characters. 2–45 s or -1. 480P/720P/1080P, Prime adds HDR and 4K. Six ratios or adaptive. First, last alone or both, separately from references (50/10/10, 45 s per time-based type). Audio defaults on. Set `reference_task_type`, adaptive for edits and extension, -1 duration for edits. Check actual frames. One-way extension returns only added footage.
+
+Last frame only, 6 s. “End on the supplied stack of towels. Wind drops. The top towel falls out of the air, lands folded over the corner and goes still. Only a soft slap on contact.” Check that the last fold matches, then inspect how it got there.
+
+### Meta Muse Video
+
+[API](https://dev.meta.ai/docs/muse-video) `muse-video-2.0` 4–30 s whole, default 10. 720p, 24 fps, six ratios including 1:1 and 21:9. [Guide](https://dev.meta.ai/docs/skills/muse-video-2-guide.md) 20/5/5, case-sensitive `@Image1` `@Video1` `@Audio1` in order by type. Clips at supported sizes and 24 fps, no rotation tags, ≥4 s each and ≤30 s total. Edit with `reference_videos`. Continue with `previous_video`, same shape. Only new footage returns. Sound always provided.
+
+“Continue the previous video. The diver finishes the turn she started and surfaces by the red float. As the lens clears the water, muffled knocking becomes a bright double tap. No music or speech.” Check the first new frame beside the last original one.
+
+### PixVerse
+
+[V7 map](https://docs.platform.pixverse.ai/model-capability-map-2394982m0) gives 1–60 s. Use **3–60 s** per [text](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) and [image](https://docs.platform.pixverse.ai/image-to-video-13016633e0) request bodies. 480p/720p/1080p/`2k`. Text has eight fixed ratios. A first image supplies shape. Direct shots in prose. Set `generate_audio_switch` explicitly. 2,048 bytes applies to input URLs, prompt maximum unconfirmed. V6 Max is a separate text/image route.
+
+[Fusion](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) supports 30/5/5, time-based clips 3–30 s with separate 30 s totals. Use `@ref_name` followed by a space. Audio-only conflicts with the map. No V7 [first plus last](https://docs.platform.pixverse.ai/first-and-last-frame-video-43051213e0.md) or extension documented. If both frames are essential, offer V6 with approval or finish on the supplied artwork in the edit.
+
+Fusion, 8 s. “Use @press for the machine and @leaf for the paper stock. One side view. The platen descends, pauses under load, rises to expose a single embossed vein.” Check one cycle only and look for a mark embossed into the machine itself.
+
+### Vidu
+
+[Q4 Preview map](https://platform.vidu.com/docs/overview/model-map.md) `viduq4-preview` at 24 fps says 1–16 s. [Text](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/text-to-video), [start](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/image-to-video.md) and [reference](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video.md) routes say 3–16 s, default 5. Up to 20,000 characters. 540p to 4K, audio switch, automatic shot changes. References 1–15 pictures, up to three MP3 clips (3–12 s). Numbered `@1` examples. Confirm subject syntax and request bodies for [paired frames](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/start-end-to-video) and [edit](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/video-reference-edit) where parameter descriptions overlap.
+
+First frame, 5 s. “One held close view. The needle sticks in the groove and springs back twice. The same clipped syllable repeats with each jump.” Count the jumps and listen for the restart. Cut the sound by hand for a precise loop.
+
+### Grok Imagine
+
+[Generation](https://docs.grok.com/developers/model-capabilities/video/generation) `grok-imagine-video-1.5`, 1–15 s, 8 default. Up to 1080p from text. [Reference route](https://docs.grok.com/developers/model-capabilities/video/reference-to-video) up to 720p, 14 images, three preset voices, `last_frame` and up to four inner keyframes at ⅓ s steps. First reference is `<IMAGE_0>` unless `image` pins the opening and takes that index. [Edit](https://docs.grok.com/developers/model-capabilities/video/editing) keeps source length up to 8.7 s. [Extend](https://docs.grok.com/developers/model-capabilities/video/extension) takes 2–15 s and adds 2–10 s. Both up to 720p.
+
+Pinned opening plus one reference. `Keep the empty shelf from <IMAGE_0>. The cook slides the enamel pan from <IMAGE_1> into the only dry gap. A single scrape ends at the back wall.` Check the pan came from the second input.
 
 ### Lightricks LTX
 
-**LTX-2.5**: T2V, I2V, audio to video and first with last frame, up to 4K; Fast up to 20 s, Pro 6 to 10 s, automatic length available. The older V1 endpoints were retired on 2026-10-28. Newer tools beside the generator: Shot Edit, Video Compositing, Alpha Gen (transparent video), Video Translation with lip sync, Layout to Render, HDR and Upscale ([LTX docs](https://docs.ltx.io), read 2026-12-23). Open weights under the LTX-2.x Community License: read it before commercial use ([model card](https://huggingface.co/Lightricks/LTX-2.5)).
+[2.5 Fast and Pro](https://docs.ltx.io/models/ltx-2-5.md) [text](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video.md) or [image](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-image-to-video.md). 720p–4K, 16:9/9:16/1:1/3:2/2:3, 24/25/48/50 fps. 6/8/10 s, also even 12–20 on Fast 720/1080 at 24/25. `duration` required, null for auto except with `last_frame_uri`. Sound defaults on. [Audio input](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-audio-to-video.md) sets duration 2–10 s, up to 20 on Fast 720/1080, optional first and last. [V1 retired](https://docs.ltx.io/migrate-v1-to-v2.md) 26 Oct 2026. V2 [retake](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-retake.md) and [extend](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-extend.md) list 2.3 Pro.
 
-### Black Forest Labs FLUX
+[Two shots](https://docs.ltx.io/api-documentation/implementation-guides/prompting-guide.md), 8 s. “A potter dips a fired cup in a pail of white glaze. The wheel hums behind her. Cut beneath the same cup as she lifts it by the foot. The hum carries through a single white drip from the rim.” Check that the new coating survives the cut.
 
-**FLUX 3.1 Video** (generally available 9 December 2026): T2V, a start frame, 1 to 8 references (images, clips, audio) and editing of a supplied clip, of which the first 20 s are used; 5 to 20 s or automatic, `hd` to `uhd`, eight ratios from 21:9 to 9:21, 24 fps, `fast` or `quality`, with sound ([reference guide](https://docs.bfl.ai/guides/prompting_video_omni_reference.md), read 2026-12-23).
+### Luma Ray
 
-### ShengShu Vidu and PixVerse
+[Ray3.2](https://lumalabs.ai/ray) text or image for 5 or 10 s, 360p/540p/720p/1080p, six ratios. Up to 16 keyframes with image. Generation is silent. Modify and Reframe retain sound. Modify up to 20/15/7 s at 24/30/60 fps. Conflicting Reframe durations (12 or 16 s), verify before committing.
 
-**Vidu Q4 Preview** (`viduq4-preview`): text, image, reference and start-end to video plus reference edits, 1 to 16 s, 540p to 4K, 24 fps, on Vidu's own [model map](https://platform.vidu.com/docs/overview/model-map.md); the earlier doubt about text-only generation is closed. **PixVerse V7**: 3 to 60 s, 480p to 2K, sound can be switched off, a first frame, up to 30 images, 5 videos and 5 audio files, video-to-video, prompts up to 2,048 bytes; no first-with-last frame and no extension, which V6 has ([capability map](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md)). Read 2026-12-23.
+Modify, 5 s. “Turn the silk sail to coarse burlap. Keep the sailor's hands and rope path fixed to the original motion. Carry the deep fold through the turn.” Inspect where rope crosses fabric.
 
-### OpenAI Sora
+### Midjourney Video
 
-OpenAI's deprecations page records that developers were notified on 24 March 2026 that `sora-2`, `sora-2-pro`, their dated snapshots and the Videos API would be removed from the API on 24 September 2026, with no replacement ([deprecations](https://developers.openai.com/api/docs/deprecations), read 2026-10-09). Secondary sources date the Sora app's closure to 26 April 2026. Treat a Sora request as historical: explain the retirement and offer a current target.
+[Starting image required](https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video), optional end or loop. Five seconds plus up to four extensions of four seconds. 480p/720p. Shape follows input. [Video flags](https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List) differ from image flags. Sound unconfirmed.
 
-## Surfaces that host many models
+Animate a still of a shop mannequin behind a window. `The reflection of a passing bus crosses her face, then clears. The mannequin stands perfectly still --motion low --raw`. Check the face stays fixed.
 
-- **Runway** exposes its own models and third-party ones through one API (see its card).
-- **Adobe Firefly** offers the Firefly Video Model and partner models; Adobe's help pages list Veo 3.1 and 3.1 Fast (with audio), Runway Gen-4 and Gen-4.5, Luma Ray2 to Ray3.14, Kling 3.0 and Seedance 2.0 on some surfaces, and note that prompts and references for some partner models go to their makers (search summary of [Adobe help](https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/partner-models-to-generate-videos.html)).
-- Aggregators such as fal, Replicate or OpenRouter host many families; an aggregator listing is not the maker's documentation.
+### Adobe Firefly
 
-## Watchlist and evidence gaps
+[Video lesson](https://www.adobe.com/learn/firefly/web/create-ai-video-with-text-prompts) and [editor](https://helpx.adobe.com/id_id/firefly/web/firefly-video-editor/generate-videos/generate-video-using-firefly-models.html) cover text or first frame with optional last, 540p drafts, camera motion samples and shot controls. Timeline defaults to 24 fps and 5 s. Confirm audio and active model in the picker. [Model 2 disclosure](https://www.adobe.com/trust/resources/adobe-firefly-video-model-2-model-details.html) alone establishes no request limits.
 
-- **HappyHorse 1.0 and 1.1 (not reread):** listed on Runway (`happyhorse_1_0`) and in Alibaba Model Studio's migration table (`happyhorse-1.1-i2v`); the developer's identity is disputed in secondary sources.
-- **Tencent HunyuanVideo 1.5:** open weights (Apache 2.0) reported for November 2025, 720p, 5 to 10 s; no Tencent page was read.
-- **Pika:** Pika H3 Flex is an H3 post-training (see the update above); older version claims conflict.
-- **Named by the 2026-12 report from leaderboards only, not rechecked:** Utopai X (no public API), Hyperflow H3, P-Video-2-Pro, Agnes-Video-2.5, PixVerse V6 Max, Boreal, HappyHorse-1.1, Cherry 2 Pro, FLUX 3 Action. **No source found by the report (not searched again):** Synthesia Express-3, Adobe Firefly Video Model 2, HiDream-O1-Video-1.0, Kandinsky 6.0 and 6.5 Video.
-- **Adobe Firefly Video Model:** current version and limits not read on an Adobe page.
-- **Moonvalley Marey** and other licensed-data models: not checked in this snapshot.
+5 s, camera set overhead. “On a tailor's cutting mat a pattern piece peels up along the chalk line. Only the pinned corner stays down.” Compare that corner in the first and last frames.
 
-## Fresh-update checklist
+### Sand.ai MAGI-2
 
-1. Open the maker's model page or changelog for the exact version and surface; record the date.
-2. Confirm each operation the prompt relies on (I2V, first-last, references, edit, extension, audio) on that page, not on a sibling version or a host surface.
-3. Recheck limits that shape the prompt: clip length, resolution, aspect ratio, reference counts and real-face rules.
-4. Note retirements: Veo in the Gemini API, Runway Gen-3 and Gen-4 Aleph, LTX V1 endpoints and Sora are gone.
-5. Record what was read and when in the evidence note; update this snapshot only with sourced facts and a new snapshot date.
+[Full release](https://sand.ai/blog/magi-2) and [guide](https://sand.ai/resource/magi-2-prompt-guide/). 4–30 s, 1080p, 25 fps, six ratios, 20,000 characters. Inputs 10/5/5, clips 2–30 s, 30 s per type. Select the matching upload with `@` in Playground. Sound and enhancement default on. Confirm access. [Preview weights](https://huggingface.co/sand-ai/MAGI-2-preview) are separate.
+
+“Use @Image1 as the instrument. A single rehearsal, seen from the pit. 0–3 s, the horn player empties the water key. 3–6 s, she lifts the horn and plays one note. The stage manager's steps halt.” Check the horn's valve layout and where the note starts.
+
+### Pika 2.5
+
+[Web](https://pika.art/apps/pika-2-5) renders silent clips, 5 s from text or 5/10 s from one still. [Pikaframes](https://pika.art/apps/pikaframes) takes 2–5 ordered stills and one optional prompt for the whole sequence. Each gap lasts 1–5 s. Two images also allow a 10 s transition. 720p or 1080p, five stills force 720p. Check [H3 Flex](#h3-variants) separately.
+
+Four states of a flooded football pitch, 2 s per gap. “The water rises steadily. Keep both posts fixed as the crossbar meets its reflection and goes under.” Check three transitions over 6 s and add sound in the edit.
+
+### H3 variants
+
+Use the actual guide for the host. [fal H3 Max](https://blog.fal.ai/introducing-h3-max-by-fal/) and [HyperFlow](https://www.videorebirth.com/blog/hyperflow_accelerates_minimax_h3_nvidia_gpus) have their own documentation. Do not infer MiniMax syntax or access.
+
+- [HeyGen Video 1](https://developers.heygen.com/docs/models/heygen-video), [API](https://developers.heygen.com/docs/reference/create-heygen-video). 32,000 characters, first or 9/3/3 including a visual. With quality or turbo enhancement 5–30 s, otherwise check the 15 s cap. Sound generated. `Use the uniform from <Picture 1> and the shrug from <Video 1>. The porter shrugs once and the heavy keys jangle against his belt.` Check both shoulders and the late sound.
+- [P-Video-2-Pro](https://docs.pruna.ai/en/stable/docs_pruna_endpoints/performance_models/p-video-2-pro.html) first and/or last, 5–15 s at 24 fps, 480p/768p, higher sizes upscaled. [Reference variant](https://docs.pruna.ai/en/stable/docs_pruna_endpoints/performance_models/p-video-2-pro-reference.html) 9/3/3 with a visual. “The sheet slips off the statue from top to bottom and collects at its feet.” Check the final pile against the intended end.
+- [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) 1–8,000 characters, 5–15 s at 24 fps rounded to a frame grid (5 s yields 124 frames). 480p/768p. Endpoints and references have different [field sets](https://github.com/Pika-Labs/Pika-H3-Flex/blob/main/docs/prompt-guidance.md). Use the three fields below for text. Check contact and sound at the same frame.
+
+```text
+integrated_multimodal_description: [Shot 1] A wooden lift gate drops into its iron catch with a clack. The camera stays on the latch as it shivers to rest.
+overall_soundscape: One metal clack over the low rush of the mill stream.
+non_diegetic_music: N/A
+```
+
+## Retirements and other leads
+
+[OpenAI Sora 2 and Pro API](https://developers.openai.com/api/docs/deprecations) shut down on 24 Sep 2026. Keep headed blocks for archives. Transfer the approved action, timing and camera only after choosing a supported target. Other leads below need a host check before use.
+
+| Surface | Bounded test |
+|---|---|
+| [HappyHorse 1.1 / 1.0](https://www.alibabacloud.com/help/en/model-studio/happyhorse-text-to-video-api-reference/), Alibaba text, 3–15 s, 480P–1080P, 2,500 Chinese or 5,000 other characters | “A milk crate slips one step down the stairs, catches and rocks to a stop.” Check one step. |
+| [HunyuanVideo 1.5](https://huggingface.co/tencent/HunyuanVideo-1.5), text and image variants at 480p/720p, [Tencent Community license](https://huggingface.co/tencent/HunyuanVideo-1.5/blob/main/LICENSE) | “A stiff brush drags a single streak of tar across dry roofing felt.” Inspect the trailing edge. |
+| [Boreal](https://marketing-cdn.creatify.ai/Aurora%20Website/Boreal/Playbook/boreal-framer-embed%20%281%29.html), up to 15 s in playbook. Check [Boreal-H3](https://labs.creatify.ai/models/boreal-h3) separately | “The barber lowers the mirror, meets our eye and says ‘Again?’” Check one speaker. |
+| [Cherry 2 Pro](https://www.mage.space/blog/cherry-2-pro-video) on Mage, sound, up to 720p/30 s | “A soprano inhales. The stage curtain sticks halfway up and she lets the breath go.” Listen across the pause. |
+| [Utopai X](https://www.utopaistudios.com/en/pai/utopai-x) sound in PAI | “A drummer cuts off the roll. The loose snare wires buzz on.” Check the tail. |
+
+[OmniHuman](https://docs.byteplus.com/zh-CN/docs/byteplus-vision/omnihuman-2-0-video-generation), [Agnes](https://agnes-ai.com/) and [Kandinsky](https://www.sberbank.ru/ru/sberpress/tekhnologii/article?blockID=69b149cd-6db4-45aa-ade1-b6920d771b11&lang=ru&newsID=04e81e59-e42a-4bce-b4bd-7400fc372b26&regionID=77&type=NEWS) only surfaced in headings or search excerpts. [Marey](https://www.moonvalley.com/marey) and [Synthesia Express-3](https://www.synthesia.io/assistant-express-3) product leads, [HiDream O1 Video](https://arxiv.org/abs/2612.22396) paper, exact controls unconfirmed. [FLUX 3 Action](https://docs.us.bfl.ai/flux_3/flux3_action_overview) concerns control prediction.
+
+## What to verify in the clip
+
+[Artificial Analysis](https://artificialanalysis.ai/methodology/video) separates modalities and audio. [MSVBench](https://arxiv.org/abs/2602.23969) examines identity and state across shots. [AV-Phys](https://arxiv.org/abs/2605.07061) studies sound with physical events. One small [commercial comparison](https://picsart.com/blog/seedance-2-6-vs-kling-4-5/) reports a board disappearing after a jump. The systems and settings differ. Check what changed immediately across the cut, whether the object still exists after the main action and which sounds die or carry.
