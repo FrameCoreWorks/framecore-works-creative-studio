@@ -27,7 +27,7 @@ Images API [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.
 
 ### Black Forest Labs FLUX
 
-[3.1 Image API](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1.md) takes up to 10 images (9 plus mask), [fast or quality](https://docs.bfl.ai/flux_3_1/flux31_image_overview.md), 1K–4K or custom 0.25–16.82 MP. For a local [edit](https://docs.bfl.ai/flux_3_1/flux31_image_edit.md) match both ratio and resolution to the first image. Black locks, white edits. Allow room for the replacement and its shadow. Layout `bbox` runs top then left then bottom then right on **0–1**. Edits use source and target boxes.
+[3.1 Image API](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1.md) takes up to 10 images (9 plus mask), [fast or quality](https://docs.bfl.ai/flux_3_1/flux31_image_overview.md), 1K–4K or custom 0.25–16.82 MP. For a local [edit](https://docs.bfl.ai/flux_3_1/flux31_image_edit.md) match both ratio and resolution to the first image. Black locks, white edits. Allow room for the replacement and its shadow. In ordinary prose count from `image 1`. For `bounding_boxes` use top, left, bottom, right on **0–1**. In the API edit example the first image is `"from":"ref_image_0"` with `src_bbox` and `tgt_bbox`. Use `<ref_image_0>` and the boxed object's ID, e.g. `<chair>`, in that prompt.
 
 “Leave the stage in image 1 intact. Set a single folded chair of the design in image 2 under the work light at far left. Cast its long shadow toward the lip.” Check that both feet and shadow reach the floor. If clipped, widen the mask.
 
