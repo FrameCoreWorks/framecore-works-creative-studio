@@ -1,68 +1,55 @@
-# Structured (JSON) video prompts
+# From a shot plan to a video request
 
-Checked 2026-10-25 on the makers' own guides unless a row says otherwise. Read when a user asks for a JSON video prompt, when a shot plan has several shots, speakers or references, or when one plan must be compiled for several generators. The phrasing per generator stays in [generator dialects](generator-dialects.md); this card decides the shape and how it is compiled.
+Checked 2026-12-27. Identify what the user will paste. For a prompt box, write the actual [shot direction](narrative-video-prompts.md) using the [model's notation](generator-dialects.md). For an API body, verify the operation and field names. For a reusable plan, label it as Studio JSON. A single prompt can carry several shots only when the selected route supports them.
 
-## What the evidence says
+## Working example
 
-- **No video maker's guide documents a JSON prompt that its model reads.** Google Veo ([prompt guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide), [DeepMind guide](https://deepmind.google/models/veo/prompt-guide/)), OpenAI Sora 2 ([cookbook guide](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide)), Runway ([text to video](https://help.runwayml.com/hc/en-us/articles/42460036199443-Text-to-Video-Prompting-Guide)), Seedance 2.0 and 2.5 ([2.0 guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-0-prompt-guide), [2.5 guide](https://docs.byteplus.com/en/docs/ModelArk/2607689)), Alibaba Wan ([guide](https://www.alibabacloud.com/help/en/model-studio/text-to-video-prompt)), LTX ([guide](https://docs.ltx.io/api-documentation/implementation-guides/prompting-guide)), MiniMax ([guide](https://platform.minimax.io/docs/guides/video-generation)) and Higgsfield describe prose, labelled blocks, shot lists, timestamps or bracket notations. A third-party claim that Seedance 2.5 "requires JSON" is not in its official guide. Pika's and Luma's prompt guides were not read: Unknown.
-- **Real structure exists only as API fields:** Kling's multi-shot (`multi_shot`, `shot_type`, `multi_prompt[{index, prompt, duration}]`, up to 6 shots, each at least 1 s, durations summing to the total; [Kling API](https://kling.ai/document-api/api/video/3-0-omni/text-to-video)) and Sora's `seconds`, `size`, `characters` and `input_reference`. The prompt inside each field is still a plain string.
-- **Measured evidence is weak:** one practitioner test on Veo 3 Fast (four scenarios, first takes, no seed control) found no real difference on simple scenes and easier editing with JSON on complex ones (secondary). No peer-reviewed comparison exists.
-- **What the guides agree on is content, not syntax:** one camera move and one clear action per shot (Sora), contiguous timestamps without gaps (Seedance 2.5, Runway, Veo, Wan), the same words for a character in every shot (Sora), labelled speakers with short lines (a 4 s shot fits one or two short exchanges, Sora), audio in its own sentences or block (Veo, Sora), positive phrasing instead of "no" (Veo, Runway, Seedance), and duration, size and audio as settings, not prose (Sora: asking for them in prose does nothing).
+**Studio planning record** for a five-second insert. One audible cue ties two scales together.
 
-## The rule Studio follows
+```json
+{
+  "kind": "video",
+  "target": {"model": "kling3", "mode": "text-to-video"},
+  "settings": {"duration_s": 5, "aspect_ratio": "16:9", "audio": "native"},
+  "shots": [
+    {"start_s": 0, "end_s": 2, "framing": "At floor level", "action": "A billiard ball rolls right and touches the brass foot of a music stand", "sfx": "One low ping"},
+    {"start_s": 2, "end_s": 5, "transition_in": "Cut on contact", "framing": "Close on the same foot", "action": "The ball rebounds left as the foot vibrates", "sfx": "The ping decays"}
+  ]
+}
+```
 
-1. **Keep one internal record** per film (below): the approved shot card in a fixed shape, easy to diff and to change one shot.
-2. **Compile it per generator:** settings into the API or app controls; the prompt into the generator's own notation from [generator dialects](generator-dialects.md) and the table below. Do not send the raw JSON as the prompt string.
-3. **Label the output:** "Studio planning record", "Kling multi_prompt payload" or "prompt for {model}". A planning record is never presented as a model's schema.
+In `skills/pipeline-core/assets/prompt-record/`, save that object as `insert.json`. With the [compiler](../../pipeline-core/assets/prompt-record/README.md) available, check and compile locally. No provider calls.
 
-## Internal record
+```sh
+python3 prompt_record.py check insert.json --model kling3
+python3 prompt_record.py compile insert.json --to kling3
+```
 
-| Field | Rule | Grounded in |
-| --- | --- | --- |
-| `target` | Generator, surface (app, API, aggregator) and mode (text, image, first and last frame, reference, extend, edit) | Each maker's capability page |
-| `settings` | `duration_s`, `aspect_ratio`, `resolution`, `audio`, `seed`: compiled to parameters, never prose | Sora guide; Kling settings; Veo 3.1 page |
-| `references[]` | `id`, kind (image, video, audio), role (first frame, last frame, character, style, voice, motion) and the label the generator expects (`<<<image_1>>>`, `@Image1`, "image 1", Sora `characters`; Gemini Omni 1.2 takes plain words, its older `<FIRST_FRAME>` tags no longer work) | Kling; Wan; Seedance; Gemini Omni; Sora |
-| `summary` | One sentence for the whole clip | Seedance 2.5 opens with one; Veo's formula |
-| `style` | Medium, film look, grade, three to five palette anchors | Sora; Veo; Wan stylization |
-| `subjects[]` | `id` and identity anchors (age, hair, wardrobe, distinctive traits, voice), repeated word for word in every shot | Sora; LTX; Veo |
-| `setting` | Location, time of day, weather, atmosphere | Veo; Wan; LTX |
-| `lighting` | Sources, quality, direction; the same logic across cuts | Sora; Veo |
-| `shots[]` | `index`, `start_s`, `end_s`, framing and angle, lens, one `camera_move`, one main action (or a short ordered `beats` list), `dialogue[]`, `sfx[]`, `transition_in` | Sora; Runway, Veo, Wan and Seedance timestamps; Kling shot limits |
-| `dialogue[]` | `speaker`, `line`, `delivery` (emotion, tone, speed), `language`; short lines | Sora; Wan voice formula; Seedance 2.5; Kling speaker binding |
-| `audio` | Ambience, effects, music (or explicitly none) | Veo; Sora; Wan; Seedance |
-| `on_screen_text[]` | Normally empty: exact copy goes on an [exact layer](exact-layers-in-video.md) after generation | Studio rule; Seedance offers text templates and no-subtitle phrases |
-| `avoid[]` | Compiled per model: Veo negative-prompt nouns, positive rephrasing for Runway and Seedance, in-prompt negatives where Kling allows them | Veo; Runway; Seedance; Kling |
-| `end_frame` | Optional last-frame composition | Veo first and last frame; MiniMax; Luma keyframes |
+**[Kling 3.0 API, text to video](https://kling.ai/document-api/api/video/3-0-omni/text-to-video.md)**. Expected request body for `POST /text-to-video/kling-3.0`. If the installation lacks `kling3`, build this form by hand. The older `kling` output is incompatible.
 
-Checks before compiling: shots start at 0 and touch without gaps or overlaps, their durations sum to `settings.duration_s`, each shot has one camera move, dialogue fits the shot (a short exchange per few seconds), every subject's anchors are the same words in every shot, and nothing in `summary` or `shots` asks for a setting ("make it 10 seconds", "16:9").
+```json
+{
+  "prompt": "shot 1, 2, At floor level. A billiard ball rolls right and touches the brass foot of a music stand. Sound: One low ping.; shot 2, 3, Cut on contact. Close on the same foot. The ball rebounds left as the foot vibrates. Sound: The ping decays.;",
+  "settings": {"duration": 5, "multi_shot": true, "audio": "native", "aspect_ratio": "16:9"}
+}
+```
 
-## Compile targets
+Check that **2 + 3 = 5**. The numbers after the shot labels are lengths, not end times. Use up to six shots, ≥1 s each, ≤512 characters per description, 3–15 s total. The whole prompt allows 3,072 characters, preferably ≤2,500. End each segment with a semicolon. For one take use plain prose and `multi_shot` false. Choose `native` for sound, otherwise the API defaults to `off`.
 
-| Generator | Compile the record to |
-| --- | --- |
-| Veo 3.1 | Prose in the order cinematography, subject, action, context, style and ambiance; optional `[00:00-00:02]` segments for several shots; audio in separate sentences; exclusions as negative-prompt nouns |
-| Sora 2 | A prose scene, then headed blocks `Cinematography:`, `Actions:` (bullets), `Dialogue:` (labelled speakers), `Background Sound:`; for an exact cut, a timed shot list; `seconds`, `size`, `characters` and `input_reference` as API fields |
-| Runway Gen-4.5 | Visual and motion description in prose, rough timestamps within the clip; positive phrasing only |
-| Kling 3.0 | One prompt string, or custom multi-shot: `multi_prompt[{index, prompt, duration}]` (API) or `shot n, …` in the app; speaker and tone before each line; Polish dialogue is translated to English by the model, so record it separately |
-| Kling 4.0 | One prompt string: assets with their jobs (`@Image1 defines …`), then numbered shots with times and "no extra shots"; desired pictures instead of negatives, except "no subtitles" and "no background music"; Polish speech is not listed |
-| Seedance 2.x | One-sentence summary, the plot, then a timeline without gaps; the official notation: dialogue in `{}`, sound effects in `<>`, music in `（）`, subtitles in `【】`; bind subjects to images (`<Subject_1>@<Image_1>`); positive constraints ("no subtitles") |
-| Wan | Entity, scene and motion, then light, shot size, angle, lens and camera move; several shots as `Shot 1 [0-3 s] …`; voice as line plus emotion, tone, speed |
-| LTX | One flowing paragraph in the present tense, about four to eight sentences; no shot list or numbered beats unless each cut is also described in prose; dialogue in quotes |
-| MiniMax H3 | Prose with camera commands in square brackets after the description they belong to |
+Move the cut to 2.5 s in **both** places as a test. `--to timestamps` should preserve that boundary. `--to kling3` should refuse to round it. Fractional cut precision is unconfirmed on this route. Time the change in the edit or agree new whole-second durations. For attachments use the corresponding [image](https://kling.ai/document-api/api/video/3-0-omni/image-to-video.md) or [Omni](https://kling.ai/document-api/api/video/3-0-omni/video-omni.md) schema instead.
 
-Dialogue formatting conflicts between models (quotes for LTX and Sora, braces for Seedance); use the target's own form and never paste a prompt written for another model (LTX warns against it).
+## What survives translation
 
-## Pitfalls
+| Planning field | Where it goes |
+|---|---|
+| `target`, `settings` | Select version, host, mode, total length, aspect, resolution and sound where supported. Apply actual controls in the app or API. |
+| `summary`, `setting`, `style`, `lighting` | Keep only brief-specific facts the inputs leave open. No automatic palette, lens or film stock. |
+| `subjects[]`, `references[]` | Each subject has an `id` and distinguishing `anchors`. Give each input a verified `label` and `role`. Bind real files separately. Check the silent subjects too. |
+| `shots[]` | Consecutive `start_s` and `end_s` from zero, main `action` or ordered `beats`, framing, motivated `camera_move` and any `transition_in`. At each cut verify direction and the changed state. |
+| `dialogue[]`, `sfx` on each shot, overall `audio` | Bind `speaker` to a subject ID. Preserve exact `line`, `language` and `delivery`. Rehearse pauses. Translate speaker punctuation and sound cues for the target. |
+| `end_frame` | Desired final state in words. A supplied endpoint still needs a supported input. |
+| `avoid`, `on_screen_text` | Manual decisions. Apply exclusions only as supported. Route protected copy to an [exact layer](exact-layers-in-video.md). The compiler warns and keeps these out of the prompt. |
 
-- Too many beats or camera moves in one shot; a timestamp too short for the action (Runway: half a second does not fit a walk).
-- Timeline gaps or durations that do not add up (Seedance 2.5, Kling).
-- Dialogue longer than the shot can hold; long speeches do not sync (Sora).
-- Conflicting traits between shots change a character's identity (Sora); conflicting geography between cuts (LTX).
-- "No" and "don't" wording (Veo, Runway, Seedance).
-- Settings written as prose (Sora).
-- Raw JSON in a prompt field: braces and keys are read as text. No primary report was found of a model speaking keys aloud or showing them on screen, but compile to the generator's notation anyway.
-- Platform churn: the Sora app closed on 2026-04-26 and the Veo 3.1 preview in the Gemini API was shut down; recheck the generator before a final prompt.
+Read a `prose` or `timestamps` export as an intermediate draft. [Cloud Veo](https://docs.cloud.google.com/gemini/platform/models/video/best-practice) wants speech after a colon without quotation marks. [LTX](https://docs.ltx.io/api-documentation/implementation-guides/prompting-guide.md) uses a continuous paragraph with quoted dialogue and explicit cuts. [Seedance](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide.md) uses numbered shots or timed beats. Do not add compulsory braces. [Pika H3 Flex](https://github.com/Pika-Labs/Pika-H3-Flex/blob/main/docs/prompt-guidance.md) describes distinct fields for text, endpoints and references. [Sora](https://developers.openai.com/api/docs/deprecations) is retired. Use its old headed blocks only for archive comparison.
 
-## Unknown on 2026-10-25
-
-Whether any video model was trained or tuned on JSON prompts; the full text of Google's "ultimate prompting guide for Veo 3.1" (read through re-publications); Gemini Omni's stance on JSON; Pika's and Luma's prompt guides; Kling 4.0's API fields; official guidance on dialogue length per second for Seedance and Kling; the Sora Videos API shutdown date (secondary only); a seed-fixed JSON-versus-prose benchmark.
+**One job or several.** If the approved shot list needs separate requests, compile each with its own local clock and an independently usable opening condition. For the second shot above, “At floor level a billiard ball just touching the brass foot of the music stand rebounds to screen left. The stand shivers.” Supply the approved contact frame if strict. Carry the original ping across the cut in the edit. Never restart it on impact twice.

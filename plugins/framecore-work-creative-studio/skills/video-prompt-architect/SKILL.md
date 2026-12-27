@@ -165,13 +165,7 @@ When useful, deliver two compact layers:
 2. a short production note with operation, duration/aspect if known, source
    assets and their roles, locks, unresolved controls, and acceptance tests.
 
-If structured JSON/YAML is requested, label whether it is a planning
-representation or a verified native schema. Never present a convenient
-planning object as API payload. No video maker documents a JSON prompt its
-model reads; open [structured video prompts](references/structured-video-prompts.md) with the file tool first and follow it:
-one planning record compiled into settings and the generator's own notation,
-checked with [`prompt_record.py`](../pipeline-core/assets/prompt-record/README.md)
-where code runs (gaps, durations, dialogue length, Kling multi-shot fields).
+For a planning record or API body, open [structured video prompts](references/structured-video-prompts.md). Separate the JSON plan, verified controls and words to paste. Check timing with [`prompt_record.py`](../pipeline-core/assets/prompt-record/README.md) where available. For current Kling 3.0 text-to-video use `--to kling3` or the worked request. Treat `kling` and `sora` as archive outputs.
 
 Writing a prompt does not generate a video. If the user explicitly requests
 generation, use only an actually exposed, permitted host capability. If none
