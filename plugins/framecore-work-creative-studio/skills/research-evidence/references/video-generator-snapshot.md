@@ -94,7 +94,7 @@ From a still of a laden rack, 5 s. “A coat slides off its peg. The sudden loss
 
 [Guide](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) and [API](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference). English or Chinese up to 25,000 characters. 2–45 s or -1. 480P/720P/1080P. Prime adds 4K, required for HDR. Audio defaults on. Choose `reference_task_type` first.
 
-- `auto` for text, first, last or both ends. For mixed inputs choose `reference`. Number each type separately. Up to 50 images, 10 videos (45 s total) and 10 audio clips (45 s total). Six ratios or adaptive.
+- `auto` for text, first, last or both ends. For mixed inputs choose `reference`. Number each type separately. Up to 50 images, 10 videos (45 s total) and 10 audio clips (45 s total). Six ratios or adaptive. At 4K, `UHD` (3840×2160) and `DCI` (4096×2160) override a supplied still’s aspect. For a vertical 2160×3840 frame choose `9:16`.
 - `edit` needs `ratio` = `adaptive` and `duration` = -1. Check actual frames.
 - `extend` takes only `reference_video` with `ratio` = `adaptive`. Say before the first or after the last frame. For one end `duration` counts only the new segment returned. For both ends it counts the whole returned clip including the source.
 
