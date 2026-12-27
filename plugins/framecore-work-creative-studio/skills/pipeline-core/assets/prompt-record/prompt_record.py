@@ -51,6 +51,27 @@ def has_words(value):
     return bool(items) and all(isinstance(item, str) and item.strip() for item in items)
 
 
+def misplaced_assets(r):
+    """Keep passport assets and explicit attachments out of descriptive fields."""
+    def contains_asset(value):
+        if isinstance(value, list):
+            return any(contains_asset(item) for item in value)
+        if not isinstance(value, dict):
+            return False
+        if 'path' in value and ('licence' in value or value.get('mode') == 'attach'):
+            return True
+        return any(contains_asset(item) for item in value.values())
+
+    cues = ('summary', 'subjects', 'style', 'lighting', 'background', 'composition', 'camera',
+            'color_palette', 'use_context', 'text', 'edit', 'setting', 'audio', 'shots')
+    found = [key for key in cues if contains_asset(r.get(key))]
+    for i, ref in enumerate(r.get('references') or []):
+        if isinstance(ref, dict):
+            found.extend(f'references[{i}].{key}' for key in ('role', 'take') if contains_asset(ref.get(key)))
+    return [f'{field} contains file metadata. List the input in references and describe its role in words.'
+            for field in found]
+
+
 def input_label(ref, number, image):
     """Only stills have a generic, one-based fallback. Explicit host labels keep their spelling."""
     if image and 'label' not in ref:
@@ -81,6 +102,7 @@ def check_image(r, model):
     for key in ('subjects', 'text', 'references', 'color_palette'):
         if r.get(key) is not None and not isinstance(r[key], list):
             return [f'{key} must be a list'], warnings
+    errors.extend(misplaced_assets(r))
     if model in ('ideogram', 'flux2'):
         if r.get('style') is not None and not isinstance(r['style'], dict):
             errors.append('style must use named fields such as medium or mood')
@@ -156,6 +178,7 @@ def check_video(r, model):
             return [f'{key} must be a list of objects'], warnings
     shots = r.get('shots') or []
     duration = settings.get('duration_s')
+    errors.extend(misplaced_assets(r))
     if not shots:
         errors.append('shots[] is empty: at least one shot is needed')
     errors.extend(check_references(r.get('references') or []))
@@ -195,7 +218,9 @@ def check_video(r, model):
         if not dialogue and not any(has_words(s.get(key)) for key in ('framing', 'action', 'beats', 'camera_move', 'sfx')):
             errors.append(f'shot {i + 1}: describe what we see or hear, even for a hold')
         for d in dialogue:
-            if not isinstance(d.get('speaker'), str) or d['speaker'] not in ids:
+            if not isinstance(d.get('speaker'), str):
+                errors.append(f'shot {i + 1}: speaker must be a subject id')
+            elif d['speaker'] not in ids:
                 errors.append(f'shot {i + 1}: speaker {d.get("speaker")!r} is not in subjects[]')
         words = sum(len(d['line'].split()) for d in dialogue)
         if words and words > 3 * (end - start):
@@ -243,6 +268,9 @@ def check(r, model=None):
 
 def image_request(r):
     """Put source roles and the edit in the prompt itself, never file paths or invented API keys."""
+    errors = misplaced_assets(r)
+    if errors:
+        raise RecordError(' '.join(errors))
     parts = []
     for i, ref in enumerate(r.get('references') or [], 1):
         label = input_label(ref, i, image=True)

@@ -451,6 +451,43 @@ class Cli(unittest.TestCase):
     def run_tool(self, *args):
         return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True)
 
+    def test_passport_assets_are_references_not_prompt_words(self):
+        source = PLUGIN / 'skills/pipeline-core/assets/passport/example.json'
+        asset = json.loads(source.read_text(encoding='utf-8'))['assets'][0]
+        valid = dict(asset, label='Image 1')
+        image = dict(kind='image', summary='A skiff under the harbour lights.')
+        video = dict(kind='video', shots=[dict(start_s=0, end_s=5, action='She rows.')],
+                     settings=dict(duration_s=5))
+        for target, data in (
+            ('ideogram', dict(image, background=asset)),
+            ('flux2', dict(image, references=[dict(valid, take=asset)])),
+            ('prose', dict(video, subjects=[dict(id='rower', anchors=[asset])])),
+            ('prose', dict(video, shots=[dict(video['shots'][0], dialogue=[dict(speaker=asset, line='Row.')])])),
+            ('timestamps', dict(video, audio=dict(path='rope.wav', mode='attach'))),
+            ('kling3', dict(video, style=asset)),
+        ):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as d:
+                path = pathlib.Path(d, 'record.json')
+                path.write_text(json.dumps(data))
+                self.assertTrue(any('references' in e for e in pr.check(data, target)[0]))
+                with self.assertRaises(pr.RecordError):
+                    if data['kind'] == 'image':
+                        pr.compile_image_prose(data)
+                    else:
+                        pr.compile_video(data, target)
+                result = self.run_tool('compile', str(path), '--to', target)
+                self.assertEqual(result.returncode, 1)
+                self.assertFalse(result.stdout)
+                for private in (asset['path'], asset['source'], 'rope.wav'):
+                    self.assertNotIn(private, result.stderr)
+        for data in (image, video):
+            data.update(references=[valid], style=dict(path='parallel to the quay', medium='ink'))
+            self.assertEqual(pr.check(data, 'prose'), ([], []))
+            text = pr.compile_image_prose(data) if data is image else pr.compile_video(data, 'prose')
+            self.assertIn(asset['role'], text)
+            self.assertIn('parallel to the quay', text)
+            self.assertNotIn(asset['path'], text)
+
     def test_ideogram_export_labels_an_edit_as_a_layout_draft(self):
         with tempfile.TemporaryDirectory() as d:
             record = pathlib.Path(d, 'design.json')
