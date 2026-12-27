@@ -125,7 +125,7 @@ Inspect the number and position of the birds across the cut.
 | Route | Write this way | Test |
 |---|---|---|
 | [Wan 3](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-prompt-guide) or [HappyWan](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) | “Use Image 1 for the kite and Video 1 for the flight path. Extend the flight past the roofline.” | Select the right task, respect each time budget, inspect the join. |
-| [Grok 1.5](https://docs.grok.com/developers/model-capabilities/video/reference-to-video) | With the opening pinned, `Take only the bobbin shape from <IMAGE_1>.` | The opening consumed index 0. |
+| [Grok 1.5](https://docs.grok.com/developers/model-capabilities/video/reference-to-video) | Opening pinned, one reference, one preset. `The tailor holds up the bobbin from <IMAGE_1> and says “Last one” in the voice from <AUDIO_0>.` | Only the image count advanced. Check the voice separately. |
 | [PixVerse V7](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) | “@spool sets the spool. Its loose end unwinds in the draught.” | Include the space after the name. A reference cannot pin the end. |
 | [Vidu Q4 Preview](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video.md) | “The violinist from @1 takes the bow from @2 and keeps the instrument tucked under her chin.” | Confirm the selected route resolves both labels. |
 | [Luma Ray3.2](https://lumalabs.ai/ray) | “Change the tunnel walls to wet tile. Keep the rhythm of the runner's steps.” | Modify carries sound. New generation needs a sound plan. |
