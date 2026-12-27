@@ -92,7 +92,11 @@ From a still of a laden rack, 5 s. “A coat slides off its peg. The sudden loss
 
 ### HappyWan
 
-[Guide](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) and [API](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference). English or Chinese up to 25,000 characters. 2–45 s or -1. 480P/720P/1080P, Prime adds HDR and 4K. Six ratios or adaptive. First, last alone or both, separately from references (50/10/10, 45 s per time-based type). Audio defaults on. Set `reference_task_type`, adaptive for edits and extension, -1 duration for edits. Check actual frames. One-way extension returns only added footage.
+[Guide](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) and [API](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference). English or Chinese up to 25,000 characters. 2–45 s or -1. 480P/720P/1080P. Prime adds 4K, required for HDR. Audio defaults on. Choose `reference_task_type` first.
+
+- `auto` for text, first, last or both ends. For mixed inputs choose `reference`. Number each type separately. Up to 50 images, 10 videos (45 s total) and 10 audio clips (45 s total). Six ratios or adaptive.
+- `edit` needs `ratio` = `adaptive` and `duration` = -1. Check actual frames.
+- `extend` takes only `reference_video` with `ratio` = `adaptive`. Say before the first or after the last frame. For one end `duration` counts only the new segment returned. For both ends it counts the whole returned clip including the source.
 
 Last frame only, 6 s. “End on the supplied stack of towels. Wind drops. The top towel falls out of the air, lands folded over the corner and goes still. Only a soft slap on contact.” Check that the last fold matches, then inspect how it got there.
 
