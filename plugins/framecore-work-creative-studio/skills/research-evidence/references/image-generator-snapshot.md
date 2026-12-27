@@ -36,7 +36,10 @@ Images API [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.
 
 ### ByteDance Seedream
 
-ModelArk [5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-5) (`dola-seedream-5-5-261028`), generation, edit, RGBA and [layers](https://seed.bytedance.com/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5). [API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api) recommends at most 300 Chinese characters or 600 English words. Up to 10 refs on 5.5 and 5.0 Pro/Flash, 14 on 5.0 Lite/4.5/4.0. 5.5 presets 1K/1.5K/2K. Decomposition can return a base and up to 99 extra layers.
+ModelArk [5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-5) (`dola-seedream-5-5-261028`), generation, edit, RGBA and [layers](https://seed.bytedance.com/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5). [API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api) recommends at most 300 Chinese characters or 600 English words. Ordinary generation takes up to 10 images on 5.5 and 5.0 Pro/Flash, 14 on 5.0 Lite/4.5/4.0. 5.5 presets 1K/1.5K/2K.
+
+- Flat transparent PNG. Set `background` to `transparent`. On 5.5 use text alone or up to 10 images. On 5.0 Pro/Flash supply one image with alpha.
+- [Layer decomposition](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) needs **one PNG or JPEG**. Set `layer_decomposition` true. Omit `background` entirely, even `auto`. In 5.5 `layer_decomposition_options.max_images` counts the base (2–100 total, default 30). On 5.0 Pro/Flash allow up to 16 additional layers. Fit the alpha PNGs to `bounding_box.absolute` (left, top, right, bottom) on the output base in ascending `z_index` order.
 
 “Keep the torn playbill from image 1 at its exact angle. Lift only its lower corner to reveal the older concert date printed beneath, ‘1974’. Let the bent paper cast a thin shadow.” Verify digits and tear against the approved master after each turn.
 
