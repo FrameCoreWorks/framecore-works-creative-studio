@@ -69,7 +69,7 @@ Conflicts must be resolved at the property level. If an old pack shot and a new 
 
 ## 4. Semantic construction order
 
-Resolve all applicable priorities, but do not force eight headings or repeated paragraphs.
+Start the prompt with the chosen idea in visible form, or the requested change for an edit. Use the following as a check for omissions. Only include decisions that affect this image.
 
 1. Final output: asset type, one finished output, intended ratio, communication purpose, first read and viewing mode.
 2. Foundation: background field, useful material, palette roles, protected reading areas and negative space.
@@ -106,9 +106,9 @@ When current mapping is unavailable, provide a conservative natural-language pro
 
 Every clause should create a decision, constrain ambiguity or protect an invariant. Remove duplicated atmosphere and generic quality words. “Senior designer quality”, “award-winning” or “100% anti-slop” does not specify composition.
 
-A complex poster may require a substantial prompt because text, references and relationships matter. Do not reduce it to a subject/style tag list. Conversely, a one-word sign may need only a few paragraphs. Length follows constraint density.
+A poster with several price tiers needs room to pair each item with its wording. For a one-word sign one sentence may do. “On the chipped green door, print only ‘IN’ in white block letters at eye level, the I aligned with the keyhole.”
 
-Prefer explicit geometry: “The narrow seam between the two paper panels aligns with the space between the two title words” is operational. “Beautifully integrated typography” is not.
+Test each style cue by deleting it. If the only lost information is praise, leave it out. Keep decisions like “the narrow seam between the paper panels aligns with the gap between title words”.
 
 ## 8. Scoped edit
 
