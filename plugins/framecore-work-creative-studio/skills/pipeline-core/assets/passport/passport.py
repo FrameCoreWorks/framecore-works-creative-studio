@@ -7,6 +7,7 @@
   passport.py set look.colors.accent "#d7262b"                write one value (JSON or plain text)
   passport.py decide "Direction 2" --about idea --reason "..." --lock idea   record what the user chose
   passport.py add assets '{"path": "a.jpg", "source": "https://...", "licence": "CC0"}'   append to a list
+  passport.py shown "A sign flips when the last bowl sells" "A queue counts down"   append directions already shown
   passport.py look                                            colours for FrameMotion's --look and film plan
   passport.py compare plan.json page.html                     colours and locked words a piece does not follow
   passport.py check                                           structure, colours, contrast, files
@@ -291,6 +292,8 @@ def main(argv=None):
     p.add_argument('where', choices=['copy', 'assets'])
     p.add_argument('value')
     p.add_argument('--user-said')
+    p = sub.add_parser('shown', help='append only the new directions shown in this project')
+    p.add_argument('ideas', nargs='+', help='one short description per argument')
     p = sub.add_parser('decide')
     p.add_argument('choice')
     p.add_argument('--about', default='')
@@ -341,6 +344,20 @@ def main(argv=None):
             if lock:
                 note(doc, args.user_said, args.where)
             save(path, doc)
+        elif args.command == 'shown':
+            guard(doc, 'project.shown_ideas', None)
+            previous = doc.get('project', {}).get('shown_ideas', [])
+            if not isinstance(previous, list) or not all(isinstance(line, str) for line in previous):
+                raise PassportError('project.shown_ideas must be a list of descriptions')
+            lines = [line.strip() for line in args.ideas]
+            if not all(lines):
+                raise PassportError('give a description for each direction shown')
+            # Exact retries are harmless. The author compares meaning before showing the ideas.
+            seen = set(previous)
+            additions = [line for line in dict.fromkeys(lines) if line not in seen]
+            if additions:
+                put(doc, 'project.shown_ideas', previous + additions)
+                save(path, doc)
         elif args.command == 'decide':
             if args.lock and args.by != 'user':
                 raise PassportError('only a decision of the user locks a field')

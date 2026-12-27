@@ -6,6 +6,7 @@ One small file, `framecore-passport.json`, in the project's folder. Creative Stu
 
 - **Read it first.** At the start of any creative task look for the file here and up to four folders above (`python3 passport.py show`). If `show` reports an inherited file, verify that the parent folder belongs to this project before using any values. For a different project ignore that file, start in the new project's own folder with `python3 passport.py --file framecore-passport.json init --title "New title"` when appropriate, and pass its explicit path. Reuse confirmed answers. No file means nothing changes.
 - **Start one** when the work goes on after the first answer: a direction is chosen, several pieces belong together, or another plugin takes over. Not for one prompt, one correction or a question. Say it in one line: "I am keeping the decisions in `framecore-passport.json` in this project's folder." When the user does not want the file, do not write it.
+- **Remember what was offered.** In an ongoing project run `python3 passport.py shown "first action and result" "second action and result"` with one short description per new direction actually shown, including unchosen ones. Read `python3 passport.py show` before offering more. Compare meaning yourself. The command skips exact retries and appends to the current list, so you never have to copy earlier rounds. Keep the list out of taste memory. Save one round at a time.
 - **Hand it on.** Check the project title and folder before reusing a parent's file. Give the companion the path and revision. For delegated work one lead writes, others return proposed changes. Without files pass only the relevant agreed values inline.
 - **On return** run `python3 passport.py --file PATH show`. Apply only the changes still needed, e.g. `python3 passport.py --file PATH --expect-revision 7 set sound.direction dry` for revision 7. Use the new revision for each subsequent `set`, `add` or `decide`. If busy or stale, reread and reconcile before retrying. Never replay an old list over newer work.
 
@@ -19,7 +20,7 @@ Every part is optional; write what is known, leave out what is not. Unknown extr
 
 | Part | Holds | Usually written by |
 | --- | --- | --- |
-| `project` | `title`, `language` of the audience | whoever starts it |
+| `project` | `title`, `language` of the audience, `shown_ideas` (short descriptions of directions already offered) | whoever starts it |
 | `brief` | `goal`, `audience`, `deliverables` (`id`, `format`, `seconds`), `brand_kit` (a path) | Studio |
 | `subject` | `name`, `portrait` (each `line` with its `source`), `already_used` | whoever [researched it](../../../research-evidence/references/subject-research.md) |
 | `idea` | `sentence` (what we see and what changes), `why`, `set_aside` | the owner of the concept |

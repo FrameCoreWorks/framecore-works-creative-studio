@@ -4,7 +4,7 @@ One small file, `taste.json`, in the user's own home folder: what they chose, wh
 
 ## When
 
-1. **Before ideas** (directions, a look, a hook, a headline, music): `python3 taste.py card --medium film` (`motion`, `graphic`, `text`, `sound`), with `--brand "Name"` when the work is for a brand. No code in this host: use the notes the user keeps in the Project or in the host's memory. Skip it for an exact edit or a finished concept.
+1. **Before ideas** (directions, a look, a hook, music): `python3 taste.py card --medium film` (`motion`, `graphic`, `text`, `sound`), with `--brand "Name"` when the work is for a brand. For standalone slogans or headlines, [Copy Voice](../../../copy-voice/SKILL.md) checks the card after private drafts and before choosing. Known rules apply throughout. No code in this host: use the notes the user keeps in the Project or in the host's memory. Skip it for an exact edit or a finished concept.
 2. **After a real choice or rejection**, add it at once, in the same turn, in a few neutral words, with the user's own reason:
 
 ```sh
@@ -27,7 +27,7 @@ python3 taste.py add rejected "six styles shown one after another" --bar --about
 
 ## The bar
 
-The card opens with it when it exists. Hold every direction beside it **before showing**: is there an event as strong, and a reason for it, in this subject? Say it in one line per direction ("beside your bar: ..."); rework or drop what has none. Look at the pictures it names, then at your trial frames or your finished frames: the weaker one tells you what to repair. Take the level and never the subject, plot or look; two films that resemble the bar are two copies. The bar does not decide the size of the job: a quick sketch stays a sketch.
+The card opens with it when it exists. For text read the lines aloud and compare them privately against the user’s reasons. Keep taste notes out of the copy. For pictures and film hold every direction beside it **before showing**: is there an event as strong, and a reason for it, in this subject? Say it in one line per direction ("beside your bar: ..."); rework or drop what has none. Look at the pictures it names, then at your trial frames or your finished frames: the weaker one tells you what to repair. Take the level and never the subject, plot or look; two films that resemble the bar are two copies. The bar does not decide the size of the job: a quick sketch stays a sketch.
 
 ## How to use the card
 
@@ -36,10 +36,12 @@ The card opens with it when it exists. Hold every direction beside it **before s
 - One rejection without a reason covers that one proposal. A trait counts as a pattern only after two separate projects. When the card shows a contradiction, ask only if it decides something.
 - Say in a few words what you used ("no neon, as you asked last time"), so the user can correct it. "What do you know about my taste?" is answered with `list`. A correction is `remove t3` and a new note.
 
+Use the full brand name with `--brand`. Case and spacing may vary. Keep punctuation, since a kit folder name can lose it.
+
 ## Kept private
 
 - The file is created only after a yes, is readable by its owner only, and holds no contacts, prices, files or conversations; the tool refuses e-mail addresses, phone numbers and long texts, and refuses to write inside a plugin.
-- A note with `--brand` shows only for that brand, and work for one brand never learns what another one decided. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
+- A note with `--brand` shows only for that brand. In short lists the brand’s own examples take priority, then the most recent general ones. Stated rules always appear. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
 - Each `--bar --picture` keeps a separate local copy in `bar/` beside the selected profile. Only attach a still the user wants to keep. The original stays where it is.
 - `remove t3` deletes a verified copy after its last note goes away. Use `forget --yes` only when the user asks to delete that profile and its verified copies. If a warning appears, tell the user that pictures may remain. Old copies such as `bar/t1.png`, moved or changed files and links need manual review. Never clear the directory.
 - `export` and `import` transfer notes without picture names or local ownership records. Use `export out.json --without-brands` to omit client notes. Nothing synchronizes by itself.

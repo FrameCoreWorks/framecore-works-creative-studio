@@ -63,6 +63,11 @@ def key(text):
     return re.sub(r'[\W_]+', ' ', str(text)).strip().casefold()
 
 
+def brand_key(text):
+    """Brand punctuation can distinguish clients, even when their kit slugs match."""
+    return ' '.join(str(text).casefold().split())
+
+
 def valid(entry):
     if not isinstance(entry, dict) or entry.get('verdict') not in VERDICTS:
         raise TasteError('every note needs a verdict: ' + ', '.join(VERDICTS))
@@ -232,7 +237,10 @@ def next_id(doc):
 
 def add(doc, entry):
     entry = valid({k: v for k, v in entry.items() if v})
-    same = [n for n in doc['notes'] if all(key(n.get(k, '')) == key(entry.get(k, '')) for k in ('verdict', 'what', 'brand', 'project'))]
+    # A note can only replace another on the same cards. Legacy notes default to all media.
+    same = [n for n in doc['notes'] if n.get('medium', 'any') == entry.get('medium', 'any')
+            and brand_key(n.get('brand', '')) == brand_key(entry.get('brand', ''))
+            and all(key(n.get(k, '')) == key(entry.get(k, '')) for k in ('verdict', 'what', 'project'))]
     if same and entry.get('bar') and not same[0].get('bar'):
         same[0].update({k: v for k, v in entry.items() if k in ('bar', 'seen', 'picture') or not same[0].get(k)})
         return same[0], True
@@ -255,6 +263,17 @@ def line(note):
     return text + ' [' + ', '.join(d for d in details if d) + ']'
 
 
+def distinct_examples(notes):
+    """An example shared by two active scopes uses one slot. Keep distinct reasons and pictures."""
+    seen, kept = set(), []
+    for n in reversed(notes):
+        example = (n['verdict'], line(n), bool(n.get('bar')), str(n.get('seen', '')), n.get('picture'))
+        if example not in seen:
+            kept.append(n)
+            seen.add(example)
+    return kept[::-1]
+
+
 def tags(notes):
     """A tag counts once per project: one evening of corrections is one observation."""
     seen = defaultdict(lambda: {'liked': set(), 'rejected': set()})
@@ -272,7 +291,7 @@ def tags(notes):
     return repeated, mixed
 
 
-def bar(notes, path, records):
+def bar(notes, path, records, medium='any'):
     """The user's own examples of level; both ends when they gave both."""
     out = []
     for verdict, title in (('liked', 'This level or better:'), ('rejected', 'Below the bar:')):
@@ -285,7 +304,11 @@ def bar(notes, path, records):
                 picture = owned_picture(path, note['picture'], records.get(note['picture']))
                 out.append(f'    picture, open it: {picture}' if picture else '    its picture is missing or unverified')
     if out:
-        out = ['THE BAR (finished work that set the level for this user):'] + out + [HOLD]
+        advice = ('Read the lines aloud. Honour the reasons behind these choices without copying the wording or rhythm. '
+                  'For a set, keep the clearest line and try one that a reader would repeat to a friend. '
+                  'What could they say only about this offer? Keep the facts, voice and locked words.'
+                  if medium == 'text' else HOLD)
+        out = ['THE BAR (finished work that set the level for this user):'] + out + [advice]
     return out
 
 
@@ -294,14 +317,20 @@ def card(doc, medium='any', brand='', path=Path('taste.json')):
         return NOT_ASKED
     if not doc.get('remember'):
         return 'Taste memory is switched off by the user: use nothing, save nothing, do not ask again.'
-    own = [n for n in doc['notes'] if not n.get('brand') or key(n['brand']) == key(brand)]
+    own = [n for n in doc['notes'] if not n.get('brand') or brand_key(n['brand']) == brand_key(brand)]
     notes = [n for n in own if medium == 'any' or n.get('medium', 'any') in ('any', medium)]
+    if brand:
+        # Short lists take their tail. Keep this brand's examples there, newest last.
+        # Rules are never shortened and keep their original order.
+        notes.sort(key=lambda n: bool(n.get('brand')) and n['verdict'] != 'rule')
     out = [f'Taste card: {len(notes)} notes' + (f' for {medium}' if medium != 'any' else '') + (f', brand {brand}' if brand else '')]
+    other_media = len(own) - len(notes)
+    repeated, mixed = tags(notes)
+    notes = distinct_examples(notes)
     if not notes:
         out.append('Nothing here yet. Work normally and add the next real choice.')
-    out += bar(notes, path, doc.get('_pictures', {}))
+    out += bar(notes, path, doc.get('_pictures', {}), medium)
     rest = [n for n in notes if not n.get('bar')]
-    repeated, mixed = tags(notes)
     for title, lines in (
             ('Rules the user stated:', [line(n) for n in rest if n['verdict'] == 'rule']),
             ('Chosen:', [line(n) for n in rest if n['verdict'] == 'liked']),
@@ -310,9 +339,10 @@ def card(doc, medium='any', brand='', path=Path('taste.json')):
             ('Repeated:', repeated), ('Contradictory:', mixed)):
         if lines:
             hidden = 0 if title.startswith('Rules') else max(0, len(lines) - SHOWN)
-            out += [title] + lines[hidden:] + ([f'  ({hidden} older ones: list)'] if hidden else [])
-    if len(own) > len(notes):
-        out.append(f'{len(own) - len(notes)} notes are about other media.')
+            omitted = 'others' if brand else 'older ones'
+            out += [title] + lines[hidden:] + ([f'  ({hidden} {omitted}: list)'] if hidden else [])
+    if other_media:
+        out.append(f'{other_media} notes are about other media.')
     if len(doc['notes']) > len(own):
         out.append(f'{len(doc["notes"]) - len(own)} notes belong to a brand not named here; they do not apply to this work.')
     if notes:
@@ -327,7 +357,9 @@ def brand_dna(name):
         try:
             data = json.loads(index.read_text(encoding='utf-8'))
             last = data['revisions'][-1]
-            if key(name) not in {key(data.get('name')), key(data.get('brand')), key(last.get('name'))}:
+            # The catalog's "brand" is a filesystem slug. Only a display name identifies a client.
+            display = last.get('name') or data.get('name')
+            if not display or brand_key(name) != brand_key(display):
                 continue
             kit = index.parent / last['file']
             title = f'Brand kit of {last.get("name")}, revision {last["rev"]}: {kit}'
