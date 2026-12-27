@@ -519,6 +519,37 @@ class Cli(unittest.TestCase):
                     self.assertNotIn(photo['path'], out)
                     self.assertNotIn(photo['source'], out)
 
+    def test_partial_project_assets_are_not_written_into_generation_cues(self):
+        outputs = PLUGIN / 'tests/fixtures/companion/open-assets-result.json'
+        sound = json.loads(outputs.read_text(encoding='utf-8'))['outputs'][0]
+        for asset in (dict(path='missing.jpg'), dict(path='private/red.tiff', role='material'),
+                      dict(path='private/ink', source='https://example.org/scan'),
+                      dict(path='shot-03'), sound):
+            for kind, key in (('image', 'background'), ('video', 'audio')):
+                with self.subTest(asset=asset, key=key):
+                    data = dict(pr.EXAMPLES[kind], **{key: [asset]})
+                    target = 'prose' if kind == 'image' else 'kling3'
+                    errors, _ = pr.check(data, target)
+                    self.assertTrue(any('references' in e for e in errors))
+                    with self.assertRaises(pr.RecordError):
+                        if kind == 'image':
+                            pr.compile_image_prose(data)
+                        else:
+                            pr.compile_video(data, target)
+                    self.assertNotIn(asset['path'], ' '.join(errors))
+
+    def test_visual_paths_can_describe_motion_but_not_a_file(self):
+        data = dict(kind='image', summary='An oar on a bench.')
+        for key in ('style', 'lighting', 'camera'):
+            for asset in (dict(path='hit.wav'), dict(path='private/roll'),
+                          dict(path=r'private\take'), dict(path='take', sha256='a' * 64),
+                          dict(path='scan', source='https://example.org/card')):
+                with self.subTest(field=key, asset=asset):
+                    self.assertTrue(pr.check(dict(data, **{key: asset}), 'prose')[0])
+            direction = dict(data, **{key: dict(path='across the grain')})
+            self.assertFalse(pr.check(direction, 'prose')[0])
+            self.assertIn('across the grain', pr.compile_image_prose(direction))
+
     def test_ideogram_export_labels_an_edit_as_a_layout_draft(self):
         with tempfile.TemporaryDirectory() as d:
             record = pathlib.Path(d, 'design.json')

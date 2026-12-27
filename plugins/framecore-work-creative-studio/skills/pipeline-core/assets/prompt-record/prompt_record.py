@@ -53,20 +53,23 @@ def has_words(value):
 
 def misplaced_assets(r):
     """Keep passport assets and explicit attachments out of descriptive fields."""
-    def contains_asset(value):
+    def contains_asset(value, visual=False):
         if isinstance(value, list):
-            return any(contains_asset(item) for item in value)
+            return any(contains_asset(item, visual) for item in value)
         if not isinstance(value, dict):
             return False
-        # A passport can lack licence information. A light or camera can also have a path.
-        if 'path' in value and (value.get('mode') == 'attach' or 'licence' in value or 'license' in value
-                                or ('role' in value and 'source' in value)):
-            return True
+        # A project asset only requires path. A visual cue can also describe a path in words.
+        if 'path' in value:
+            path = value['path']
+            if (not visual or not isinstance(path, str) or re.search(r'[/\\]|\.\w+\s*$', path)
+                    or value.get('mode') == 'attach' or value.keys() & {'licence', 'license', 'sha256'}
+                    or ('role' in value and 'source' in value) or '://' in str(value.get('source', ''))):
+                return True
         return any(contains_asset(item) for item in value.values())
 
     cues = ('summary', 'subjects', 'style', 'lighting', 'background', 'composition', 'camera',
             'color_palette', 'use_context', 'text', 'edit', 'setting', 'audio', 'shots')
-    found = [key for key in cues if contains_asset(r.get(key))]
+    found = [key for key in cues if contains_asset(r.get(key), key in ('camera', 'lighting', 'style'))]
     for i, ref in enumerate(r.get('references') or []):
         if isinstance(ref, dict):
             found.extend(f'references[{i}].{key}' for key in ('role', 'take') if contains_asset(ref.get(key)))
