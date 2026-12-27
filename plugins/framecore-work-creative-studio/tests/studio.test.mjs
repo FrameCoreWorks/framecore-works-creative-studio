@@ -90,6 +90,15 @@ test('dated generator snapshots and the research owner agree on each snapshot da
   });
 });
 
+test('the image map refresh reaches the research owner', () => {
+  const image = 'skills/research-evidence/references/image-generator-snapshot.md';
+  assert.match(fs.readFileSync(path.join(source, image), 'utf8'), /^Snapshot date: 2026-12-27\./m);
+  withFixture(root => {
+    edit(root, image, text => text.replace('Snapshot date: 2026-12-27.', 'Snapshot date: 2027-01-30.'));
+    assert.ok(codes(validateStudio(root)).includes('SNAPSHOT_DATE'));
+  });
+});
+
 test('a dated generator card older than 60 days gives a warning, never an error', () => {
   for (const card of ['skills/research-evidence/references/image-generator-snapshot.md',
     'skills/audio-production-director/references/music-provider-routing-and-rights.md']) {

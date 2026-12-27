@@ -88,7 +88,7 @@ Stop when the targeted sources support the material decision, or when a clearly 
 
 For channel copy limits and placement sizes, begin with the [channel specs snapshot](references/channel-specs-snapshot.md), checked on 2026-12-23; for Polish and EU advertising rules (price reductions, paid-content labels, marketing consent, AI disclosure, environmental, health, alcohol and credit claims), the [marketing rules snapshot](references/marketing-rules-snapshot.md), checked on 2026-12-23. In Quick mode, reuse only an applicable row explicitly checked against its source within the last 90 days. A document date does not verify unchecked or general-knowledge rows. Those rows, a row marked changing, a paid final or a rule not listed need a fresh check when triggered.
 
-Start with the [image-generator snapshot](references/image-generator-snapshot.md), checked on 2026-12-23. Match the operation as well as the model. A mask, a style reference and an edit instruction give different control over the original.
+Start with the [image-generator snapshot](references/image-generator-snapshot.md), checked on 2026-12-27. Match the operation as well as the model. A mask, a style reference and an edit instruction give different control over the original.
 
 Use the [video-generator snapshot](references/video-generator-snapshot.md), checked on 2026-12-23, for the exact host and request. Check which inputs can coexist, what controls the length and whether audio is generated. For music, song and voice use [music provider routing](../audio-production-director/references/music-provider-routing-and-rights.md). The [initial source register](references/initial-source-register.md) (2026-09-23) records the original leads.
 
