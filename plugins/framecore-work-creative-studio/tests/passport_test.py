@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parents[1] / 'skills/pipeline-core/assets/passport'
@@ -45,6 +46,54 @@ class PassportTest(unittest.TestCase):
         deep.mkdir(parents=True)
         self.assertIn('Światła portu', self.run_it('show', cwd=deep))
         self.assertIn('already has a passport', self.run_it('init', '--title', 'Second', cwd=deep, code=2))
+
+    def test_stale_handoff_cannot_undo_a_later_choice(self):
+        self.start()
+        path = self.dir / passport.NAME
+        editor = passport.load(path)
+        self.run_it('decide', 'Keep the lighthouse', '--lock', 'idea')
+        before = path.read_bytes()
+        editor['assets'] = [{'path': 'cue.wav'}]
+        with self.assertRaisesRegex(passport.PassportError, 'revision'):
+            passport.save(path, editor)
+        self.assertEqual(editor['revision'], 3)
+        for operation in [('set', 'sound.direction', 'dry'), ('add', 'assets', '{"path":"cue.wav"}'),
+                          ('decide', 'Use dry sound')]:
+            self.assertIn('revision', self.run_it('--expect-revision', '3', *operation, code=2))
+        self.assertEqual(path.read_bytes(), before)
+        self.run_it('--file', str(path), '--expect-revision', '4', 'add', 'assets', '{"path":"cue.wav"}')
+        self.assertEqual(self.doc()['locked'], ['idea'])
+        self.assertEqual(self.doc()['revision'], 5)
+
+    def test_only_one_writer_can_pass_the_revision_check(self):
+        self.start()
+        path = self.dir / passport.NAME
+        a, b = passport.load(path), passport.load(path)
+        a['sound'] = {'direction': 'quiet'}
+        b['sound'] = {'direction': 'loud'}
+        replace = passport.os.replace
+
+        def interleave(src, dest):
+            with self.assertRaisesRegex(passport.PassportError, 'busy'):
+                passport.save(path, b)
+            replace(src, dest)
+
+        with mock.patch.object(passport.os, 'replace', interleave):
+            passport.save(path, a)
+        self.assertEqual(self.doc()['sound'], a['sound'])
+        self.assertEqual(list(self.dir.iterdir()), [path])
+
+    def test_failed_save_leaves_original_revision_and_releases_writer(self):
+        self.start()
+        path = self.dir / passport.NAME
+        doc = passport.load(path)
+        with mock.patch.object(passport.os, 'replace', side_effect=OSError('disk full')):
+            with self.assertRaises(OSError):
+                passport.save(path, doc)
+        self.assertEqual(doc, self.doc())
+        passport.save(path, doc)
+        self.assertEqual(self.doc()['revision'], 4)
+        self.assertEqual(list(self.dir.iterdir()), [path])
 
     def test_locked_words_survive_list_edits_and_cannot_be_shadowed(self):
         self.start()

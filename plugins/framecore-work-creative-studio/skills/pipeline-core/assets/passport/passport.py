@@ -3,6 +3,7 @@
 
   passport.py init --title "Harbour lights" [--language pl]   create framecore-passport.json here
   passport.py show                                            read it as text
+  passport.py --expect-revision 3 set sound.direction dry      edit only the revision you read
   passport.py set look.colors.accent "#d7262b"                write one value (JSON or plain text)
   passport.py decide "Direction 2" --about idea --reason "..." --lock idea   record what the user chose
   passport.py add assets '{"path": "a.jpg", "source": "https://...", "licence": "CC0"}'   append to a list
@@ -19,7 +20,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 from pathlib import Path
 
 SCHEMA = 'framecore-passport/1'
@@ -30,7 +30,7 @@ PARTS = {'project': dict, 'brief': dict, 'subject': dict, 'idea': dict, 'look': 
 COLORS = ('ground', 'ink', 'accent', 'second')
 
 
-class PassportError(Exception):
+class PassportError(ValueError):
     pass
 
 
@@ -59,19 +59,36 @@ def load(path):
     return doc
 
 
-def save(path, doc):
-    doc['revision'] = int(doc.get('revision', 0)) + 1
-    doc['updated'] = datetime.date.today().isoformat()
+def check_revision(doc, expected):
+    current = doc.get('revision', 0)
+    if current != expected:
+        raise PassportError(f'expected revision {expected}, found {current}; read the passport again and reconcile the change')
+
+
+def save(path, doc, *, create=False):
+    """The exclusive staging file serializes revision check and replace across cooperating writers."""
     path = Path(path)
-    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix='.passport-')
+    temporary = path.with_name(f'.{path.name}.writing')
     try:
-        with os.fdopen(handle, 'w', encoding='utf-8') as out:
-            out.write(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
-        os.chmod(temporary, 0o644)
+        handle = open(temporary, 'x', encoding='utf-8', opener=lambda name, flags: os.open(name, flags, 0o644))
+    except FileExistsError:
+        raise PassportError(f'passport busy ({temporary}); read it again after the other writer finishes') from None
+    try:
+        with handle:
+            revision = doc.get('revision', 0)
+            if create:
+                if path.exists():
+                    raise PassportError(f'this project already has a passport: {path}')
+            else:
+                check_revision(load(path), revision)
+            updated = dict(doc, revision=revision + 1, updated=datetime.date.today().isoformat())
+            out = json.dumps(updated, ensure_ascii=False, indent=2)
+            handle.write(out + '\n')
         os.replace(temporary, path)
     except BaseException:
-        Path(temporary).unlink(missing_ok=True)
+        temporary.unlink(missing_ok=True)
         raise
+    doc.update(updated)
 
 
 def lock_on(doc, where):
@@ -233,6 +250,7 @@ def show(doc):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--file', help=f'the passport (default: {NAME} here or up to four folders above)')
+    parser.add_argument('--expect-revision', type=int, help='for set, add or decide, refuse changes since this revision')
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('init')
     p.add_argument('--title', required=True)
@@ -256,6 +274,8 @@ def main(argv=None):
     p = sub.add_parser('compare')
     p.add_argument('files', nargs='+')
     args = parser.parse_args(argv)
+    if args.expect_revision is not None and args.command not in ('set', 'add', 'decide'):
+        parser.error('--expect-revision applies to set, add or decide')
     try:
         if args.command == 'init':
             path = Path(args.file or NAME)
@@ -263,13 +283,15 @@ def main(argv=None):
             if existing:
                 raise PassportError(f'this project already has a passport: {existing}')
             doc = {'schema': SCHEMA, 'revision': 0, 'project': {'title': args.title, **({'language': args.language} if args.language else {})}}
-            save(path, doc)
+            save(path, doc, create=True)
             print(path.resolve())
             return 0
         path = Path(args.file) if args.file else find()
         if not path:
             raise PassportError(f'no {NAME} here or in the folders above; start one with init')
         doc = load(path)
+        if args.expect_revision is not None:
+            check_revision(doc, args.expect_revision)
         if args.command == 'show':
             print(show(doc))
         elif args.command == 'set':
