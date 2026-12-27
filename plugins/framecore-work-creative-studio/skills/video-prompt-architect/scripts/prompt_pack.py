@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a video prompt pack for pasting into a generator, one shot at a time, and check it before any credits are spent.
+"""Export a video prompt pack, one generator request per row, and check it before any credits are spent.
 
   python3 prompt_pack.py pack.json --out-dir prompts/              # pack-prompts.md, .csv and .jsonl
   python3 prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/
@@ -9,7 +9,11 @@ pack.json (reference paths are relative to it):
    "shots": [{"id": "S01", "prompt": "...", "negative": "...", "duration_s": 4, "references": ["refs/jar.png"],
               "seed": 12, "notes": "..."}]}
 
-Findings: a repeated or missing shot ID, an empty prompt, a duration that is not positive, a reference file that does not
+Each row usually takes the planned shot ID. With --plan a single multi-shot job can instead specify
+"id": "J1", "covers": ["S01", "S02"] for consecutive cuts. Check internal timings in the request separately.
+Markdown and JSONL retain the mapping. CSV keeps the original bulk columns.
+
+Findings: a repeated or missing job ID, an empty prompt, a duration that is not positive, a reference file that does not
 exist, and with --plan missing or short durations, unmatched jobs or shots and unbound reference aliases.
 In a Studio shot plan compare required_refs with bound_refs per shot. A path in the pack cannot prove which
 alias it supplies. Check the actual attachments separately. Plan IDs and intervals must be unambiguous. The Markdown
@@ -45,15 +49,15 @@ def known_id(value):
             and value.lower() not in ('', 'unknown', 'unverified'))
 
 
-def plan_lengths(path, findings):
+def plan_intervals(path, findings):
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     shots = data.get('shots') if isinstance(data, dict) else None
     if not isinstance(shots, list) or not shots:
         raise InputError('the plan needs a nonempty list of shots')
-    lengths = {}
+    intervals = {}
     for i, shot in enumerate(shots, 1):
         sid = shot.get('id') if isinstance(shot, dict) else None
-        if not known_id(sid) or sid in lengths:
+        if not known_id(sid) or sid in intervals:
             raise InputError(f'plan shot {i}: use a known, unique shot ID without surrounding spaces')
         start, end = shot.get('start_s'), shot.get('end_s')
         if not finite(start) or not finite(end) or start < 0 or end <= start:
@@ -71,8 +75,22 @@ def plan_lengths(path, findings):
         missing = [r for r in required if r not in shot.get('bound_refs', [])]
         if missing:
             findings.append(f'{sid}: unbound plan references: {", ".join(missing)}')
-        lengths[sid] = end - start
-    return lengths
+        intervals[sid] = (start, end)
+    return intervals
+
+
+def coverage(row, sid, plan):
+    if 'covers' not in row:
+        return [sid] if sid in plan else []
+    ids = row['covers']
+    if not plan or not isinstance(ids, list) or not ids or any(not known_id(s) or s not in plan for s in ids):
+        raise InputError(f'{sid}: covers needs shot IDs from --plan')
+    order = list(plan)
+    first = order.index(ids[0])
+    if order[first:first + len(ids)] != ids or any(
+            abs(plan[a][1] - plan[b][0]) > 1e-9 for a, b in zip(ids, ids[1:])):
+        raise InputError(f'{sid}: covers needs consecutive shots in plan order with no gaps or overlaps')
+    return ids
 
 
 def main(argv=None):
@@ -87,8 +105,8 @@ def main(argv=None):
         shots = pack.get('shots') if isinstance(pack, dict) else None
         if not isinstance(shots, list) or not shots:
             raise InputError('the pack needs a list of shots')
-        findings, seen = [], set()
-        plan = plan_lengths(args.plan, findings) if args.plan else {}
+        findings, seen, covered = [], set(), set()
+        plan = plan_intervals(args.plan, findings) if args.plan else {}
         for i, shot in enumerate(shots, 1):
             if not isinstance(shot, dict):
                 raise InputError(f'shot {i} must be an object')
@@ -97,7 +115,7 @@ def main(argv=None):
                 findings.append(f'shot {i}: use a known text ID without surrounding spaces')
                 sid = ''
             elif sid in seen:
-                findings.append(f'shot {i}: ID missing or repeated ({sid or "none"})')
+                findings.append(f'shot {i}: ID missing or repeated ({sid})')
             seen.add(sid)
             for key in ('prompt', 'negative'):
                 if shot.get(key) is not None and not isinstance(shot[key], str):
@@ -113,16 +131,22 @@ def main(argv=None):
             for ref in refs or []:
                 if '://' not in str(ref) and not (source.parent / str(ref)).is_file():
                     findings.append(f'{sid or i}: reference not found: {ref}')
-            if sid in plan:
-                need = plan[sid]
+            ids = coverage(shot, sid, plan)
+            for planned in ids:
+                if planned in covered:
+                    findings.append(f'{planned}: planned shot covered by multiple jobs')
+                covered.add(planned)
+            if ids:
+                need = plan[ids[-1]][1] - plan[ids[0]][0]
+                unit = 'shot' if len(ids) == 1 else 'sequence'
                 if duration is None:
-                    findings.append(f'{sid}: missing duration_s for a {need:.12g} s shot')
+                    findings.append(f'{sid}: missing duration_s for a {need:.12g} s {unit}')
                 elif finite(duration) and duration > 0 and duration + 1e-9 < need:
-                    findings.append(f'{sid}: {duration} s of video for a {need:.12g} s shot')
+                    findings.append(f'{sid}: {duration} s of video for a {need:.12g} s {unit}')
             elif sid and plan:
                 findings.append(f'{sid}: prompt without a planned shot')
         for sid in plan:
-            if sid and sid not in seen:
+            if sid not in covered:
                 findings.append(f'{sid}: planned shot without a prompt')
         stem = re.sub(r'(\.(example|motion-score|motion|shot-plan|shots|edit|board|prompts|plan|static))*\.json$', '', source.name)
         folder = Path(args.out_dir)
@@ -131,10 +155,12 @@ def main(argv=None):
         if existing:
             raise InputError(f'output exists: {", ".join(existing)}')
         aspect = pack.get('aspect', '')
-        md = [f"# {pack.get('project', stem)}: prompts", '', f"Generator: {pack.get('model', 'not named')}. Aspect: {aspect or 'per shot'}. Shots: {len(shots)}.", '']
+        md = [f"# {pack.get('project', stem)}: prompts", '', f"Generator: {pack.get('model', 'not named')}. Aspect: {aspect or 'per job'}. Jobs: {len(shots)}.", '']
         for shot in shots:
             meta = [f"{shot['duration_s']} s" if shot.get('duration_s') else '', shot.get('aspect', aspect), f"seed {shot['seed']}" if shot.get('seed') is not None else '']
             md += [f"## {shot.get('id', '')}", '', ' · '.join(str(m) for m in meta if m), '']
+            if shot.get('covers'):
+                md += ['Covers: ' + ', '.join(shot['covers']), '']
             md += copy_block(shot.get('prompt') or '')
             if shot.get('negative'):
                 md += ['Negative:', ''] + copy_block(shot['negative'])

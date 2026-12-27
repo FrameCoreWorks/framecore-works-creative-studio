@@ -29,7 +29,9 @@ For Seedance 2.0 and for agent-built HyperFrames compositions, the [prompt examp
 
 ## Prompt pack and clip review
 
-Before any credits are spent, export the prompt pack with `scripts/prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/`: each prompt in its own copy block, CSV and JSONL for bulk tools, and findings for missing references, short clips or planned shots without a prompt. When the clips come back, `scripts/clip_review.py clips/*.mp4 --plan shot-plan.json --aspect 9:16 --fps 30 --out-dir review/` puts first, middle and last frames of every clip on one sheet with measured duration, size, frame rate and audio, and flags clips that cannot fill their shot, a hazy or dark start to trim, generator sound with `--expect-silent` and a first frame unlike the shot's approved `start_frame`. Look at the sheet; the tool makes no quality verdict.
+Run `python3 scripts/prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/` before spending credits. In `shots` give **one row per request**. Use the shot ID, or for one job with consecutive cuts use `"id":"J1","covers":["S01","S02"]` with the full `duration_s` and a single `prompt` string. Check each cut against the [timed request](references/structured-video-prompts.md) separately. Read the findings for short, missing or duplicate coverage and unresolved references. Check actual attachments. Markdown has one copy block per prompt. JSONL retains the mapping and CSV keeps the bulk columns.
+
+Keep the master. For per-shot checks on a multi-shot clip, split review copies at the observed cuts and name them by shot ID. When the clips come back, `scripts/clip_review.py clips/*.mp4 --plan shot-plan.json --aspect 9:16 --fps 30 --out-dir review/` puts first, middle and last frames of every clip on one sheet with measured duration, size, frame rate and audio, and flags clips that cannot fill their shot, a hazy or dark start to trim, generator sound with `--expect-silent` and a first frame unlike the shot's approved `start_frame`. Look at the sheet; the tool makes no quality verdict.
 
 ## Clip length
 
