@@ -118,7 +118,7 @@ For background replacement, preserve subject/product geometry, pose, camera, cro
 
 If a source image is absent, do not claim to have inspected it or issue a source-bound edit prompt as though its pixels were known. Never guarantee that prompt wording will produce pixel-identical protected regions or a successful render. Actual-output inspection remains a separate QA step.
 
-For an exact word replacement, quote the old and new strings as edit instructions and make clear which is final visible copy. Protect other strings without necessarily transcribing the entire poster if the edit source is readable and actually bound.
+For a word replacement, quote the old and final strings. Change only the differing letters where the spacing allows. Keep the other words. On a photographed surface match the baseline in perspective, stroke weight and ink wear. Preserve whatever crosses the letters. Check the new strokes where they run behind an edge or through glare.
 
 Do not insert a different concept, modify a face or refresh the palette during a date repair. After editing, inspect both the target and protected properties. Compare with the original approved base when there have been multiple edits; a rejected result is not the new source of truth.
 

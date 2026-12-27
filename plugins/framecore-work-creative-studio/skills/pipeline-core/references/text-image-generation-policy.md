@@ -2,7 +2,7 @@
 
 **Write the exact words against their places before composing.** For each block keep the approved string, occurrences, reading order, placement, protected margin and what it belongs to. Include accents, punctuation, case, units, qualifiers and approved breaks. Keep copy in its own language. Do not shorten or translate it to fit. Missing copy and a deliberately wordless design are different briefs.
 
-**Prompt only.** Give the requested prompt even without a renderer. For one integrated design include the words in the prompt. Return a background prompt only for an agreed separate step. If only the prompt or native JSON is wanted, keep notes and route labels out. A prompt request never authorizes rendering.
+**Prompt only.** Give the requested prompt even without a renderer. For one integrated design include the words in the prompt. Return a background prompt only for an agreed separate step. For explicit prompt-only requests keep notes and route labels out. For bare JSON also omit the fences. Otherwise put essential setup outside the prompt. A prompt request never authorizes rendering.
 
 ## One pass
 
@@ -10,7 +10,7 @@ Use the host's exposed built-in image tool for a requested raster concept, art-l
 
 > Flat square sign on linen. The only text is “PULL” embroidered once across the fabric tab at the right edge. Black upright capitals, the last L clear of the seam. The tab projects just far enough to grasp. Plain field to its left.
 
-Here the word belongs to the tab. A perfect title in the centre fails. Keep it in the integrated image. For a local edit locate the specific old wording, name the replacement as the final visible string and keep unaffected lettering intact.
+Here the word belongs to the tab. A perfect title in the centre fails. Keep it in the integrated image. For a local edit locate the old wording, give the final string and keep unaffected lettering intact. Match the surface. For a painted window, “Change ‘LOT C’ to ‘LOT G’. Repaint the last letter only. Keep the slanted baseline, width of the brush marks and the reflection crossing the G.”
 
 ## Exact copy
 
