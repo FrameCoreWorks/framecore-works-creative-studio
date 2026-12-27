@@ -215,7 +215,7 @@ Use [the integrated workflow-kit method](kit/method.md) for this owner’s artif
 
 ## Revisioned prompt handoff
 
-For strict locks, several requests, target adaptation or execution readiness, use [Creative Prompting Standard](../pipeline-core/references/creative-prompting-standard.md) and its [contract template](../pipeline-core/templates/creative-prompt-contract.md). Bind each request to its actual attachments, exact copy, source revisions and required continuity. Keep requirement, readiness and inspected outcome separate; a planned end frame cannot be an accepted carrier. Final prompts stay complete and standalone, each in its own fenced block.
+For strict locks, several requests, target adaptation or execution readiness, use [Creative Prompting Standard](../pipeline-core/references/creative-prompting-standard.md) and its [contract template](../pipeline-core/templates/creative-prompt-contract.md). Bind each request to its actual attachments, exact copy, source revisions and required continuity. Keep requirement, readiness and inspected outcome separate; a planned end frame cannot be an accepted carrier. Keep each final prompt complete and standalone. Use a fenced block unless the user requests raw output. For bare JSON the entire reply must parse.
 
 ## Compile and inspect adjacent shots
 

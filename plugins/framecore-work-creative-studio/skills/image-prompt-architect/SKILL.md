@@ -41,7 +41,7 @@ For a motion cutout, keep moving parts separate and the silhouette clear. Use na
 
 Look for the one failure that would reject the picture. Check the idea at viewing size, source roles and protected wording, then physical contact and material at the relevant scale. If the supplied result has a defect, change only what could fix it. Keep the accepted base. With no output, specify a test without claiming a result.
 
-Return one complete fenced block per independent prompt. Unless the user requests prompt-only, add a short production note with format, first read, protected assets and checks. Stop there for prompt-only. If the workflow still calls for generation and it has not been requested, a concise consent question is appropriate.
+Give each prompt its own copy block. For a JSON prompt, put necessary app settings outside it. If the user asks for bare JSON, return only the JSON without fencing. For prompt-only requests stop at the prompt. Otherwise keep any note to format, first read, protected assets and checks. Ask for generation consent only when the workflow calls for it and permission is missing.
 
 When generation is requested, invoke only the real authorized host tool, following its own display and execution rules. If unavailable or errored, report that state accurately and preserve the usable prompt. Do not invent a policy refusal, silently retry or select a paid fallback. Return with the actual image for [output review](../output-critic-iteration/SKILL.md).
 
@@ -51,7 +51,7 @@ Use [the integrated workflow-kit method](kit/method.md) for this owner’s artif
 
 ## Revisioned prompt handoff
 
-For strict locks, several requests, target adaptation or execution readiness, use [Creative Prompting Standard](../pipeline-core/references/creative-prompting-standard.md) and its [contract template](../pipeline-core/templates/creative-prompt-contract.md). Bind each request to its actual attachments, exact copy, source revisions and required continuity. Keep requirement, readiness and inspected outcome separate; a planned end frame cannot be an accepted carrier. Final prompts stay complete and standalone, each in its own fenced block.
+For strict locks, several requests, target adaptation or execution readiness, use [Creative Prompting Standard](../pipeline-core/references/creative-prompting-standard.md) and its [contract template](../pipeline-core/templates/creative-prompt-contract.md). Bind each request to its actual attachments, exact copy, source revisions and required continuity. Keep requirement, readiness and inspected outcome separate; a planned end frame cannot be an accepted carrier. Keep each final prompt complete and standalone. Use a fenced block unless the user requests raw output. For bare JSON the entire reply must parse.
 
 ## Identity evidence and capability mapping
 

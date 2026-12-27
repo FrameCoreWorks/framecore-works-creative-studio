@@ -141,7 +141,7 @@ For a new or materially revised static campaign direction, the authorial anti-sl
 
 Fix a failed prompt gate. Do not label it final and ask the generator to resolve contradictions.
 
-Return a complete fenced prompt. If explanation is allowed, add a short production note: intended format, copy inventory or reference to its exact lock, first read, safe-area assumptions and the review test. Do not repeat the entire manual.
+Return the complete prompt in a copy block by default. For requested bare JSON the entire reply must parse. When notes are welcome keep format, settings, copy locks, first read, safe area and review test outside the prompt.
 
 Prompt-ready is not render-accepted. Generation requires an actual request and tool. A general approval such as “ten kierunek jest dobry” is not automatically permission to spend credits or upload files. A specific “generuj ten plakat” need not be asked again if all relevant requirements and host permissions are satisfied.
 
