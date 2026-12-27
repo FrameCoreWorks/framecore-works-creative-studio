@@ -4,7 +4,8 @@
   python3 prompt_pack.py pack.json --out-dir prompts/              # pack-prompts.md, .csv and .jsonl
   python3 prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/
 
-pack.json (reference paths are relative to it):
+Reference paths are relative to pack.json. URLs with missing targets are flagged. No URL is opened.
+Example pack.json
   {"project": "Miód z Beskidów", "model": "the generator the user named", "aspect": "9:16",
    "shots": [{"id": "S01", "prompt": "...", "negative": "...", "duration_s": 4, "references": ["refs/jar.png"],
               "seed": 12, "notes": "..."}]}
@@ -28,6 +29,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 class InputError(Exception):
@@ -38,6 +40,16 @@ def copy_block(text):
     longest = max((len(run) for run in re.findall(r'`+', text)), default=0)
     fence = '`' * max(3, longest + 1)
     return [fence + 'text', text, fence, '']
+
+
+def has_url_target(ref):
+    try:
+        parts = urlsplit(ref)
+        if parts.scheme in ('http', 'https'):
+            return bool(parts.hostname) and not re.search(r'\s', parts.netloc)
+        return bool(parts.scheme and (parts.netloc.strip() or parts.path.strip('/ ')))
+    except ValueError:
+        return False
 
 
 def finite(n):
@@ -128,8 +140,11 @@ def main(argv=None):
             refs = shot.get('references')
             if refs is not None and (not isinstance(refs, list) or not all(isinstance(r, str) for r in refs)):
                 raise InputError(f'{sid or i}: references must be a list of paths or URLs')
-            for ref in refs or []:
-                if '://' not in str(ref) and not (source.parent / str(ref)).is_file():
+            for position, ref in enumerate(refs or [], 1):
+                if '://' in ref:
+                    if not has_url_target(ref):
+                        findings.append(f'{sid or i}: incomplete reference URL at position {position}')
+                elif not (source.parent / ref).is_file():
                     findings.append(f'{sid or i}: reference not found: {ref}')
             ids = coverage(shot, sid, plan)
             for planned in ids:

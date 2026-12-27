@@ -181,6 +181,20 @@ class Pack(unittest.TestCase):
             self.assertEqual(code, 1, err)
             self.assertIn('4.0004', out)
 
+    def test_reference_placeholders_are_reported_without_opening_urls(self):
+        with tempfile.TemporaryDirectory() as temp:
+            plate = pathlib.Path(temp, 'Łódź 1.png')
+            plate.write_bytes(b'png')
+            complete = [plate.name, plate.as_uri(), 'asset://jar', 'https://example.invalid/a.png']
+            placeholders = ['://', 'asset://', 'HTTPS:// ', 'https:///a', 'https://[', 'https://?token=value']
+            refs = complete + placeholders
+            code, out, err = run(temp, {'shots': [dict(id='S1', prompt=PROMPT, references=refs)]})
+            self.assertEqual(code, 1, err or out)
+            self.assertEqual(json.loads(out)['findings'],
+                             [f'S1: incomplete reference URL at position {i}' for i in range(5, 11)])
+            exported = pathlib.Path(temp, 'out', 'pack-prompts.jsonl').read_text(encoding='utf-8')
+            self.assertEqual(json.loads(exported)['references'], refs)
+
     def test_prompts_are_kept_exactly_and_checked(self):
         with tempfile.TemporaryDirectory() as temp:
             pathlib.Path(temp, 'refs').mkdir()
