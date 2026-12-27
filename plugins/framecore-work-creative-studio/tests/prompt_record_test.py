@@ -45,6 +45,61 @@ class ImageRecords(unittest.TestCase):
         for f in (pr.compile_ideogram, pr.compile_flux2, pr.compile_image_prose):
             self.assertIn('JAZZ NAD WISŁĄ', f(self.r))
 
+    def test_a_repair_survives_translation_into_each_image_prompt(self):
+        record = {'kind': 'image', 'summary': 'One oilcan on a shelf',
+                  'references': [{'index': 1, 'role': 'product', 'take': 'dent at base', 'path': 'private/path'},
+                                 {'label': 'Image 2', 'role': 'finish', 'take': 'brushed brass only'}],
+                  'subjects': [{'description': 'aX-5 oilcan', 'colors': ['#11FF00'], 'relative_size': 'half height',
+                                'orientation': 'spout right', 'relationship': 'cap touches seam'}],
+                  'text': [{'text': 'ŁÓDŹ', 'location': 'handle', 'size': 'tiny'}],
+                  'composition': 'clear upper third',
+                  'edit': {'change': 'Replace the cap', 'preserve': 'the folded rim'}}
+        for render in (pr.compile_image_prose, pr.compile_ideogram, pr.compile_flux2):
+            with self.subTest(target=render.__name__):
+                prompt = render(record)
+                for detail in ('Image 1', 'product', 'dent at base', 'Image 2', 'finish', 'brushed brass only',
+                               'aX-5 oilcan', '#11FF00', 'half height', 'spout right', 'cap touches seam',
+                               'ŁÓDŹ', 'handle', 'tiny', 'clear upper third', 'Replace the cap', 'the folded rim'):
+                    self.assertIn(detail, prompt)
+                self.assertNotIn('private/path', prompt)
+                self.assertNotIn('plain background', prompt)
+                self.assertEqual(prompt.count('Replace the cap'), 1)
+
+    def test_an_edit_has_a_preservation_clause_even_without_a_list(self):
+        self.r['edit'] = {'change': 'Fix the split reed'}
+        for render in (pr.compile_image_prose, pr.compile_ideogram, pr.compile_flux2):
+            self.assertIn('Keep everything else unchanged', render(self.r))
+
+    def test_incomplete_edit_requests_do_not_turn_into_fresh_pictures(self):
+        for edit in ({}, [], False, {'change': False}):
+            with self.subTest(edit=edit):
+                self.r['edit'] = edit
+                self.assertTrue(any('change' in e for e in pr.check(self.r)[0]))
+
+    def test_a_source_cannot_implicitly_steal_another_input_label(self):
+        for second in (dict(label='Image 1'), dict(label=' Image 1 '), dict(index=1),
+                       dict(label=True), dict(index=False), dict(index=0), dict(label='   ')):
+            with self.subTest(second=second):
+                self.r['references'] = [dict(role='base'), dict(second, role='material')]
+                self.assertTrue(any('references[1]' in e for e in pr.check(self.r)[0]))
+        self.r['references'] = [dict(role='base'), dict(label='@Image0', role='material and finish')]
+        self.assertEqual(pr.check(self.r), ([], []))
+        self.assertIn('@Image0: material and finish', pr.compile_image_prose(self.r))
+        self.r.update(references=[dict(role=['shape', 'finish'])], edit=dict(change=['Extend the tip', 'Blend the join']))
+        self.assertEqual(pr.check(self.r), ([], []))
+        self.assertIn('shape, finish', pr.compile_image_prose(self.r))
+
+    def test_missing_source_roles_and_blank_changes_do_not_compile_as_edits(self):
+        self.r.update(references=[{'path': 'asset.png'}], edit={'change': ' '})
+        errors, _ = pr.check(self.r)
+        self.assertTrue(any('role' in error for error in errors))
+        self.assertTrue(any('change' in error for error in errors))
+        self.r.update(references=[{'role': 'source'}], edit={'change': 'Replace the backdrop with felt'})
+        self.r.pop('background')
+        out = pr.compile_ideogram(self.r)
+        self.assertIn('Replace the backdrop', out)
+        self.assertNotIn('Keep the original background', out)
+
     def test_flux2_keeps_its_fields_and_warns_about_negatives(self):
         out = json.loads(pr.compile_flux2(self.r))
         self.assertEqual(out['scene'], self.r['summary'])
@@ -63,6 +118,97 @@ class ImageRecords(unittest.TestCase):
     def test_settings_in_prose_are_flagged(self):
         self.r['composition'] += ', 16:9'
         self.assertTrue(any('params' in w for w in pr.check(self.r)[1]))
+
+    def test_camera_notes_are_kept_when_the_target_uses_different_fields(self):
+        self.r.update(camera={'angle': 'level', 'distance': 'one arm away', 'lens': 'normal',
+                              'focus': 'the reed', 'depth_of_field': 'shallow'}, style={'photo': 'catalogue'})
+        flux = json.loads(pr.compile_flux2(self.r))
+        self.assertEqual(set(flux['camera']), {'angle', 'lens', 'depth_of_field'})
+        self.assertIn(self.r['composition'], flux['composition'])
+        self.assertIn('one arm away', flux['composition'])
+        self.assertIn('the reed', flux['camera']['depth_of_field'])
+        self.assertIn('shallow', flux['camera']['depth_of_field'])
+        for render in (pr.compile_ideogram, pr.compile_flux2):
+            words = render(self.r)
+            for part in ('catalogue', 'level', 'one arm away', 'normal', 'the reed', 'shallow'):
+                self.assertIn(part, words)
+        self.r.update(style={'art_style': 'woodcut'}, camera='from the narrow end')
+        self.assertNotIn('photo', json.loads(pr.compile_ideogram(self.r))['style_description'])
+        for render in (pr.compile_ideogram, pr.compile_flux2, pr.compile_image_prose):
+            self.assertIn('from the narrow end', render(self.r))
+
+    def test_ideogram_has_a_real_description_and_style_strings(self):
+        for style in ({'photo': True}, {'medium': ['photo']}, {'mood': 4}, {'art_style': {}}):
+            with self.subTest(style=style):
+                self.r['style'] = style
+                self.assertTrue(any('style' in err for err in pr.check(self.r, 'ideogram')[0]))
+        self.r.update(style={}, subjects=[{'bbox': [10, 10, 200, 200]}])
+        self.assertTrue(any('description' in err for err in pr.check(self.r, 'ideogram')[0]))
+        self.r.update(camera=True)
+        self.assertTrue(any('camera' in err for err in pr.check(self.r, 'flux2')[0]))
+
+    def test_ideogram_coordinates_are_integers_and_visible_copy_is_a_string(self):
+        for invalid in (False, 1.5, '1'):
+            self.r['text'][0]['bbox'] = [invalid, 0, 500, 1000]
+            self.assertTrue(any('bbox' in e for e in pr.check(self.r)[0]), invalid)
+        self.r['text'][0]['bbox'] = [0, 0, 500, 1000]
+        self.r['text'][0]['text'] = None
+        self.assertTrue(any('exact string' in e for e in pr.check(self.r)[0]))
+
+    def test_ideogram_keeps_named_colours_and_binds_local_swatches(self):
+        self.r['color_palette'] = ['moss green', '#FFA000']
+        self.r['subjects'][0]['color_palette'] = ['#002f30']
+        self.r['text'][0]['color_palette'] = ['#F6E7C1']
+        self.assertEqual(pr.check(self.r), ([], []))
+        out = json.loads(pr.compile_ideogram(self.r))
+        self.assertIn('moss green', out['high_level_description'])
+        self.assertEqual(out['style_description']['color_palette'], ['#FFA000'])
+        elements = out['compositional_deconstruction']['elements']
+        self.assertEqual(elements[0]['color_palette'], ['#002f30'])
+        self.assertEqual(elements[1]['color_palette'], ['#F6E7C1'])
+        for bad in (['#abc'], ['#FFFFFF'] * 6):
+            self.r['text'][0]['color_palette'] = bad
+            self.assertTrue(any('color_palette' in e for e in pr.check(self.r)[0]))
+
+    def test_ideogram_warns_about_the_app_limit_without_clipping_copy(self):
+        self.r['summary'] = 'A' * 10000
+        self.assertTrue(any('10,000' in w for w in pr.check(self.r)[1]))
+        self.assertIn('12.07 · 20:00', pr.compile_ideogram(self.r))
+
+    def test_every_sample_keeps_its_colour_and_place_outside_ideogram(self):
+        record = dict(kind='image', summary='Fabric samples',
+                      subjects=[dict(description='silk', bbox=[50, 100, 500, 461], color_palette=['#340B00']),
+                                dict(description='linen', position='on the right', color_palette=['#DE5911'])],
+                      text=[dict(text='12 zł', bbox=[675, 610, 780, 820], color_palette=['#00DEFF'])],
+                      avoid=['ribbons'])
+        flux = json.loads(pr.compile_flux2(record))
+        self.assertEqual(flux['subjects'][1]['position'], 'on the right')
+        for target in ('flux2', 'prose'):
+            with self.subTest(target=target):
+                parts = ([json.dumps(s) for s in flux['subjects']] + [flux['text']] if target == 'flux2'
+                         else pr.compile_image_prose(record).splitlines()[1:])
+                self.assertEqual(len(parts), 3)
+                for item, colour in zip(parts, ['#340B00', '#DE5911', '#00DEFF']):
+                    self.assertIn(colour, item)
+                    self.assertEqual(item.count('#'), 1)
+                self.assertIn('46.1%', parts[0])
+                self.assertIn('67.5%', parts[2])
+                self.assertIn('12 zł', parts[2])
+                self.assertNotIn('ribbons', ''.join(parts))
+                self.assertTrue(any('avoid' in w for w in pr.check(record, target)[1]))
+        self.assertTrue(any('avoid' in w for w in pr.check(record, 'ideogram')[1]))
+        native = json.loads(pr.compile_ideogram(record))['compositional_deconstruction']['elements']
+        self.assertNotIn('%', native[0]['desc'])
+        self.assertEqual(native[0]['bbox'], record['subjects'][0]['bbox'])
+        self.assertEqual(native[0]['color_palette'], ['#340B00'])
+
+    def test_palette_caps_belong_to_the_chosen_output(self):
+        self.r['color_palette'] = ['#000000'] * 11
+        self.assertTrue(pr.check(self.r, 'recraft')[0])
+        self.assertFalse(pr.check(self.r, 'ideogram')[0])
+        self.r['color_palette'] *= 2
+        self.assertTrue(pr.check(self.r, 'ideogram')[0])
+        self.assertFalse(pr.check(self.r, 'prose')[0])
 
 
 class VideoRecords(unittest.TestCase):

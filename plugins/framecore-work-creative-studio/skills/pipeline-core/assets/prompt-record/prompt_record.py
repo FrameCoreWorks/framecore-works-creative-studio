@@ -81,23 +81,47 @@ def check_image(r, model):
     for key in ('subjects', 'text', 'references', 'color_palette'):
         if r.get(key) is not None and not isinstance(r[key], list):
             return [f'{key} must be a list'], warnings
-    if not str(r.get('summary', '')).strip():
+    if model in ('ideogram', 'flux2'):
+        if r.get('style') is not None and not isinstance(r['style'], dict):
+            errors.append('style must use named fields such as medium or mood')
+        if r.get('camera') is not None and not isinstance(r['camera'], (dict, str)):
+            errors.append('camera must be a description or an object with fields such as angle and lens')
+    if not isinstance(r.get('summary'), str) or not r['summary'].strip():
         errors.append('summary is required: one sentence with subject, action, setting and medium')
     for i, t in enumerate(r.get('text') or []):
-        if not isinstance(t, dict) or not str(t.get('text', '')).strip():
+        if not isinstance(t, dict) or not isinstance(t.get('text'), str) or not t['text'].strip():
             errors.append(f'text[{i}] needs the exact string in "text"')
     if SETTING_WORDS.search(text_of({k: r.get(k) for k in ('summary', 'subjects', 'composition', 'style')})):
         warnings.append('size, aspect ratio, duration or seed appear in the prose fields: put them in params')
     palette = r.get('color_palette') or []
-    if isinstance(palette, list) and len(palette) > 16:
-        errors.append(f'{len(palette)} colours: Ideogram takes at most 16, Recraft at most 10')
+    if model == 'ideogram' and sum(bool(HEX.fullmatch(str(c))) for c in palette) > 16:
+        errors.append('Ideogram takes at most 16 hex colours in the global palette')
+    if model == 'recraft' and len(palette) > 10:
+        errors.append('Recraft controls.colors takes at most 10 colours')
+    if model == 'ideogram' and any(not isinstance(c, str) or (c.startswith('#') and not HEX.fullmatch(c)) for c in palette):
+        errors.append('color_palette needs colour names or #RRGGBB values')
     style = r.get('style') or {}
-    if isinstance(style, dict) and style.get('photo') and style.get('art_style'):
-        errors.append('style has both photo and art_style: choose one (Ideogram accepts only one)')
+    if model == 'ideogram' and isinstance(style, dict):
+        if style.get('photo') and style.get('art_style'):
+            errors.append('style has both photo and art_style: choose one (Ideogram accepts only one)')
+        for key in ('mood', 'photo', 'art_style', 'medium'):
+            if style.get(key) is not None and not isinstance(style[key], str):
+                errors.append(f'style.{key} must be text for Ideogram')
     for i, s in enumerate((r.get('subjects') or []) + (r.get('text') or [])):
-        box = s.get('bbox') if isinstance(s, dict) else None
-        if box is not None and not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 1000 for v in box) and box[0] < box[2] and box[1] < box[3]):
-            errors.append(f'element {i}: bbox must be [y_min, x_min, y_max, x_max] on a 0 to 1000 scale')
+        if not isinstance(s, dict):
+            errors.append(f'element {i} must be an object')
+            continue
+        if model == 'ideogram' and i < len(r.get('subjects') or []) and not subject_phrase(s, 'ideogram').strip():
+            errors.append(f'subject {i} needs a description for Ideogram')
+        box = s.get('bbox')
+        if box is not None and not (isinstance(box, list) and len(box) == 4
+                                    and all(type(v) is int and 0 <= v <= 1000 for v in box)
+                                    and box[0] < box[2] and box[1] < box[3]):
+            errors.append(f'element {i}: bbox needs integers [y_min, x_min, y_max, x_max] on a 0 to 1000 scale')
+        colors = s.get('color_palette')
+        if model == 'ideogram' and colors is not None and not (
+                isinstance(colors, list) and len(colors) <= 5 and all(HEX.fullmatch(str(c)) for c in colors)):
+            errors.append(f'element {i}: color_palette takes up to five #RRGGBB values')
     if r.get('avoid') and model == 'flux2':
         warnings.append('FLUX.2 has no negative prompt: describe the wanted result instead of the avoid list')
     elif r.get('avoid'):
@@ -108,6 +132,8 @@ def check_image(r, model):
         errors.append('edit needs "change": the target and what changes')
     elif edit and len(text_of(edit.get('preserve'))) > 300:
         warnings.append('the preserve text is long: a detailed description of what must stay tends to make it drift; keep a short blanket clause')
+    if not errors and model == 'ideogram' and len(compile_ideogram(r)) > 10000:
+        warnings.append('above the 10,000 character prompt box in Ideogram 4.5/4.6: shorten descriptions before pasting')
     return errors, warnings
 
 
@@ -204,50 +230,106 @@ def check(r, model=None):
     return errors, warnings
 
 
-def subject_phrase(s):
-    parts = [s.get('count') and f"{s['count']}x", s.get('description'), s.get('action') or s.get('pose'),
-             s.get('expression'), s.get('clothing') and f"wearing {s['clothing']}", s.get('position') and f"at {s['position']}"]
-    return ', '.join(str(p) for p in parts if p)
+def image_request(r):
+    """Put source roles and the edit in the prompt itself, never file paths or invented API keys."""
+    parts = []
+    for i, ref in enumerate(r.get('references') or [], 1):
+        label = input_label(ref, i, image=True)
+        parts.append(f"{label}: {text_of([ref['role'], ref.get('take')])}.")
+    edit = r.get('edit') or {}
+    if edit:
+        parts.append(text_of(edit['change']).rstrip('.') + '.')
+        parts.append('Keep ' + (text_of(edit.get('preserve')).strip() or 'everything else unchanged').rstrip('.') + '.')
+    return ' '.join(parts + [r['summary']])
+
+
+def placement(element, field):
+    """Prefer a named place. Turn a box-only position into words outside Ideogram."""
+    if element.get(field) or not element.get('bbox'):
+        return element.get(field)
+    top, left, bottom, right = element['bbox']
+    return f'{left/10:g}% to {right/10:g}% across from the left, {top/10:g}% to {bottom/10:g}% down from the top'
+
+
+def swatches(element):
+    colours = text_of(element.get('color_palette'))
+    return 'color ' + colours if colours else ''
+
+
+def subject_phrase(s, target='prose'):
+    parts = [s.get('count') and f"{s['count']}x", s.get('description'), s.get('relative_size'),
+             s.get('orientation'), s.get('expression'), s.get('clothing') and f"wearing {s['clothing']}",
+             s.get('colors') or s.get('colours'), s.get('relationship')]
+    if target != 'ideogram':
+        parts.append(swatches(s))
+    if target != 'flux2':
+        position = s.get('position') if target == 'ideogram' else placement(s, 'position')
+        parts.extend([s.get('pose'), s.get('action'), position and f'at {position}'])
+    return text_of([p for p in parts if p])
+
+
+def lettering(t):
+    return text_of([f'"{t["text"]}"', t.get('font'), t.get('size'), t.get('color'),
+                    swatches(t), placement(t, 'location')])
 
 
 def compile_ideogram(r):
     style = r.get('style') or {}
-    camera = r.get('camera') or {}
+    camera = text_of(r.get('camera'))
     sd = {k: v for k, v in {'aesthetics': style.get('mood'), 'lighting': text_of(r.get('lighting')) or None,
-                            'photo': style.get('photo') or (text_of(camera) or None if not style.get('art_style') else None),
+                            'photo': text_of([style.get('photo'), camera]) if not style.get('art_style') else None,
                             'art_style': style.get('art_style'), 'medium': style.get('medium'),
-                            'color_palette': [c for c in (r.get('color_palette') or []) if HEX.match(str(c))] or None}.items() if v}
+                            'color_palette': [c for c in (r.get('color_palette') or []) if HEX.fullmatch(str(c))] or None}.items() if v}
     elements = []
     for s in r.get('subjects') or []:
-        e = {'type': 'obj', 'desc': subject_phrase(s)}
+        e = {'type': 'obj', 'desc': subject_phrase(s, 'ideogram')}
         if s.get('bbox'):
             e['bbox'] = s['bbox']
+        if s.get('color_palette'):
+            e['color_palette'] = s['color_palette']
         elements.append(e)
     for t in r.get('text') or []:
         e = {'type': 'text', 'text': t['text'], 'desc': ', '.join(str(t[k]) for k in ('font', 'size', 'color', 'location') if t.get(k)) or 'text'}
         if t.get('bbox'):
             e['bbox'] = t['bbox']
+        if t.get('color_palette'):
+            e['color_palette'] = t['color_palette']
         elements.append(e)
-    out = {'high_level_description': r['summary']}
+    summary = image_request(r)
+    if r.get('composition'):
+        summary = summary.rstrip('.') + '. ' + text_of(r['composition'])
+    if camera and style.get('art_style'):
+        summary = summary.rstrip('.') + '. View: ' + camera
+    names = [c for c in r.get('color_palette') or [] if not HEX.fullmatch(c)]
+    if names:
+        summary = summary.rstrip('.') + '. Palette: ' + ', '.join(names)
+    out = {'high_level_description': summary}
     if sd:
         out['style_description'] = sd
-    out['compositional_deconstruction'] = {'background': text_of(r.get('background')) or 'plain background', 'elements': elements}
+    fallback = 'As in the source except for the requested change' if r.get('edit') else 'plain background'
+    out['compositional_deconstruction'] = {'background': text_of(r.get('background')) or fallback, 'elements': elements}
     return json.dumps(out, ensure_ascii=False, indent=2)
 
 
 def compile_flux2(r):
     camera = r.get('camera') or {}
-    out = {'scene': r['summary'],
-           'subjects': [{k: v for k, v in {'description': s.get('description'), 'position': s.get('position'), 'action': s.get('action') or s.get('pose')}.items() if v} for s in r.get('subjects') or []],
+    if isinstance(camera, str):
+        camera = {'distance': camera}
+    view = {'angle': camera.get('angle'), 'lens': camera.get('lens'),
+            'depth_of_field': text_of([camera.get('depth_of_field'), camera.get('focus')])}
+    subjects = [{'description': subject_phrase(s, 'flux2'), 'position': placement(s, 'position'),
+                 'action': text_of([s.get('pose'), s.get('action')])} for s in r.get('subjects') or []]
+    out = {'scene': image_request(r),
+           'subjects': [{k: v for k, v in s.items() if v} for s in subjects],
            'style': text_of({k: v for k, v in (r.get('style') or {}).items() if k != 'mood'}) or None,
            'color_palette': r.get('color_palette') or None,
            'lighting': text_of(r.get('lighting')) or None,
            'mood': (r.get('style') or {}).get('mood'),
            'background': text_of(r.get('background')) or None,
-           'composition': text_of(r.get('composition')) or None,
-           'camera': {k: camera[k] for k in ('angle', 'lens', 'depth_of_field') if camera.get(k)} or None}
+           'composition': text_of([r.get('composition'), camera.get('distance')]),
+           'camera': {k: v for k, v in view.items() if v}}
     out = {k: v for k, v in out.items() if v}
-    texts = [f'the text "{t["text"]}"' + (f' in {t["font"]}' if t.get('font') else '') + (f', {t["color"]}' if t.get('color') else '') + (f', {t["location"]}' if t.get('location') else '') for t in r.get('text') or []]
+    texts = ['the text ' + lettering(t) for t in r.get('text') or []]
     if texts:
         out['text'] = '; '.join(texts)
     return json.dumps(out, ensure_ascii=False, indent=2)
@@ -255,20 +337,17 @@ def compile_flux2(r):
 
 def compile_image_prose(r):
     """Ordered prose (narrative card): summary, purpose, subjects, setting, composition and camera, light, style, exact text, constraints."""
-    lines = [r['summary'].rstrip('.') + '.']
+    lines = [image_request(r).rstrip('.') + '.']
     if r.get('use_context'):
         lines.append(f'For {text_of(r["use_context"])}.')
-    lines += [subject_phrase(s).capitalize() + '.' for s in r.get('subjects') or []]
+    lines += [subject_phrase(s).rstrip('.') + '.' for s in r.get('subjects') or []]
     for k in ('background', 'composition', 'camera', 'lighting', 'style'):
         if r.get(k):
             lines.append(f'{k.capitalize()}: {text_of(r[k])}.')
     if r.get('color_palette'):
         lines.append('Colours: ' + ', '.join(map(str, r['color_palette'])) + '.')
     for t in r.get('text') or []:
-        lines.append(f'The text "{t["text"]}"' + ''.join(f', {t[k]}' for k in ('font', 'size', 'color', 'location') if t.get(k)) + ', spelled exactly.')
-    edit = r.get('edit') or {}
-    if edit.get('change'):
-        lines.append(f'Change: {edit["change"]}. ' + (f'Keep {edit["preserve"]}.' if edit.get('preserve') else 'Keep everything else unchanged.'))
+        lines.append('The text ' + lettering(t) + ', spelled exactly.')
     return '\n'.join(lines)
 
 
