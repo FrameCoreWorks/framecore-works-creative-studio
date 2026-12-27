@@ -1,12 +1,11 @@
-# Creative Studio 1.202.0
+# Creative Studio 1.202.1
 
-Trigger: owner request 2026-12-27 to bring image and video prompting up to the newest generators and to keep ideas fresh. An audit replayed prompt and idea requests against 1.201.0 and fixed what failed.
+Trigger: the second half of the owner's 2026-12-27 request on image and video prompting. Prompts and records made with 1.202.0 were replayed against the generators' current documentation and what failed was fixed.
 
-- **Prompts start from what must be seen:** image, video, graphic design, camera, board and shot skills first name the one visible fact that carries the idea, then where the camera stands to show it, and stop there. Stock style words, unearned camera moves and general quality checklists are gone. A held, fixed frame counts as a full choice.
-- **Generators checked on 2026-12-27:** 25 image families and 22 video families, each by operation (new image, edit, mask, layers, first frame, both endpoints, extension, sound) with its own limits, opposite mask conventions and a small worked example. The image map went from 63 KB to 24 KB.
-- **Structured prompts:** `prompt_record.py` compiles the current Kling 3.0 request and Ideogram captions, and keeps settings outside the pasted words. A request for bare JSON returns only JSON.
-- **Prompt packs:** one job can cover several consecutive shots; unbound references, gaps, double coverage and missing durations are reported before credits are spent.
-- **Exact text and series:** each string is tied to its place and product; a strict match without an approved picture stays pending instead of being promised.
-- **"Show me something else":** offered ideas are stored in the project passport (`passport.py shown`), so a rejected pitch does not return. The taste card separates media and brands, and new slogans are checked against it after drafting.
-- Companion versions checked with: FrameMotion 0.56.0, FrameCut 0.28.0, Toolbox 1.25.4, Open Assets 0.15.4.
-- No new skill, no welcome change. The comparisons of prompts and ideas were read by models, not by people, and no image or video was generated. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+- **Editing without old traces:** a new commission no longer carries IDs or state from a previous GPT Image edit, and a client's ban on storing material is checked before anything is uploaded.
+- **Right operation, right limits:** HappyWan, Runway Seedance, Grok, Kling, Bria, Seedream and Krea notes separate generation, edit and extension, with the settings each one accepts and a small worked example where one was missing.
+- **Exact marks:** when a logo or text returns in the edit, the prompt asks for blank material under it, and a local repair names what must stay inside the marked box.
+- **Prompt records:** file paths, licence data and unfinished project entries can no longer slip into a pasted prompt; empty reference links are reported before a job is submitted; exports carry the planned operation. The examples run in the project folder.
+- **Boards:** wrapper quotes from a prompt no longer appear inside the text on a storyboard.
+- Companion versions checked with: FrameMotion 0.57.1, FrameCut 0.29.1, Toolbox 1.25.4, Open Assets 0.15.4.
+- No new skill, no welcome change. No image or video was generated and no person judged the prompts. The Claude apps, ChatGPT and Codex: `NOT_RUN`.

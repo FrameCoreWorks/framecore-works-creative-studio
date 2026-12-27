@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "FrameCoreWorks/framecore-works-creative-studio",
-  "version": "1.202.0",
+  "version": "1.202.1",
   "plugin_name": "framecore-work-creative-studio",
   "source_dir": "plugins/framecore-work-creative-studio",
   "source_ref_rule": "Resolve main or a requested release to one full commit; read this inventory and every source at that commit.",
@@ -45,12 +45,12 @@
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 1071,
-      "sha256": "7d1021d5e419c142c485483f0bd20b64ccf607b255976c2bc8c0b1af054d8e4a"
+      "sha256": "066f122e0f7cb298c98b0354d5f866ba5a0ac2856240c93731d2c37609cad2bd"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "bytes": 2465,
-      "sha256": "a0f67e9b2002eff78bc1b7c0cbd3fd4742c79662508d2741cd947f18059f060c"
+      "sha256": "9cc5da2152c88fb6bf024b2cfa928a42a251f6f911b331345380b02bf54d9d92"
     },
     {
       "path": "LICENSE",
@@ -65,7 +65,7 @@
     {
       "path": "README.md",
       "bytes": 8644,
-      "sha256": "4f24208d3bdc2a59dc4959a2480ad030f21ea8912da1759f98d4cbf77ee36558"
+      "sha256": "e0bc4cab611daeeb10b3003f9e710a88ea63b67997d875c285d0bbcf4491a9d9"
     },
     {
       "path": "assets/logo.png",
@@ -105,7 +105,7 @@
     {
       "path": "docs/migration-status.md",
       "bytes": 13924,
-      "sha256": "a4e1a3827c52b147e2dfb6c5629e8960db1675153525c9c74f6f6052817a76f6"
+      "sha256": "413875b3cad58bbfc42c862c637a8be8d222d2dc416110ca72696acadb45287a"
     },
     {
       "path": "docs/provider-setup-guide.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/release-history.md",
-      "bytes": 431098,
-      "sha256": "509538042495e0b0ef2a2df67324242376cb4f03e6f30c18ec25f6000bfb8465"
+      "bytes": 432539,
+      "sha256": "80dc4d095797a5e71b3de089532b730bac822371e71945a064a8875c4538c153"
     },
     {
       "path": "docs/research-ledger.json",
@@ -725,7 +725,7 @@
     {
       "path": "plugin.json",
       "bytes": 2576,
-      "sha256": "3d2e6dce61c1c49e6696647cebc3ac202d7a0bf34e3afe90c6bcce3c0f53e63d"
+      "sha256": "dde3dc8a98f6f50eb72266a2aa9611d66689aba402ecb85d92edada30c2887c4"
     },
     {
       "path": "scripts/creative-upgrade-contracts.json",
@@ -1539,8 +1539,8 @@
     },
     {
       "path": "skills/image-prompt-architect/SKILL.md",
-      "bytes": 12211,
-      "sha256": "089c5a9c3ef4038ebc0126f7db4ddc660912a32c2c20b66a4d31c35b0d7d298f"
+      "bytes": 12290,
+      "sha256": "7ee083c0b56410ab59b83f30a84f844237ed6dc3349fb9e92ac60b983504edb6"
     },
     {
       "path": "skills/image-prompt-architect/agents/openai.yaml",
@@ -1599,8 +1599,8 @@
     },
     {
       "path": "skills/image-prompt-architect/references/gpt-image-2-6.md",
-      "bytes": 6668,
-      "sha256": "f2204ce458295e0e5aea3bd3239e7ea58427cbaf8c46ca84a7700a74e02a3929"
+      "bytes": 7233,
+      "sha256": "61abb339e6c91b984902fbfeb35d7201ac2075d6e4d03e34d7ad51e6cfc3dc5a"
     },
     {
       "path": "skills/image-prompt-architect/references/narrative-image-prompts.md",
@@ -1624,8 +1624,8 @@
     },
     {
       "path": "skills/image-prompt-architect/references/structured-image-prompts.md",
-      "bytes": 8421,
-      "sha256": "f95f388ccef6f6401cc4a2f7b3d5c095126c957dae286e487cd57a3f51c4920a"
+      "bytes": 9097,
+      "sha256": "b97acfb330835ec01fa6cf6582c67ed82f5d9ad7b46493463d18ab6699d7363f"
     },
     {
       "path": "skills/image-prompt-architect/references/visual-subject-craft.md",
@@ -2084,13 +2084,13 @@
     },
     {
       "path": "skills/pipeline-core/assets/prompt-record/README.md",
-      "bytes": 6368,
-      "sha256": "ed024823bdec6f9f79490bd4e79f5d3d3befea43be150d77d7a94df555051ee0"
+      "bytes": 7510,
+      "sha256": "e6c72a8a493ead3d6b13891183434bf4dbb364f09cf9027e9c07fbde15a0bcfb"
     },
     {
       "path": "skills/pipeline-core/assets/prompt-record/prompt_record.py",
-      "bytes": 31409,
-      "sha256": "afea240b201487224deeab0f0ef5c07ade51826a54582633398979b71ac56378"
+      "bytes": 34315,
+      "sha256": "16435e997b0fc9eda0f23992795c7337e21ed7df4b0d1de7a2fb49cecb35fa7b"
     },
     {
       "path": "skills/pipeline-core/assets/recovery-prompt.md",
@@ -2349,8 +2349,8 @@
     },
     {
       "path": "skills/research-evidence/references/image-generator-snapshot.md",
-      "bytes": 25521,
-      "sha256": "252116920a629dfcb7f2c85ccc1e585fa7a694977b66d05accafcdb7ec3dcfeb"
+      "bytes": 27017,
+      "sha256": "632a15f3a95bceb19a9ccce9e6527af8a635a8a49a6f79eb816b3308ad0306ee"
     },
     {
       "path": "skills/research-evidence/references/initial-source-register.md",
@@ -2379,8 +2379,8 @@
     },
     {
       "path": "skills/research-evidence/references/video-generator-snapshot.md",
-      "bytes": 28875,
-      "sha256": "6dddec5fa3641f07ff1e8d40bcc4a6609df201b3ebfaeddf5d553f72a51c5304"
+      "bytes": 30179,
+      "sha256": "23e6357795b07aa547ba5945ae3f5e9282c17ebbd62f0fd5d2fecdfc3d5a1f0e"
     },
     {
       "path": "skills/screenplay-story-architect/SKILL.md",
@@ -3289,8 +3289,8 @@
     },
     {
       "path": "skills/storyboard-board-architect/SKILL.md",
-      "bytes": 9772,
-      "sha256": "83c4c408a718f2f496f3a41d03e60056269247f1989762f9ed998e5b07a09224"
+      "bytes": 9898,
+      "sha256": "9fb7300edc1fdcacb090bd99fbbbe00082b69f35d99c94e7e8bde201c8802974"
     },
     {
       "path": "skills/storyboard-board-architect/agents/openai.yaml",
@@ -3539,8 +3539,8 @@
     },
     {
       "path": "skills/video-prompt-architect/SKILL.md",
-      "bytes": 20808,
-      "sha256": "ffd9561588e11a4c40b61bca50f2a2470bb5bd5ef4f86c9652250f6fdeae6a66"
+      "bytes": 20951,
+      "sha256": "1c67f42b24254304ae257b8116e5d3a55a34a301a5607d6056c378dafabf127b"
     },
     {
       "path": "skills/video-prompt-architect/agents/openai.yaml",
@@ -3559,8 +3559,8 @@
     },
     {
       "path": "skills/video-prompt-architect/references/exact-layers-in-video.md",
-      "bytes": 3516,
-      "sha256": "b4d25c76c63d69065dbc274af1efad585505fe26dad6deb42e28216d649447af"
+      "bytes": 3800,
+      "sha256": "5c36f34a221beaf9239c097125c26b07edbbb4cba18abe6be4dd00ba029cca0a"
     },
     {
       "path": "skills/video-prompt-architect/references/facial-performance-transfer.md",
@@ -3569,8 +3569,8 @@
     },
     {
       "path": "skills/video-prompt-architect/references/generator-dialects.md",
-      "bytes": 17231,
-      "sha256": "8cd8ac54f84bead8f57116dd562b4f34d76d57dc2907d261828caa5836d41e1d"
+      "bytes": 17564,
+      "sha256": "ac967fe410d6369c5abac07a64da0b79304e8b5d9ab78053525b0ccf2db2c80c"
     },
     {
       "path": "skills/video-prompt-architect/references/narrative-video-prompts.md",
@@ -3579,8 +3579,8 @@
     },
     {
       "path": "skills/video-prompt-architect/references/structured-video-prompts.md",
-      "bytes": 5953,
-      "sha256": "f5e95ff3a103f182f2b5162633279262640f6413c878d13ea9c79ba3d9c911e4"
+      "bytes": 6053,
+      "sha256": "f2825449029537fae1bbf0407fd518361c137545b1348d0526da7c76689ba179"
     },
     {
       "path": "skills/video-prompt-architect/references/video-craft.md",
@@ -3594,13 +3594,13 @@
     },
     {
       "path": "skills/video-prompt-architect/scripts/prompt_pack.py",
-      "bytes": 10283,
-      "sha256": "ee8b24f109fa775ccb552449039d887d1003043548d6fed717e38a9db329afff"
+      "bytes": 10889,
+      "sha256": "f29d118ac015309b9c08640db7b69b3976666d493b03e58d89e1172d839b84f7"
     },
     {
       "path": "skills/workflow-orchestrator/SKILL.md",
       "bytes": 29088,
-      "sha256": "d5cc60b834f358fb3293e8caaeb68b6fb9e207040a80d9123bf24b08f7a64a5e"
+      "sha256": "a66dce6e7501577068d202502d527be1494acaae4e4eb72229b6b8c838232555"
     },
     {
       "path": "skills/workflow-orchestrator/agents/openai.yaml",
@@ -3999,13 +3999,13 @@
     },
     {
       "path": "tests/prompt_pack_test.py",
-      "bytes": 15157,
-      "sha256": "31796db1a1e21c42235b8058fbee93d22c321b2d6cc38a5b7af73c9f246dc5db"
+      "bytes": 16114,
+      "sha256": "043c5ae2b2dfbd6c2f7a17568d6347442d97755917f23b993001741951b52092"
     },
     {
       "path": "tests/prompt_record_test.py",
-      "bytes": 33808,
-      "sha256": "836c111e9ccec5d4c85e98155e36760cd55cfa6f0a741acf170c1feb5e39e586"
+      "bytes": 44675,
+      "sha256": "8c69549903ecd22374cdf014d2cda3572c27f370129c27f887db12a163d5e22a"
     },
     {
       "path": "tests/quality-methods.test.mjs",
