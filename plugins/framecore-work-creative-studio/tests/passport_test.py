@@ -195,6 +195,33 @@ class PassportTest(unittest.TestCase):
         self.assertEqual(out['arg'], '#0b1420,#f2ead8,#e8a13a')
         self.assertEqual(set(out['look']), {'ground', 'ink', 'accent'})
 
+    def test_change_one_approved_line_by_id_preserves_every_other_field(self):
+        self.start()
+        a = {'id': 'open', 'text': 'Harbour', 'locked': True}
+        b = {'id': 'end.en', 'text': 'See you tomorrow', 'locked': True, 'start': 27}
+        self.run_it('set', 'copy', json.dumps([a, b]))
+        before = self.doc()
+        self.run_it('set', 'copy.end.en.text', 'Until tomorrow', code=2)
+        self.run_it('set', 'copy.1.text', 'Until tomorrow', '--user-said', 'End title', code=2)
+        self.assertEqual(self.doc(), before)
+        self.run_it('set', 'copy.end.en.text', 'Until tomorrow', '--user-said', 'Just the closing line')
+        doc = self.doc()
+        self.assertEqual(doc['copy'], [a, dict(b, text='Until tomorrow')])
+        self.assertEqual(doc['decisions'][-1]['choice'], 'Just the closing line')
+        self.assertEqual(doc['revision'], before['revision'] + 1)
+
+    def test_named_line_never_coerces_copy_or_guesses_between_ids(self):
+        self.start()
+        a = {'id': 0, 'text': 'April'}
+        self.run_it('add', 'copy', json.dumps(a))
+        self.run_it('set', 'copy.0.text', '2028')
+        self.assertEqual(self.doc()['copy'], [dict(a, text='2028')])
+        self.run_it('decide', 'Keep wording', '--lock', 'copy')
+        self.run_it('set', 'copy.0.text', '2029', code=2)
+        path = self.dir / passport.NAME
+        path.write_text(json.dumps(dict(self.doc(), copy=[a, dict(a, id='0')])), encoding='utf-8')
+        self.run_it('set', 'copy.0.text', '2029', '--user-said', 'Change April', code=2)
+
     def test_compare_names_foreign_colours_and_missing_words(self):
         self.start()
         self.run_it('add', 'copy', '{"id": "t", "text": "Światła portu", "locked": true}')

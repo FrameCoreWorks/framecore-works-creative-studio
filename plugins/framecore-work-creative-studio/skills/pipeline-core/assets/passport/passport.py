@@ -130,6 +130,18 @@ def guard(doc, where, user_said, new_copy=None):
     return lock
 
 
+def copy_with_text(doc, line_id, text):
+    """Address one exact line by ID, never by its position in a list."""
+    rows = list(doc.get('copy', []))
+    matches = [i for i, row in enumerate(rows) if isinstance(row, dict)
+               and row.get('id') is not None and str(row['id']) == line_id]
+    if not line_id or len(matches) != 1:
+        raise PassportError(f'expected one copy line with id "{line_id}", found {len(matches)}')
+    i = matches[0]
+    rows[i] = dict(rows[i], text=text)
+    return rows
+
+
 def value_of(text):
     try:
         return json.loads(text)
@@ -312,9 +324,11 @@ def main(argv=None):
                 relative = Path(os.path.relpath(path, Path.cwd().resolve())).as_posix()
                 print(f'Inherited from {relative}. Check this is the same project before using it.')
         elif args.command == 'set':
-            value = value_of(args.value)
-            lock = guard(doc, args.where, args.user_said, value if isinstance(value, list) else None)
-            put(doc, args.where, value)
+            line = re.fullmatch(r'copy\.(.+)\.text', args.where)
+            where = 'copy' if line else args.where
+            value = copy_with_text(doc, line[1], args.value) if line else value_of(args.value)
+            lock = guard(doc, where, args.user_said, value if isinstance(value, list) else None)
+            put(doc, where, value)
             if lock:
                 note(doc, args.user_said, args.where)
             save(path, doc)

@@ -9,6 +9,10 @@ One small file, `framecore-passport.json`, in the project's folder. Creative Stu
 - **Hand it on.** Check the project title and folder before reusing a parent's file. Give the companion the path and revision. For delegated work one lead writes, others return proposed changes. Without files pass only the relevant agreed values inline.
 - **On return** run `python3 passport.py --file PATH show`. Apply only the changes still needed, e.g. `python3 passport.py --file PATH --expect-revision 7 set sound.direction dry` for revision 7. Use the new revision for each subsequent `set`, `add` or `decide`. If busy or stale, reread and reconcile before retrying. Never replay an old list over newer work.
 
+## Change one line
+
+Read the current copy first. For a wording correction prefer `python3 passport.py set copy.end.text "Until tomorrow" --user-said "Change the closing title to Until tomorrow"` with the actual ID, new text and user request. Here `end` identifies one row by ID, never by position. The value stays literal text, including numbers and quotes. Missing or ambiguous IDs stop the edit. Other rows, timing and locks stay intact.
+
 ## What goes in
 
 Every part is optional; write what is known, leave out what is not. Unknown extra fields are kept.
