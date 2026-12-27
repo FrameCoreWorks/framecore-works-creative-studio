@@ -131,6 +131,28 @@ class ImageRecords(unittest.TestCase):
         with self.assertRaisesRegex(pr.RecordError, 'disagree'):
             pr.compile_image_prose(conflict)
 
+    def test_a_new_image_cannot_inherit_a_previous_edit(self):
+        for fields in (dict(target={'mode': 'generate'}), dict(target={'task_mode': 'Generate'}),
+                       dict(task_mode=' generate '), dict(target={'task_mode': 'Text-to-Image'})):
+            fresh = dict(kind='image', summary='Ticket number 07 forms the awning.', **fields)
+            stale = dict(fresh, edit={'change': 'Replace 07 with 09'})
+            for target, render in (('prose', pr.compile_image_prose), ('ideogram', pr.compile_ideogram),
+                                   ('flux2', pr.compile_flux2)):
+                with self.subTest(fields=fields, target=target):
+                    self.assertTrue(any('generate' in e for e in pr.check(stale, target)[0]))
+                    with self.assertRaisesRegex(pr.RecordError, 'generate'):
+                        render(stale)
+                    self.assertFalse(pr.check(fresh, target)[0])
+                    self.assertIn('number 07', render(fresh))
+        paper = dict(kind='image', summary='Ticket number 07.', task_mode='generate',
+                     references=[{'role': 'paper texture'}])
+        self.assertFalse(pr.check(paper)[0])
+        self.assertIn('paper texture', pr.compile_image_prose(paper))
+        source = dict(paper, task_mode='image-to-image', summary='Ticket number 09.',
+                      edit={'change': 'Replace 07 with 09'})
+        self.assertFalse(pr.check(source)[0])
+        self.assertIn('Replace 07 with 09', pr.compile_image_prose(source))
+
     def test_an_omitted_background_cannot_erase_the_described_setting(self):
         record = dict(kind='image', summary='A moon in a black, crowded sky.')
         caption = json.loads(pr.compile_ideogram(record))

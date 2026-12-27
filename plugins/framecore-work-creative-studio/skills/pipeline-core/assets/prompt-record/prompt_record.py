@@ -281,7 +281,10 @@ def target_errors(r):
 
 def edit_errors(r):
     edit = r.get('edit')
-    if edit is not None or 'edit' in task_modes(r):
+    modes = task_modes(r)
+    if edit is not None and modes & {'generate', 'text-to-image'}:
+        return ['For generate or text-to-image, remove the edit. To change a source, use edit mode.']
+    if edit is not None or 'edit' in modes:
         if not (isinstance(edit, dict) and has_words(edit.get('change'))):
             return ['edit needs "change": the target and what changes']
     return []
