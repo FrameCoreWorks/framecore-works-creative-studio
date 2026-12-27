@@ -6,7 +6,7 @@ Use after a direction is selected or when the user directly requests shots. Appl
 
 Name an entry state, an observable action and an exit state. Identify the support/contact of each important object, what starts the movement and what can stop it. A moving highlight is not evidence that a material or identity has changed. A new viewpoint cannot prove unseen product anatomy from a single front photo.
 
-For a short unit start with one primary action and one primary camera move. Additional events need a reason and enough time to read; an exception can be intentional. Distinguish subject movement, camera movement and an editing transition. Keep optics or focal lengths Unknown until supplied, chosen as a labelled creative proposal or verified; do not attach cinematic numbers to a concept as fake production facts.
+Start each short beat with one readable action or held state. Choose a fixed frame or one move with a reason to start and a clear place to stop. Allow additional events where intended and legible. Distinguish subject movement, camera movement and an editing transition. Keep optics or focal lengths Unknown until supplied, chosen as a labelled creative proposal or verified; do not attach cinematic numbers to a concept as fake production facts.
 
 ## Review each pair of adjacent shots
 
