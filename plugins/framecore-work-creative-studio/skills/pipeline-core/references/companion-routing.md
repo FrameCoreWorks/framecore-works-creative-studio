@@ -26,13 +26,15 @@ A Toolbox catalog entry the user installed is a tool Studio may use, found by it
 
 ## Project passport
 
-When the project has a `framecore-passport.json` ([passport](../assets/passport/README.md)), give the companion its path in the task and do not retell the idea, colours or words. FrameMotion and FrameCut start from its `look`, `idea` and `copy`; Open Assets searches for its `idea` and `look` and adds files with licences to `assets`; Toolbox takes `sound` for cues and effects. Afterwards read what they added. For a brand with a kit, start the passport from it (`brandkit.py passport`, [brand DNA](../../marketing/references/brand-dna.md#tools)): companions then need neither the kit nor the user's taste file. A companion version that does not know the passport gets the same values in the request text.
+Check the [passport](../assets/passport/README.md) belongs to this project. For a named brand seed it from [brand DNA](../../marketing/references/brand-dna.md#tools) with `brandkit.py passport`. Give companions its path and revision, never the private taste file. Without shared files or passport support, pass the relevant agreed values inline. FrameMotion and FrameCut use look, idea and exact words. Open Assets uses idea and look. Toolbox uses sound.
+
+On a Studio handoff keep Studio as the only passport writer. Return proposed changes, including retained assets with source records. Reread the passport before merging. If decisions changed, reconcile what still applies and reopen only affected work. Preserve locked copy unless the user explicitly changed it. With read-only files state what still needs updating and carry that correction in the handoff.
 
 ## Request
 
 Studio describes the task as a `framecore-task-request/1`:
 
-- `task_id`: `<project>:<item>` from Project State, reused on a resume (`resume_of`).
+- `task_id`: `<project>:<item>:r<revision>` from Project State. Keep the ID for an unchanged resume, including older jobs. Change the task revision when the requested content, timing, inputs or acceptance criteria change. Keep the earlier ID in history. Use `resume_of` for a linked continuation only. Compare the receipt with the current request before use. A v1 result can echo the ID without echoing the changed instructions.
 - `origin: "studio"`, `requester: {"plugin": "framecore-work-creative-studio"}`, `owner`: the Studio owner skill that asked.
 - `provider`: `plugin`, `capability`, `operation` and, for Earshot `run`, `command` (for example `sfx`, `measure`, `kit`).
 - `inputs`: local paths with SHA-256; `parameters`: the operation's own options; `acceptance`: what Studio will check.
