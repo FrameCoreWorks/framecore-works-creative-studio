@@ -329,3 +329,22 @@ test('new teaching scenarios preserve no-execution and unexecuted-outcome contra
     assert.ok(codes(root).includes('LEARNING_EVAL'));
   });
 });
+
+test('quick learning begins with making or reviewing one thing and returns to that attempt', () => {
+  const lesson = read(method);
+  const first = lesson.slice(0, lesson.indexOf('## Onboarding'));
+  assert.match(first, /first two sentences/);
+  assert.match(first, /supplied (?:draft|work)/);
+  assert.match(lesson.split('## Onboarding')[1].split('## Personal plan')[0], /make.*on your own/i);
+  assert.match(lesson.split('## Retrieval and transfer')[1], /earlier attempt/);
+  assert.equal(lesson.match(/\]\(#onboarding\)/g).length, 1);
+});
+
+test('the editing lesson offers paper timing and separates caption and animation tools', () => {
+  const domain = JSON.parse(read(domainMap)).domains.find(d => d.id === 'editing_motion');
+  assert.ok(domain.owners.includes('storyboard-sequence-architect'));
+  assert.ok(domain.sources.includes('skills/pipeline-core/references/companion-routing.md'));
+  assert.match(domain.support_boundary, /FrameCut.*captions/);
+  assert.match(domain.exercise_with_render, /FrameMotion/);
+  assert.ok(domain.exercise_no_render.includes('paper'));
+});

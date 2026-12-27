@@ -335,10 +335,11 @@
       "id": "editing_motion",
       "title": "Editing, captions and animation",
       "owners": [
-        "video-prompt-architect"
+        "storyboard-sequence-architect"
       ],
       "sources": [
-        "skills/video-prompt-architect/SKILL.md",
+        "skills/storyboard-sequence-architect/SKILL.md",
+        "skills/pipeline-core/references/companion-routing.md",
         "skills/pipeline-core/references/short-form-timing.md"
       ],
       "topics": [
@@ -357,8 +358,8 @@
         "Timing and transitions are consistent.",
         "Caption readability and protected segments have explicit criteria."
       ],
-      "support_boundary": "VFX covers effect planning and its role in a transition, not a complete compositing, simulation or application course. Code execution requires an available environment.",
-      "exercise_with_render": "Where code execution exists, render the same short title twice with one change, an ease-out against a linear move or a 1 s against a 2.5 s hold, and say which reads better and why; the paper exercise stays available."
+      "support_boundary": "Use FrameCut for editing and captions, FrameMotion for coded animation. Without them teach on paper. VFX covers effect planning and its role in a transition, not a complete compositing, simulation or application course. Code execution requires an available environment.",
+      "exercise_with_render": "After a prediction and explicit authorization, use FrameMotion where available to render the same short title twice with one change, an ease-out against a linear move or a 1 s against a 2.5 s hold, and say which reads better and why; the paper exercise stays available."
     },
     {
       "id": "campaign_workflow",

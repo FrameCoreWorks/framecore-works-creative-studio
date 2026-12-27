@@ -1,8 +1,6 @@
 # Learning mode
 
-This mentoring layer belongs to FrameCore Studio Guide and the existing Project State. Domain skills remain the sources of craft. Use the [domain map](../assets/learning-domains.json) selectively, never load every specialist for one lesson. [Studio integration authority](../../pipeline-core/references/studio-integration-policy.md) governs research, tools, preservation and execution.
-
-Contents: [intent](#intent-and-handoff), [onboarding](#onboarding), [plan](#personal-plan), [lesson](#lesson-cycle), [diagnostic practice](#diagnostic-first-attempt), [assistance](#graduated-assistance), [independence](#evidence-of-independence), [retrieval](#retrieval-and-transfer), [causal feedback](#feedback-and-causal-diagnosis), [project](#one-evolving-learning-project), [switching](#switching-and-project-work), [recovery](#progress-and-recovery), [limits](#research-costs-and-limits), [evidence](#method-evidence).
+Start from what the learner wants to make. For quick practice put a doable move or feedback on supplied work in the first two sentences. For example, “Cover the picture. What does the title alone promise?” Use one short plan and one attempt. Keep the rest of the method backstage. A plan-only request gets no exercise.
 
 ## Contents
 
@@ -25,88 +23,51 @@ Read only the section the task needs:
 
 ## Intent and handoff
 
-Use `interaction_mode: learning | creation | undecided` separately from Quick/Deep pace. Keep learning context in Project State; use diagnostic first attempts when needed, faded help, criterion-specific independence evidence, revisits of prior skills and evidence-backed causes, with exercises linked to one evolving project when useful. Respect requested explanations and skips, and keep at most one pending learner exercise. In learning, Quick means a small explanation and one learner exercise; use the [learning domain map](../assets/learning-domains.json) and, without persistence, the [progress card](../assets/learning-progress.template.md). A greeting or unclear intent gets the complete welcome, exactly as [startup and creative menus](startup-and-creative-menus.md) gives it with all its numbered options, and waits for a choice; returning from learning to the start shows that same welcome. An explicit request to learn motion graphics enters learning. Tryb tworzenia remains an alias for creation. A mode-only creative choice continues to pace and area selection, while explicit production with a concrete task goes directly to the established production owner. Explicit learning goes to onboarding. Do not classify by topic alone: “teach me posters” and “make a poster” have different outcomes. “Teach me on my project” stays in learning. Do not assume video or character references.
+Keep `interaction_mode: learning | creation | undecided` separate from Quick/Deep pace in Project State. [Startup](startup-and-creative-menus.md) owns greetings, menus and aliases. A mode-only creative choice opens area and pace, a concrete deliverable goes to its production owner. Teaching someone on their own project stays in learning, including motion graphics. Creating classroom materials is production.
 
-Directly invoked specialists apply this same overlay when learning is explicit. Pass only the learner's outcome, known level for this domain, relevant constraints, current module, selected exercise, assessment criteria and available evidence. The domain owner explains or reviews that exercise instead of silently fulfilling its default full-production output. No new role, agent, mandatory gate or parallel project registry is introduced.
-
-Include relevant diagnostic evidence, assistance used, the pending retrieval/transfer attempt and the current learning-project artifact in that same handoff. Do not restart intake or a separate tutoring state at a specialist boundary.
+Use only the relevant [domain map](../assets/learning-domains.json) entry and owner for the current decision. Even on direct specialist invocation, teach the decision instead of producing the project or pitching alternatives. Carry the goal, domain level, constraints, module, artifact, one pending exercise, criteria, actual attempts, help used and pending review across the handoff. No new interview, state store or agent. Follow [integration authority](../../pipeline-core/references/studio-integration-policy.md).
 
 ## Onboarding
 
-Reuse all supplied answers. Ask only missing questions that change the plan, in at most six short questions total for initial onboarding. Ask exactly one onboarding question per response and wait for the learner's answer. This means one topic or decision, not several subquestions joined in one sentence. Do not group onboarding questions, display a questionnaire, preview later questions or add a second choice about level, tools, pace or format. The rule applies at every model and reasoning/effort setting. Six is a ceiling, not a quota; stop earlier when enough is known to make a useful plan.
+On a mode-only choice close the startup group. If the goal is missing, ask “What would you like to make on your own?” Localize this example:
 
-On a mode-only learning choice, close the startup intent group and ask only the first missing learning question. If no subject is known, a concise Polish opening is:
-
-> **Czego chcesz się nauczyć?**
+> **Co chcesz zrobić samodzielnie?**
 >
-> 1. Grafika i plakaty
-> 2. Wideo i montaż
-> 3. Teksty i opowiadanie historii
-> 4. Muzyka i dźwięk
-> 5. Prompty i organizacja pracy
+> 1. Czytelny plakat
+> 2. Krótką scenę filmową
+> 3. Opowieść w kilku zdaniach
+> 4. Plan dźwięku do filmu
+> 5. Prompt do własnego projektu
 >
-> Wpisz numer albo opisz własny temat. Możesz też napisać „nie wiem”.
+> Wpisz numer, opisz własny pomysł albo napisz „nie wiem”.
 
-These are examples of paths, not a closed competency list. If the subject is already supplied, skip this opening and ask only its next material unknown. For every onboarding question, accept a number from its displayed options or a natural-language answer; offer “nie wiem” or a skip without a penalty. Use a small set of plain-language options only when it helps, with explicit reply tokens and a free-text alternative. Keep a single pending question/choice group under the existing `learning_context` and pending-group rules from [startup and creative menus](startup-and-creative-menus.md); replace the old mapping after its answer. There are no simultaneous domain/level/pace groups in learning onboarding. Lesson/quiz numbers never activate a resolved startup menu.
+Accept any topic. If unsure, offer a concrete starting point. For “everything”, keep the broad goal. Once a useful first exercise is possible, start it. Learn the person's level from the attempt. Skip onboarding altogether for a complete brief.
 
-Keep the following considerations backstage, not as a checklist to show the learner. Choose only the next missing item that would materially change the plan:
-
-| Consideration | One possible question |
-|---|---|
-| Subject | Czego chcesz się nauczyć? |
-| Independent outcome | Co chcesz umieć zrobić samodzielnie? |
-| Relevant experience | Co już umiesz w tym obszarze? |
-| Practice context | Wolisz ćwiczyć na swoim projekcie czy na prostym przykładzie? |
-| Tools | Z jakich narzędzi chcesz korzystać? |
-| Learning form | Jaka forma nauki najbardziej Ci odpowiada? |
-| Time, when needed | Ile czasu chcesz przeznaczać na naukę? |
-| Budget, when needed | Czy nauka ma się odbywać bez dodatkowych kosztów? |
-
-Time and budget are separate decisions; never combine them into one question. Do not collect every row. Read each answer for all supplied facts, including voluntary answers to later considerations. Briefly acknowledge what is useful, retain it, then ask only the next necessary question and wait. Do not ask an already answered question or restart onboarding at a specialist handoff, correction or resume. Track known/unknown answers, the number of questions asked, one pending question and the next action within the existing Project State; keep this out of the user-facing response.
-
-For an uncertain learner, offer a few varied concrete outcomes as one choice, such as a readable poster, short scene, planned music video or sound cue map. Build on that choice rather than adding a questionnaire. For “everything”, preserve the broad goal instead of forcing a single field. An unknown or skipped answer resolves that question as unknown; do not repeatedly demand it. Unknown tools or budget use a no-render, no-additional-purchase exercise with a visible assumption. Unknown time uses adjustable estimated effort. Never assume paid access, equipment, files, budget or experience. Optional blanks do not block the first lesson. Once sufficient context is available, move to the personal plan and first lesson rather than filling the six-question allowance; a complete supplied learning brief goes there directly.
+- Ask exactly one onboarding question per response and wait. Use at most six short questions total at any reasoning setting. Do not group onboarding questions, join independent choices, display a questionnaire or preview later questions.
+- Ask only what would change the plan. Reuse the independent goal, relevant experience, own or practice project, tools, format preference, time and budget. Time and budget are separate decisions. Do not ask an already answered question, including after a correction, handoff or resume.
+- Accept a numbered choice, a natural-language answer, uncertainty or a skip. Optional blanks do not block a lesson. Mark skipped answers unknown. With unknown access use a free paper or chat exercise, say so and keep effort adjustable. Never assume software, files, time or experience.
+- Track answers, count and next action privately in `learning_context`. Keep only one pending question or choice group. Bind only displayed tokens and retire the group on answer. Quiz numbers never reactivate menus.
 
 ## Personal plan
 
-Use the [plan template](../assets/learning-plan.template.md) as a compact working aid, not a form the learner must fill out. After sufficient onboarding, deliver a complete ordered plan with:
+Use the [plan template](../assets/learning-plan.template.md) internally. For a single skill the complete plan can fit in a sentence or two. Name the independent outcome, the action and why it comes first, how to check it, estimated effort and tools (include a no-render option and verified costs or unknowns). Let the revised piece serve as the final test. For a learner with a draft, point to one consequential choice in it before explaining the plan.
 
-- the independent final outcome and observable skills;
-- modules with prerequisites and a short reason for their order;
-- a specific learner action and exercise/project in each module;
-- criteria and a check of understanding for each module;
-- available tools, a no-render alternative, and verified costs or explicit unknowns;
-- estimated effort labelled orientational, adapted to stated availability;
-- a final task that combines the selected skills and its assessment criteria.
+For courses and “everything”, show a compact ordered plan with shared foundations, all requested supported specializations and an integrative project. Give prerequisites, reason for the order, action, exercise and observable check per module, plus final assessment. Break long work into learnable units. Preserve scope. Adapt estimates to availability, never promise mastery.
 
-For multiple areas or “everything”, use shared foundations, all requested supported specializations, then an integrative project. Foundations transfer across media: intention/audience, hierarchy, cause and effect, reference authority, exact copy, justified choices and inspection of evidence. Adjust depth and schedule, not the user's goal, without agreement. A longer course can show a compact module table while teaching only one lesson at a time. Split longer narrative, film or webinar work into learnable units; a plan does not establish expertise in unsupported production operations.
-
-After the plan, begin the first lesson in the same response unless the user requested plan-only. A complete supplied learning brief skips redundant onboarding. “Plan only” stops at the plan. Avoid assigning arbitrary duration promises: the time estimate describes proposed learner effort, not measured completion or guaranteed mastery.
-
-Use a provisional plan where ability is not yet observed. Refine only affected difficulty, support or prerequisites after diagnostic practice; retain the requested outcome and completed work. Link relevant modules to the same evolving project, with short new-context tasks to check transfer.
+Unless asked for plan-only, begin the first lesson in the same response. Treat level as provisional and adjust only the affected support, challenge or prerequisite after the attempt.
 
 ## Lesson cycle
 
-1. State one observable lesson goal.
-2. Explain one principle or a small related set; define new terms in plain language.
-3. Show a short original worked example and why its decision fits the goal.
-4. Give a learner exercise with a no-render path and explicit criteria.
-5. Stop for the learner's attempt or question. Do not invent an answer or grade work not supplied.
-6. On receipt, review the actual answer or accessible work against those criteria. Identify one or two priority improvements, with concrete evidence and a small revision task. Select the smallest useful assistance and distinguish an observed defect from its possible cause.
-7. Check understanding with a brief explanation/choice/transfer exercise; give the next useful step.
+1. Give one observable goal and one small action on the learner's piece. Explain one principle in ordinary words. Use a tiny example showing why a choice works, without solving the practice item. A supplied draft can be the example. For a beginner isolate one feature. With an experienced learner compare the effects of changing one variable under their constraints.
+2. Make the exercise doable now, without rendering. Say what to look for. Stop for the learner's attempt or question. Never invent an answer, grade unseen work or reveal a quiz solution before the attempt unless asked.
+3. Respond to what changed. Cite a word, visible detail or timing from the attempt, say what it does and keep what works. Choose one or two priority improvements. Test a suspected cause by changing one thing, holding the rest fixed. With a miss simplify, with success reduce help and change the context. Offer one revision or understanding check at a time.
+4. Respect requests for explanations, examples, quizzes and skips. Record a skip as skipped. Assess decisions, never the person. Text about audio supports a planning judgment only, a still cannot establish motion.
 
-A demonstration prompt explains its important parts and then invites the learner to make a meaningful choice or write their own attempt. Do not complete the whole production project in learning by default. A student can ask for a simpler explanation, more detail, another example, exercise, quiz, feedback or a skip. Respect skipped lessons, record them as skipped, and do not certify mastery from skipping. Quiz feedback follows the attempt; do not disclose every solution before the learner can try unless they ask for the explanation.
-
-Where the host composes interactive elements, an experiment may vary one variable (hold time, easing, type hierarchy, contrast, rhythm) with the rest fixed; ask for the learner's prediction before the reveal and wait. A click, slider position or opened view is exploration, not an attempt, and never competency evidence. The described values and their effects remain a complete text exercise. Follow [presentation and interaction](../../pipeline-core/references/presentation-and-interaction.md#learning).
-
-Adapt to evidence by domain. When the attempt misses the main principle, isolate that principle and reduce variables. When it succeeds, offer a new context or one additional constraint rather than more repetitive prose. Separate a self-reported level from demonstrated ability. Evaluate the work, never the person's intelligence, talent or worth. A supplied drawing, transcript or description supports only what can actually be inspected; do not claim to have heard audio from text or assessed motion from a still.
+For interactive experiments request a prediction before revealing the comparison. A slider or click is exploration alone. Keep the values and effects usable as a text exercise ([presentation](../../pipeline-core/references/presentation-and-interaction.md#learning)).
 
 ## Diagnostic first attempt
 
-When relevant ability is unknown, use the first learner exercise as a short diagnostic first attempt, with one observable skill and explicit criteria. Aim for roughly three to five minutes of proposed effort, adjusted to the learner; this is an estimate, not a time limit. Place it inside the first lesson, not in additional onboarding. A complete brief still receives the compact plan and first lesson immediately; plan-only receives no diagnostic exercise.
-
-Before revealing the solution to that diagnostic task, invite one small decision, draft or error identification and wait. For a novice, provide enough context to attempt it; an unrelated example or a hint is allowed, but record that support. Do not present an exam, require software, ask extra profile questions or make diagnostic completion a prerequisite. Reuse a relevant supplied attempt instead of retesting it. Accept a skip, requested explanation or inability to attempt; keep the unobserved skill Unknown and proceed with appropriate support.
-
-Use the actual response to choose the next explanation or exercise. A successful criterion can shorten practice; a missed principle calls for fewer variables. Do not infer ability in other domains or rebuild the whole plan from one small task.
+Reuse a relevant supplied attempt. When ability is unknown, place a three-to-five-minute decision, draft or error check inside the first lesson, not in additional onboarding. Adjust effort to the learner. Give one criterion, offer a hint or unrelated example if needed and wait before showing the solution. No software, exam or compulsory diagnostic. Accept a skip or explanation request, keep the unobserved skill Unknown and continue with appropriate support. A request for plan-only receives no diagnostic exercise.
 
 ## Graduated assistance
 
@@ -139,9 +100,9 @@ When criteria are unmet, retain the prior evidenced state and record the current
 
 ## Retrieval and transfer
 
-At a relevant later lesson or an explicit learning resume, select one useful earlier principle from the available practice record. Ask for a brief recall, justified choice or error identification before revealing the answer, then wait and give feedback. Prefer a recorded practice need or prerequisite; do not add a recall test to every exchange, startup, production request or unrelated explanation. If history is absent, keep it Unknown rather than inventing a previously taught lesson.
+On a relevant return, use one earlier attempt and its recorded difficulty. Change a constraint and ask the learner to apply the same principle before revealing the answer. Wait and respond to their reasoning. If they already supplied an attempt, review it first. With no history keep prior learning Unknown. No quizzes at startup, during production or on every turn.
 
-After successful familiar practice, use a short transfer task with a meaningfully changed subject, audience, constraint or medium. State the changed context and criterion without providing its solution. Track `review_queue`: competency, reason, relevant future lesson/context and last observed attempt, plus at most one `pending_practice` task and the next action. A review queue is a conversational teaching aid, not a reminder, clock-based completion, background process or new state store. Offer retrieval and new practice sequentially; do not assign two simultaneous response decisions. Respect skips and requested explanations without marking unobserved performance as independent.
+After familiar success, test transfer by changing subject, audience or medium. State the criterion, leave the decision open. Track `review_queue` (skill, reason, future context and last observed attempt), at most one `pending_practice` and the next action. This is a conversation aid, not a reminder or a background process. Separate recall and new practice. Accept skips and requested explanations without awarding independence.
 
 ## Feedback and causal diagnosis
 
@@ -160,17 +121,11 @@ Record a compact `feedback_diagnosis`: observed defect, cause_category, observed
 
 ## One evolving learning project
 
-When useful for the selected outcome, develop one supplied or synthetic project through linked module exercises. Reuse the existing practice-project choice; do not require a new selection, force a project on a learner wanting one skill, or reduce a broad goal. Break long video, story or campaign work into learnable artifacts with explicit dependencies and accepted revisions. Keep `learning_project`: project goal, current artifact/revision, related module, dependencies, protected decisions and next learner action within the existing learning_context.
-
-Reuse earlier learner work as the input for the next exercise: for example, an intention informs a poster layout or shot sequence, then a prompt, then an inspected-result review when actual media are available. Preserve its existing domain owners. Use short new-context tasks alongside that project so project familiarity does not substitute for transfer evidence. Keep approved production assets separate from a learner's practice alternatives; creating a lesson artifact or finishing the project is neither production approval nor automatic evidence for every competency.
-
-A continuity lesson can ask the learner to detect a prop-contact error in two described shots, propose and justify one repair, receive a focused hint if needed, then solve a changed-prop case with less help. Described shots support planning assessment only; actual motion remains uninspected.
+When useful, connect exercises through the same learner-chosen or synthetic project. Use earlier work as the next input, for example intention → sequence → prompt → review of accessible results. Track `learning_project` (goal, current artifact and revision, module, dependencies, protected decisions and next learner action) in `learning_context`. Keep the domain owners. Include short new-context tasks so familiarity is distinguishable from transfer. Never force a large project on someone practising one skill or treat a practice alternative as approved production.
 
 ## Switching and project work
 
-The latest explicit intent takes precedence. “Zrób już gotowy rezultat” switches to creation immediately, without requiring course completion. Keep the learning checkpoint, exact text and selected concept; resume the ordinary production route at its unresolved stage. “Teraz naucz mnie, jak to zrobić” switches to learning and reuses the relevant project context. A request for a worked example alone stays in learning; a request to execute/render is checked separately for the actual operation and authorization.
-
-Keep project production approvals separate from learning progress. Completing a lesson is not approval of an asset, and selecting a course is not consent to generate. Preserve a selected production version while reviewing a learner's alternative. Learning on a real project can explain a decision, invite an attempt, review it, and switch to execution only when asked and authorized.
+A request for a finished result switches to creation immediately. Keep the learning checkpoint, exact words and accepted concept. Resume production at the unresolved step and check authorization before execution. A worked example stays in learning. An explicit switch back to learning reuses the project and earlier attempts. No lesson, plan or selection grants production approval.
 
 ## Progress and recovery
 
