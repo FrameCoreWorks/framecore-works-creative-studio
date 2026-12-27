@@ -33,6 +33,16 @@ test('grouped-menu example remains outside single-question learning onboarding',
   assert.ok(codes(root).includes('LEARNING_INSTRUCTION'));
 }));
 
+test('locked-picture cue practice starts with sound, without a production handoff', () => {
+  const domain = JSON.parse(read(domainMap)).domains.find(d => d.id === 'audio_music');
+  assert.match(domain.support_boundary, /picture is locked.*audio-production-director/);
+  const owner = read(domain.sources.find(p => p.includes('/audio-production-director/')));
+  const exercise = owner.split('**Paper cue exercise.**')[1]?.split('\n\n')[0];
+  assert.match(exercise, /marked onset.*first audible sound.*recognition/);
+  assert.match(exercise, /one cue.*prediction/);
+  assert.ok(owner.indexOf(exercise) < owner.indexOf('production-task-packet.md'));
+});
+
 test('a standalone progress card retains the unfinished onboarding state', () => {
   for (const phrase of ['onboarding_context', 'known/unknown/skipped answers', 'questions asked', 'six-question limit', 'at most one pending question', 'displayed token-to-option mapping', 'Remove answered/skipped/replaced pending questions']) fixture(root => {
     edit(root, 'skills/workflow-orchestrator/assets/learning-progress.template.md', text => text.replace(phrase, 'removed'));
@@ -92,6 +102,21 @@ test('orchestrator and shared intake cannot bypass the creative pace transition'
   const start = loadEffectiveEvals(source).cases.find(c => c.id === 'LM01');
   assert.deepEqual(start.follow_up_sequences.map(item => item.id), ['creative_quick', 'creative_deep', 'learning', 'direct_brief', 'skill_search', 'invalid_startup_choice', 'motion_area', 'motion_learning']);
   assert.ok(start.follow_up_sequences.every(item => item.execution_status === 'not_run'));
+});
+
+test('planned startup checks and follow-up messages use the welcome the learner saw', () => {
+  const welcome = read('skills/workflow-orchestrator/assets/startup-welcome.pl.md');
+  const menu = [...welcome.matchAll(/^(\d+)\. \*\*(.+?)\*\*/gm)].map(([, token, label]) => ({token, label}));
+  const cases = loadEffectiveEvals(source).cases;
+  const start = cases.find(c => c.id === 'LM01');
+  const firstReply = id => start.follow_up_sequences.find(s => s.id === id).user_messages[0];
+  assert.equal(firstReply('learning'), menu.find(m => m.label === 'Tryb nauki').token);
+  assert.equal(firstReply('skill_search'), menu.find(m => m.label.startsWith('Szukasz')).token);
+  assert.ok(!menu.some(m => m.token === firstReply('invalid_startup_choice')));
+  for (const id of ['S01', 'LM01']) {
+    const checks = cases.find(c => c.id === id).checks.join(' ');
+    for (const {token, label} of menu) assert.ok(checks.includes(token + '. ' + label), id + ': ' + label);
+  }
 });
 
 test('the complete startup excerpt is available before general review instructions', () => {
@@ -328,4 +353,23 @@ test('new teaching scenarios preserve no-execution and unexecuted-outcome contra
     editJSON(root, casesPath, suite => suite.cases.find(c => c.id === 'LM20').execution_status = 'passed');
     assert.ok(codes(root).includes('LEARNING_EVAL'));
   });
+});
+
+test('quick learning begins with making or reviewing one thing and returns to that attempt', () => {
+  const lesson = read(method);
+  const first = lesson.slice(0, lesson.indexOf('## Onboarding'));
+  assert.match(first, /first two sentences/);
+  assert.match(first, /supplied (?:draft|work)/);
+  assert.match(lesson.split('## Onboarding')[1].split('## Personal plan')[0], /make.*on your own/i);
+  assert.match(lesson.split('## Retrieval and transfer')[1], /earlier attempt/);
+  assert.equal(lesson.match(/\]\(#onboarding\)/g).length, 1);
+});
+
+test('the editing lesson offers paper timing and separates caption and animation tools', () => {
+  const domain = JSON.parse(read(domainMap)).domains.find(d => d.id === 'editing_motion');
+  assert.ok(domain.owners.includes('storyboard-sequence-architect'));
+  assert.ok(domain.sources.includes('skills/pipeline-core/references/companion-routing.md'));
+  assert.match(domain.support_boundary, /FrameCut.*captions/);
+  assert.match(domain.exercise_with_render, /FrameMotion/);
+  assert.ok(domain.exercise_no_render.includes('paper'));
 });

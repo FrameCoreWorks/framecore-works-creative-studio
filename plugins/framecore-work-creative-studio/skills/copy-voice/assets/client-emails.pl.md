@@ -2,16 +2,18 @@
 
 Short emails for each step of a client project. Fill the braces, keep one form of address (Ty or Pan/Pani) for the whole thread, check with `pl_copy_check.py`, and never promise what the offer does not say. Signatures, terms and prices are the user's.
 
-## 1. Pytania przed ofertą
+## 1. Doprecyzowanie zapytania
 
-Temat: {Projekt}: kilka pytań przed wyceną
+Temat: {Projekt} — {co chcemy ustalić}
 
 Dzień dobry {imię},
-dziękuję za wiadomość. Żeby przygotować dokładną ofertę, potrzebuję kilku informacji. Wystarczą krótkie odpowiedzi w treści maila lub w załączonym briefie:
-1. {najważniejsze otwarte pytanie}
-2. {drugie}
-3. {trzecie}
-Odpowiem ofertą w ciągu {X} dni roboczych od otrzymania odpowiedzi.
+dziękuję za wiadomość w sprawie {określenie z wiadomości klienta}.
+
+Co już wiadomo o {temat zapytania} i w czym możemy Państwu pomóc?
+{Jeśli cel jest niejasny, zapytaj, kto ma co zrobić i kiedy.}
+{Jeśli padł termin, zapytaj, co odbiorca chce do tego czasu zobaczyć i o czym będzie decydować.}
+
+{Zostaw tylko pytania bez odpowiedzi. Usuń przykłady, które zakładają konkretne miejsce, format lub materiał. Termin odpowiedzi podaj tylko wtedy, gdy został uzgodniony.}
 {podpis}
 
 ## 2. Oferta
@@ -26,11 +28,22 @@ Chętnie odpowiem na pytania.
 
 ## 3. Prezentacja koncepcji
 
+### Jedna koncepcja
+
+Temat: {Projekt} — {koncepcja}
+
+Dzień dobry {imię},
+przesyłam koncepcję „{nazwa}” pokazaną {gdzie}. {Jedno zdanie o tym, jak pomysł realizuje cel.}
+{Pytanie z prezentacji. Tylko jedna kwestia do rozstrzygnięcia.} {Jeśli ustalono termin odpowiedzi, podaj go.}
+{podpis}
+
+### Warianty
+
 Temat: {Projekt}: kierunki do wyboru
 
 Dzień dobry {imię},
-przesyłam {dwa / trzy} kierunki. Każdy pokazuję w miejscu, w którym będzie użyty. Moja rekomendacja: {kierunek}, bo {powód}.
-Proszę o odpowiedź jednym numerem (1, 2, 3 lub 4 z opisem zmiany) do {data}, żeby utrzymać termin {data}.
+przesyłam propozycje. Każdą pokazuję w miejscu, w którym będzie użyty. Moja rekomendacja: {kierunek}, bo {powód}.
+Proszę o numer wybranego kierunku z prezentacji. Jeśli potrzebna jest zmiana, proszę dopisać przy numerze, co mamy poprawić. {Jeśli ustalono termin odpowiedzi, podaj go.}
 {podpis}
 
 ## 4. Podsumowanie uwag przed rundą poprawek

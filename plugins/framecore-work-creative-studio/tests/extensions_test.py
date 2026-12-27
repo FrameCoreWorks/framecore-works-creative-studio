@@ -161,6 +161,37 @@ class Registry(unittest.TestCase):
             self.assertNotIn(gone, section)
         self.assertIn("installation guides' last step enters this setup", section)
 
+    def test_mixed_film_keeps_its_editor_and_allows_the_registered_sound_fallback(self):
+        root = PLUGIN / 'skills'
+        entry = (root / 'workflow-orchestrator/SKILL.md').read_text()
+        menus = (root / 'workflow-orchestrator/references/startup-and-creative-menus.md').read_text()
+        policy = (root / 'pipeline-core/references/studio-integration-policy.md').read_text()
+        routing = (root / 'pipeline-core/references/companion-routing.md').read_text()
+        registry = json.loads((root / 'pipeline-core/assets/companion-registry.json').read_text())
+        self.assertIn('FrameCut answer (`3`', entry)
+        self.assertIn('`3` means FrameCut', menus)
+        self.assertNotIn('Menu option 5 is additional', policy)
+        self.assertIn('references/companion-routing.md', entry)
+        self.assertIn('FrameCut owns the master timeline', routing)
+        sourcing = (root / 'pipeline-core/references/open-assets-native-routing.md').read_text()
+        self.assertIn('FrameCut owns the master timeline', sourcing)
+        boundaries = (root / 'workflow-orchestrator/references/routing-boundaries.md').read_text()
+        self.assertNotIn('its sound design or mixing to Motion Graphics', boundaries)
+        self.assertIn('FrameCut keeps the final mix', boundaries)
+        self.assertIn('Studio keeps final review and delivery', policy)
+        self.assertNotIn('master edit, mix and delivery', policy)
+        self.assertNotIn('Studio retains the brief and timeline', routing)
+        self.assertNotIn('mixing for a supplied film with code execution belongs to Motion Graphics', policy)
+        for provider in ('toolbox', 'framemotion'):
+            self.assertIn('earshot', registry['companions'][provider]['capabilities'])
+        audio = (root / 'audio-production-director/SKILL.md').read_text()
+        for text in (policy, routing, audio):
+            self.assertNotIn('the one Earshot route', text)
+            self.assertNotIn('only through the capability', text)
+            self.assertNotIn('only as the capability', text)
+            self.assertNotIn('There is no other Earshot route', text)
+        self.assertIn('FrameMotion', routing.split('## Sound through Toolbox')[1])
+
     def test_one_earshot_route_and_superpowers_for_its_code(self):
         # Owner request 2026-10-23: one current Earshot description, routed with Superpowers and Studio.
         sp = (PLUGIN / 'skills/pipeline-core/references/superpowers-native-routing.md').read_text()
@@ -531,6 +562,20 @@ class Registry(unittest.TestCase):
                        'for that step only', 'loads in a new one'):
             self.assertIn(needle, section)
         self.assertIn('(#installed-catalog-entries)', routing)
+
+    def test_offline_asset_request_stops_before_provider_setup(self):
+        root = PLUGIN / 'skills'
+        routing = (root / 'pipeline-core/references/open-assets-native-routing.md').read_text()
+        curator = (root / 'reference-pack-curator/SKILL.md').read_text()
+        self.assertIn('status --brief --host', routing)
+        self.assertIn('`status` rejects `--model`', routing)
+        for text in (routing, curator):
+            self.assertIn('known offline', text)
+            self.assertLess(text.index('known offline'), text.index('`reach`'))
+        self.assertIn('saved item page', routing)
+        self.assertIn('file fingerprint', routing)
+        self.assertIn('SHA-256', routing)
+        self.assertIn('`.asset.json`', routing)
 
     def test_open_assets_checks_the_network_before_searching(self):
         # Real use 2026-10-30: in a Claude Code cloud thread the default network policy blocked every provider host.

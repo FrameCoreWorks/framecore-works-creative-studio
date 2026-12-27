@@ -18,7 +18,7 @@ Use this only when the user asks for a handoff or portable brief. If they provid
 - Work mode / pace: Quick / Deep / user-defined / changed during project:
 - interaction_mode: learning / creation / undecided:
 - entry_context: current stage, known choices, and only unresolved pending_choice_groups with the exact displayed token-to-option mapping; answered, skipped or replaced menus remain history:
-- companion_setup: optional; one record per companion (superpowers, open-assets, toolbox): choice (not_offered | offered | accepted | deferred | declined), availability (unknown | absent | readable | unreadable), observed host/catalog, version and skill-read evidence, actual persistence scope. Availability is rechecked in a new host; retain an explicit decline/defer without claiming account-wide memory. Missing old fields stay unknown.
+- companion_setup: optional, separately for superpowers, open-assets, toolbox, framemotion and framecut. Keep choice (not_offered | offered | accepted | deferred | declined), setup or task scope, availability (unknown | absent | readable | unreadable), host/catalog, version, skill-read evidence and actual persistence scope. Preserve refusals, track a later task-specific offer separately and recheck availability on this host. Missing fields stay unknown. No account-wide memory or installation consent follows.
 - superpowers_support: optional; decision, studio_owner, trigger, selected_skills, support_status (not_applicable | unavailable | loaded | applied), artifact_revision, acceptance_criteria, evidence, next_owner. A read proves loaded, not applied; refresh affected evidence after revision changes. This is part of the same Project State, never a second QA loop.
 - learning_context: known onboarding answers, at most one pending question and its exact displayed token mapping, plan revision, current module/lesson, reviewed or self-reported progress, and next action; retain optional diagnostic_attempt, competency_evidence, assistance_used, review_queue, one pending_practice, feedback_diagnosis and learning_project with evidence origins; missing older fields stay Unknown; include the [progress card](learning-progress.template.md) when learning is active or paused:
 - campaign_context: optional; audit/strategy/claim revisions, objective and priority offer, selected direction, asset IDs/dependencies, measurement plan, one pending question, blockers and next action; retain evidence origins and actual file access, with missing older fields Unknown. Use the [campaign strategy pack](../../ecommerce-campaign-strategy-director/templates/ecommerce-campaign-strategy-pack.md) as a view of this same state.
@@ -37,6 +37,10 @@ For each item record a stable alias, role, version, actual availability in the d
 - Missing attachments, inaccessible files or links:
 
 ## Production state
+
+- companion_tasks: optional, per Toolbox, Open Assets, FrameMotion or FrameCut task. Keep task_id, resume_of, project and passport revision, provider plugin/capability/operation, status, readiness, warnings, unexecuted_checks and intake ledger (portable aliases for output paths, SHA-256, ledger_entry.placeable, `not_reviewed` until inspected). Check the current revision, rights and fit before use.
+- framecut_context: optional, editorial revision, stage, board revision and receipt/hash, covered deliverables, pending feedback, exact approval tied to that board, active job ID, request, project hash, last observed status and next action. Recheck job-status before retrying. A creative change needs a revised board.
+- Project passport revision and path only if accessible here. Otherwise include the agreed values in this handoff. Never transfer private absolute paths.
 
 - Story/sequence and shot IDs:
 - Timing basis: measured, user-estimated, proposed or unknown:

@@ -198,6 +198,38 @@ class Intake(unittest.TestCase):
         path.write_text(json.dumps(doc))
         return path
 
+    def test_project_views_keep_the_same_companion_choices_and_edit_checkpoint(self):
+        skills = PLUGIN / 'skills'
+        views = ['pipeline-core/assets/project-state.md', 'pipeline-core/templates/project-state.md',
+                 'workflow-orchestrator/assets/cross-host-handoff.template.md']
+        for name in views:
+            text = (skills / name).read_text()
+            if name.startswith('pipeline-core/'):
+                self.assertIn('verified output paths', text)
+            else:
+                self.assertIn('portable aliases', text)
+            for field, terms in [('companion_setup', ('superpowers', 'open-assets', 'toolbox', 'framemotion', 'framecut', 'declined')),
+                                 ('companion_tasks', ('task_id', 'resume_of', 'placeable', 'not_reviewed', 'revision')),
+                                 ('framecut_context', ('board revision', 'approval', 'job ID', 'project hash'))]:
+                row = next((line for line in text.splitlines() if line.startswith('- ' + field + ':')), '')
+                for term in terms:
+                    with self.subTest(view=name, field=field, term=term):
+                        self.assertIn(term, row)
+
+    def test_revised_cue_cannot_reuse_the_previous_receipt(self):
+        # v1 responses carry task_id but do not repeat the parameters of a cue.
+        routing = (PLUGIN / 'skills/pipeline-core/references/companion-routing.md').read_text()
+        template = routing.split('- `task_id`: `')[1].split('`')[0]
+        ids = [template.replace('<project>', 'film').replace('<item>', 'cue').replace('<revision>', str(i))
+               for i in (7, 8)]
+        result, _ = self.result(task_id=ids[0])
+        for revision, expected in [(7, 0), (8, 1)]:
+            request = self.request(task_id=ids[revision - 7], parameters={'cue_frame': revision * 10})
+            code, out, _ = run('check', str(result), '--request', str(request), '--json')
+            self.assertEqual(code, expected, out)
+            if revision == 8:
+                self.assertEqual(json.loads(out)['errors'][0]['code'], 'TASK_MISMATCH')
+
     def test_a_result_must_answer_the_request_it_is_checked_against(self):
         # 2026-11-04 audit ORCH-01: another task's or operation's result passed with placeable true.
         path, doc = self.result()

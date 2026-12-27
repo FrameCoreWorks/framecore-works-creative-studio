@@ -241,7 +241,8 @@ def to_passport(kit, kit_path, target, title='', language=''):
                    'sound.direction': '; '.join(filter(None, [dna.get('sound')] + heard)),
                    'subject.name': k.get('name'), 'subject.already_used': [u['idea'] for u in dna.get('used', [])],
                    'subject.portrait': [{'line': dna[f], 'source': f'brand kit, {f}'} for f in ('essence', 'audience', 'difference', 'belief') if f in dna]})
-    if target.exists():
+    create = not target.exists()
+    if not create:
         doc = passport.load(target)
     else:
         doc = {'schema': passport.SCHEMA, 'revision': 0, 'project': {'title': title or k.get('name', ''), **({'language': language} if language else {})}}
@@ -261,7 +262,7 @@ def to_passport(kit, kit_path, target, title='', language=''):
         elif node != value:
             kept.append(where)
     if filled:
-        passport.save(target, doc)
+        passport.save(target, doc, create=create)
     return target, filled, kept, skipped
 
 

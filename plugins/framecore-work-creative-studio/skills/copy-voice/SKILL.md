@@ -35,7 +35,7 @@ Keep wording selection separate from typography feasibility and claim evidence.
 Use the existing Human Voice review before locking newly written copy; later
 polish must not silently change selected words.
 
-For emails to a client at each project step, use the client email kit in the client's language ([English](assets/client-emails.en.md), [Polish](assets/client-emails.pl.md)); translate from the English one for another language.
+For a client reply, use the [current conversation step](../pipeline-core/references/client-projects.md#conversation) and only the matching part of the client email kit in the client's language ([English](assets/client-emails.en.md), [Polish](assets/client-emails.pl.md)); translate from the English one for another language.
 
 ## Polish copy and channel limits
 

@@ -8,7 +8,7 @@
 
 ## Directions
 
-Two or three directions that solve the task differently. Each one gets the same structure, so the client compares ideas, not formats.
+Keep the requested directions and their order. For a single selected concept, show just that one and ask for the decision still open. For alternatives, use the same structure for each. Remove unused sections and their reply options together.
 
 ### 1. {Name}
 
@@ -32,11 +32,18 @@ Two or three directions that solve the task differently. Each one gets the same 
 
 ## Decision needed
 
-Reply with one number:
+{One concept only? Replace the choices below with the open decision and why it matters. For alternatives keep the original numbers.}
 
-1. {Direction 1} as shown
-2. {Direction 2} as shown
-3. {Direction 1 or 2} with a change: name it
-4. None yet: tell me what is missing
+Reply with the number shown beside your choice.
 
-{Revision rounds used so far: 0 of {N} included.}
+- **1** {Direction 1} as shown
+- **2** {Direction 2} as shown
+- **3** {Direction 3} as shown
+
+For a change, give the number and what to keep or change. If none fits, tell me what is missing.
+
+{If agreed, give the remaining revision rounds.}
+
+## Assumptions
+
+{Only unresolved dependencies that affect the choice and what changes if they fall through. Omit if empty.}

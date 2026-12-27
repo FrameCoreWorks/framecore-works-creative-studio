@@ -2,12 +2,16 @@
 
 For a user who sells creative work: turn a client's request into an offer the client can accept, with a price built from the user's own rates. Studio holds no prices: rates, VAT status, typical packages and terms are the user's and are asked for, or reused from their own project notes or [brand kit](../../pipeline-core/references/brand-kit.md), never invented.
 
-## Steps
+## Price question or changed scope
+
+For a quick decision, start with the known minimum (all supplied hours at the user's rate plus direct costs) and what the cap leaves for missing costs, on the same price basis. Keep private arithmetic separate from client wording. A preliminary estimate needs no guessed tax status. If scope changes, recount versions, hours and costs from scratch, keeping unchanged items. Show what can fit by protecting the client's priority and naming a concrete trade. Mark any unconfirmed saving as a condition before the user sends it.
+
+## Steps for a formal offer
 
 1. **Intake.** Send or fill in the [client intake](../assets/client-intake.pl.md) ([English](../assets/client-intake.en.md)); only the questions the request leaves open. Record the answers in the Brief Contract with its commercial fields (below).
 2. **Scope.** Name the deliverables (format, sizes, versions, languages), what is not included, the revision rounds included, the timeline from the client's materials and approvals, and who approves.
 3. **Packages.** Offer two or three packages when the client's goal allows a real choice (for example the logo alone; the logo with a brand card; the logo, brand card and launch materials). Each package differs in outcome, not only in quantity. One package is right when the request is precise.
-4. **Price.** Fill in a quote spec (`python3 ../scripts/quote_calc.py --example`) with the user's rates or fixed prices, their VAT rate or exemption basis, the discount if any, the advance and payment term, and the validity date. Run `quote_calc.py spec.json --markdown offer.md`. Without code execution, compute line by line and show the arithmetic.
+4. **Price.** Fill in a quote spec (`python3 ../scripts/quote_calc.py --example`) with the user's rates or fixed prices, their VAT rate or exemption basis, the discount if any, the advance and payment term, and the validity date. Replace example terms with the user's own. Omit unknown terms, including revision counts (zero is a commitment). Resolve conflicting or missing VAT inputs with the user before running `python3 ../scripts/quote_calc.py spec.json --markdown offer.md`. Without code execution, compute line by line and show the arithmetic.
 5. **Rights.** State the licence or transfer of rights per package in plain words with the fields of use (below). Mark it for the user's or their counsel's approval.
 6. **Deliver.** The offer document (Markdown, or the user's document tool), the spec, and a short email from the client email kit in the client's language ([English](../../copy-voice/assets/client-emails.en.md), [Polish](../../copy-voice/assets/client-emails.pl.md)). Keep the user's own terms where they have them.
 
