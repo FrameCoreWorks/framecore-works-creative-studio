@@ -128,7 +128,9 @@ def check_image(r, model):
         warnings.append('avoid stays out of the image prompt: rephrase or use a verified exclusion field')
     errors.extend(check_references(r.get('references') or [], image=True))
     edit = r.get('edit')
-    if edit is not None and not (isinstance(edit, dict) and has_words(edit.get('change'))):
+    mode = (r.get('target') or {}).get('mode')
+    wants_edit = edit is not None or (isinstance(mode, str) and mode.strip().lower() == 'edit')
+    if wants_edit and not (isinstance(edit, dict) and has_words(edit.get('change'))):
         errors.append('edit needs "change": the target and what changes')
     elif edit and len(text_of(edit.get('preserve'))) > 300:
         warnings.append('the preserve text is long: a detailed description of what must stay tends to make it drift; keep a short blanket clause')
@@ -311,7 +313,7 @@ def compile_ideogram(r):
     out = {'high_level_description': summary}
     if sd:
         out['style_description'] = sd
-    fallback = 'As in the source except for the requested change' if r.get('edit') else 'plain background'
+    fallback = 'As in the source except for the requested change' if r.get('edit') else r['summary']
     out['compositional_deconstruction'] = {'background': text_of(r.get('background')) or fallback, 'elements': elements}
     return json.dumps(out, ensure_ascii=False, indent=2)
 

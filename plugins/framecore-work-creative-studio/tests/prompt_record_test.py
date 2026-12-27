@@ -102,6 +102,25 @@ class ImageRecords(unittest.TestCase):
                 self.r['edit'] = edit
                 self.assertTrue(any('change' in e for e in pr.check(self.r)[0]))
 
+    def test_a_declared_edit_needs_a_change_even_when_edit_is_absent(self):
+        self.r['target']['mode'] = 'edit'
+        for target in ('prose', 'flux2', 'ideogram'):
+            with self.subTest(target=target):
+                self.assertTrue(any('change' in e for e in pr.check(self.r, target)[0]))
+                self.assertTrue(pr.check(dict(self.r, edit=None), target)[0])
+                changed = dict(self.r, edit=dict(change='Move the concert to the left bank'))
+                self.assertFalse(pr.check(changed, target)[0])
+        self.r['target']['mode'] = 'generate'
+        self.assertFalse(pr.check(dict(self.r, edit=None))[0])
+
+    def test_an_omitted_background_cannot_erase_the_described_setting(self):
+        record = dict(kind='image', summary='A moon in a black, crowded sky.')
+        caption = json.loads(pr.compile_ideogram(record))
+        self.assertIn('black, crowded sky', caption['compositional_deconstruction']['background'])
+        record['background'] = 'An open observatory dome'
+        caption = json.loads(pr.compile_ideogram(record))
+        self.assertEqual(caption['compositional_deconstruction']['background'], record['background'])
+
     def test_a_source_cannot_implicitly_steal_another_input_label(self):
         for second in (dict(label='Image 1'), dict(label=' Image 1 '), dict(index=1),
                        dict(label=True), dict(index=False), dict(index=0), dict(label='   ')):
