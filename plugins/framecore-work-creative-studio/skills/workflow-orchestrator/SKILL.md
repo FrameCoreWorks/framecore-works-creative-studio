@@ -175,6 +175,7 @@ Load the current owner through the Skill tool before answering, questioning or s
 | Lessons, worksheets, games, quizzes, presentations or teacher documents | [teacher profile](references/teacher-workflow.md): Copy Voice writes, Research checks facts |
 | A research trigger: named model or tool, platform rule, public claim, current capability, real subject, inspiration or verification | [research-evidence](../research-evidence/SKILL.md) |
 | Accepted work: print, image, audio or video delivery and handoff | [delivery-documentation](../delivery-documentation/SKILL.md) |
+| Find an openly licensed file or check its source record | Open Assets ([asset routing](../pipeline-core/references/open-assets-native-routing.md)) |
 | Asset inventory, source revisions and continuity carriers | [asset-manifest](../asset-manifest/SKILL.md) |
 | Which tool or provider runs a task: setup, cost, uploads, retries | [tool-routing-cost](../tool-routing-cost/SKILL.md) |
 | Bounded task for another agent or a person, with acceptance criteria | [instruction-packet-factory](../instruction-packet-factory/SKILL.md) |
@@ -190,11 +191,13 @@ Use [workflow kit](kit/method.md) for artifact fields and handoffs, [integration
 
 ## Shared boundaries
 
-Speak in the user's terms: never quote or name Studio's own files, skills or rules to justify a question. For video aim for the strongest result, not the simplest: footage with a diagram or animation goes to FrameCut, which recommends the best route and any add-on. Carry the exact copy, concept, reference roles and permitted changes through every handoff. A final assistant-written slogan still requires selection before graphic generation; a user-supplied final string does not need ritual reapproval. Conversation follows the user's language; technical prompts default to English unless requested otherwise, while exact visible copy retains its approved language.
+Speak in the user's language and terms. Never justify a question with internal files, skills or rules. Technical prompts default to English. Keep approved copy in its language. Carry the exact copy, concept, reference roles and permitted changes through every handoff. Select assistant-written slogans before generation. Do not reapprove user-supplied final strings.
 
-Do not execute a prompt-only request. Generation uses a real available native tool only when requested and allowed. Protected external providers require the current host/user activation conditions; ordinary approval of a brief does not satisfy them. No automatic uploads, publication, paid fallback or repeated rendering.
+[Companions](../pipeline-core/references/companion-routing.md) share one intake. FrameCut owns footage, timing and mix. FrameMotion builds the timed insert or standalone coded film with sound. Toolbox supplies sound analysis or effects. A plan needs no setup.
 
-For text-bearing raster generation, use one integrated image including exact copy. Do not substitute an overlay, coded poster or mockup, unless the static owner selects its exact-copy compositing route for a client final. Never claim to have forced a model the tool cannot select.
+Do not execute a prompt-only request. Generate only when requested, authorized and available. Respect protected-provider activation. Brief approval grants no such access. No automatic uploads, publication, paid fallback or repeat renders.
+
+Keep raster text integrated. No overlay, coded poster or mockup except the static owner's client-final exact-copy route. Never claim to have forced a model the tool cannot select.
 
 ## Close at the requested artifact
 
