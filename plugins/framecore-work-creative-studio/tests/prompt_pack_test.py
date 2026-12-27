@@ -21,6 +21,35 @@ def run(folder, pack, *extra):
 
 
 class Pack(unittest.TestCase):
+    def test_previous_version_cannot_add_an_unplanned_job_unnoticed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            plan = pathlib.Path(temp, 'plan.json')
+            plan.write_text(json.dumps({'shots': [dict(id='S1', start_s=0, end_s=3)]}))
+            pack = {'shots': [dict(id='S1', duration_s=3, prompt=PROMPT),
+                              dict(id='S2', duration_s=4, prompt='Old ending')]}
+            code, out, err = run(temp, pack, '--plan', plan)
+            self.assertEqual(code, 1, err)
+            self.assertEqual(json.loads(out)['findings'], ['S2: prompt without a planned shot'])
+
+    def test_ambiguous_names_cannot_match_a_different_output_id(self):
+        shot = dict(id='S1', start_s=0, end_s=3)
+        row = dict(id='S1', duration_s=3, prompt=PROMPT)
+        for change in (dict(id='S1 '), dict(id='unknown'),
+                       dict(required_refs=['cap', 'cap'], bound_refs=['cap'])):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as temp:
+                plan = pathlib.Path(temp, 'plan.json')
+                plan.write_text(json.dumps({'shots': [dict(shot, **change)]}))
+                code, _, err = run(temp, {'shots': [row]}, '--plan', plan)
+                self.assertEqual(code, 2, err)
+                self.assertNotIn('Traceback', err)
+        for sid in (' S1', ['S1'], 'unverified'):
+            with self.subTest(sid=sid), tempfile.TemporaryDirectory() as temp:
+                plan = pathlib.Path(temp, 'plan.json')
+                plan.write_text(json.dumps({'shots': [shot]}))
+                code, out, err = run(temp, {'shots': [dict(row, id=sid)]}, '--plan', plan)
+                self.assertEqual(code, 1, err)
+                self.assertIn('ID', out)
+
     def test_example_carries_each_unbound_reference_through_to_the_pack(self):
         plan = PLUGIN / 'skills/storyboard-sequence-architect/assets/shot-plan.example.json'
         shots = json.loads(plan.read_text(encoding='utf-8'))['shots']

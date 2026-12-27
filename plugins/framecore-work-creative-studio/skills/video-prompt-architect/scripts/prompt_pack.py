@@ -10,7 +10,7 @@ pack.json (reference paths are relative to it):
               "seed": 12, "notes": "..."}]}
 
 Findings: a repeated or missing shot ID, an empty prompt, a duration that is not positive, a reference file that does not
-exist, and with --plan missing or short durations, planned shots without prompts and unbound reference aliases.
+exist, and with --plan missing or short durations, unmatched jobs or shots and unbound reference aliases.
 In a Studio shot plan compare required_refs with bound_refs per shot. A path in the pack cannot prove which
 alias it supplies. Check the actual attachments separately. Plan IDs and intervals must be unambiguous. The Markdown
 holds each prompt in its own block exactly as written; the CSV and JSONL suit bulk tools. Nothing is sent to a
@@ -40,6 +40,11 @@ def finite(n):
     return type(n) is int or (type(n) is float and math.isfinite(n))
 
 
+def known_id(value):
+    return (isinstance(value, str) and value == value.strip()
+            and value.lower() not in ('', 'unknown', 'unverified'))
+
+
 def plan_lengths(path, findings):
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     shots = data.get('shots') if isinstance(data, dict) else None
@@ -48,8 +53,8 @@ def plan_lengths(path, findings):
     lengths = {}
     for i, shot in enumerate(shots, 1):
         sid = shot.get('id') if isinstance(shot, dict) else None
-        if not isinstance(sid, str) or not sid.strip() or sid.strip() in lengths:
-            raise InputError(f'plan shot {i}: missing or repeated shot ID')
+        if not known_id(sid) or sid in lengths:
+            raise InputError(f'plan shot {i}: use a known, unique shot ID without surrounding spaces')
         start, end = shot.get('start_s'), shot.get('end_s')
         if not finite(start) or not finite(end) or start < 0 or end <= start:
             raise InputError(f'{sid}: invalid plan interval, check start_s and end_s')
@@ -59,12 +64,14 @@ def plan_lengths(path, findings):
                     not isinstance(r, str) or r.strip().lower() in ('', 'unknown', 'unverified') for r in refs):
                 raise InputError(f'{sid}: plan {key} must list known reference aliases')
         required = shot.get('required_refs', [])
+        if len(set(required)) != len(required):
+            raise InputError(f'{sid}: required_refs repeats an alias')
         if shot.get('continuity_requirement') == 'strict' and not required:
             findings.append(f'{sid}: strict continuity needs a reference in required_refs')
         missing = [r for r in required if r not in shot.get('bound_refs', [])]
         if missing:
             findings.append(f'{sid}: unbound plan references: {", ".join(missing)}')
-        lengths[sid.strip()] = end - start
+        lengths[sid] = end - start
     return lengths
 
 
@@ -85,8 +92,11 @@ def main(argv=None):
         for i, shot in enumerate(shots, 1):
             if not isinstance(shot, dict):
                 raise InputError(f'shot {i} must be an object')
-            sid = str(shot.get('id') or '').strip()
-            if not sid or sid in seen:
+            sid = shot.get('id')
+            if not known_id(sid):
+                findings.append(f'shot {i}: use a known text ID without surrounding spaces')
+                sid = ''
+            elif sid in seen:
                 findings.append(f'shot {i}: ID missing or repeated ({sid or "none"})')
             seen.add(sid)
             for key in ('prompt', 'negative'):
@@ -109,6 +119,8 @@ def main(argv=None):
                     findings.append(f'{sid}: missing duration_s for a {need:.12g} s shot')
                 elif finite(duration) and duration > 0 and duration + 1e-9 < need:
                     findings.append(f'{sid}: {duration} s of video for a {need:.12g} s shot')
+            elif sid and plan:
+                findings.append(f'{sid}: prompt without a planned shot')
         for sid in plan:
             if sid and sid not in seen:
                 findings.append(f'{sid}: planned shot without a prompt')
