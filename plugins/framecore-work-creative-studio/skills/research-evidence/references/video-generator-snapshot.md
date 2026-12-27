@@ -58,6 +58,8 @@ App edit. “Edit @Video1. Replace the frayed pennant with the cloth pattern fro
 
 [First or first and last](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6.md) require adaptive ratio. For a 4–30 s edit use `reference_video`, explicit intent, `ratio` adaptive and `duration` -1. Set `omni_reference_task_type` to `edit` to validate early. Extension also needs a reference video and adaptive ratio. Name the direction. [Shot guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide.md) uses ordered roles and shots or times. [Runway-hosted 2.6](https://help.runwayml.com/hc/en-us/articles/58708917159315-Creating-videos-with-Seedance-2-6) has its own 15,000-character cap.
 
+The joint guide lists native prompts and sound in Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese and Korean. For an unlisted language, preserve the words and plan a recording if exact delivery matters.
+
 “Edit @Video 1. From 2 to 4 s, replace only the falling leaves with torn squares of newsprint. Match their paths. Keep the cyclist, curb, camera and bell unchanged.” Check duration before reusing the cut. Edits can lose about 0.4 s.
 
 [2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-0-prompt-guide.md) is a different route. 4–15 s, 9/3/3 inputs and 15 s per time-based type. Include a visual with audio.

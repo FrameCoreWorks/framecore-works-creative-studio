@@ -75,6 +75,8 @@ Check the camera waits for contact. For reference mode describe the person from 
 
 For [ModelArk](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6.md) use attachment order and name each role. The linked [2.5 prompt guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide.md) shows angle labels like `<Image 1>` and shot numbers or time ranges. The joint guide also shows `@Video 1`. Follow the active picker. No evidence of compulsory music or speech brackets here. Keep the [2.0 guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-0-prompt-guide.md) separate.
 
+Check the joint guide's native audio list before assigning dialogue. For an unlisted language such as Polish, time the beat to the approved line and keep a recording option. Avoid a visible speaking mouth if sync is uncertain.
+
 One 9 s job. Let the last shot prove the claim. Stay on the same side when cutting closer.
 
 ```text
