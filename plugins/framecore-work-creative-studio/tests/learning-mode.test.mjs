@@ -94,6 +94,21 @@ test('orchestrator and shared intake cannot bypass the creative pace transition'
   assert.ok(start.follow_up_sequences.every(item => item.execution_status === 'not_run'));
 });
 
+test('planned startup checks and follow-up messages use the welcome the learner saw', () => {
+  const welcome = read('skills/workflow-orchestrator/assets/startup-welcome.pl.md');
+  const menu = [...welcome.matchAll(/^(\d+)\. \*\*(.+?)\*\*/gm)].map(([, token, label]) => ({token, label}));
+  const cases = loadEffectiveEvals(source).cases;
+  const start = cases.find(c => c.id === 'LM01');
+  const firstReply = id => start.follow_up_sequences.find(s => s.id === id).user_messages[0];
+  assert.equal(firstReply('learning'), menu.find(m => m.label === 'Tryb nauki').token);
+  assert.equal(firstReply('skill_search'), menu.find(m => m.label.startsWith('Szukasz')).token);
+  assert.ok(!menu.some(m => m.token === firstReply('invalid_startup_choice')));
+  for (const id of ['S01', 'LM01']) {
+    const checks = cases.find(c => c.id === id).checks.join(' ');
+    for (const {token, label} of menu) assert.ok(checks.includes(token + '. ' + label), id + ': ' + label);
+  }
+});
+
 test('the complete startup excerpt is available before general review instructions', () => {
   const entry = read('skills/workflow-orchestrator/SKILL.md');
   const begin = '<!-- BEGIN CANONICAL STARTUP RESPONSE -->\n';
