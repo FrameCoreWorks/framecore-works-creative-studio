@@ -65,7 +65,7 @@ shot_contract:
   action:
   action_count: 1
   camera_move:
-  camera_move_count: 1
+  camera_move_count:
   setting:
   lighting:
   audio_or_dialogue:
@@ -77,11 +77,7 @@ heuristic_exceptions: []
 
 continuity:
   strict_locks: []
-  continuity_carriers:
-    - lock:
-      alias:
-      carrier_type:
-      state: actual
+  continuity_carriers: []
   approximate_risks: []
 
 rewrite_forward:
@@ -103,6 +99,8 @@ execution_evidence:
   inspected_by:
   acceptance_status: pending
 ```
+
+Count the moves the shot actually needs, zero for a locked camera. Add an entry to `continuity_carriers` only for a source approved and bound to this request. Give its `lock`, `alias`, `carrier_type` and `state: actual`. A required view still to be made belongs in the attachment plan with its missing binding recorded under `pending_carriers`. Keep execution blocked.
 
 Do not use empty sections to imply availability. Remove sections that do not
 apply, except for the core contract, target, prompt, references, continuity,

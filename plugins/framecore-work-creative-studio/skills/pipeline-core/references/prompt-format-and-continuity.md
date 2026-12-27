@@ -13,7 +13,7 @@ Before finalizing a generator-specific prompt, record:
 
 - `target_generator`: the named generator or `unresolved`
 - `task_mode`: text-to-image, image-to-image, edit, text-to-video,
-  image-to-video, extension, or native multishot
+  image-to-video, reference input, source-video edit, interpolation, extension or native multishot
 - `input_assets`: only the references, frames, clips, masks, or manifests attached
   to that exact request
 - `prompt_field_shape`: main prompt plus any fields the selected surface actually
@@ -46,18 +46,13 @@ to that request. Phrases such as `same character`, `same location`, `as before`,
 
 ### Strict Continuity Carriers
 
-Strict identity, product, location, wardrobe, prop, lighting, camera-side, action
-state, or screen-direction continuity needs a carrier attached to every affected
-request. Valid carriers are:
+For every strict property, identify the **actual approved input that carries it in this request**. Check whether the target can use it that way. The required property, the available binding and the observed match are three separate answers.
 
-- an approved reference image, board, character sheet, or product sheet
-- the exact chained frame required by an image-to-video route
-- a bound source clip or source image
-- verified native shared context in one multishot or extension job
+- For identity or product, bind the view that actually shows the relevant feature. Use a multi-view sheet as a reference only if the route supports its purpose. For an opening frame take a clean, approved [individual image](../../storyboard-board-architect/references/production-reference-sheets.md). A panel name, grid or verbal description cannot play that role.
+- For a source change, bind the source image or clip. For a continuation use the accepted outgoing frame, clip or verified native context. Keep a property reference separate from a start frame. If the target cannot take both, prepare a start image that already includes the required property and get it checked before use.
+- For a new series without pictures, write the requested standalone drafts now. Mark the first accepted view needed for later identity as a planned dependency. Bind that same master to each independent job. Add the latest accepted state for changes such as a wet coat where supported. An earlier dry portrait governs identity alone.
 
-Repeated prose and seeds can support approximate similarity, but they are not strict
-continuity carriers. If a required carrier is missing, either route upstream to
-create it and keep strict execution blocked until it exists. Change the requirement to `approximate` only after an explicit user-approved relaxation, with the expected drift recorded.
+Keep a strict requirement strict when a carrier is missing. Request the source and block only the dependent execution. Label the likely drift and use approximate matching only when requested or explicitly accepted. Repeated prose or a seed alone cannot secure a match.
 
 ## Standalone Prompt Rule
 
@@ -77,6 +72,6 @@ Review prompt packs for:
 - no invented negative-prompt field
 - one generation-unit classification per independent request
 - a named continuity carrier for every strict lock
-- approximate continuity clearly labeled when no strict carrier exists
+- blocked strict requests distinguished from agreed approximate continuity
 - standalone wording and manifest-valid asset aliases
 - no implied provider, upload, API, cost, or execution permission
