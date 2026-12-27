@@ -119,6 +119,19 @@ class PassportTest(unittest.TestCase):
         self.run_it('set', 'copy', '[]', code=2)
         self.run_it('add', 'copy', '{"text":"More"}')
 
+    def test_show_identifies_an_inherited_passport_without_leaking_the_local_root(self):
+        self.start()
+        child = self.dir / 'next-client'
+        child.mkdir()
+        out = self.run_it('show', cwd=child)
+        self.assertIn('../' + passport.NAME, out)
+        self.assertNotIn(str(self.dir), out)
+        self.run_it('--file', passport.NAME, 'init', '--title', 'New job', cwd=child)
+        out = self.run_it('show', cwd=child)
+        self.assertIn('New job', out)
+        self.assertNotIn('../', out)
+        self.assertEqual(self.doc()['revision'], 3)
+
     def test_user_lock_holds_in_both_directions(self):
         self.start()
         self.run_it('decide', 'Kierunek 2', '--about', 'idea', '--lock', 'idea', '--lock', 'look.colors')

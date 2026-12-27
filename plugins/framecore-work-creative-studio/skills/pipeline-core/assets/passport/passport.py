@@ -294,6 +294,9 @@ def main(argv=None):
             check_revision(doc, args.expect_revision)
         if args.command == 'show':
             print(show(doc))
+            if not args.file and path.parent != Path.cwd().resolve():
+                relative = Path(os.path.relpath(path, Path.cwd().resolve())).as_posix()
+                print(f'Inherited from {relative}. Check this is the same project before using it.')
         elif args.command == 'set':
             value = value_of(args.value)
             lock = guard(doc, args.where, args.user_said, value if isinstance(value, list) else None)
