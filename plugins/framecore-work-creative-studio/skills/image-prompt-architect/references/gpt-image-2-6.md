@@ -28,7 +28,9 @@ For an expired sequence, a missing state or a new masked repair, start a standar
 
 ## SVG
 
-Where enabled, set `output_format` to `svg` and `n` to 1 on generation or an edit from a raster. Omit streaming, partial images and output compression. `quality` controls the raster reference used to author the SVG. Decode `data[0].b64_json` to an SVG file. Check paths, marks and type with the intended fonts at final size. A freshly drawn logo cannot establish an exact match to the approved paths.
+With SVG access use `output_format` = `"svg"` and `n` = 1. For an edit supply PNG, JPEG or WebP. Omit streaming, partial images and `output_compression`. Leave `prompt_rewriter` out of generation.
+
+Check **SVG model selection** separately. If enabled, supply the available author ID in `svg.model` (`svg[model]` for multipart). Otherwise omit `svg`. The top-level `model` and `quality` control the reference image. Decode `data[0].b64_json` to a static SVG. Check paths and type with the intended fonts at final size. Keep original paths for an exact logo.
 
 ## Animated GIFs
 
