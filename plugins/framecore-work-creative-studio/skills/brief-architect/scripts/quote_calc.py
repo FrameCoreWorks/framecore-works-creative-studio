@@ -98,8 +98,10 @@ def validate(spec):
     vat = spec.get('vat')
     need(isinstance(vat, dict), problems, 'vat: give {"rate": 23} or {"exempt": true, "basis": "..."} (the user decides which applies)')
     if isinstance(vat, dict):
+        need(isinstance(vat.get('exempt', False), bool), problems, 'vat.exempt must be true or false')
         if vat.get('exempt'):
-            need(bool(str(vat.get('basis', '')).strip()), problems, 'vat.exempt needs the legal basis the user relies on, for example "art. 113 ust. 1 ustawy o VAT"')
+            need('rate' not in vat, problems, 'vat: choose either exemption or a rate')
+            need(isinstance(vat.get('basis'), str) and vat['basis'].strip(), problems, 'vat.exempt needs the legal basis the user relies on, for example "art. 113 ust. 1 ustawy o VAT"')
         else:
             need(numeric(vat.get('rate')) and 0 <= vat['rate'] <= 100, problems, 'vat.rate is a percentage from 0 to 100')
     need(spec.get('prices', 'net') in ('net', 'gross'), problems, 'prices is "net" or "gross"')
@@ -189,7 +191,7 @@ def price(spec):
         total_gross = sums[2]
         result.append({'name': package['name'], 'lines': lines, 'net': str(sums[0]), 'vat': str(sums[1]), 'gross': str(total_gross),
                        'advance': str(money(total_gross * advance)), 'after_acceptance': str(total_gross - money(total_gross * advance)),
-                       'revisions': package.get('revisions', 0), 'timeline_days': package.get('timeline_days'), 'licence': package.get('licence', ''),
+                       'revisions': package.get('revisions'), 'timeline_days': package.get('timeline_days'), 'licence': package.get('licence', ''),
                        'not_included': package.get('not_included', [])})
     extras = []
     for extra in spec.get('extras', []):
@@ -220,7 +222,9 @@ def markdown(spec, totals):
             out.append(f"| {line['name']} | {qty} | {fmt(line['unit_price'], cur, lang)} | {fmt(line['net'], cur, lang)} | {fmt(line['vat'], cur, lang)} | {fmt(line['gross'], cur, lang)} |")
         out.append(f"| **{t['total']}** | | | **{fmt(package['net'], cur, lang)}** | **{fmt(package['vat'], cur, lang)}** | **{fmt(package['gross'], cur, lang)}** |")
         out.append('')
-        facts = [f"- {t['revisions']}: {package['revisions']}"]
+        facts = []
+        if package['revisions'] is not None:
+            facts.append(f"- {t['revisions']}: {package['revisions']}")
         if spec.get('discount', {}).get('pct'):
             facts.insert(0, f"- {t['discount']}: {spec['discount']['pct']}% ({t['discount_note']})")
         if package['timeline_days']:
@@ -229,7 +233,8 @@ def markdown(spec, totals):
             facts.append(f"- {t['licence']}: {package['licence']}")
         if package['not_included']:
             facts.append(f"- {t['not_included']}: " + '; '.join(package['not_included']))
-        out += facts + ['']
+        if facts:
+            out += facts + ['']
     if totals['extras']:
         out += [f"## {t['extras']}", '']
         for extra in totals['extras']:
