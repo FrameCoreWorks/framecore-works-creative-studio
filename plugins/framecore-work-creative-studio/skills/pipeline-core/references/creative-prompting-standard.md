@@ -129,10 +129,10 @@ text_layout_contract:
   hierarchy: primary, secondary, and supporting copy order
   safe_area: protected edges and subject clearance
   text_count_limit: maximum visible copy units
-  correction_path: shorten, regenerate, or route to an explicitly requested editable output
+  correction_path: change placement, repair a region, or agree exact setting
 ```
 
-For generated static raster graphics, follow the existing native image policy.
+For a raster follow the [text policy](text-image-generation-policy.md). Include the exact words in a one-pass prompt. Keep new type out of an agreed background-only step. Protect locked breaks and qualifiers. Before changing a word, get approval. Check each string on its intended object.
 
 ### Edit Delta
 

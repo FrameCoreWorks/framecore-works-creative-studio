@@ -58,7 +58,7 @@ For a named brand, product, artist, venue or event, first open [know the subject
 
 ## Exact text for client finals
 
-Visible text has two routes: one-pass generation for concepts and art-led lettering, and [exact-copy compositing](references/exact-copy-compositing.md) for finals whose price, date, address, logo, legal line, small text or print files must be exact. Name the route in one sentence; the user's choice wins. The [static compositor](assets/static-render/README.md) sets the copy in a [bundled font](../pipeline-core/assets/fonts/README.md) or the user's licensed font, at the exact size or print size with bleed, and stops instead of cropping. Where the pinned upstream method or a workflow-kit file forbids adding text after generation, that rule governs the one-pass route; this named route is the agreed exception.
+Bind each exact string to its location, subject and reading order using the [text policy](../pipeline-core/references/text-image-generation-policy.md). Include it in a one-pass prompt for concepts and art-led lettering. For finals with prices, dates, addresses, logos, legal lines, small type or print bleed use [exact-copy compositing](references/exact-copy-compositing.md). Name the route before production. Respect the user's choice. For a prompt alone return just the requested format. The [static compositor](assets/static-render/README.md) sets the copy in a [bundled font](../pipeline-core/assets/fonts/README.md) or the user's licensed font, at the exact size or print size with bleed, and stops instead of cropping. Where the pinned upstream method or a workflow-kit file forbids adding text after generation, that rule governs the one-pass route; this named route is the agreed exception.
 
 ## Vector wordmark
 
