@@ -345,6 +345,17 @@ class VideoRecords(unittest.TestCase):
             self.assertEqual(pr.compile_video(dict(self.r, target=target), 'kling3'),
                              pr.compile_video(self.r, 'kling3'))
 
+    def test_kling_multishot_needs_an_operation_as_well_as_cuts(self):
+        item = dict(self.r, target={'task_mode': 'native multishot'})
+        errors = pr.check(item, 'kling3')[0]
+        self.assertTrue(any('text-to-video' in e and 'shots' in e for e in errors), errors)
+        with self.assertRaisesRegex(pr.RecordError, 'shots'):
+            pr.compile_video(item, 'kling3')
+        item['target']['task_mode'] = 'text-to-video'
+        request = json.loads(pr.compile_video(item, 'kling3'))
+        self.assertTrue(request['settings']['multi_shot'])
+        self.assertIn('shot 2,', request['prompt'])
+
     def test_kling_limits(self):
         self.r['settings']['duration_s'] = 20
         self.r['shots'][1]['end_s'] = 20

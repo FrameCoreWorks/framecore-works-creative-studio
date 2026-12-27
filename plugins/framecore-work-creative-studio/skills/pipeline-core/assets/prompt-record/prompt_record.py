@@ -486,7 +486,8 @@ def kling3_request(r):
     shots = r['shots']
     multi = len(shots) > 1
     if r.get('references') or task_modes(r) - {'text-to-video'}:
-        errors.append('kling3 is text-to-video only: use the matching attachment or editing endpoint')
+        errors.append('kling3 is text-to-video only. For a text-only sequence use "text-to-video" and put cuts in '
+                      'shots. For attachments or edits use the matching endpoint.')
     source = r.get('settings') or {}
     settings = {'duration': int(shots[-1]['end_s']), 'multi_shot': multi, 'audio': 'off'}
     choices = {'resolution': ('720p', '1080p', '4k'), 'aspect_ratio': ('16:9', '9:16', '1:1'),
