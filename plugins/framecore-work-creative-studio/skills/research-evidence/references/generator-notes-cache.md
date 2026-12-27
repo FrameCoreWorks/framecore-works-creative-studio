@@ -38,15 +38,15 @@ Run the [research gate](../SKILL.md) first. Honour no-browse before any lookup o
   "entries": [
     {
       "model": "Kling 4.5 Preview",
-      "surface": "kling.ai app",
-      "checked": "2026-12-17",
+      "surface": "Kling API",
+      "checked": "2026-12-27",
       "evidence": "maker",
-      "sources": ["https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access"],
+      "sources": ["https://kling.ai/document-api/api/video/4-5-preview/text-to-video/create-text-to-video.md"],
       "notes": [
-        "Generation up to 45 s. Confirm available controls for this account",
-        "Draft at 480p, final at 1080p",
-        "For multiple shots give the order and timing",
-        "Polish dialogue untested: draft a short clip first"
+        "Text-to-video, prompt only, no images. Director mode is the default.",
+        "Use settings.duration for 3 to 45 whole seconds. Choose 480p or 1080p.",
+        "Keep English characters / 52000 plus other characters / 22000 at or below 1.",
+        "State any exclusions in the same prompt."
       ]
     }
   ]

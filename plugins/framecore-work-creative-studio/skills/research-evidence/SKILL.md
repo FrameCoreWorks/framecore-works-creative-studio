@@ -45,7 +45,7 @@ Once a trigger applies, choose only the lanes relevant to it:
 
 ## Quick and deep depth
 
-- **Quick:** when triggered, make a compact, targeted search sufficient to find one useful contextual source and verify any material factual or current technical claim. Open the relevant source rather than relying on its search-result snippet. Return to the creative task promptly; do not produce a research essay unless requested.
+- **Quick** work starts with the evidence in hand. Reuse any still-valid, sourced answer for the exact question. Search only the open parts of triggered lanes. Open a useful primary source, verify material facts and current controls, and return to the creative task.
 - **Deep:** map the question, search primary sources and first-hand practice separately, examine counterexamples, compare disagreements, record dates and conditions, and state what remains unknown. For a requested generator compendium, use a coverage table so missing families or operations stay visible.
 - **Iterative repair:** when examining an actual render, inspect the supplied image first. Search only when a trigger applies, for a current limitation, fact or requested reference that could alter the selected repair. Do not use web search as a substitute for evidence in the pixels.
 
