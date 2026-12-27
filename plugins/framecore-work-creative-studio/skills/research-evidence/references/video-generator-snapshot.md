@@ -14,7 +14,9 @@ Where a card gives three input counts in order they mean **images / videos / aud
 
 ### Google Veo
 
-[Gemini API retirements](https://aistudio.google.com/docs/deprecations) include Veo 2 and 3.0 on 30 June and 3.1 previews on 22 Oct 2026. [Google Cloud](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate) lists `veo-3.1-generate-001` and `veo-3.1-fast-generate-001`. English. Text, first or first and last, extension. 4/6/8 s, 24 fps, 16:9 or 9:16, 720p/1080p. Standard [asset route](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references) takes up to three images of one subject, 8 s. Check 4K on the endpoint, absent from [shared parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelParams). Native audio defaults on.
+[Gemini API retirements](https://aistudio.google.com/docs/deprecations) include Veo 2 and 3.0 on 30 June and 3.1 previews on 22 Oct 2026. [Google Cloud](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate) lists `veo-3.1-generate-001` and `veo-3.1-fast-generate-001`. English. Text, first or first and last, 4/6/8 s, 24 fps, 16:9 or 9:16, 720p/1080p. Standard and Fast [asset route](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references) takes up to three images of one subject, 8 s on Standard. Lite preview `veo-3.1-lite-generate-001` supports endpoints and extension but excludes asset references. Check 4K on the endpoint, absent from [shared parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelParams). Native audio defaults on.
+
+[Extension](https://docs.cloud.google.com/gemini/platform/models/video/extend-videos) takes a 1–30 s MP4 at 24 fps in either ratio and adds **7 s**, up to 37 s total.
 
 8 s. `The locksmith turns a key until the cylinder catches. She whispers: Wrong house. Her hand freezes. The metal scrape stops. A dog barks behind the door.` Check for drawn words. Follow [Cloud speech guidance](https://docs.cloud.google.com/gemini/platform/models/video/best-practice) over the [earlier quoted example](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1). Use [`negativePrompt`](https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide) for a list such as `subtitles, score`.
 
@@ -22,7 +24,9 @@ Where a card gives three input counts in order they mean **images / videos / aud
 
 [Interactions](https://aistudio.google.com/docs/omni) [`gemini-omni-1.2-flash`](https://aistudio.google.com/docs/models/gemini-omni-flash), [1.1 reroutes](https://aistudio.google.com/docs/deprecations) since 10 Dec. 131,072 input tokens. `response_format.duration` from `"3s"` to `"15s"`, default `"10s"`. **First and last together cap at 10 s.** 24 fps, 16:9 or 9:16, 360p/720p, upscaled 1080p/4K. Up to six reference images. For generation up to three visual clips of ≤3 s each, only one above 10 s output. Explain roles in prose. Native sound, no audio references or voice edits.
 
-Edit input up to 15 s. Extension sees the last 10 s, adds 3–10 s up to 30 s. Start its clock at zero. Uploaded video edits and extensions unavailable in EEA, UK and Switzerland. Check model-generated turns separately.
+Interactions edit input up to 15 s. [Extension](https://aistudio.google.com/docs/omni#extension-constraints) uses the last 10 s and adds 3–10 s, **30 s total**. A talking upload cannot add dialogue. Use a prior generated turn with `previous_interaction_id` for that. Uploaded edits and extensions unavailable in EEA, UK and Switzerland.
+
+[Google Cloud extension](https://docs.cloud.google.com/gemini/platform/models/video/extend-videos) uses up to the last 10 s, keeps up to the last 30 s and adds 3–10 s, **40 s total**. 1.2 Flash can add two reference images. For a 24 s take plus 8 s, Interactions has room for six, Cloud for eight. Check the join.
 
 Two images, 8 s. “Use the first image to open and the second to close. One continuous overhead shot. A draught rolls the blank receipt into a tight curl until its printed reverse faces up. Paper crackle only.” Check for a hidden cut and compare both ends. Add extra hold time from the approved stills in the edit.
 

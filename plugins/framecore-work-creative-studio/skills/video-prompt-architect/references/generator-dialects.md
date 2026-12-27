@@ -37,7 +37,7 @@ Check who spoke and whether the words became subtitles. Put approved subtitles o
 
 Two frames. “One continuous shot between the supplied images. Open on the first with the courier leaning back. Let the handle come free with a metal snap. Recover into the second image, arm still raised. The fan continues, no dialogue or music.” Check the intermediate grip. If the move feels rushed, spend less time on the lead-in.
 
-For an extension place time zero at the beginning of **new** action. “Continue from her raised hand. In the next two seconds she weighs the detached handle in her palm. End on her look toward the dockhand.” Check the action did not start over.
+For a [Gemini API extension](https://aistudio.google.com/docs/omni#extension-constraints) place time zero at the beginning of **new** action. If someone speaks in the upload, give them no new lines. For more dialogue continue a generated turn with `previous_interaction_id`. Check the last original frames for changes. Add 4 s. “Continue from her raised hand. In the next two seconds she weighs the detached handle in her palm. End on her look toward the dockhand.” Check the action did not start over.
 
 ## Kling VIDEO 3.0
 
