@@ -92,9 +92,15 @@ For a repair-shop icon, vector, square. “Two blunt scissor blades opened just 
 
 ### Krea
 
-[Krea 3 API](https://www.krea.ai/docs/api-reference/krea/krea-3) accepts up to eight ordered `image_urls`. Up to 24 regions. Draw targets on the first image and sources on later ones. `@label` or `@1` points to a region. [Image numbers](https://www.krea.ai/krea-3) name whole inputs. Native 2K, 1K or upscaled 4K. Includes 4:5, 3:2 and 9:16.
+[Krea 3 API](https://www.krea.ai/docs/api-reference/krea/krea-3) takes up to eight ordered `image_urls`. Use `"resolution":"2K"` for native 2K (also 1K or upscaled 4K). Optional `aspect_ratio` includes 4:5, 3:2 and 9:16. [For a local edit](https://www.krea.ai/docs/developers/krea-3/overview) set `"regional_edit":true` with an input. Omit it for a global change such as relighting.
 
-With the split seat marked `@seat` and sample `@weave`, “Re-cover @seat with @weave, turn the stripes across the narrow dimension and dye only the binding #892631. Leave the legs in chipped varnish.” Check that the legs have no new grain or colour.
+Use up to 24 [regions](https://www.krea.ai/app/api/models/image/krea/krea-3/api). `image_idx` starts at 0 for the target, 1 for the first source. Use top-left and size as fractions of each image. Name a box without spaces and use `@label` in the prompt. Without a label the first box is `@1`. A `note` overrides the prompt there. [Image numbers](https://www.krea.ai/krea-3) name whole inputs.
+
+For a chair and cloth sample in that order, replace these example boxes with the measured ones in `regions`.
+
+`[{"image_idx":0,"x":0.1,"y":0.5,"width":0.8,"height":0.25,"label":"seat"},{"image_idx":1,"x":0.2,"y":0.1,"width":0.4,"height":0.5,"label":"weave"}]`
+
+“Re-cover @seat with @weave, stripes across the narrow dimension, binding #892631. Leave the curved wooden rim inside @seat and the rest of the chair untouched.” Check both the wood **inside** the box and the legs outside it for stray colour.
 
 ### Meta Muse Image
 
