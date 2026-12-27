@@ -500,6 +500,25 @@ class Cli(unittest.TestCase):
             self.assertIn('parallel to the quay', text)
             self.assertNotIn(asset['path'], text)
 
+    def test_a_missing_licence_does_not_turn_an_asset_into_a_description(self):
+        source = PLUGIN / 'skills/pipeline-core/assets/passport/example.json'
+        photo = json.loads(source.read_text(encoding='utf-8'))['assets'][0]
+        licence = photo.pop('licence')
+        for ref in (photo, dict(photo, license=licence), dict(path=photo['path'], license=licence)):
+            for kind, field, target in (('image', 'background', 'prose'), ('video', 'audio', 'kling3')):
+                with self.subTest(ref=ref, kind=kind):
+                    data = dict(pr.EXAMPLES[kind], **{field: ref})
+                    self.assertTrue(any('file metadata' in e for e in pr.check(data, target)[0]))
+                    del data[field]
+                    data['references'] = [dict(ref, role='paper stock', label='Image 1')]
+                    data['lighting'] = dict(source='west window', path='across the print')
+                    self.assertFalse(pr.check(data, 'prose')[0])
+                    out = pr.compile_image_prose(data) if kind == 'image' else pr.compile_video(data, 'prose')
+                    self.assertIn('paper stock', out)
+                    self.assertIn('across the print', out)
+                    self.assertNotIn(photo['path'], out)
+                    self.assertNotIn(photo['source'], out)
+
     def test_ideogram_export_labels_an_edit_as_a_layout_draft(self):
         with tempfile.TemporaryDirectory() as d:
             record = pathlib.Path(d, 'design.json')

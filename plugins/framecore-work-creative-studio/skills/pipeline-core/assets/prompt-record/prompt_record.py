@@ -58,7 +58,9 @@ def misplaced_assets(r):
             return any(contains_asset(item) for item in value)
         if not isinstance(value, dict):
             return False
-        if 'path' in value and ('licence' in value or value.get('mode') == 'attach'):
+        # A passport can lack licence information. A light or camera can also have a path.
+        if 'path' in value and (value.get('mode') == 'attach' or 'licence' in value or 'license' in value
+                                or ('role' in value and 'source' in value)):
             return True
         return any(contains_asset(item) for item in value.values())
 
