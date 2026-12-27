@@ -253,9 +253,16 @@ def check_video(r, model):
     return errors, warnings
 
 
-def check(r, model=None):
+def target_errors(r):
     if r.get('target') is not None and not isinstance(r['target'], dict):
-        return ['target must be an object'], []
+        return ['target must be an object']
+    return []
+
+
+def check(r, model=None):
+    errors = target_errors(r)
+    if errors:
+        return errors, []
     model = model or (r.get('target') or {}).get('model')
     if r['kind'] == 'image':
         return check_image(r, model)
@@ -490,7 +497,7 @@ def kling3_request(r):
 
 
 def compile_video(r, to):
-    errors, _ = check_video(r, to)
+    errors = target_errors(r) or check_video(r, to)[0]
     if errors:
         raise RecordError(' '.join(errors))
     if to == 'kling3':

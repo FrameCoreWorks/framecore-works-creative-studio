@@ -297,6 +297,18 @@ class VideoRecords(unittest.TestCase):
         errors = pr.check(self.r)[0]
         self.assertTrue(any('gaps' in e for e in errors) and any('duration_s' in e for e in errors), errors)
 
+    def test_direct_video_export_obeys_the_same_target_check(self):
+        for target in ('kling3', ['api'], 0, False):
+            record = dict(self.r, target=target)
+            for export in ('kling3', 'timestamps'):
+                with self.subTest(target=target, export=export):
+                    self.assertEqual(pr.check(record, export)[0], ['target must be an object'])
+                    with self.assertRaisesRegex(pr.RecordError, 'target must be an object'):
+                        pr.compile_video(record, export)
+        for target in (None, {}, {'model': 'kling3'}):
+            self.assertEqual(pr.compile_video(dict(self.r, target=target), 'kling3'),
+                             pr.compile_video(self.r, 'kling3'))
+
     def test_kling_limits(self):
         self.r['settings']['duration_s'] = 20
         self.r['shots'][1]['end_s'] = 20
