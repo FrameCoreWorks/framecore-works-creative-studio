@@ -25,7 +25,11 @@ class ImageRecords(unittest.TestCase):
         record = next(item for item in examples if item.get('kind') == 'image')
         expected = next(item for item in examples if 'high_level_description' in item)
         self.assertEqual(pr.check(record, 'ideogram'), ([], []))
-        self.assertEqual(json.loads(pr.compile_ideogram(record)), expected)
+        caption = json.loads(pr.compile_ideogram(record))
+        self.assertEqual(caption, expected)
+        for obj in (expected, caption):
+            self.assertEqual(list(obj), ['high_level_description', 'style_description',
+                                         'compositional_deconstruction'])
         lines = expected['compositional_deconstruction']['elements']
         self.assertEqual([item['text'] for item in lines if item['type'] == 'text'], ['ALLER', 'RETOUR'])
 

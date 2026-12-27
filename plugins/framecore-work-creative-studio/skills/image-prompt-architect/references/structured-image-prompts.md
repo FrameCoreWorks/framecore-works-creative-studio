@@ -4,7 +4,7 @@ Checked 2026-12-27. Start with the **thing the user will paste**. Is it a native
 
 ## Studio record to Ideogram
 
-With input images skip to [edits](#ideogram-edits). For text-to-image reuse, prepare one [Studio record](../../pipeline-core/assets/prompt-record/README.md). From `skills/pipeline-core/assets/prompt-record/`, run `python3 prompt_record.py check ticket.json --model ideogram` then `python3 prompt_record.py compile ticket.json --to ideogram`. Use equivalent fields by hand when the tool is unavailable. If the user asked only for the prompt, deliver just the result. Never require a user to run code to get it.
+With input images skip to [edits](#ideogram-edits). For text-to-image reuse, prepare one [Studio record](../../pipeline-core/assets/prompt-record/README.md). From `skills/pipeline-core/assets/prompt-record/`, run `python3 prompt_record.py check ticket.json --model ideogram` then `python3 prompt_record.py compile ticket.json --to ideogram`. Use equivalent fields by hand when the tool is unavailable. For JSON only, return just the object. Otherwise give essential settings outside it. Never require a user to run code to get the prompt.
 
 **Studio input** for a return ticket. The perforation separates outbound and inbound journeys. Each half must make sense after tearing.
 
@@ -38,7 +38,8 @@ With input images skip to [edits](#ideogram-edits). For text-to-image reuse, pre
 }
 ```
 
-- Require `high_level_description` and `compositional_deconstruction` with `background` and `elements`. Optional `style_description` can use `photo` or `art_style`. Keep element keys in the listed order. Start with `type` (`"obj"` or `"text"`), then optional `bbox`. For lettering put the exact `text` next. End with `desc` and any `color_palette`. Preserve actual breaks with `\n` inside the string. Keep essential elements early.
+- Keep the **outer** keys in order. Start with `high_level_description`, add `style_description` if needed (`photo` or `art_style`), then `compositional_deconstruction` with `background` and `elements`. The app orders the inner fields automatically. Keep essential elements early. Give each a `type` (`"obj"` or `"text"`) and `desc`. For lettering include the exact `text`, using `\n` for actual breaks.
+- The [local 4.6 Dev verifier](https://github.com/ideogram-oss/ideogram4.6/blob/main/src/ideogram4/caption_verifier.py) also checks inner order. For reusable captions follow the example, `type`, optional `bbox`, any `text`, `desc`, optional `color_palette`.
 - Optional `bbox` takes **integer** top, left, bottom, right on 0–1000. Optional `color_palette` takes up to 16 `#RRGGBB` values in the style and five per element. For 4.6/4.5 stay within 10,000 characters including formatting. Check valid JSON and these fields. Malformed input can fall back to plain text.
 - Check the two halves at print size. If a letter crosses the perforation, first pull its box in. Boxes guide placement. Exact editable type needs the agreed production route.
 
