@@ -14,7 +14,9 @@ The cabinet edge gives us a fixed measure. If the last inch disappears in a head
 
 > The cook nudges the drawer once with her elbow, then goes back to kneading. After her elbow clears, the drawer coasts the last inch, slows and settles flush. Fixed shot throughout.
 
-If the input already shows the drawer shut, choose the right starting frame. For an **edit** of a take where only the sleeve is wrong, lead with that change and protect the existing timing, contact, gap, handle and sound. Keep a good performance.
+If the input already shows the drawer shut, choose the right starting frame. For an **edit** of a take filmed through a serving hatch, “Replace only the checked sleeve with plain grey linen. The cuff disappears behind the hatch frame and comes back into view at the original times. Keep her motion, the timed contact and the original sound.”
+
+For a locked cue align source and result on the edit timeline. Step through the overlap and release with the source waveform visible. Does the same edge hide the cuff, and does the drawer stop on the same sound? Overlay the frames or use Difference mode to find drift elsewhere. Allow for compression. If only the sleeve can change, composite that region over the original and retain its track.
 
 ## Two shots by design
 
