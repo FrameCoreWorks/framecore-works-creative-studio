@@ -1,9 +1,11 @@
-# Creative Studio 1.200.0
+# Creative Studio 1.201.0
 
-Trigger: owner request 2026-12-24 that the new FrameMotion gesture kit also works from Studio. Before: Studio did not know the kit, so a storyboard kept such words as captions.
+Trigger: owner request 2026-12-27 to develop Studio for real creative work: client conversations, project starts, learning mode and orchestration. An audit replayed such conversations against 1.200.0 and fixed what failed.
 
-- **A word that acts:** in a reel, ad or launch film made from code, a verb, a choice, a price or a "before and after" no longer has to be a caption. Studio marks such words in the storyboard, and FrameMotion 0.54.0 acts each one out with one of a hundred gestures: a key is pressed, a bar is pushed from old to new, a padlock springs open, scissors cut the ribbon. They run on the film's colours or on plain white.
-- **The touch joins the scenes:** the same gesture opens the next scene, which may come from any other FrameMotion engine or be your own clip or photo.
-- **When it stays out:** when no word names an action. Studio proposes it unasked only with two or more such words, or when the look changes between scenes and needs a reason.
-- Companion versions checked with: FrameMotion 0.54.0, FrameCut 0.28.0, Toolbox 1.25.4, Open Assets 0.15.4.
-- No new skill, no welcome change. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
+- **Client talks:** a first letter to a client asks what is planned and only what is unknown, without promising a quote or a date in advance. A vague complaint becomes one question and a small paid or free next step. Quotes keep each rate with its own unit and currency.
+- **Project start and return:** a project opened inside another project's folder names the inherited passport instead of passing it off as its own. One approved line can be corrected without resubmitting the whole text, two different texts can no longer share one ID, and a changed request is no longer taken for an interrupted one.
+- **Learning mode:** a short lesson starts on the learner's own work with one action, not a timetable. Editing, animation and sound lessons go to their own teachers. The method is 30% shorter.
+- **Orchestration:** a film made of footage and graphics has one editor (FrameCut) and one sound route. The entry skill is 2.8 KB lighter and the welcome is unchanged.
+- **Plain words:** a search for free assets that cannot go online says so in everyday language and names the next step.
+- Companion versions checked with: FrameMotion 0.56.0, FrameCut 0.28.0, Toolbox 1.25.4, Open Assets 0.15.4.
+- No new skill, no welcome change. Six before-and-after conversations in Claude Code on Linux showed no regression; the comparison was read by one model, not by people. The Claude apps, ChatGPT and Codex: `NOT_RUN`.
