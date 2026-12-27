@@ -309,6 +309,26 @@ class VideoRecords(unittest.TestCase):
         r['shots'][1]['dialogue'][0]['line'] = ' '.join(['word'] * 20)
         self.assertTrue(any('too long to sync' in w for w in pr.check(r)[1]))
 
+    def test_endpoint_files_cannot_become_words_or_disappear(self):
+        shot = dict(start_s=0, end_s=5, action='Glide.')
+        record = dict(kind='video', settings=dict(duration_s=5), shots=[shot])
+        frame = dict(path='private/pier.png', mode='attach')
+        for target in ('prose', 'timestamps', 'kling3', 'kling', 'sora'):
+            for bad in (dict(end_frame=frame), dict(end_frame=[frame]), dict(start_frame=frame),
+                        dict(shots=[dict(shot, start_frame='private/pier.png')]),
+                        dict(shots=[dict(shot, end_frame=frame)])):
+                with self.subTest(target=target, bad=bad):
+                    data = dict(record, **bad)
+                    errors, _ = pr.check(data, target)
+                    self.assertTrue(any('frame' in e and 'reference' in e for e in errors), errors)
+                    self.assertNotIn('private', ' '.join(errors))
+                    with self.assertRaises(pr.RecordError):
+                        pr.compile_video(data, target)
+            for value in ('The bow touches the marker', None):
+                data = dict(record, end_frame=value)
+                self.assertFalse(pr.check(data, target)[0])
+                self.assertEqual('The bow touches' in pr.compile_video(data, target), value is not None)
+
     def test_kling_payload_fields_and_durations(self):
         out = json.loads(pr.compile_video(self.r, 'kling'))
         self.assertTrue(out['multi_shot'])

@@ -159,6 +159,10 @@ def check_video(r, model):
     if not shots:
         errors.append('shots[] is empty: at least one shot is needed')
     errors.extend(check_references(r.get('references') or []))
+    if r.get('start_frame') is not None:
+        errors.append('Describe the opening in shot 1. For a start_frame file use references and attach it separately.')
+    if r.get('end_frame') is not None and not has_words(r['end_frame']):
+        errors.append('Describe end_frame in words. For a supplied image use references and attach it separately.')
     ids = set()
     for subject in r.get('subjects') or []:
         name = subject.get('id')
@@ -168,6 +172,8 @@ def check_video(r, model):
             ids.add(name)
     t = 0
     for i, s in enumerate(shots):
+        if s.get('start_frame') is not None or s.get('end_frame') is not None:
+            errors.append(f'Describe the frame in shot {i + 1} using the shot cues. List images in references and attach them separately.')
         start, end = s.get('start_s'), s.get('end_s')
         if not seconds(start) or not seconds(end) or start < 0 or end <= start:
             errors.append(f'shot {i + 1}: start_s and end_s must be finite, nonnegative and in order')
@@ -456,10 +462,9 @@ def kling3_request(r):
 
 
 def compile_video(r, to):
-    if to in ('kling', 'kling3'):
-        errors, _ = check_video(r, to)
-        if errors:
-            raise RecordError(' '.join(errors))
+    errors, _ = check_video(r, to)
+    if errors:
+        raise RecordError(' '.join(errors))
     if to == 'kling3':
         body, errors, _ = kling3_request(r)
         if errors:
