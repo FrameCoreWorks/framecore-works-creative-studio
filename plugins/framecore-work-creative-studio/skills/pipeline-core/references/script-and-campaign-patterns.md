@@ -108,10 +108,10 @@ Hook; the problem in the audience's words; why the usual fixes fail; the mechani
 
 ## 12. From script to generated video and motion
 
-1. Each script beat becomes a shot card (Shot Sequence): subject, action, camera, duration, continuity carriers, the proof it shows.
-2. Exact text (names, prices, claims, CTA) is an overlay or a motion board, never generated inside an image or clip.
-3. Generator prompts come per shot from Video Prompt; motion boards from the Motion Graphics; voice and music from Audio Production.
-4. The visual change cadence of section 1 holds across generated shots and boards.
+1. Map the script beats to shots with Shot Sequence. For a continuous take keep several beats on the same card. Give each shot a subject, action, camera, duration, required inputs and the proof it shows.
+2. Assign exact names, prices, claims and CTA to [protected video layers](../../video-prompt-architect/references/exact-layers-in-video.md). For standalone stills follow the [text policy](text-image-generation-policy.md).
+3. Video Prompt compiles shots together only on a supported route. Motion Graphics owns motion boards. Audio Production handles voice and music.
+4. Treat the timing in section 1 as pacing guidance. A change can occur inside the shot. Preserve approved holds and the time to read or react.
 
 ## Owners
 

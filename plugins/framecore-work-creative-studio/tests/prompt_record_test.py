@@ -237,6 +237,22 @@ class VideoRecords(unittest.TestCase):
     def setUp(self):
         self.r = copy.deepcopy(pr.EXAMPLES['video'])
 
+    def test_a_single_take_keeps_all_three_beats_with_one_interval(self):
+        path = PLUGIN / 'skills/storyboard-sequence-architect/references/shot-adjacency-workbook.md'
+        blocks = path.read_text(encoding='utf-8').split('```json\n')[1:]
+        examples = [json.loads(block.split('```')[0]) for block in blocks]
+        self.assertTrue(examples, 'expected a worked video record')
+        record = next(item for item in examples if item.get('kind') == 'video')
+        self.assertEqual(pr.check(record), ([], []))
+        self.assertEqual(len(record['shots']), 1)
+        beats = record['shots'][0]['beats']
+        self.assertEqual(len(beats), 3)
+        words = pr.compile_video(record, 'timestamps')
+        self.assertIn('[00:00-00:12]', words)
+        for beat in beats:
+            self.assertEqual(words.count(beat), 1)
+        self.assertEqual([words.index(b) for b in beats], sorted(words.index(b) for b in beats))
+
     def test_example_is_clean(self):
         self.assertEqual(pr.check(self.r), ([], []))
 

@@ -9,10 +9,7 @@ Before planning, search this host's whole skill list, not only FrameCore names, 
 
 Before final delivery of a substantive authored, revised or generated creative artifact, automatically apply [output review](../pipeline-core/references/loop-protocol.md#automatic-output-review). Reuse domain QA in one bounded loop; inspect actual media, preserve accepted locks and stop unchanged on a pass. This does not run for greetings, menus or onboarding questions. When Superpowers is in the skill list, load `superpowers:systematic-debugging` before diagnosing a reproducible technical defect and `superpowers:verification-before-completion` before calling a deliverable ready; Studio keeps ownership.
 
-Own the time-based plan: what happens, in what order, for how long, from which
-camera position, and what state carries into the next shot. This is a practical
-creative artifact, not a claim that a future render, edit, or continuity result
-has been tested.
+**Mark the actual cuts before writing the prompts.** Keep related beats in one shot when the camera watches them happen continuously. At each cut write the visible state just before and just after it. Carry the grip, direction, changed object and sound tail once across the join. Establish any intended change of side with something the viewer can locate. Check the [worked handoffs](references/shot-adjacency-workbook.md#beats-are-not-cuts).
 
 Apply the conditional [public research gate](../research-evidence/SKILL.md) before substantive sequence or shot-planning decisions. Search production context or current generator limits when a trigger applies; stable cinematic grammar needs no search; distinguish sourced facts from local creative inference and do not copy a reference sequence shot for shot.
 
@@ -49,7 +46,7 @@ Opening targets per placement, spoken-word budgets and end-card holds come from 
 
 ## Deliver the requested structure
 
-A script written as beats (time, spoken line, on-screen text, visual change, proof, CTA) maps one beat to one shot card; see [script and campaign patterns](../pipeline-core/references/script-and-campaign-patterns.md#12-from-script-to-generated-video-and-motion).
+Map every [script beat](../pipeline-core/references/script-and-campaign-patterns.md#12-from-script-to-generated-video-and-motion) to its shot ID. Preserve its time, words, visual change, proof and CTA where present. Several beats can share one ID. Decide separately how many generation requests the shots need.
 
 For explicitly coded motion graphics, load Motion Graphics (FrameMotion plugin, `framemotion`) now instead: it authors its own storyboard in its motion contract. Work here only when narrative order is unresolved or another owner needs timed shot cards, and then use the motion storyboard contract (FrameMotion: `skills/framemotion/templates/motion-storyboard-contract.md`) and code-motion method (FrameMotion: `skills/framemotion/references/code-based-motion-graphics.md`). Once the idea is chosen and before the storyboard is shown, take technique for it from the brief index (FrameMotion: `skills/framemotion/assets/motion-prompt-library/brief-index.json`) and the Opus 5.5 gallery (FrameMotion: `skills/framemotion/assets/motion-prompt-library/README.md`) through its shortlist (FrameMotion: `skills/framemotion/assets/motion-prompt-library/opus-gallery-shortlist.md`) (one small file per brief type): at most three records, the mechanism named and the creator credited, never a pasted prompt. Define integer total frames, master [start,end) intervals, overlaps, fully readable holds and scene entry/action/exit states as designed timing. Carry the approved revision, Style Lock, exact copy and asset IDs to the selected existing runtime owner; planned frame precision does not imply a measured render. A timeline view shows the current revision with its scene IDs; a time, copy or order change updates the contract and revision and names the shifted scenes and frames, while a view change does not ([presentation and interaction](../pipeline-core/references/presentation-and-interaction.md#storyboard-and-motion)).
 
@@ -91,9 +88,7 @@ contact sheet imply frame-by-frame generation.
 
 For edits, identify the changed fact, affected shots, protected elements, and
 one acceptance test. Propagate only dependent changes. If the actual render is
-not supplied, do not diagnose it as inspected. If a user requests a final video
-prompt, hand off a complete approved shot card or the smallest useful shot set,
-not the entire internal analysis.
+not supplied, do not diagnose it as inspected. If the user requests final prompts, open [Video Prompt](../video-prompt-architect/SKILL.md) and compile the approved cards in this turn. Each independent request must set its own opening state and identify its actual inputs. A shot label alone cannot do either.
 
 ## Before handoff
 

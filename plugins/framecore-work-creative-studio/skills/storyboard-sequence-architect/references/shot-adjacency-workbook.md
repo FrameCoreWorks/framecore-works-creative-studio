@@ -22,6 +22,35 @@ Start each short beat with one readable action or held state. Choose a fixed fra
 
 These are questions for editorial judgment. A matched number or a repeated prompt phrase does not establish a successful cut. Intentional discontinuity is allowed when it serves the brief and is made readable.
 
+## Beats are not cuts
+
+In [Ślad](../assets/slad-sequence-example.md) three beats share one fixed shot. For a **picture timing test only**, save this Studio record and [compile to timestamps](../../pipeline-core/assets/prompt-record/README.md). Expect one 12-second interval with three events in order. The original script still owns both spoken lines and their estimated windows. Restore the dialogue and check the voice route before a full prompt handoff.
+
+```json
+{
+  "kind": "video",
+  "settings": {"duration_s": 12},
+  "shots": [{
+    "start_s": 0, "end_s": 12, "framing": "Fixed medium two-shot",
+    "beats": [
+      "Marta lowers the unplugged lamp on the workbench, fingers still gripping its base",
+      "Marta lifts the lamp a fraction while Jan slides a felt pad under the base",
+      "Marta lets go as Jan steadies the shade, plug still loose"
+    ]
+  }]
+}
+```
+
+## When a cut crosses the line
+
+Mark where the subject is going in the room, then translate that into each view. A reverse changes screen sides. It need not reverse the journey. For example, two independent prompts for one handover through a round opening in a bakery wall could read as follows.
+
+> Wide, kitchen side. A baker in a striped apron slides a tin of rolls along a counter from screen left toward a round opening on the right. The tin's folded leading lip reaches the chipped white sill. Cut at contact.
+
+> Close on the shop side, facing the round opening head on. The folded lip of a tin of rolls rests on the chipped white sill. The baker's striped apron shows through the opening. The tin slides straight towards us until a paper bag catches under its corner. Hold on the crumpled paper.
+
+The neutral incoming angle turns sideways travel into approach. Keep one scrape going across the edit if sound is wanted. On a full reverse re-establish the sill and recompute left and right from that view. If an approved prop or person must match exactly, bind the required views to each job. The two texts alone can plan the movement. Check cut frames together and listen for a repeated impact.
+
 ## Six bridge choices
 
 1. **Action continuation:** carry a gesture through a changed angle. Need comparable direction, phase and speed. Do not duplicate the gesture across clips.
