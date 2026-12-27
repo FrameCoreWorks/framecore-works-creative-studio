@@ -13,31 +13,25 @@ Before final delivery of a substantive authored, revised or generated creative a
 
 Apply the conditional [public research gate](../research-evidence/SKILL.md) before committing to substantive direction or prompt work. Without a named generator, write a model-agnostic prompt and search only when another trigger applies; verify material public facts. The deeper model-mapping requirements below apply whenever a generator is named.
 
-Own the video craft and prompt-compilation stage. Produce a complete, usable
-artifact for the user's actual request. Do not turn every task into a full
-production questionnaire or a parade of fictional specialists.
+For a clear prompt request, **stage what the viewer needs to see change.** Start with the approved action. Pin down the first visible condition, what causes the turn and the evidence left in the last frame. A held pose can be the point. Choose a camera position that proves it. Move only to follow or disclose something specific. For a supplied take, lead with the one change and what must stay. Keep a simple request simple.
 
-This module owns generator-aware video prompt compilation. The package also
-contains initial music-video direction, screenplay development, sequence/shot
-planning, and static storyboard/reference-board specification modules; their
-approved artifacts can be consumed here without silently revising upstream
-decisions. Direction modules are initial synthesis, not evidence of
-target-host behavior or creative quality. Audio Production supplies
-music/audio text packets and conditional evidence-bounded audio triage; it has
-no bundled generation connector. A motion video Studio builds from code, with its designed sound, belongs to the
-Motion Graphics (FrameMotion plugin, `framemotion`), not to a generator prompt.
+**Keep the requested shot count and the actual subject in the prompt.** For one unbroken take keep it continuous. For cuts, give the shots and their times in one job where supported. If the route requires separate requests, match the states across them. A composite or a crop can solve a production problem. Present any change to the requested coverage as an option. Show the product doing its job, including the contact and the detail that makes it this product, even when a precise mark needs its own layer.
 
 **No idea yet.** When the user has no idea or asks you to propose, answer at once with two or three numbered directions for this brief, each different in mechanism: matching [ready templates](../pipeline-core/references/ideation-method.md#ready-templates) first (the [prompt examples](../pipeline-core/assets/prompt-examples/README.md) for the named model), the rest built with the [ideation method](../pipeline-core/references/ideation-method.md) from the subject's own physical action, after one line naming the obvious choice you set aside and without your own [first ideas](../pipeline-core/references/ideation-method.md#set-aside-your-own-first-ideas-too), which every user would get; then at most one question.
 
 ## Generator dialects
 
-Before writing any video prompt, open [narrative video prompts](references/narrative-video-prompts.md) and [generator dialects](references/generator-dialects.md) with the file tool. Write the prose in the order and length of [narrative video prompts](references/narrative-video-prompts.md) (checked 2026-10-25: shot and style first, identity anchors, one action as beats, one camera move, audio in its own sentences, dialogue last in the target's form). Translate the approved shot card into the named generator's phrasing with the [generator dialects](references/generator-dialects.md) card (Veo, Gemini Omni, Runway, Kling, MiniMax H3, Seedance; read 2026-10-11): structure, sound and dialogue syntax, reference wording and the settings that belong outside the prompt. Without browsing, use it provisionally and say when it was checked. Kling 3.0 translates Polish dialogue into English, so a Polish voice-over is recorded or generated separately. When generated shots meet a logo, readable text, an interface or a product, assign each to its exact layer first ([exact layers in video](references/exact-layers-in-video.md)); several clips are joined by the methods in [joining generated clips](references/blocking-continuity-and-extension-workbook.md#7-joining-generated-clips). When a filmed face or an animated 3D head (Blender) should drive a character's expressions, in any generator that takes a video reference, open [facial performance transfer](references/facial-performance-transfer.md) first.
+Before writing, open [narrative video prompts](references/narrative-video-prompts.md) and the relevant [generator dialect](references/generator-dialects.md). Match the host and input. Direct the sound **inside the prompt** when native audio is requested or always on, including a quiet scene. Say what makes the sound, when it stops and where we hear it from. For a silent route or exact recorded track give only the needed post cues. Preserve approved dialogue in its language. Check language support before relying on a generated voice.
+
+For a logo, readable type, interface or exact product, plan [exact layers](references/exact-layers-in-video.md) and keep their interaction with the shot. At a cut carry the changed condition across it. For example, the second view begins with the latch already depressed. Keep travel direction, grip and sound continuous unless the change is deliberate. See [joining generated clips](references/blocking-continuity-and-extension-workbook.md#7-joining-generated-clips). When a filmed face or an animated 3D head (Blender) should drive a character's expressions, in any generator that takes a video reference, open [facial performance transfer](references/facial-performance-transfer.md) first.
 
 For Seedance 2.0 and for agent-built HyperFrames compositions, the [prompt examples](../pipeline-core/assets/prompt-examples/README.md) hold 49 licensed, credited worked prompts (timed shot lists, camera and action phrasing, track-by-track build orders). Use them for structure after the shot card is approved, never as the idea; keep an example's credit line if any of its text is reused.
 
 ## Prompt pack and clip review
 
-Before any credits are spent, export the prompt pack with `scripts/prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/`: each prompt in its own copy block, CSV and JSONL for bulk tools, and findings for missing references, short clips or planned shots without a prompt. When the clips come back, `scripts/clip_review.py clips/*.mp4 --plan shot-plan.json --aspect 9:16 --fps 30 --out-dir review/` puts first, middle and last frames of every clip on one sheet with measured duration, size, frame rate and audio, and flags clips that cannot fill their shot, a hazy or dark start to trim, generator sound with `--expect-silent` and a first frame unlike the shot's approved `start_frame`. Look at the sheet; the tool makes no quality verdict.
+Resolve `scripts/` from this skill. Use the project folder for inputs and outputs. Run `python3 scripts/prompt_pack.py pack.json --plan shot-plan.json --out-dir prompts/` before spending credits. In `shots` give **one row per request**. Use the shot ID, or for one job with consecutive cuts use `"id":"J1","covers":["S01","S02"]` with the full `duration_s` and a single `prompt` string. Check each cut against the [timed request](references/structured-video-prompts.md) separately. Read the findings for short, missing or duplicate coverage and unresolved references. Check actual attachments. Markdown has one copy block per prompt. JSONL retains the mapping and CSV keeps the bulk columns.
+
+Keep the master. Split review copies at observed cuts and name them by shot ID. Run `python3 scripts/clip_review.py clips/*.mp4 --plan shot-plan.json --out-dir review/` with FFmpeg, ffprobe and Pillow available. For a prescribed shape or rate add its check, e.g. `--aspect 16:9 --fps 24`. Use `--expect-silent` when even a silent audio track must be absent. Inspect the first, middle and last frames, measured length, size, rate and sound. Check short clips, dark or soft openings and rough `start_frame` mismatches in playback before trimming.
 
 ## Clip length
 
@@ -110,62 +104,13 @@ as conceptual rather than inventing it.
 
 ## Current generator mapping and fact checks
 
-When a generator is named, actively search the web before presenting the
-prompt as adapted to that generator, unless the user explicitly asks not to
-browse. Check the exact current model/version and surface where possible.
-Prioritize the provider's current official documentation for supported
-operations, inputs, controls, limits, and syntax. Then consult original,
-attributable practitioner experiments for practical behavior, failures, and
-workarounds. Separate official claims, user observations, reproduced tests,
-and inference. Compare conflicting evidence and cite the source for current
-claims.
+To compare or adapt to generators, use the [video map](../research-evidence/references/video-generator-snapshot.md) and [dialects](references/generator-dialects.md#releases-to-december-2026) to locate the operation. Follow the [research gate](../research-evidence/SKILL.md) and [generator notes cache](../research-evidence/references/generator-notes-cache.md). Reuse only a matching recent check. Verify new or uncovered combinations against the current host's request or app controls and the maker's guide, then check relevant first-hand tests. Cite current claims. Separate product, API and wrapper, documentation, observations and inference.
 
-Do not equate the consumer UI, API, and third-party wrapper. Do not invent
-native syntax, seeds, negative-prompt fields, frame counts, duration limits,
-reference counts, or controls. The existence of a feature in one surface does
-not prove it exists in another. Do not call one forum post a verified best
-practice.
-
-If browsing is unavailable, disclose that live mapping did not happen. Either
-return a clearly labelled generator-neutral prompt, or a provisional
-adaptation limited to evidence already present in the conversation. Do not
-claim it is current or generator-verified. Respect an explicit no-web request;
-state the resulting uncertainty rather than fabricating freshness.
-
-Use the shared [research-evidence](../research-evidence/SKILL.md) workflow
-when one of its triggers applies (as above), and expand it to current model
-mapping when the user names a generator. Do not research unrelated models to fill space.
-For a broad question about which video generator to use, or to identify a named
-one and its surface, start from the dated
-[video-generator snapshot](../research-evidence/references/video-generator-snapshot.md)
-and refresh the exact target before writing its prompt; a retired model such as
-Sora gets an explanation and a current alternative. For releases to December 2026
-(Muse Video 2, Kling 4.5 Preview, FLUX 3.1 Video, Vidu Q4 and others) use the
-[releases section](references/generator-dialects.md#releases-to-december-2026) of the dialects card,
-and reuse or save checks through the
-[generator notes cache](../research-evidence/references/generator-notes-cache.md).
+Respect no-web. When offline, date the local evidence once outside the prompt and flag the affected uncertainty. Supply useful wording, leaving unsupported controls out. For a newer model never inherit an older version's syntax by default. For a retired service such as [Sora](https://developers.openai.com/api/docs/deprecations) offer a current route that can carry the actual inputs and required locks.
 
 ## Build a feasible prompt
 
-Make the action legible as a transition:
-
-opening state -> trigger or preparation -> primary action -> contact or reveal -> consequence -> settled ending
-
-Use only the beats the shot needs. Sequential causes stay in order. Anchor
-the decisive moments and the end state, describe the motion's quality (weight,
-speed, rhythm, energy) and leave the in-between to the model; time beats only
-where timing matters. Listing every move makes the clip stiff. Allocate
-time among preparation, action, speech, camera movement, reaction, and viewer
-comprehension. When too many difficult elements compete, simplify, extend the
-duration, or propose separate coverage; do not hide infeasibility under more
-adjectives.
-
-Choose camera movement for evidence and meaning. Define a useful starting
-position, side, distance, direction, speed, subject relation, and ending
-composition when material. Keep the decisive face, contact, product, or
-mechanism visible at an appropriate scale. Separate subject, camera,
-environment, and optical/editorial motion, then choose a clear lead. Describe
-physical response only to the detail supported by the brief and references.
+Budget the shot by trying the action, lines, pauses and reading time together. Mark only decisive beats unless the target or brief needs a clock. Give contact a physical consequence. A taut cable stops the load before the hook stops swinging. Keep that evidence visible at the right scale. Distinguish subject travel from camera travel, focus changes and cuts. If a lamp, fabric or floor matters, show what it does to the action.
 
 Assign references authority by property: identity, product/SKU, garment,
 location, composition, style, camera, motion, audio, or opening/ending state.
@@ -191,10 +136,7 @@ writing pass. Return necessary wording changes to the relevant owner.
 Keep approved copy locked. If it cannot fit naturally, propose
 more time, a split, VO, or an alternate line for approval.
 
-Sound follows visible or intentional editorial causes. Separate dialogue,
-VO, diegetic effects, ambience, score, and mix perspective. Only describe
-native audio controls after verifying them for the exact model/surface/
-operation; otherwise provide a separate post-audio plan.
+Separate speech, VO, effects, room tone and score where the brief needs them. Check the actual switch and default for the selected mode. If the generator supplies sound automatically but the delivery must be silent, mute the export and verify it.
 
 Use [audio evidence and audiovisual handoff](../audio-production-director/references/audio-evidence-and-av-handoff.md)
 for cue sheets, transcripts/captions, timing basis, sonic continuity and evidence
@@ -205,43 +147,11 @@ isolated stills, or a whole mix from metadata or a partial listen.
 
 ## Hard anti-slop loop
 
-Anti-slop is a set of visible design decisions, not a style phrase or appended
-negative list. Before returning a final generator-specific prompt, run this
-loop and repair any material failure:
+Before delivery, read just the text that will reach each generator.
 
-1. **Specificity:** identify the detail, tension, behavior, product truth, or
-   visual mechanism that belongs to this brief. If any generic subject could
-   replace it without loss, strengthen the concept rather than decorating it.
-2. **Authorship:** verify that camera, light, sound, setting, and gesture have
-   reasons. Remove stock spectacle (unmotivated orbit, neon, particles, speed
-   ramps, dramatic score, or generic “cinematic” language) unless this brief
-   earns it.
-3. **Hierarchy and feasibility:** keep one dominant action and purpose per
-   shot; make the causal spine, viewer attention, and end state understandable.
-   Reduce competing motion, hidden dependencies, or detail that the framing
-   cannot show. When the user supplied the shot, show such a risk as a
-   labelled red flag with the smallest fix and keep the shot until the user picks it
-   ([partner rule](../workflow-orchestrator/references/studio-contract.md#partner-not-pusher)).
-   When a shot needs start/end frames, offer once
-   [control frames first or full render now](../workflow-orchestrator/references/studio-contract.md#control-frames-or-full-render):
-   frame prompts for approval first (default), or the frame and video prompts
-   together in one answer.
-4. **Human voice and performance:** dialogue must sound speakable, socially
-   plausible, and specific to the relationship. Do not fabricate experience,
-   testimonial, emotion, accent, or identity; do not insert filler to simulate
-   authenticity.
-5. **Truth and continuity:** verify exact copy, claims, product/character
-   facts, reference authority, carrier coverage, and preservation rules.
-6. **Surface correctness:** remove unsupported syntax, false limits, and
-   unverified model claims. Distinguish prompt readiness from authorization to
-   execute.
-7. **Acceptance test:** state concrete observable criteria for a future render.
-   A preflight pass is not a render pass.
-
-If a material gate fails, do not label the prompt final. Make the smallest
-revision that addresses it, then rerun all affected gates. Do not force three
-creative directions for a precise brief; if directions are requested, make
-them differ by idea and mechanism, not palette alone.
+- Could any product or performance take its place? Restore a specific action from the approved idea. Drop an unearned orbit, stock score or style tag. Keep a deliberate plain shot. Speak the lines to time. Never invent an experience, testimonial, accent or identity.
+- Can we see the decisive contact, then its result? For a user-supplied shot at risk, give a labelled red flag and the smallest fix. Keep their shot until they choose ([partner rule](../workflow-orchestrator/references/studio-contract.md#partner-not-pusher)). When a shot needs start/end frames, offer [control frames first or full render now](../workflow-orchestrator/references/studio-contract.md#control-frames-or-full-render) once. Default to frame prompts for approval or supply both sets together if chosen.
+- Are the exact words, source facts, bindings, sound and settings feasible together? Specify an observable playback test. Keep unsupported claims and controls out. Repair only the failed part and recheck it and anything dependent. A material issue blocks a final label. A prompt check cannot prove the render or authorize a run.
 
 ## Prompt and result output
 
@@ -257,13 +167,7 @@ When useful, deliver two compact layers:
 2. a short production note with operation, duration/aspect if known, source
    assets and their roles, locks, unresolved controls, and acceptance tests.
 
-If structured JSON/YAML is requested, label whether it is a planning
-representation or a verified native schema. Never present a convenient
-planning object as API payload. No video maker documents a JSON prompt its
-model reads; open [structured video prompts](references/structured-video-prompts.md) with the file tool first and follow it:
-one planning record compiled into settings and the generator's own notation,
-checked with [`prompt_record.py`](../pipeline-core/assets/prompt-record/README.md)
-where code runs (gaps, durations, dialogue length, Kling multi-shot fields).
+For a planning record or API body, open [structured video prompts](references/structured-video-prompts.md). Separate the JSON plan, verified controls and words to paste. Check timing with [`prompt_record.py`](../pipeline-core/assets/prompt-record/README.md) where available. For current Kling 3.0 text-to-video use `--to kling3` or the worked request. Treat `kling` and `sora` as archive outputs.
 
 Writing a prompt does not generate a video. If the user explicitly requests
 generation, use only an actually exposed, permitted host capability. If none
@@ -307,11 +211,11 @@ evidence shows it is the cause.
 
 ## Integrated workflow contracts
 
-Use [the integrated workflow-kit method](kit/method.md) for this owner’s artifact fields, bounded review and downstream handoffs. Read [Studio integration authority](../pipeline-core/references/studio-integration-policy.md) for precedence and the single active route. Preserve this owner’s domain craft and the user’s requested stage.
+Use [the integrated workflow-kit method](kit/method.md) for this owner’s artifact fields, bounded review and downstream handoffs. Read [Studio integration authority](../pipeline-core/references/studio-integration-policy.md) for precedence and the single active route. A held frame satisfies the kit's camera choice. Use `"camera_move":"Locked"` in a Studio record. A fixed edge can show how far something moves. Preserve the requested stage.
 
 ## Revisioned prompt handoff
 
-For strict locks, several requests, target adaptation or execution readiness, use [Creative Prompting Standard](../pipeline-core/references/creative-prompting-standard.md) and its [contract template](../pipeline-core/templates/creative-prompt-contract.md). Bind each request to its actual attachments, exact copy, source revisions and required continuity. Keep requirement, readiness and inspected outcome separate; a planned end frame cannot be an accepted carrier. Final prompts stay complete and standalone, each in its own fenced block.
+For strict locks, several requests, target adaptation or execution readiness, use [Creative Prompting Standard](../pipeline-core/references/creative-prompting-standard.md) and its [contract template](../pipeline-core/templates/creative-prompt-contract.md). Bind each request to its actual attachments, exact copy, source revisions and required continuity. Keep requirement, readiness and inspected outcome separate; a planned end frame cannot be an accepted carrier. Keep each final prompt complete and standalone. Use a fenced block unless the user requests raw output. For bare JSON the entire reply must parse.
 
 ## Compile and inspect adjacent shots
 

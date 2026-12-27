@@ -62,7 +62,7 @@ Required gates:
 - `post_execution_fit`
 - `delivery_fit`
 
-Special rule: static raster graphics with visible text must use the native image tool actually exposed by the host in one pass with final copy included.
+For visible type follow the [text policy](text-image-generation-policy.md). Use one native pass with all approved copy, or Graphic Design's named exact-copy route for a client final. A prompt request stops before rendering.
 
 ## Video Campaign Or Storyboard
 

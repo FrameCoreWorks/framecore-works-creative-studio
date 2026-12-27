@@ -1,6 +1,6 @@
 # Generator notes cache (save and refresh)
 
-Owner: `research-evidence`. Purpose: keep what a fresh check found about an image or video generator on the user's machine, so the next prompt for the same model does not search again for 30 days. The installed plugin is read-only; the notes live with the user, never in the package.
+Owner: `research-evidence`. Save public evidence on the user's machine where permitted. Leave the installed plugin read-only.
 
 ## Where the notes live
 
@@ -14,13 +14,21 @@ On the first save in a conversation, tell the user once in one sentence where th
 
 ## When to search
 
-1. **Fresh entry** (the newest `checked` date is under 30 days old) for the exact model and surface: use its notes without searching. Say "notes from <date>" in the prompt record, not in the prompt.
-2. **Bundled card under 30 days old.** A section of the [image](image-generator-snapshot.md) or [video-generator snapshot](video-generator-snapshot.md) or the [video dialects card](../../video-prompt-architect/references/generator-dialects.md) whose update or check date is under 30 days old counts as fresh for the models it covers; write an entry from it only after reading the maker page yourself.
-3. **Entry 30 days old or older:** one quick check of the maker's page or release notes (not a broad search). If nothing changed, update `checked`. If something changed, update the notes and tell the user in one line what changed.
-4. **Refresh at once,** whatever the age, when the user names a newer version, the maker announces one, or a generated output contradicts a note.
-5. **No network:** use the entry or card with the label "checked <date>", mark the prompt as unverified for current syntax, and say so once.
+Run the [research gate](../SKILL.md) first. Honour no-browse before any lookup on the web.
 
-The [research gate](../SKILL.md) still decides whether research is triggered at all; this cache only decides whether a triggered check can reuse saved evidence.
+1. Reuse a note under 30 days old only when the exact **version, surface, operation and combination of inputs and settings** match. Require a maker or host source for syntax. Keep the check date with the record, outside the prompt.
+2. A requested fresh check, newer release, conflicting source, contradictory output, missing detail or invalid date overrides age. For an uncovered or older claim check only the affected operation. Read the current request body on the actual host, then the maker guide and relevant first-hand evidence. Report material changes.
+3. A recent [image map](image-generator-snapshot.md), [video map](video-generator-snapshot.md) or [dialect](../../video-prompt-architect/references/generator-dialects.md) helps locate sources. Use the section's actual evidence date. Never turn reading a bundled page into a new maker check.
+4. Offline, identify the date and the limit of the evidence once when it matters. Supply stable wording. Leave unsupported controls out. Do not advance `checked` or write a new entry for a failed check.
+
+### Try these decisions
+
+| Evidence in hand | Next request | Expected use |
+|---|---|---|
+| Same sourced operation checked 6 days ago | Change only the sky description | Reuse, no new lookup |
+| First-frame note from yesterday | Same model, also pin the last frame | Check the pair and allowed duration together |
+| App note from yesterday | API edit on the same release | Check the edit request body and source roles |
+| Under 30 days, but a field just failed | Retry offline | Drop the disputed field, label the gap, keep the old date |
 
 ## File format
 
@@ -30,22 +38,22 @@ The [research gate](../SKILL.md) still decides whether research is triggered at 
   "entries": [
     {
       "model": "Kling 4.5 Preview",
-      "surface": "kling.ai app",
-      "checked": "2026-12-17",
+      "surface": "Kling API",
+      "checked": "2026-12-27",
       "evidence": "maker",
-      "sources": ["https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access"],
+      "sources": ["https://kling.ai/document-api/api/video/4-5-preview/text-to-video/create-text-to-video.md"],
       "notes": [
-        "3 to 45 s in 1-second steps; text or image input",
-        "Draft at 480p, final at 1080p",
-        "Write long takes as ordered shots with times",
-        "Polish dialogue untested: draft a short clip first"
+        "Text-to-video, prompt only, no images. Director mode is the default.",
+        "Use settings.duration for 3 to 45 whole seconds. Choose 480p or 1080p.",
+        "Keep English characters / 52000 plus other characters / 22000 at or below 1.",
+        "State any exclusions in the same prompt."
       ]
     }
   ]
 }
 ```
 
-- One entry per model and surface. `model` is the maker's exact name and version; `surface` is where the user runs it (the maker's app, its API, or a named aggregator), because a hosted model can expose fewer controls.
+- One entry per model and surface. Keep the exact version in `model` and identify the app, API or host in `surface`. Name the operation and input conditions in `notes`. When replacing an entry, keep only claims supported on the new check date. Refreshing one operation must not silently redate older advice for another.
 - `checked` is the date of the last check, `YYYY-MM-DD`. `evidence` is `maker`, `secondary` or `mixed`.
 - `sources`: one to five public links actually read.
 - `notes`: three to eight short prompting rules in your own words, each under about 200 characters: structure, length, settings, references, known failures. No copied page text.

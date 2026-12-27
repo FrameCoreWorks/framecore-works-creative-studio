@@ -89,7 +89,7 @@ Use [templates/ecommerce-campaign-strategy-pack.md](templates/ecommerce-campaign
 - A matrix or chart shows hypotheses as hypotheses and only sourced numbers; never invented CTR, ROAS, costs or progress ([presentation and interaction](../pipeline-core/references/presentation-and-interaction.md#campaigns-and-qa)).
 - Keep private sales data, customer data, credentials, and unpublished client context out of public artifacts.
 - Preserve packaging, product count, logos, approved copy, and material details as explicit fidelity locks.
-- Static raster work with visible text follows the kit's native one-pass text-image policy when generation is explicitly requested and available.
+- Pass each string with its product to Graphic Design. Follow the [text policy](../pipeline-core/references/text-image-generation-policy.md) for one native pass or the named exact-copy route for a client final. Generate only on explicit request where available.
 
 ## Handoff
 

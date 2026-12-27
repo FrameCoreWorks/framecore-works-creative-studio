@@ -7,10 +7,9 @@ description: "Design a static storyboard, shot or reference board as its own vis
 
 Before final delivery of a substantive authored, revised or generated creative artifact, automatically apply [output review](../pipeline-core/references/loop-protocol.md#automatic-output-review). Reuse domain QA in one bounded loop; inspect actual media, preserve accepted locks and stop unchanged on a pass. This does not run for greetings, menus or onboarding questions. When Superpowers is in the skill list, load `superpowers:systematic-debugging` before diagnosing a reproducible technical defect and `superpowers:verification-before-completion` before calling a deliverable ready; Studio keeps ownership.
 
-Own the graphic organization of the board, not the time-based sequence. A
-board can help people compare selected moments, preserve references, or brief
-production. It is not automatically a sequence, a final storyboard animatic,
-an approved source frame, an image-to-video carrier, or a generated result.
+**For a prompt handoff, identify the picture the next request actually needs.** A sheet compares panels. An opening frame starts one shot. Give a board prompt its grid and approved annotations. For a shot prompt carry over just the chosen state, omitting borders, IDs and captions unless they belong in the scene. Animate the grid itself only when requested.
+
+In the [three-panel bottle example](assets/reference-sheet-worked-example.md), starting from the contact panel would lose the descent. Pick the entry view for the full action. Keep all three panels on the review sheet and give the motion one duration. An unseen or unavailable panel stays planned.
 
 Begin from supplied materials (when a reference board lacks pictures, search the [Open Assets reference base](../reference-pack-curator/SKILL.md#open-assets-reference-base)) and classify the board purpose: temporal story,
 coverage comparison, or non-temporal reference. Only a temporal story board
@@ -38,7 +37,7 @@ When choosing panels, reconciling a locked camera, comparing references or reser
 
 ## Board files
 
-Where Python with Pillow runs, compose the approved board with `scripts/board_compose.py board.json --out-dir boards/`: frames in a grid with their shot, time, camera, action, audio and supers set in the bundled Inter, as PNG pages and one PDF. Set `language` to the board's language code (Polish typesetting and „…” supers apply only to `pl`; other languages keep the text exactly) and `labels` for localized Audio and Super labels. Labels wrap and move to the next page, never cut; a panel without its frame shows a marked placeholder. Without Python, deliver the board specification and say the file was not composed.
+With Pillow available, run `python3 scripts/board_compose.py board.json --out-dir boards/` for the approved board. Resolve `scripts/` from this skill and keep data in the project. The grid shows shot, time, camera, action, audio and supers in bundled Inter. Set `language` for the board (Polish typesetting and „…” supers only for `pl`) and `labels` for localized Audio and Super labels. Inspect each PNG page and the PDF. Labels wrap and panels can move to the next page. A panel without an image gets a placeholder. Without the tools deliver the board specification and say the file was not composed.
 
 ## Board brief
 
@@ -85,12 +84,7 @@ in action, expression, lighting, or another relevant property; preserve the fixe
 camera instead of manufacturing variety. A non-temporal palette comparison is
 valid when that comparison is the requested purpose.
 
-When a user asks for both the board and prompts, first establish its purpose and
-specification and identify what each requested panel or shot prompt needs. Do not
-turn one board prompt into a bundle of generator-specific shot prompts unless
-that is requested. A storyboard/keyframe/board image is not automatically the
-carrier for each subsequent video request; the exact selected still must be
-bound to the relevant request and approved for that role.
+For both board and shot prompts, settle the board's purpose first. Prepare each requested prompt with its own inputs. Prefer a clean approved original to a crop. Before handing off a crop check for neighbouring panels, type, gutters, missing detail and the intended aspect. Reopen only the affected view if the crop fails. Without a usable image, preserve strict matching and mark that shot pending. A board-only brief ends at the board.
 
 For temporal work, use the [sequence contract](../storyboard-sequence-architect/references/sequence-contract-and-continuity.md)
 to avoid mixing beat order with panel layout. Non-temporal boards do not acquire

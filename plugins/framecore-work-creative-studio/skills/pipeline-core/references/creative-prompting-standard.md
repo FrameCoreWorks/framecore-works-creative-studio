@@ -26,7 +26,7 @@ Every prompt-work decision must be classified before it is used.
 | Continuation from output | stable | `rewrite_forward` can use an accepted actual output, never only a planned frame. |
 | Coverage and performance review | stable | the plan records the required coverage, observable action, and review criteria. |
 | Prompt and output QA | stable | `execution_evidence` and the QA report separate accepted evidence from assumptions. |
-| One primary action and camera move | heuristic | default for clarity; an exception needs a concrete rationale and observable evidence. |
+| One readable beat and viewpoint | heuristic | A held frame is valid. More complex action or movement needs a reason and an observable test. |
 | Hard cut between unrelated states | heuristic | default when no verified transition carrier exists; a different seam needs evidence. |
 | Small recurring-character set | heuristic | default when continuity risk matters; exceed it only with a documented control plan. |
 | Target fields, reference limits, edit modes, audio, and text support | target-dependent | require `official_source_check` before target-specific syntax or execution readiness. |
@@ -57,19 +57,9 @@ Use these controls whenever their subject exists:
 
 ### Default Heuristics
 
-Use the following defaults unless the contract records a non-empty rationale
-and evidence for the exception:
+Start with one main action or held state per short beat. Use a fixed view or one motivated move. Keep one speaker or visual priority readable at a time. Give emotion a physical expression. Limit the recurring cast where identity must hold.
 
-- one primary action and one primary camera move per short generation unit;
-- one speaker or visual priority per short timed beat;
-- a hard cut when there is no verified bridge between distinct states;
-- a limited recurring-character set when strict identity continuity is required;
-- physical, observable behavior instead of abstract emotion labels alone;
-- coverage that includes an establishing view, usable detail, and the action
-  needed to prove the intended result.
-
-An exception is a design decision, not a blank waiver. It must name the affected
-rule, why the default would fail, and what QA can verify instead.
+Preserve a requested single view. Add a wider shot or insert only if needed and agreed. Between distinct states use a hard cut unless a real bridge connects them. For a deliberate exception record why the default fails and what to inspect instead.
 
 ### Target-Dependent Policy
 
@@ -129,10 +119,10 @@ text_layout_contract:
   hierarchy: primary, secondary, and supporting copy order
   safe_area: protected edges and subject clearance
   text_count_limit: maximum visible copy units
-  correction_path: shorten, regenerate, or route to an explicitly requested editable output
+  correction_path: change placement, repair a region, or agree exact setting
 ```
 
-For generated static raster graphics, follow the existing native image policy.
+For a raster follow the [text policy](text-image-generation-policy.md). Include the exact words in a one-pass prompt. Keep new type out of an agreed background-only step. Protect locked breaks and qualifiers. Before changing a word, get approval. Check each string on its intended object.
 
 ### Edit Delta
 

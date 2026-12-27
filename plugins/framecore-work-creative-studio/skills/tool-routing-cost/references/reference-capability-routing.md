@@ -21,7 +21,7 @@ Use [the capability card](../assets/reference-capability-card.template.json). Do
 
 ## Dated examples of why surface mapping matters
 
-On 2026-09-28, Runway's Gen-4 Image References guide describes up to three active references and recommends clear, evenly lit character inputs with neutral expression. Google's Gemini image guide describes a larger total reference budget, with different character/object capacities by model and limitations for its Lite variant. Those are provider-documented capabilities, not a comparative realism benchmark and not a promise that this host exposes either route. Recheck the exact version before compiling current parameters.
+Checked 2026-12-27. In [Runway Gen-4 Image](../../research-evidence/references/image-generator-snapshot.md#runway-gen-4-image) the three-reference ceiling still applies. The API's Turbo variant **requires** a reference. For [Gen-4.5 image to video](../../research-evidence/references/video-generator-snapshot.md#runway), bind one approved first image. If identity, costume and layout come from three files, resolve and inspect them together in the still first. Check the [Gemini model](../../research-evidence/references/image-generator-snapshot.md#gemini-image--nano-banana) separately for character and object budgets. Slot count alone says nothing about likeness.
 
 Do not treat Nano Banana 2, Nano Banana Pro, a similarly named wrapper and the conversational language model as interchangeable. When a name is unclear, resolve the exact target only if it changes the requested output. A conservative standalone prose prompt can remain useful while an API schema is Unknown.
 

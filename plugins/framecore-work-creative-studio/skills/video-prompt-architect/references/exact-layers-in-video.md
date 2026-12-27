@@ -11,6 +11,16 @@ Generated video is good at light, space, material and motion; it cannot be trust
 | Numbers and claims | Approved text from the copy pack | Nothing |
 | An organic or spatial transformation | Generation, when it adds something code cannot | The transformation itself, inspected at both ends |
 
+## Give the interaction to the prompt
+
+If the product must appear in a generated demonstration, bind the approved view where supported. Direct the shape, visible cue, gesture and response. Reserve only the protected detail for replacement. If the entire product must be exact through motion, start from real footage or an approved composite plan. Tell the user which parts the generated shot can supply. Incidental lettering can be part of the set if its exact wording is immaterial.
+
+**Sliding-door reveal.** The approved emblem is enamel fixed to the left door. The right door slides behind it. Keep the seam, light and moving shadow in the prompt.
+
+> Fixed street-level view of two pale shop doors. The left door stays put, a blank enamel oval just above its handle. The right door slips behind it. Sunlight through the gap widens across the floor. A passerby's shadow crosses the oval and clears it. Hold the open doorway.
+
+Track the supplied mark to the oval. Carry the shadow over it. Inspect both ends, the frame where the shadow bisects the mark and the final legible hold. If the brief requires the generator alone to reveal a mark, supply the best supported reference or endpoint route, identify the risk and test every visible frame. Do not promise path fidelity.
+
 ## Rules
 
 - **Map the protected moments first.** List every interval where a logo, text, interface or product must be exact and the layer that owns it. A start image guides the first frame's appearance; it does not hold the logo for every frame after it.

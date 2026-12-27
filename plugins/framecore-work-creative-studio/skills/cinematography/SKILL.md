@@ -10,13 +10,15 @@ Before final delivery of a substantive authored, revised or generated creative a
 Read [Studio integration authority](../pipeline-core/references/studio-integration-policy.md) before this method. It defines the active owner map, host capability rules and exceptions to the repository’s installation conventions. For substantive creative work, apply the conditional [Research](../research-evidence/SKILL.md) gate and search only when one of its triggers applies; purely mechanical state or packet maintenance uses its documented exemptions. Scale the artifact to the requested stage. Quick pitches remain short; known intent and valid scoped authorization do not need repeated confirmation.
 
 
-Use this skill to translate direction into shot language, lighting, blocking, camera behavior, and visual texture for image, video, storyboard, or coded-video workflows.
+**Place the camera where the viewer can see the decisive fact.** Check the sightline before choosing a lens. State what overlaps at the start, what moves relative to what, and what must remain legible at the end. Keep the frame fixed if the action or a hold already makes the point. A move earns its place by following, withholding or revealing something.
+
+For example, a trolley looks empty until we see a passenger behind a post. A pan from the same spot keeps them aligned. Travel sideways just until the passenger clears the post. In a still, choose that last position. To prove the trolley actually moved, keep the post fixed in frame instead.
 
 For shot, lens, light and movement vocabulary with observable tests, read the relevant section of [video craft](../video-prompt-architect/references/video-craft.md): [camera decisions](../video-prompt-architect/references/video-craft.md#7-camera-is-a-decision-not-decoration), [perspective, framing and focus](../video-prompt-architect/references/video-craft.md#8-perspective-framing-and-focus), [blocking, axis and contact](../video-prompt-architect/references/video-craft.md#9-blocking-axis-and-contact) and [motion layers](../video-prompt-architect/references/video-craft.md#10-four-motion-layers-and-physical-response). Use its terms in Cinematography Notes; prompt syntax stays with Video Prompt. To choose shot size, lens feel, angle, movement, light and colour beat by beat, with a reason and a QA test for each choice, use the [camera and light decision cards](references/camera-light-decision-cards.md). For camera behavior in a motion video built from code, use the motion craft (FrameMotion: `skills/framemotion/references/motion-craft.md`) starting values. For a lighting, lens or look reference the user has not supplied, search the [Open Assets reference base](../reference-pack-curator/SKILL.md#open-assets-reference-base).
 
 ## The world in front of the camera
 
-For the place, set, props, costume, make-up or casting of a film, photo series or generated scene, write a one-page world sheet with [production design](references/production-design.md) before camera and light.
+When developing the place, set, props, costume, make-up or casting, write a one-page world sheet with [production design](references/production-design.md) before camera and light. Reuse settled choices for a single camera decision.
 
 ## Language Policy
 
@@ -84,6 +86,8 @@ Produce Cinematography Notes with:
 ## Handoff
 
 Review gate: `direction_fit` for campaign direction and `structure_fit` when applied to storyboard structure.
+
+If the user also requested a prompt, carry the chosen view, physical cause, light source and final composition into [Video Prompt](../video-prompt-architect/SKILL.md) or [Image Prompt](../image-prompt-architect/SKILL.md) in this turn. Let that owner compile the wording, including the requested sound on the actual route. Preserve the approved framing across the handoff. For a camera decision alone stop here.
 
 Hand off with:
 
