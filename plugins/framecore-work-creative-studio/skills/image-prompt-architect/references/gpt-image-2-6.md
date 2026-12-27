@@ -19,12 +19,14 @@ For a protected edge choose one of these.
 - **Mask.** Guide the replacement on image 1 with alpha zero over the editable region, opaque elsewhere. Use matching PNGs and dimensions. The guide gives a 50 MB ceiling, the [Python reference](https://developers.openai.com/api/reference/python/resources/images/methods/edit) specifies a mask under 4 MB. Stay under the stricter limit. Check the worn edge after generation. Composite the change over the original for pixel locks.
 - **Markup.** Show location with a transparent PNG of matching oriented dimensions. Image 1 and overlay each ≤16,777,216 pixels, overlay ≤50 MB. “Replace only the knob inside the circle. Remove the circle. Keep the adjacent flaking varnish.” Never combine markup with a mask.
 
-**[Continue an accepted edit](https://developers.openai.com/api/docs/guides/image-generation).** For “make the same knob smaller” keep the prompt to that change. Choose the continuation the project allows. Keep IDs and state private and out of prompts.
+**[Continue an accepted edit](https://developers.openai.com/api/docs/guides/image-generation).** For “make the same knob smaller” keep the prompt to that change. Keep IDs and state private and out of prompts.
+
+**If the user forbids retention**, provide the prompt and settings conditionally. Advise against uploading until the project meets that condition. Check [data controls](https://developers.openai.com/api/docs/guides/your-data) separately from saving an edit. Zero Data Retention needs approval and project configuration. Even then, flagged image inputs can be retained for review. Never promise unconditional deletion.
 
 - **Stored JSON edit**, where enabled. Eligible first Sunburst edits and ID follow-ups can save by default. Use `store:false` to skip saving. In the same project send the new prompt with the latest saved `x-request-id` as `previous_request_id`. Omit `images` to reuse stored inputs. All IDs expire 30 days from the **first** save. A day-28 edit cannot restart the clock.
-- **Client-held state.** Zero Data Retention ignores the storage switch and previous ID. Return the unchanged image first with the matching `encrypted_edit_state` from the same response. One additional reference is allowed. Resend it as image 2 on each turn that needs it, such as another match to the knob sample. Request one PNG, JPEG or WebP per turn in the same organization, project and region. Omit masks, markup, streaming and partials.
+- **Client-held state.** Zero Data Retention ignores `store` and `previous_request_id`. Pair `data[0].b64_json` with `data[0].encrypted_edit_state` from the same accepted response. Send that image first. Pass the matching state separately. Keep both unchanged. One additional reference is allowed. Resend it as image 2 on each turn that needs it, such as another match to the knob sample. Request one PNG, JPEG or WebP per turn in the same organization, project and region. Omit masks, markup, streaming and partials.
 
-For an expired sequence, a missing state or a new masked repair, start a standard edit from the approved image. Never advance from a rejected result.
+If the latest state is empty or missing, stop that chain and check the request. For a fresh edit, expired sequence or masked repair, start with the approved image and omit prior IDs and state. Never pair a new image with old state or advance from a rejected result.
 
 ## SVG
 
