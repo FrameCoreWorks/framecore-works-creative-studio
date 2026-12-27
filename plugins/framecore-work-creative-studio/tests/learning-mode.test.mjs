@@ -33,6 +33,16 @@ test('grouped-menu example remains outside single-question learning onboarding',
   assert.ok(codes(root).includes('LEARNING_INSTRUCTION'));
 }));
 
+test('locked-picture cue practice starts with sound, without a production handoff', () => {
+  const domain = JSON.parse(read(domainMap)).domains.find(d => d.id === 'audio_music');
+  assert.match(domain.support_boundary, /picture is locked.*audio-production-director/);
+  const owner = read(domain.sources.find(p => p.includes('/audio-production-director/')));
+  const exercise = owner.split('**Paper cue exercise.**')[1]?.split('\n\n')[0];
+  assert.match(exercise, /marked onset.*first audible sound.*recognition/);
+  assert.match(exercise, /one cue.*prediction/);
+  assert.ok(owner.indexOf(exercise) < owner.indexOf('production-task-packet.md'));
+});
+
 test('a standalone progress card retains the unfinished onboarding state', () => {
   for (const phrase of ['onboarding_context', 'known/unknown/skipped answers', 'questions asked', 'six-question limit', 'at most one pending question', 'displayed token-to-option mapping', 'Remove answered/skipped/replaced pending questions']) fixture(root => {
     edit(root, 'skills/workflow-orchestrator/assets/learning-progress.template.md', text => text.replace(phrase, 'removed'));

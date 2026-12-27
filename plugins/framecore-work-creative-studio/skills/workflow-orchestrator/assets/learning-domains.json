@@ -328,7 +328,7 @@
         "Each sound supports action or meaning.",
         "Estimated cues, actual listening and verified rights are distinguished."
       ],
-      "support_boundary": "Support covers voice intent, pace, pauses, emphasis and music planning; it does not cover voice diagnosis, professional vocal training or license certification.",
+      "support_boundary": "When picture is locked and only a sound cue moves, use audio-production-director alone for paper practice. Use copy-voice for words. Voice intent, pace, pauses, emphasis and music planning exclude voice diagnosis, professional vocal training and license certification.",
       "exercise_with_render": "Where code execution exists, mix the same motion video with and without hits on its scene changes and compare them by ear; the paper cue map stays available."
     },
     {
