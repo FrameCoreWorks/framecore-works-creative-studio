@@ -19,6 +19,16 @@ class ImageRecords(unittest.TestCase):
     def setUp(self):
         self.r = copy.deepcopy(pr.EXAMPLES['image'])
 
+    def test_worked_layout_compiles_to_the_printed_ideogram_prompt(self):
+        guide = PLUGIN / 'skills/image-prompt-architect/references/structured-image-prompts.md'
+        examples = [json.loads(part.split('```')[0]) for part in guide.read_text(encoding='utf-8').split('```json\n')[1:]]
+        record = next(item for item in examples if item.get('kind') == 'image')
+        expected = next(item for item in examples if 'high_level_description' in item)
+        self.assertEqual(pr.check(record, 'ideogram'), ([], []))
+        self.assertEqual(json.loads(pr.compile_ideogram(record)), expected)
+        lines = expected['compositional_deconstruction']['elements']
+        self.assertEqual([item['text'] for item in lines if item['type'] == 'text'], ['ALLER', 'RETOUR'])
+
     def test_example_is_clean(self):
         self.assertEqual(pr.check(self.r), ([], []))
 

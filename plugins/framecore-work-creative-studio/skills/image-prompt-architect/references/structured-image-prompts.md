@@ -1,58 +1,96 @@
-# Structured (JSON) image prompts
+# Structured image prompts
 
-Checked 2026-10-25 on the model owners' own documentation unless a row says otherwise. Read when a user asks for a JSON prompt, when a model's own schema is the target (Bria FIBO, Ideogram 4.x), or when a production needs one record that several prompts and edits are compiled from. The [static prompt compiler](static-prompt-compiler.md) still decides content, order, exact text and edits; this card decides the shape.
+Checked 2026-12-27. Start with the **thing the user will paste**. Is it a native caption, a description using a maker's template, an API request body or a planning record? Keep the brief and exact copy fixed when changing formats. For a simple prose request go straight to [narrative prompts](narrative-image-prompts.md).
 
-## What the evidence says
+## Studio record to Ideogram
 
-- **Two model families are trained on a JSON caption format and document it:** Bria FIBO (structured captions of about 1,000 words; [repository](https://github.com/Bria-AI/FIBO), [paper](https://arxiv.org/abs/2511.06876)) and Ideogram 4.0 and 4.5 ("trained on captions in this format"; [JSON prompting](https://docs.ideogram.ai/prompting/json-prompting)). For them, matching the official schema exactly is the evidence-backed choice.
-- **One family documents a JSON template but says prose works as well:** Black Forest Labs FLUX.2 ("understands both formats equally well"; [prompting guide](https://docs.bfl.ml/guides/prompting_guide_flux2)). Use JSON there for multi-subject or production scenes and automation, prose for quick work.
-- **Others read JSON only as text:** OpenAI gpt-image lists "JSON-like structures" among acceptable formats ("use the format that is easiest to maintain"; [prompting guide](https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide)); Google's Gemini image guide gives prose formulas and no JSON guidance ([Nano Banana guide](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana)); ByteDance Seedream asks for natural language ([guide](https://docs.byteplus.com/en/docs/ModelArk/1829186)); Qwen-Image's model receives one prose paragraph (JSON wraps only its rewriter's output); Midjourney does not mention JSON and prefers short prompts ([prompt basics](https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics)); CLIP-based Stable Diffusion models read 77 tokens, which braces and keys waste.
-- **No controlled test was found** in which JSON beats equally detailed prose on a model not trained on it. Measured gains come from training on complete captions in a fixed field order (FIBO's ablation; a fixed caption order beat a shuffled one in arXiv 2507.05300). Small practitioner tests on Gemini and FLUX.2 found about the same images (secondary). So JSON's value at prompt time is completeness, a fixed order, templating and changing one field at a time, not the braces.
+With input images skip to [edits](#ideogram-edits). For text-to-image reuse, prepare one [Studio record](../../pipeline-core/assets/prompt-record/README.md). From `skills/pipeline-core/assets/prompt-record/`, run `python3 prompt_record.py check ticket.json --model ideogram` then `python3 prompt_record.py compile ticket.json --to ideogram`. Use equivalent fields by hand when the tool is unavailable. If the user asked only for the prompt, deliver just the result. Never require a user to run code to get it.
 
-## The rule Studio follows
+**Studio input** for a return ticket. The perforation separates outbound and inbound journeys. Each half must make sense after tearing.
 
-1. **Keep one internal record** (below) for the asset: it is the source of truth, easy to diff and to change one field.
-2. **Compile it for the target model:** into its official JSON schema where one exists (FIBO, Ideogram), into BFL's template or prose for FLUX.2, and into ordered prose (with labelled segments for complex scenes) for every other model. Put size, aspect ratio, seed, count, quality and colour controls into the tool's parameters, never into the prompt text.
-3. **Label what you deliver:** "Studio planning record", "Ideogram native JSON", "FLUX.2 JSON template" or "prompt for {model}". Never present a planning record as a model's official syntax ([Image Prompt rule](../SKILL.md)).
+```json
+{
+  "kind": "image",
+  "summary": "A return ticket cut into two readings by its central perforation. Exactly two words.",
+  "background": "Flat pale card with one vertical row of pinholes at the centre",
+  "style": {"art_style": "Two-colour letterpress"},
+  "text": [
+    {"text": "ALLER", "font": "heavy slab", "color": "blue", "location": "left of the holes", "bbox": [300,40,700,460]},
+    {"text": "RETOUR", "font": "condensed slab", "color": "red", "location": "right of the holes", "bbox": [300,540,700,960]}
+  ],
+  "params": {"aspect_ratio": "2:1"}
+}
+```
 
-## Internal record (field order matters: earlier fields get more weight)
+**Native Ideogram caption.** Use the [4.6, 4.5 or 4.0 JSON guide](https://docs.ideogram.ai/prompting/json-prompting). Set 2:1 [in the app](https://docs.ideogram.ai/create/image-settings) (custom dimensions on 4.6 if needed). For literal wording, turn Magic Prompt off and paste the object alone, without Markdown fences.
 
-| Field | Holds | Maps to |
-| --- | --- | --- |
-| `summary` | One sentence: subject, action, setting, medium | Ideogram `high_level_description` (required), FIBO `short_description`, FLUX.2 `scene` |
-| `subjects[]` | Per subject: `description`, `count`, `position`, `relative_size`, `pose` or `action`, `expression`, `clothing`, `orientation`, `relationship`, colours | FIBO `objects[]` (at most 5 prominent), FLUX.2 `subjects[]{description, position, action}`, Ideogram `elements[]` with `type: "obj"`, `desc`, optional `bbox` |
-| `text[]` | Exact string in double quotes, never translated, with `location` or box, `font`, `size`, `color` | FIBO `text_render[]`, Ideogram `elements[]` with `type: "text"`, Recraft `text_layout[]{text, bbox}` (V3), quoted text in prose elsewhere |
-| `background` | Setting and environment | FIBO `background_setting`, FLUX.2 `background`, Ideogram `compositional_deconstruction.background` (required) |
-| `composition` | Framing, layout, negative space, where the text zones are | FIBO `aesthetics.composition`, FLUX.2 `composition` |
-| `camera` | `angle`, `distance`, `lens`, `depth_of_field`, `focus` (photographic only) | FIBO `photographic_characteristics`, FLUX.2 `camera{angle, lens, depth_of_field}`, Ideogram `style_description.photo` |
-| `lighting` | `conditions`, `direction`, `shadows` | FIBO `lighting{conditions, direction, shadows}`, FLUX.2 and Ideogram `lighting` |
-| `color_palette` | Names or `#RRGGBB`, each tied to an object | FLUX.2 `color_palette` (hex tied to objects), Ideogram `color_palette` (up to 16, 5 per element), Recraft `controls.colors` (up to 10), FIBO `aesthetics.color_scheme` |
-| `style` | `medium`, `art_style` or photographic look, `mood` | FIBO `style_medium`, `artistic_style`, `aesthetics.mood_atmosphere`; FLUX.2 `style`, `mood`; Ideogram `style_description` (`photo` or `art_style`, not both) |
-| `use_context` | What the image is for (poster, ad, UI, packaging) | OpenAI guide, FIBO `context` |
-| `references[]` | Index, role (identity, style, structure, product) and what to take from it | Reference rules in the static compiler; limits per model (for example Gemini 14, FLUX.2 [pro] 8 at 1 MP) |
-| `edit` | `change` (the target and the change) and `preserve` (a short blanket clause) | OpenAI (repeat the preserve list each turn), Gemini, FLUX Kontext, Seedream, Qwen-Image-Edit, FIBO Refine |
-| `avoid` | Exclusions | A real negative field where it exists (Recraft V2/V3, FIBO, Qwen; Midjourney `--no`); FLUX.2 has none, so rephrase positively |
-| `params` | `aspect_ratio` or `size`, `seed`, `n`, quality | The tool's parameters, never the prompt |
+```json
+{
+  "high_level_description": "A return ticket cut into two readings by its central perforation. Exactly two words.",
+  "style_description": {"art_style": "Two-colour letterpress"},
+  "compositional_deconstruction": {
+    "background": "Flat pale card with one vertical row of pinholes at the centre",
+    "elements": [
+      {"type": "text", "bbox": [300,40,700,460], "text": "ALLER", "desc": "heavy slab, blue, left of the holes"},
+      {"type": "text", "bbox": [300,540,700,960], "text": "RETOUR", "desc": "condensed slab, red, right of the holes"}
+    ]
+  }
+}
+```
 
-Leave out a field that does not apply; do not write "N/A". Keep nesting to two or three levels, as the official schemas do.
+- Require `high_level_description` and `compositional_deconstruction` with `background` and `elements`. Optional `style_description` can use `photo` or `art_style`. Keep element keys in the listed order. Start with `type` (`"obj"` or `"text"`), then optional `bbox`. For lettering put the exact `text` next. End with `desc` and any `color_palette`. Preserve actual breaks with `\n` inside the string. Keep essential elements early.
+- Optional `bbox` takes **integer** top, left, bottom, right on 0–1000. Optional `color_palette` takes up to 16 `#RRGGBB` values in the style and five per element. For 4.6/4.5 stay within 10,000 characters including formatting. Check valid JSON and these fields. Malformed input can fall back to plain text.
+- Check the two halves at print size. If a letter crosses the perforation, first pull its box in. Boxes guide placement. Exact editable type needs the agreed production route.
 
-## Native schemas, exactly as documented
+## Ideogram edits
 
-**Ideogram 4.x** ([docs](https://docs.ideogram.ai/prompting/json-prompting)): top level `high_level_description` (required; without it the JSON is read as plain text), `style_description` (optional: `aesthetics`, `lighting`, `photo` or `art_style`, `medium`, `color_palette`) and `compositional_deconstruction` (required: `background`, `elements[]`). An element is `{"type": "obj", "desc": …}` or `{"type": "text", "text": "…", "desc": …}`, each with an optional `bbox` `[y_min, x_min, y_max, x_max]` on a 0 to 1000 scale from the top left and an optional `color_palette`. Put the most important elements first (long JSON can lose its last elements; the box holds 10,000 characters in 4.5). With Magic Prompt on, Ideogram rewrites the JSON; turn it off to use it as written.
+`--to ideogram` gives a generation caption. With sources, use it to review the layout only. Send the change and the details to preserve as an instruction. For a [4.6 masked change](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-4-6.md) attach the original and a matching mask, black to edit, white to keep. The hosted generation endpoint converts edits to structured prompts even with Magic Prompt off. [Precise Edit](https://developer.ideogram.ai/v2/api-reference/images/precise-edit/ideogram-4-6.md) also accepts plain instructions. “On the right half of image 1 replace only ‘RETOUR’ with ‘NUIT’. Keep the red condensed slab at the same height, the perforation and the entire left half.” Check the undisturbed word after the edit.
 
-**Bria FIBO** ([default caption](https://raw.githubusercontent.com/Bria-AI/FIBO/main/default_json_caption.json), paper table 7): `short_description`, `objects[]` (`description`, `location`, `relative_size`, `shape_and_color`, `texture`, `appearance_details`, `relationship`, `orientation`; for people also `pose`, `expression`, `clothing`, `action`, `gender`, `skin_tone_and_texture`; plus `number_of_objects`), `background_setting`, `lighting{conditions, direction, shadows}`, `aesthetics{composition, color_scheme, mood_atmosphere}`, `photographic_characteristics{depth_of_field, focus, camera_angle, lens_focal_length}`, `style_medium`, `text_render[]` (`text`, `location`, `size`, `color`, `font`, `appearance_details`), `context`, `artistic_style`. The API takes a prose `prompt` and/or a `structured_prompt` and returns the structured prompt (field names of the API from a hosting page, secondary); Refine changes only the attributes an instruction names.
+Local [4.6 Dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) takes plain instructions or an [instruction caption](https://github.com/ideogram-oss/ideogram4.6/blob/main/docs/prompting.md#prompting-with-reference-images). Number the separate inputs from one. For structured edits keep these five keys in order. Describe positions in words and changes separately from locks. The two style lists can be empty. Confirm the schema before transferring to another host.
 
-**FLUX.2** ([guide](https://docs.bfl.ml/guides/prompting_guide_flux2)): `scene`, `subjects[]{description, position, action}`, `style`, `color_palette`, `lighting`, `mood`, `background`, `composition`, `camera{angle, lens, depth_of_field}`; the guide's product example adds exact-colour and lens values. Earlier content gets more attention; no negative prompt.
+```json
+{
+  "instruction_caption": {
+    "high_level_instruction": "Change one word on the right half of the ticket in image 1.",
+    "content_change_instructions": [
+      {"type": "text_reference:text_modify", "desc": "Replace \"RETOUR\" on the right of image 1 with \"NUIT\" at the same letter height."}
+    ],
+    "content_that_stay_the_same": [
+      {"type": "object_reference:object_same", "desc": "Keep the ticket from image 1 with the same perforation and the left half reading \"ALLER\"."}
+    ],
+    "style_change_instructions": [],
+    "style_that_stay_the_same": [
+      {"type": "style_reference", "desc": "Keep the two inks from image 1 and the condensed red slab lettering on the right."}
+    ]
+  }
+}
+```
 
-## Pitfalls
+## FLUX.2 Pro and Max
 
-- **Silent fallback:** Ideogram reads malformed JSON, or JSON without `high_level_description`, as plain text; Magic Prompt rewrites it. Validate the JSON before handing it over.
-- **Length:** long JSON loses its tail (Ideogram); CLIP models stop at 77 tokens. Put what matters first.
-- **Conflicts:** a hex palette against a style name, `photo` together with `art_style`, a preserve list against the change target. Resolve them in the record before compiling and state the choice.
-- **Over-described preservation drifts:** describing in detail what must stay makes models change it (Qwen's rewriter rules). Use a short blanket "keep everything else unchanged" plus position and type.
-- **Negative wording:** "no X" fails on FLUX.2 and Midjourney; use a real negative field or a positive description.
-- **Text:** quoted, verbatim, in its own language, early, with font, size, colour and place; spell difficult words letter by letter for gpt-image. Code can leak into an image as visible text (secondary, anecdotal): compile to prose for models that are not JSON-native.
+[BFL's template](https://docs.bfl.ai/guides/prompting_guide_flux2) is a way to describe the picture. It can be sent as prompt text. No advantage over equally specific prose is assumed. `--to flux2` produces a description. An API call would still need the host's own fields.
 
-## Unknown on 2026-10-25
+```json
+{
+  "scene": "A print proof of a return ticket, the perforation dividing the two journeys",
+  "subjects": [
+    {"description": "Only the word \"ALLER\" in heavy blue #144CA6 slab letters", "position": "left half"},
+    {"description": "Only the word \"RETOUR\" in condensed red #B12824 slab letters", "position": "right half"}
+  ],
+  "composition": "Face on, ticket fills the frame, centre row of pinholes clear of ink",
+  "background": "Pale uncoated card",
+  "style": "Letterpress proof"
+}
+```
 
-Controlled JSON-versus-prose tests for gpt-image, Gemini, Seedream, Qwen and FLUX.2; whether Gemini or gpt-image were trained on structured captions; JSON status of FLUX.2 [klein], FLUX.1 Kontext and any newer FLUX; OpenAI's and Recraft's prompt length limits; Ideogram's element limit; Bria's own API page (it did not load; the hosted page was used).
+Bind a colour and its lettering to the same subject. Use `position` and `action` if relevant. Describe the desired state directly. FLUX.2 has no negative prompt. [FLUX 3.1 boxes](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1.md) use fractions on 0–1 and belong to that request schema.
+
+## Bria Fibo 2
+
+- [Generation](https://docs.bria.ai/image-generation/generation/image-generate.md). Supply `prompt` and/or `structured_prompt`. The latter contains serialized JSON. Start from the returned structure, then reuse the seed and change the intended attribute. “Make the paper a warm grey. Keep the perforation and both printed halves.”
+- [Editing](https://docs.bria.ai/image-editing/editing/edit-image.md). Attach the base under `images`. Use plain text in `instruction` or send the returned `structured_instruction` as a JSON string. With a mask use exactly one same-size source and **white to edit**. Describe the new content in the white area, for example “Rebuild the missing corner in pale unprinted stock. Continue the outer rule to the edge.”
+- An older [checkpoint caption](https://raw.githubusercontent.com/Bria-AI/FIBO/main/default_json_caption.json) is useful for studying image description. Do not send its keys as a current edit body. Write the Fibo request by hand. The Studio compiler has no Fibo export.
+
+## Keep the contract straight
+
+The [compiler](static-prompt-compiler.md) handles approved wording, protected features and references. Include the actual inputs in the right order. Give each a role and state what may change. `params` stays outside descriptive prose. A planning record can carry instructions the target lacks. Check every requested lock in the final block and in any separate settings. Use the [family map](../../research-evidence/references/image-generator-snapshot.md#family-cards) for the chosen operation. Leave unsupported fields out and flag a conflict that affects the result.
