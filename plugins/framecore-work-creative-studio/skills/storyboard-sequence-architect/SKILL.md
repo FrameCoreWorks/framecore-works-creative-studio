@@ -38,7 +38,7 @@ For a dialogue-led scene, a difficult action handoff or a revision that changes 
 
 ## Shot list files
 
-Check a structured plan with `scripts/check_shot_plan.py` (the same rules and result as the Node checker, for Python-only hosts), and export the shot list or an AV script with `scripts/sheet_export.py plan.json --out-dir export/` as XLSX, CSV and a printable PDF with exact text.
+Run `python3 scripts/check_shot_plan.py shot-plan.json` on a structured plan. Read `blockers` even after exit 0. The [example](assets/shot-plan.example.json) has valid timing but still needs the product and colour references. To export a shot list or AV script run `python3 scripts/sheet_export.py shot-plan.json --out-dir export/` with its actual filename. Resolve `scripts/` from this skill and keep data in the project. Without Pillow use `--formats xlsx,csv` to omit the printable PDF.
 
 ## Timing targets
 

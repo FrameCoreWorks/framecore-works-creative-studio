@@ -37,7 +37,7 @@ When choosing panels, reconciling a locked camera, comparing references or reser
 
 ## Board files
 
-Where Python with Pillow runs, compose the approved board with `scripts/board_compose.py board.json --out-dir boards/`: frames in a grid with their shot, time, camera, action, audio and supers set in the bundled Inter, as PNG pages and one PDF. Set `language` to the board's language code (Polish typesetting and „…” supers apply only to `pl`; other languages keep the text exactly) and `labels` for localized Audio and Super labels. Labels wrap and move to the next page, never cut; a panel without its frame shows a marked placeholder. Without Python, deliver the board specification and say the file was not composed.
+With Pillow available, run `python3 scripts/board_compose.py board.json --out-dir boards/` for the approved board. Resolve `scripts/` from this skill and keep data in the project. The grid shows shot, time, camera, action, audio and supers in bundled Inter. Set `language` for the board (Polish typesetting and „…” supers only for `pl`) and `labels` for localized Audio and Super labels. Inspect each PNG page and the PDF. Labels wrap and panels can move to the next page. A panel without an image gets a placeholder. Without the tools deliver the board specification and say the file was not composed.
 
 ## Board brief
 
