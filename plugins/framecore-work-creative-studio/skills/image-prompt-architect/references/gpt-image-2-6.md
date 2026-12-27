@@ -1,52 +1,54 @@
-# GPT Image 2.6 and animated GIFs
+# GPT Image 2.6, edits and animated GIFs
 
-Checked 2026-11-05 against OpenAI's [announcement](https://openai.com/index/introducing-images-2-6/) (2026-11-04), the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation) and the model pages for [Flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) and [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst). Recheck before quoting a limit or a price: these are dated facts. No render was made for this page; host and output behavior is NOT_RUN.
+Checked 2026-12-27. Use the [Image API guide](https://developers.openai.com/api/docs/guides/image-generation) and the exact [generation](https://developers.openai.com/api/reference/resources/images/methods/generate) or [edit](https://developers.openai.com/api/reference/resources/images/methods/edit) request. Confirm project access. The chat client decides which options it exposes. No render or client test here.
 
-## What changed
+## Start with the operation
 
-| Fact | Detail |
-| --- | --- |
-| Where | ChatGPT and Codex (all subscription tiers; desktop, mobile, web) and the API. |
-| API models | `gpt-image-2.6-flare` (fast iteration; as little as about 6 s at `quality: low`; better layout for posters and product images) and `gpt-image-2.6-sunburst` (more detail, steadier characters, products and brand details across edits at `medium` or `high`). The 2.5 pair stays documented. |
-| ChatGPT and Codex | No documented Flare or Sunburst selector. Never promise a variant, a frame count or a size in a chat surface. |
-| Speed | OpenAI states 50% faster than before. |
-| `complexity` | `low`, `medium`, `high`; default `high`; no separate fee. It sets how much the model plans before rendering; `quality` (`low` to `max`, or `auto`) sets rendering detail. Use `low` for a focused edit (background, a sign), `medium` or `high` for dense text, complex layouts or many related objects. Higher can add latency and unwanted changes: compare on the task. |
-| Markup edits | `POST /v1/images/edits` with a `markup` annotation layer (2.5 and 2.6). It applies to the first input image; other images are references. Each of the image and the layer is at most 16,777,216 pixels, the layer at most 50 MB. Not combined with `mask` or `prompt_rewriter`. The prompt names the change inside the mark, what stays unchanged, and asks to remove the mark from the result. |
-| SVG | `output_format: "svg"` on generations only, `n: 1`; no streaming, partial images, compression or `prompt_rewriter`; an SVG is not an edit input. The API renders a raster reference (its `quality` applies) and authors static vector paths from it: no scripts, external resources or embedded rasters. Fits icons and flat illustrations; still check exact text and logo geometry. |
-| Price | The same token rates as 2.5 (2026-11-05): text input $5, cached $1.25; image input $8, cached $2; image output $30 per 1M tokens. SVG also bills the authoring model's tokens. Markup has no extra fee. |
+- [Flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) (`gpt-image-2.6-flare`) for iteration. [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) (`gpt-image-2.6-sunburst`) for detail. Both take up to 32,000 prompt characters. For a new still name the purpose and the relationship the viewer must see. Put each exact string in quotes once with its position and relative size. [Prompt guide](https://developers.openai.com/api/docs/guides/image-prompting).
+- Set `complexity` for planning (low, medium, high, default high). Try low for one local fix. For dense relationships keep high. `quality` sets rendering detail separately (auto, low, medium, high, xhigh, max). For native alpha use `background` transparent and PNG or WebP. Match the asset to its [size limits](../../research-evidence/references/image-generator-snapshot.md#family-cards).
+- [GPT Image 2](https://developers.openai.com/api/docs/deprecations) is deprecated, shutdown scheduled for 10 Feb 2027. Treat older worked examples as composition studies. Leave legacy `input_fidelity` out on 2 and later.
+
+## Choose one editing route
+
+**Standard edit.** Put the accepted base first. Up to 16 inputs total. Give each secondary image a role. JSON takes `images`, multipart takes `image`. Identify the change, its physical consequences and what must survive.
+
+> In image 1 replace only the loose ceramic knob with the brass knob from image 2. Fit its centre to the existing screw hole. Take the small reflection from the adjacent blue tile. Keep the flaking varnish around the hole, the other knobs and the framing unchanged.
+
+For a protected edge choose one of these.
+
+- **Mask.** Guide the replacement on image 1 with alpha zero over the editable region, opaque elsewhere. Use matching PNGs and dimensions. The guide gives a 50 MB ceiling, the [Python reference](https://developers.openai.com/api/reference/python/resources/images/methods/edit) specifies a mask under 4 MB. Stay under the stricter limit. Check the worn edge after generation. Composite the change over the original for pixel locks.
+- **Markup.** Show location with a transparent PNG of matching oriented dimensions. Image 1 and overlay each ≤16,777,216 pixels, overlay ≤50 MB. “Replace only the knob inside the circle. Remove the circle. Keep the adjacent flaking varnish.” Never combine markup with a mask.
+
+**Continuing an edit.** For the [edit state workflow](https://developers.openai.com/api/docs/guides/image-generation), keep the latest image paired with its matching `encrypted_edit_state`, unchanged. Return image 1 and that state together. Resend at most one additional reference as needed. Same organization, region and project, one raster output, no masks, markup, streaming or partials. Keep state private. A standard masked repair needs its own request. Never advance from a rejected result.
+
+## SVG
+
+Where enabled, set `output_format` to `svg` and `n` to 1 on generation or an edit from a raster. Omit streaming, partial images and output compression. `quality` controls the raster reference used to author the SVG. Decode `data[0].b64_json` to an SVG file. Check paths, marks and type with the intended fonts at final size. A freshly drawn logo cannot establish an exact match to the approved paths.
 
 ## Animated GIFs
 
-**When a GIF here fits.** A short loop of one small action: a mascot or character (wave, blink, double take, victory dance that returns to the start pose), a sticker, a reaction or meme, a product shot turned into a loop, or an animated storyboard to test character movement before video production. It is not a route for sound, exact on-screen copy, timed typography, long or narrative motion or real camera moves: those stay with Motion Graphics (FrameMotion plugin, `framemotion`) (coded motion, which can also export a GIF) or [Video Prompt](../../video-prompt-architect/SKILL.md) (a video generator).
+Use one readable action that returns to its starting condition. For timed copy use Motion Graphics (FrameMotion, `framemotion`), for a sound cue or a scene use [Video Prompt](../../video-prompt-architect/SKILL.md).
 
-**API contract.** `output_format: "gif"` on `POST /v1/images/generations` only; the edit endpoint does not return GIFs.
+With GIF preview access use `output_format` `gif` on `POST /v1/images/generations` or `POST /v1/images/edits`. Use edits for a still input. Omit masks, streaming, partial images and custom compression. Use 2–16 frames (default 9), 20–2000 ms per frame in 10 ms steps (default 200). Size applies to each frame. If the pixel budget fails, reduce size, count or `n`. Decode the returned `b64_json` to a GIF.
 
-| Field | Values | Default |
-| --- | --- | --- |
-| `frame_count` | 2 to 64 | 9 |
-| `frame_duration_ms` | 20 to 2000, rounded to 10 ms | 200 |
-| `size` | `auto`, or per-frame `WIDTHxHEIGHT` in multiples of 16 | `auto` |
+Generation test. The hinge must stay still. Check that the action does not pause twice at the seam.
 
-Loop length = `frame_count` x `frame_duration_ms` (the defaults give 1.8 s). Frames, frame size and `n` share the model's pixel budget: on a limit error reduce frames, frame size or `n`, or use `size: auto`. No streaming, partial images, custom compression or `prompt_rewriter`; `frame_count` and `frame_duration_ms` are only for GIF output. Save the decoded `b64_json` as `.gif`. Unknown on 2026-11-05: whether a generation request can take the user's artwork as an input for a GIF; in ChatGPT and Codex, start from the uploaded artwork and describe the motion.
-
-**Prompt.** Describe the subject, the motion and the loop, in that order:
-
-1. The subject and its locks: the same character, outfit, product and background in every frame (from the user's artwork or REF when given).
-2. A fixed camera and framing unless the brief asks for a move.
-3. The action as beats from the start pose to the end, with clear, small changes between frames.
-4. The loop: the last frame leads smoothly back into the first.
-5. The style and light, then the exclusions the brief needs (no captions, labels, borders, logos unless required).
-
-Keep one action per GIF; a loop of 6 to 12 frames reads well and keeps drift low.
-
-**Sprite-sheet route.** OpenAI's partner examples (OpenArt) ask for one sheet instead: "a single animation sprite sheet for a seamless looping GIF ... exactly 6 sequential frames arranged in a precise 3-column by 2-row grid, read left-to-right then top-to-bottom. Every panel has identical dimensions", a fixed camera, the same character and background, incremental motion, the sixth frame leading back to the first, and no captions, panel labels, borders or gutters. Use it on any image model or surface that returns a still, or when the user wants to edit single frames. Assemble the sheet where a shell is available (here a 3 x 2 grid at 8 fps):
-
-```bash
-ffmpeg -i sheet.png -vf "untile=3x2,setpts=N/(8*TB),split[a][b];[a]palettegen[p];[b][p]paletteuse" -loop 0 loop.gif
+```json
+{
+  "model": "gpt-image-2.6-flare",
+  "prompt": "An overhead paper cutout of a folding rule pinned at its centre. One arm stays flat. The other swings open, slows, then folds almost shut. The last small step closes it into the first pose. Keep the pin and viewpoint fixed. Keep the same chipped edge on the moving arm throughout.",
+  "output_format": "gif",
+  "size": "auto",
+  "n": 1,
+  "frame_count": 8,
+  "frame_duration_ms": 150
+}
 ```
 
-**Review before delivery.** Extract every frame (`ffmpeg -i loop.gif frame_%02d.png`) and look at them: identity, outfit and background stay the same, motion advances without jumps, the seam from the last to the first frame is smooth, nothing is cut at the edge, and any required text is whole and legible in every frame. Count the frames (`ffprobe -count_frames`) to confirm an animation, not a still. Report what was checked; a GIF that was not inspected is NOT_RUN.
+Expect 8 frames and 1.2 s. Inspect all frames for jumps, clipping, moving pins, changed copy or a mismatched background. To check counts and delays locally run `ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames,duration:frame=pts_time,duration_time loop.gif`. Timing alone cannot verify the seam.
 
-## Third-party surfaces
+**Still-only fallback** if the user wants a sheet. Specify one borderless 3×2 grid, six equal cells in row order, the same pivot in each cell, incremental changes and the sixth pose one step short of the first. Check cell boundaries and registration before assembling. For an opaque sheet at 10 fps expect 6 frames and 0.6 s.
 
-Aggregators can expose other names or ranges (for example a five-level reasoning setting instead of the three `complexity` levels). Follow the schema of the surface actually used and never copy OpenAI field names into a chat prompt.
+```bash
+ffmpeg -i sheet.png -vf "untile=3x2,settb=1/10,setpts=N,fps=10,split[a][b];[a]palettegen[p];[b][p]paletteuse" -loop 0 loop.gif
+```
