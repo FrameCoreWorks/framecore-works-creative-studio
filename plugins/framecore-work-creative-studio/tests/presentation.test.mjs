@@ -32,6 +32,22 @@ test('every installed skill has exactly one coverage row', () => {
   assert.deepEqual(rows, skills);
 });
 
+test('client calls, replies and revisions reach the existing tools without ordering a quote', () => {
+  const entry = read('skills/workflow-orchestrator/SKILL.md');
+  const brief = read('skills/brief-architect/SKILL.md');
+  const copy = read('skills/copy-voice/SKILL.md');
+  const client = read('skills/pipeline-core/references/client-projects.md');
+  assert.match(entry, /^\| .*client calls.*brief-architect\/SKILL\.md/m);
+  assert.doesNotMatch(brief, /When the user works for a client,.*build the offer/);
+  for (const owner of [brief, copy]) assert.match(owner, /client-projects\.md#conversation/);
+  assert.match(client, /## Conversation/);
+  for (const ref of ['client-intake.en.md', 'client-intake.pl.md', 'client-emails.en.md',
+    'client-emails.pl.md', 'concept-presentation.template.md', 'revision-tracker.md']) {
+    const link = client.match(/\]\(([^)]+)\)/g).find(s => s.endsWith('/' + ref + ')'));
+    assert.ok(link && fs.existsSync(path.resolve(source, 'skills/pipeline-core/references', link.slice(2, -1))), ref);
+  }
+});
+
 test('a module without coverage, or with an empty text path, fails', () => fixture(root => {
   edit(root, presentationPolicy, text => text.replace(/^\| copy-voice \|.*\n/m, '').replace(/^(\| humanizer \| [^|]+\|)[^|]+\|/m, '$1 |'));
   const errors = validateStudio(root).canonical.errors.filter(error => error.code === 'PRESENTATION_COVERAGE').map(error => error.detail).join('\n');

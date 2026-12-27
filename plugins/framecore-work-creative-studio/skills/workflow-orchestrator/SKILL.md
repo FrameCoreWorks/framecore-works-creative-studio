@@ -154,7 +154,7 @@ Load the current owner through the Skill tool before answering, questioning or s
 | Natural voice for existing text, facts and locks kept | [humanizer](../humanizer/SKILL.md) |
 | Positioning, audiences, voice, brand DNA, or a campaign or channel plan without a priced offer (service businesses included) | [marketing](../marketing/SKILL.md) |
 | Sales campaign for a product, store, marketplace, launch or priced service offer | [ecommerce-campaign-strategy-director](../ecommerce-campaign-strategy-director/SKILL.md) |
-| Messy notes into a brief; client intake, quote or offer | [brief-architect](../brief-architect/SKILL.md) |
+| Messy briefs, client calls, feedback, scope, quotes and offers | [brief-architect](../brief-architect/SKILL.md) |
 | Commercial video idea, motion thesis or film family for a product, brand or service | [commercial-video-campaign-director](../commercial-video-campaign-director/SKILL.md) |
 | Video project spanning several stages (cutdowns of supplied footage: FrameCut) | [creative-video-producer](../creative-video-producer/SKILL.md) |
 | Animation built from text, logos, screenshots, data or product photos, rendered to MP4 with sound; HTML, SVG, Canvas, GSAP, three.js or HyperFrames; any drawn or simulated look (filmed-looking 3D scene, anime hits, ink, smoke, pixel mascots, agent faces); templates for one | the FrameMotion plugin (`framemotion`) |
