@@ -65,6 +65,31 @@ class TasteTest(unittest.TestCase):
             self.assertIn('1 notes belong to a brand not named', text)
         self.assertIn('mascot', self.run_it('card', '--brand', 'lipa'))
 
+    def test_general_work_does_not_push_this_brand_out_of_the_short_lists(self):
+        self.agree()
+        scope = ('--brand', 'Skate', '--medium', 'graphic')
+        self.run_it('add', 'used', 'a blade instead of wheels', *scope)
+        self.run_it('add', 'liked', 'a cut through the ice', '--bar', *scope)
+        self.run_it('add', 'rejected', 'a flying boot', '--bar', *scope)
+        self.run_it('add', 'rule', 'no lettering', *scope)
+        for i in range(12):
+            self.run_it('add', 'used', f'general idea {i}')
+            if i < 5:
+                for verdict in ('liked', 'rejected'):
+                    self.run_it('add', verdict, f'{verdict} example {i}', '--bar')
+        text = self.run_it('card', '--brand', 'skate', '--medium', 'graphic')
+        general = self.run_it('card', '--medium', 'graphic')
+        film = self.run_it('card', '--brand', 'Skate', '--medium', 'film')
+        for word in ('a blade instead', 'through the ice', 'a flying boot', 'no lettering'):
+            self.assertIn(word, text)
+            self.assertNotIn(word, general)
+            self.assertNotIn(word, film)
+        self.assertEqual(text.count('general idea'), 11)
+        self.assertEqual(text.count('example '), 8)
+        self.assertIn('general idea 11', text)
+        self.assertNotIn('general idea 0', text)
+        self.assertIn('general idea 0', general)
+
     def test_medium_filters(self):
         self.agree()
         self.run_it('add', 'liked', 'slow push-in', '--medium', 'film')
@@ -72,6 +97,36 @@ class TasteTest(unittest.TestCase):
         text = self.run_it('card', '--medium', 'graphic')
         self.assertNotIn('push-in', text)
         self.assertIn('short sentences', text)
+
+    def test_punctuation_in_a_brand_is_part_of_its_name(self):
+        self.agree()
+        self.run_it('add', 'rejected', 'the plus edition', '--brand', 'A+', '--medium', 'text')
+        self.run_it('add', 'used', 'a private idea', '--brand', '!')
+        self.run_it('add', 'used', 'one shared line', '--brand', 'A+')
+        self.run_it('add', 'used', 'one shared line', '--brand', 'A')
+        self.run_it('add', 'used', 'coffee cup', '--brand', 'My  Cafe')
+        self.assertNotIn('private idea', self.run_it('card'))
+        self.assertIn('private idea', self.run_it('card', '--brand', '!'))
+        self.assertIn('coffee cup', self.run_it('card', '--brand', 'my cafe'))
+        self.assertIn('the plus edition', self.run_it('card', '--brand', 'a+'))
+        plain = self.run_it('card', '--brand', 'A')
+        self.assertIn('one shared line', plain)
+        self.assertNotIn('the plus edition', plain)
+
+    def test_same_visible_example_in_two_scopes_uses_one_slot(self):
+        self.agree()
+        for i in range(11):
+            self.run_it('add', 'used', f'first {i}', '--medium', 'graphic')
+        for medium in ('any', 'graphic'):
+            self.run_it('add', 'used', 'Last', '--medium', medium)
+            self.run_it('add', 'liked', 'the wheel', '--bar', '--medium', medium)
+            self.run_it('add', 'liked', 'the road', '--bar', '--medium', medium, '--seen', medium)
+        text = self.run_it('card', '--medium', 'graphic')
+        self.assertIn('"first 0"', text)
+        self.assertEqual(text.count('"Last"'), 1)
+        self.assertEqual(text.count('"the wheel"'), 1)
+        self.assertEqual(text.count('"the road"'), 2)
+        self.assertEqual(len(json.loads(self.file.read_text())['notes']), 17)
 
     def test_one_choice_is_not_a_pattern_and_one_project_counts_once(self):
         self.agree()
@@ -101,6 +156,39 @@ class TasteTest(unittest.TestCase):
         self.assertIn('already kept t1', self.run_it('add', 'used', 'repair ticket'))
         self.assertIn('do not offer again', self.run_it('card'))
 
+    def test_reusing_an_idea_in_two_media_keeps_both_exclusions(self):
+        self.agree()
+        for medium in ('film', 'graphic'):
+            self.run_it('add', 'used', 'Fold the map', '--medium', medium)
+            self.assertIn('already kept', self.run_it('add', 'used', 'fold the map.', '--medium', medium))
+        for medium in ('film', 'graphic'):
+            self.assertEqual(self.run_it('card', '--medium', medium).count('Fold the map'), 1)
+        self.assertNotIn('Fold the map', self.run_it('card', '--medium', 'text'))
+
+    def test_upgrading_one_medium_to_a_bar_leaves_the_other_alone(self):
+        self.agree()
+        self.run_it('add', 'liked', 'The seam is a river', '--medium', 'film')
+        self.run_it('add', 'liked', 'The seam is a river', '--medium', 'graphic', '--bar', '--why', 'a single fold')
+        text = self.run_it('card', '--medium', 'film')
+        self.assertIn('The seam is a river', text)
+        self.assertNotIn('THE BAR', text)
+        self.assertNotIn('a single fold', text)
+        text = self.run_it('card', '--medium', 'graphic')
+        self.assertIn('THE BAR', text)
+        self.assertIn('a single fold', text)
+
+    def test_import_keeps_specific_media_and_treats_missing_medium_as_any(self):
+        self.agree()
+        self.run_it('add', 'used', 'Flooded stage')
+        payload = json.loads(self.file.read_text(encoding='utf-8'))
+        note = payload['notes'][0]
+        del note['medium']
+        payload['notes'].append(dict(note, id='t2', medium='motion'))
+        source = self.dir / 'prior.json'
+        source.write_text(json.dumps(payload), encoding='utf-8')
+        self.assertIn('1 new notes, 2 in all', self.run_it('import', source))
+        self.assertIn('0 new notes, 2 in all', self.run_it('import', source))
+
     def test_contacts_and_transcripts_are_refused(self):
         self.agree()
         self.run_it('add', 'liked', 'mail to anna@example.org', code=2)
@@ -127,6 +215,15 @@ class TasteTest(unittest.TestCase):
         other = self.run_it('card', '--brand', 'Dąb')
         self.assertIn('No brand kit for "Dąb"', other)
         self.assertNotIn('Lipa', other)
+
+    def test_a_kit_slug_is_not_evidence_of_the_same_name(self):
+        root = self.dir / 'kits/a'
+        root.mkdir(parents=True)
+        (root / 'index.json').write_text(json.dumps({'brand': 'a', 'name': 'A+', 'revisions': [
+            {'rev': 1, 'name': 'A+', 'file': 'rev-0001.json'}]}), encoding='utf-8')
+        with mock.patch.dict(os.environ, BRAND_KIT_ROOT=str(root.parent)):
+            self.assertIn('Brand kit of A+', self.run_it('card', '--brand', 'a+'))
+            self.assertNotIn('Brand kit of A+', self.run_it('card', '--brand', 'A'))
 
     def test_export_import_and_forget(self):
         self.agree()

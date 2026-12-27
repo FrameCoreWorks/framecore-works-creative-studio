@@ -36,10 +36,12 @@ The card opens with it when it exists. Hold every direction beside it **before s
 - One rejection without a reason covers that one proposal. A trait counts as a pattern only after two separate projects. When the card shows a contradiction, ask only if it decides something.
 - Say in a few words what you used ("no neon, as you asked last time"), so the user can correct it. "What do you know about my taste?" is answered with `list`. A correction is `remove t3` and a new note.
 
+Use the full brand name with `--brand`. Case and spacing may vary. Keep punctuation, since a kit folder name can lose it.
+
 ## Kept private
 
 - The file is created only after a yes, is readable by its owner only, and holds no contacts, prices, files or conversations; the tool refuses e-mail addresses, phone numbers and long texts, and refuses to write inside a plugin.
-- A note with `--brand` shows only for that brand, and work for one brand never learns what another one decided. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
+- A note with `--brand` shows only for that brand. In short lists the brand’s own examples take priority, then the most recent general ones. Stated rules always appear. In shared text (a brief, a client file, a handoff) taste is left out unless the user asks.
 - Each `--bar --picture` keeps a separate local copy in `bar/` beside the selected profile. Only attach a still the user wants to keep. The original stays where it is.
 - `remove t3` deletes a verified copy after its last note goes away. Use `forget --yes` only when the user asks to delete that profile and its verified copies. If a warning appears, tell the user that pictures may remain. Old copies such as `bar/t1.png`, moved or changed files and links need manual review. Never clear the directory.
 - `export` and `import` transfer notes without picture names or local ownership records. Use `export out.json --without-brands` to omit client notes. Nothing synchronizes by itself.
