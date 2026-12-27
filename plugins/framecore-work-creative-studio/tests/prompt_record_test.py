@@ -41,6 +41,28 @@ class ImageRecords(unittest.TestCase):
         self.assertEqual([e['text'] for e in els if e['type'] == 'text'], ['JAZZ NAD WISŁĄ', '12.07 · 20:00'])
         self.assertFalse('photo' in out['style_description'] and 'art_style' in out['style_description'])
 
+    def test_ideogram_keeps_caption_field_order_even_with_optional_boxes(self):
+        self.r.update(style={'art_style': 'stencil', 'medium': 'ink'}, color_palette=['#203040'],
+                      subjects=[dict(description='paper bag', bbox=[1, 3, 700, 500], color_palette=['#203040']),
+                                dict(description='ink spill')],
+                      text=[dict(text='OPEN', bbox=[20, 500, 220, 920], color_palette=['#FFFFFF']),
+                            dict(text='7')])
+        out = json.loads(pr.compile_ideogram(self.r))
+        self.assertEqual(list(out['style_description'])[-3:], ['medium', 'art_style', 'color_palette'])
+        self.assertEqual([list(item) for item in out['compositional_deconstruction']['elements']], [
+            ['type', 'bbox', 'desc', 'color_palette'], ['type', 'desc'],
+            ['type', 'bbox', 'text', 'desc', 'color_palette'], ['type', 'text', 'desc']])
+
+    def test_published_ideogram_captions_use_the_same_field_order(self):
+        for name in ('research-evidence/references/image-generator-snapshot.md',
+                     'image-prompt-architect/references/structured-image-prompts.md'):
+            guide = (PLUGIN / 'skills' / name).read_text(encoding='utf-8')
+            blocks = [json.loads(part.split('```')[0]) for part in guide.split('```json\n')[1:]]
+            caption = next(item for item in blocks if 'high_level_description' in item)
+            for elem in caption['compositional_deconstruction']['elements']:
+                with self.subTest(guide=name, element=elem):
+                    self.assertEqual(list(elem), [k for k in ('type', 'bbox', 'text', 'desc', 'color_palette') if k in elem])
+
     def test_exact_text_is_kept_verbatim_in_every_target(self):
         for f in (pr.compile_ideogram, pr.compile_flux2, pr.compile_image_prose):
             self.assertIn('JAZZ NAD WISŁĄ', f(self.r))

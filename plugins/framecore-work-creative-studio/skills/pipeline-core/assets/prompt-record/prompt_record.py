@@ -278,20 +278,24 @@ def compile_ideogram(r):
     camera = text_of(r.get('camera'))
     sd = {k: v for k, v in {'aesthetics': style.get('mood'), 'lighting': text_of(r.get('lighting')) or None,
                             'photo': text_of([style.get('photo'), camera]) if not style.get('art_style') else None,
-                            'art_style': style.get('art_style'), 'medium': style.get('medium'),
+                            'medium': style.get('medium'), 'art_style': style.get('art_style'),
                             'color_palette': [c for c in (r.get('color_palette') or []) if HEX.fullmatch(str(c))] or None}.items() if v}
+    # The captions are read as text. Ideogram lists a key order for each element type.
     elements = []
     for s in r.get('subjects') or []:
-        e = {'type': 'obj', 'desc': subject_phrase(s, 'ideogram')}
+        e = {'type': 'obj'}
         if s.get('bbox'):
             e['bbox'] = s['bbox']
+        e['desc'] = subject_phrase(s, 'ideogram')
         if s.get('color_palette'):
             e['color_palette'] = s['color_palette']
         elements.append(e)
     for t in r.get('text') or []:
-        e = {'type': 'text', 'text': t['text'], 'desc': ', '.join(str(t[k]) for k in ('font', 'size', 'color', 'location') if t.get(k)) or 'text'}
+        e = {'type': 'text'}
         if t.get('bbox'):
             e['bbox'] = t['bbox']
+        e['text'] = t['text']
+        e['desc'] = ', '.join(str(t[k]) for k in ('font', 'size', 'color', 'location') if t.get(k)) or 'text'
         if t.get('color_palette'):
             e['color_palette'] = t['color_palette']
         elements.append(e)
