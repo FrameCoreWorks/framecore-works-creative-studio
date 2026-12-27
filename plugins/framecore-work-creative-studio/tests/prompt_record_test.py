@@ -200,6 +200,18 @@ class ImageRecords(unittest.TestCase):
         self.r['text'][0]['text'] = None
         self.assertTrue(any('exact string' in e for e in pr.check(self.r)[0]))
 
+    def test_subdivision_of_a_layout_box_survives_translation_to_words(self):
+        item = dict(description='Moon', bbox=[0, 30.5, 700, 750])
+        record = dict(kind='image', summary='A moon in a crowded sky.', subjects=[item])
+        self.assertTrue(pr.check(record, 'ideogram')[0])
+        for target, export in (('prose', pr.compile_image_prose), ('flux2', pr.compile_flux2)):
+            with self.subTest(target=target):
+                self.assertFalse(pr.check(record, target)[0])
+                self.assertIn('3.05% to 75%', export(record))
+                for value in (True, -1, '1', 750, 1001, float('nan')):
+                    bad = dict(record, subjects=[dict(item, bbox=[0, value, 700, 750])])
+                    self.assertTrue(pr.check(bad, target)[0])
+
     def test_ideogram_keeps_named_colours_and_binds_local_swatches(self):
         self.r['color_palette'] = ['moss green', '#FFA000']
         self.r['subjects'][0]['color_palette'] = ['#002f30']

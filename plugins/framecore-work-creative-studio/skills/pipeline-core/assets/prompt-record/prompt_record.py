@@ -115,9 +115,11 @@ def check_image(r, model):
             errors.append(f'subject {i} needs a description for Ideogram')
         box = s.get('bbox')
         if box is not None and not (isinstance(box, list) and len(box) == 4
-                                    and all(type(v) is int and 0 <= v <= 1000 for v in box)
+                                    and all(type(v) in (int, float) and 0 <= v <= 1000 for v in box)
                                     and box[0] < box[2] and box[1] < box[3]):
-            errors.append(f'element {i}: bbox needs integers [y_min, x_min, y_max, x_max] on a 0 to 1000 scale')
+            errors.append(f'element {i}: bbox needs [y_min, x_min, y_max, x_max] on a 0 to 1000 scale')
+        elif model == 'ideogram' and box is not None and not all(type(v) is int for v in box):
+            errors.append(f'element {i}: Ideogram needs integer bbox coordinates')
         colors = s.get('color_palette')
         if model == 'ideogram' and colors is not None and not (
                 isinstance(colors, list) and len(colors) <= 5 and all(HEX.fullmatch(str(c)) for c in colors)):
