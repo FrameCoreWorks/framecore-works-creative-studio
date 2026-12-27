@@ -4,7 +4,14 @@ Checked 2026-12-27. Start with the **thing the user will paste**. Is it a native
 
 ## Studio record to Ideogram
 
-With input images skip to [edits](#ideogram-edits). For text-to-image reuse, prepare one [Studio record](../../pipeline-core/assets/prompt-record/README.md). From `skills/pipeline-core/assets/prompt-record/`, run `python3 prompt_record.py check ticket.json --model ideogram` then `python3 prompt_record.py compile ticket.json --to ideogram`. Use equivalent fields by hand when the tool is unavailable. For JSON only, return just the object. Otherwise give essential settings outside it. Never require a user to run code to get the prompt.
+With input images skip to [edits](#ideogram-edits). For text-to-image reuse, prepare one [Studio record](../../pipeline-core/assets/prompt-record/README.md). For JSON only, return just the object. Otherwise give essential settings outside it. Use equivalent fields by hand if the tool is unavailable. Never require a user to run code to get the prompt.
+
+Set `PROMPT_RECORD` to the absolute path of [prompt_record.py](../../pipeline-core/assets/prompt-record/prompt_record.py) in the active Studio package. Save the input below as `ticket.json` in a fresh project folder and run there.
+
+```sh
+python3 "$PROMPT_RECORD" check ticket.json --model ideogram
+python3 "$PROMPT_RECORD" compile ticket.json --to ideogram
+```
 
 **Studio input** for a return ticket. The perforation separates outbound and inbound journeys. Each half must make sense after tearing.
 

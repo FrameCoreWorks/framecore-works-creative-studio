@@ -2,16 +2,18 @@
 
 One structured planning record per image or video, checked and compiled for the generator that will run it. The record is Studio's own planning object, never a model's API; what reaches a generator is its own form. Why and when: [structured image prompts](../../../image-prompt-architect/references/structured-image-prompts.md) and [structured video prompts](../../../video-prompt-architect/references/structured-video-prompts.md).
 
+Set `PROMPT_RECORD` to the absolute path of [prompt_record.py](prompt_record.py) in the active Studio package. Run these examples in a fresh project folder. The first command for each medium writes a file there.
+
 ```sh
-python3 prompt_record.py example image > poster.json      # a filled example to edit
-python3 prompt_record.py check poster.json                # errors (exit 1) and warnings
-python3 prompt_record.py compile poster.json --to ideogram   # Ideogram 4.x native JSON
-python3 prompt_record.py compile poster.json --to flux2      # the FLUX.2 JSON template
-python3 prompt_record.py compile poster.json --to prose      # ordered prose for every other image model
-python3 prompt_record.py example video > film.json
-python3 prompt_record.py compile film.json --to kling3       # Kling 3.0 text-to-video request body
-python3 prompt_record.py compile film.json --to timestamps   # prose with [00:00-00:04] segments
-python3 prompt_record.py compile film.json --to prose        # one paragraph to adapt
+python3 "$PROMPT_RECORD" example image > poster.json      # a filled example to edit
+python3 "$PROMPT_RECORD" check poster.json                # errors (exit 1) and warnings
+python3 "$PROMPT_RECORD" compile poster.json --to ideogram   # Ideogram 4.x native JSON
+python3 "$PROMPT_RECORD" compile poster.json --to flux2      # the FLUX.2 JSON template
+python3 "$PROMPT_RECORD" compile poster.json --to prose      # ordered prose for every other image model
+python3 "$PROMPT_RECORD" example video > film.json
+python3 "$PROMPT_RECORD" compile film.json --to kling3       # Kling 3.0 text-to-video request body
+python3 "$PROMPT_RECORD" compile film.json --to timestamps   # prose with [00:00-00:04] segments
+python3 "$PROMPT_RECORD" compile film.json --to prose        # one paragraph to adapt
 ```
 
 - **Image inputs.** List references in upload order, for example `"references":[{"role":"source","take":"dented tin"},{"role":"material","take":"weave only"}]`. Use `label` for a verified target spelling instead of the default Image 1, Image 2. Attach the actual files separately. For an edit use `"edit":{"change":"Replace only the strap","preserve":"the dents and stamped date"}`. Describe the intended result in `summary`. All three outputs carry the roles and change.
