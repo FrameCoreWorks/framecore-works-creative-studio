@@ -36,7 +36,10 @@ Images API [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.
 
 ### ByteDance Seedream
 
-ModelArk [5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-5) (`dola-seedream-5-5-261028`), generation, edit, RGBA and [layers](https://seed.bytedance.com/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5). [API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api) recommends at most 300 Chinese characters or 600 English words. Up to 10 refs on 5.5 and 5.0 Pro/Flash, 14 on 5.0 Lite/4.5/4.0. 5.5 presets 1K/1.5K/2K. Decomposition can return a base and up to 99 extra layers.
+ModelArk [5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-5) (`dola-seedream-5-5-261028`), generation, edit, RGBA and [layers](https://seed.bytedance.com/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5). [API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api) recommends at most 300 Chinese characters or 600 English words. Ordinary generation takes up to 10 images on 5.5 and 5.0 Pro/Flash, 14 on 5.0 Lite/4.5/4.0. 5.5 presets 1K/1.5K/2K.
+
+- Flat cutout. Set `"background":"transparent"` and `"output_format":"png"` together. On 5.5 use text alone or up to 10 images. On 5.0 Pro/Flash supply one image with alpha and override the JPEG default.
+- [Layer decomposition](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) needs **one PNG or JPEG**. Set `layer_decomposition` true. Omit `background` entirely, even `auto`. In 5.5 `layer_decomposition_options.max_images` counts the base (2–100 total, default 30). On 5.0 Pro/Flash allow up to 16 additional layers. Fit the alpha PNGs to `bounding_box.absolute` (left, top, right, bottom) on the output base in ascending `z_index` order.
 
 “Keep the torn playbill from image 1 at its exact angle. Lift only its lower corner to reveal the older concert date printed beneath, ‘1974’. Let the bent paper cast a thin shadow.” Verify digits and tear against the approved master after each turn.
 
@@ -75,7 +78,7 @@ Check the leading zero and the overlap. [4.6 generation API](https://developer.i
 
 ### Bria Fibo
 
-[Fibo 2](https://docs.bria.ai/llms.txt) [generation](https://docs.bria.ai/image-generation/generation/image-generate.md) takes prose or `structured_prompt` (serialized JSON) and up to one image. 1 MP or async 4 MP. Reuse the returned structure and seed to vary one item. [Edit](https://docs.bria.ai/image-editing/editing/edit-image.md) uses `instruction` or `structured_instruction` with 1–4 images, one with a mask.
+[Generation](https://docs.bria.ai/image-generation/generation/image-generate.md) takes `prompt` alone, or one image or serialized `structured_prompt` with optional prose. Keep images and structure separate. For [Fibo 2](https://docs.bria.ai/llms.txt) extra ratios like 21:9 start with text at `1MP`. Even async `4MP` fails there. [Check combinations](../../image-prompt-architect/references/structured-image-prompts.md#bria-fibo-2). [Edit](https://docs.bria.ai/image-editing/editing/edit-image.md) uses `instruction` or `structured_instruction` with 1–4 images, one with a mask.
 
 Edit instruction for a packaging variant. “Replace just the lemon cutout in the carton with a pear-shaped window. Reveal the same green soap inside and keep the surrounding print flat.” Check that soap appears through the opening and that no fruit was added.
 
@@ -89,9 +92,15 @@ For a repair-shop icon, vector, square. “Two blunt scissor blades opened just 
 
 ### Krea
 
-[Krea 3 API](https://www.krea.ai/docs/api-reference/krea/krea-3) accepts up to eight ordered `image_urls`. Up to 24 regions. Draw targets on the first image and sources on later ones. `@label` or `@1` points to a region. [Image numbers](https://www.krea.ai/krea-3) name whole inputs. Native 2K, 1K or upscaled 4K. Includes 4:5, 3:2 and 9:16.
+[Krea 3 API](https://www.krea.ai/docs/api-reference/krea/krea-3) takes up to eight ordered `image_urls`. Use `"resolution":"2K"` for native 2K (also 1K or upscaled 4K). Optional `aspect_ratio` includes 4:5, 3:2 and 9:16. [For a local edit](https://www.krea.ai/docs/developers/krea-3/overview) set `"regional_edit":true` with an input. Omit it for a global change such as relighting.
 
-With the split seat marked `@seat` and sample `@weave`, “Re-cover @seat with @weave, turn the stripes across the narrow dimension and dye only the binding #892631. Leave the legs in chipped varnish.” Check that the legs have no new grain or colour.
+Use up to 24 [regions](https://www.krea.ai/app/api/models/image/krea/krea-3/api). `image_idx` starts at 0 for the target, 1 for the first source. Use top-left and size as fractions of each image. Name a box without spaces and use `@label` in the prompt. Without a label the first box is `@1`. A `note` overrides the prompt there. [Image numbers](https://www.krea.ai/krea-3) name whole inputs.
+
+For a chair and cloth sample in that order, replace these example boxes with the measured ones in `regions`.
+
+`[{"image_idx":0,"x":0.1,"y":0.5,"width":0.8,"height":0.25,"label":"seat"},{"image_idx":1,"x":0.2,"y":0.1,"width":0.4,"height":0.5,"label":"weave"}]`
+
+“Re-cover @seat with @weave, stripes across the narrow dimension, binding #892631. Leave the curved wooden rim inside @seat and the rest of the chair untouched.” Check both the wood **inside** the box and the legs outside it for stray colour.
 
 ### Meta Muse Image
 

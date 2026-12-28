@@ -18,11 +18,11 @@ Checked 2026-12-27. Identify what the user will paste. For a prompt box, write t
 }
 ```
 
-In `skills/pipeline-core/assets/prompt-record/`, save that object as `insert.json`. With the [compiler](../../pipeline-core/assets/prompt-record/README.md) available, check and compile locally. No provider calls.
+Set `PROMPT_RECORD` to the absolute path of [prompt_record.py](../../pipeline-core/assets/prompt-record/prompt_record.py) in the active Studio package. Save that object as `insert.json` in a fresh project folder and run the [compiler](../../pipeline-core/assets/prompt-record/README.md) there. No provider calls.
 
 ```sh
-python3 prompt_record.py check insert.json --model kling3
-python3 prompt_record.py compile insert.json --to kling3
+python3 "$PROMPT_RECORD" check insert.json --model kling3
+python3 "$PROMPT_RECORD" compile insert.json --to kling3
 ```
 
 **[Kling 3.0 API, text to video](https://kling.ai/document-api/api/video/3-0-omni/text-to-video.md)**. Expected request body for `POST /text-to-video/kling-3.0`. If the installation lacks `kling3`, build this form by hand. The older `kling` output is incompatible.

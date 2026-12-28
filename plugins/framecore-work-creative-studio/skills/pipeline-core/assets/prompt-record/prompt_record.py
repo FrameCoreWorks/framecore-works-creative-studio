@@ -51,6 +51,32 @@ def has_words(value):
     return bool(items) and all(isinstance(item, str) and item.strip() for item in items)
 
 
+def misplaced_assets(r):
+    """Keep passport assets and explicit attachments out of descriptive fields."""
+    def contains_asset(value, visual=False):
+        if isinstance(value, list):
+            return any(contains_asset(item, visual) for item in value)
+        if not isinstance(value, dict):
+            return False
+        # A project asset only requires path. A visual cue can also describe a path in words.
+        if 'path' in value:
+            path = value['path']
+            if (not visual or not isinstance(path, str) or re.search(r'[/\\]|\.\w+\s*$', path)
+                    or value.get('mode') == 'attach' or value.keys() & {'licence', 'license', 'sha256'}
+                    or ('role' in value and 'source' in value) or '://' in str(value.get('source', ''))):
+                return True
+        return any(contains_asset(item) for item in value.values())
+
+    cues = ('summary', 'subjects', 'style', 'lighting', 'background', 'composition', 'camera',
+            'color_palette', 'use_context', 'text', 'edit', 'setting', 'audio', 'shots')
+    found = [key for key in cues if contains_asset(r.get(key), key in ('camera', 'lighting', 'style'))]
+    for i, ref in enumerate(r.get('references') or []):
+        if isinstance(ref, dict):
+            found.extend(f'references[{i}].{key}' for key in ('role', 'take') if contains_asset(ref.get(key)))
+    return [f'{field} contains file metadata. List the input in references and describe its role in words.'
+            for field in found]
+
+
 def input_label(ref, number, image):
     """Only stills have a generic, one-based fallback. Explicit host labels keep their spelling."""
     if image and 'label' not in ref:
@@ -81,6 +107,7 @@ def check_image(r, model):
     for key in ('subjects', 'text', 'references', 'color_palette'):
         if r.get(key) is not None and not isinstance(r[key], list):
             return [f'{key} must be a list'], warnings
+    errors.extend(misplaced_assets(r))
     if model in ('ideogram', 'flux2'):
         if r.get('style') is not None and not isinstance(r['style'], dict):
             errors.append('style must use named fields such as medium or mood')
@@ -130,11 +157,8 @@ def check_image(r, model):
         warnings.append('avoid stays out of the image prompt: rephrase or use a verified exclusion field')
     errors.extend(check_references(r.get('references') or [], image=True))
     edit = r.get('edit')
-    mode = (r.get('target') or {}).get('mode')
-    wants_edit = edit is not None or (isinstance(mode, str) and mode.strip().lower() == 'edit')
-    if wants_edit and not (isinstance(edit, dict) and has_words(edit.get('change'))):
-        errors.append('edit needs "change": the target and what changes')
-    elif edit and len(text_of(edit.get('preserve'))) > 300:
+    errors.extend(edit_errors(r))
+    if isinstance(edit, dict) and len(text_of(edit.get('preserve'))) > 300:
         warnings.append('the preserve text is long: a detailed description of what must stay tends to make it drift; keep a short blanket clause')
     if not errors and model == 'ideogram' and len(compile_ideogram(r)) > 10000:
         warnings.append('above the 10,000 character prompt box in Ideogram 4.5/4.6: shorten descriptions before pasting')
@@ -156,6 +180,7 @@ def check_video(r, model):
             return [f'{key} must be a list of objects'], warnings
     shots = r.get('shots') or []
     duration = settings.get('duration_s')
+    errors.extend(misplaced_assets(r))
     if not shots:
         errors.append('shots[] is empty: at least one shot is needed')
     errors.extend(check_references(r.get('references') or []))
@@ -195,7 +220,9 @@ def check_video(r, model):
         if not dialogue and not any(has_words(s.get(key)) for key in ('framing', 'action', 'beats', 'camera_move', 'sfx')):
             errors.append(f'shot {i + 1}: describe what we see or hear, even for a hold')
         for d in dialogue:
-            if not isinstance(d.get('speaker'), str) or d['speaker'] not in ids:
+            if not isinstance(d.get('speaker'), str):
+                errors.append(f'shot {i + 1}: speaker must be a subject id')
+            elif d['speaker'] not in ids:
                 errors.append(f'shot {i + 1}: speaker {d.get("speaker")!r} is not in subjects[]')
         words = sum(len(d['line'].split()) for d in dialogue)
         if words and words > 3 * (end - start):
@@ -228,9 +255,45 @@ def check_video(r, model):
     return errors, warnings
 
 
-def check(r, model=None):
+def task_modes(r):
+    """The planning contract and static design notes use task_mode. Records use target.mode."""
+    target = r.get('target') or {}
+    modes = set()
+    for value in (target.get('mode'), target.get('task_mode'), r.get('task_mode')):
+        if value is not None:
+            mode = value.strip().lower() if isinstance(value, str) else ''
+            if r.get('kind') == 'video' and mode in ('text', 't2v'):
+                mode = 'text-to-video'
+            modes.add(mode)
+    return modes
+
+
+def target_errors(r):
     if r.get('target') is not None and not isinstance(r['target'], dict):
-        return ['target must be an object'], []
+        return ['target must be an object']
+    modes = task_modes(r)
+    if '' in modes:
+        return ['mode and task_mode must be non-empty text when supplied']
+    if len(modes) > 1:
+        return ['mode and task_mode disagree: choose one operation']
+    return []
+
+
+def edit_errors(r):
+    edit = r.get('edit')
+    modes = task_modes(r)
+    if edit is not None and modes & {'generate', 'text-to-image'}:
+        return ['For generate or text-to-image, remove the edit. To change a source, use edit mode.']
+    if edit is not None or 'edit' in modes:
+        if not (isinstance(edit, dict) and has_words(edit.get('change'))):
+            return ['edit needs "change": the target and what changes']
+    return []
+
+
+def check(r, model=None):
+    errors = target_errors(r)
+    if errors:
+        return errors, []
     model = model or (r.get('target') or {}).get('model')
     if r['kind'] == 'image':
         return check_image(r, model)
@@ -243,6 +306,9 @@ def check(r, model=None):
 
 def image_request(r):
     """Put source roles and the edit in the prompt itself, never file paths or invented API keys."""
+    errors = target_errors(r) or edit_errors(r) or misplaced_assets(r)
+    if errors:
+        raise RecordError(' '.join(errors))
     parts = []
     for i, ref in enumerate(r.get('references') or [], 1):
         label = input_label(ref, i, image=True)
@@ -422,8 +488,9 @@ def kling3_request(r):
     errors, warnings = [], []
     shots = r['shots']
     multi = len(shots) > 1
-    if r.get('references') or (r.get('target') or {}).get('mode') not in (None, 'text', 't2v', 'text-to-video'):
-        errors.append('kling3 is text-to-video only: use the matching attachment or editing endpoint')
+    if r.get('references') or task_modes(r) - {'text-to-video'}:
+        errors.append('kling3 is text-to-video only. For a text-only sequence use "text-to-video" and put cuts in '
+                      'shots. For attachments or edits use the matching endpoint.')
     source = r.get('settings') or {}
     settings = {'duration': int(shots[-1]['end_s']), 'multi_shot': multi, 'audio': 'off'}
     choices = {'resolution': ('720p', '1080p', '4k'), 'aspect_ratio': ('16:9', '9:16', '1:1'),
@@ -462,7 +529,7 @@ def kling3_request(r):
 
 
 def compile_video(r, to):
-    errors, _ = check_video(r, to)
+    errors = target_errors(r) or check_video(r, to)[0]
     if errors:
         raise RecordError(' '.join(errors))
     if to == 'kling3':

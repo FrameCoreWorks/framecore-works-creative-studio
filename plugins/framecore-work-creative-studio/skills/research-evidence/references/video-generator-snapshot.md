@@ -22,7 +22,7 @@ Where a card gives three input counts in order they mean **images / videos / aud
 
 ### Google Gemini Omni
 
-[Interactions](https://aistudio.google.com/docs/omni) [`gemini-omni-1.2-flash`](https://aistudio.google.com/docs/models/gemini-omni-flash), [1.1 reroutes](https://aistudio.google.com/docs/deprecations) since 10 Dec. 131,072 input tokens. `response_format.duration` from `"3s"` to `"15s"`, default `"10s"`. **First and last together cap at 10 s.** 24 fps, 16:9 or 9:16, 360p/720p, upscaled 1080p/4K. Up to six reference images. For generation up to three visual clips of ≤3 s each, only one above 10 s output. Explain roles in prose. Native sound, no audio references or voice edits.
+[Interactions](https://aistudio.google.com/docs/omni) [`gemini-omni-1.2-flash`](https://aistudio.google.com/docs/models/gemini-omni-flash), [1.1 reroutes](https://aistudio.google.com/docs/deprecations) since 10 Dec. 131,072 input tokens. `response_format.duration` from `"3s"` to `"15s"`, default `"10s"`. **First and last together cap at 10 s.** 24 fps, 16:9 or 9:16, 360p/720p, upscaled 1080p/4K. Up to six [reference images](https://aistudio.google.com/docs/omni#subject-reference) total, **up to three per character for up to two characters**. Name each input’s role. For three required likenesses, propose separate coverage. Visual reference clips for new generation only (up to three, ≤3 s each, just one above 10 s output). Native sound, no audio references or voice edits.
 
 Interactions edit input up to 15 s. [Extension](https://aistudio.google.com/docs/omni#extension-constraints) uses the last 10 s and adds 3–10 s, **30 s total**. A talking upload cannot add dialogue. Use a prior generated turn with `previous_interaction_id` for that. Uploaded edits and extensions unavailable in EEA, UK and Switzerland.
 
@@ -56,7 +56,9 @@ App edit. “Edit @Video1. Replace the frayed pennant with the cloth pattern fro
 
 [ModelArk 2.6 / 2.5 families](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api.md), 4–30 s or `-1`. Up to 500 Chinese characters or 1,000 English words recommended. Six ratios including 9:16 and 21:9, or adaptive. 2.6 at 720p/1080p/4K, Flash 480p/720p/1080p. Full 30/10/10 inputs, Flash 10/5/5. Clips 2–30 s each with separate 30 s totals for video and audio. Audio-only references possible. Sound or silent. [Real faces](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide.md) need the approved asset workflow even with permission.
 
-[First or first and last](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6.md) require adaptive ratio. For a 4–30 s edit use `reference_video`, explicit intent, `ratio` adaptive and `duration` -1. Set `omni_reference_task_type` to `edit` to validate early. Extension also needs a reference video and adaptive ratio. Name the direction. [Shot guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide.md) uses ordered roles and shots or times. [Runway-hosted 2.6](https://help.runwayml.com/hc/en-us/articles/58708917159315-Creating-videos-with-Seedance-2-6) has its own 15,000-character cap.
+[First or first and last](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6.md) require adaptive ratio. For a 4–30 s edit use `reference_video`, explicit intent, `ratio` adaptive and `duration` -1. Set `omni_reference_task_type` to `edit` to validate early. Extension also needs a reference video and adaptive ratio. Name the direction. [Shot guide](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide.md) uses ordered roles and shots or times.
+
+[Runway-hosted 2.6](https://help.runwayml.com/hc/en-us/articles/58708917159315-Creating-videos-with-Seedance-2-6) takes 15,000 characters. Keyframes accepts references alongside both ends. Edit takes a 4–30 s source with **no duration, resolution or aspect controls**. Check for drift at the cut. In Extend set the added seconds and say whether the action comes before or after the source. **Only new footage returns.** Join it on the requested side.
 
 The joint guide lists native prompts and sound in Chinese, English, Spanish, Indonesian, Malay, Thai, Arabic, Portuguese, Vietnamese, Japanese and Korean. For an unlisted language, preserve the words and plan a recording if exact delivery matters.
 
@@ -92,7 +94,11 @@ From a still of a laden rack, 5 s. “A coat slides off its peg. The sudden loss
 
 ### HappyWan
 
-[Guide](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) and [API](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference). English or Chinese up to 25,000 characters. 2–45 s or -1. 480P/720P/1080P, Prime adds HDR and 4K. Six ratios or adaptive. First, last alone or both, separately from references (50/10/10, 45 s per time-based type). Audio defaults on. Set `reference_task_type`, adaptive for edits and extension, -1 duration for edits. Check actual frames. One-way extension returns only added footage.
+[Guide](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) and [API](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference). English or Chinese up to 25,000 characters. 2–45 s or -1. 480P/720P/1080P. Prime adds 4K, required for HDR. Audio defaults on. Choose `reference_task_type` first.
+
+- `auto` for text, first, last or both ends. For mixed inputs choose `reference`. Number each type separately. Up to 50 images, 10 videos (45 s total) and 10 audio clips (45 s total). Six ratios or adaptive. At 4K, `UHD` (3840×2160) and `DCI` (4096×2160) override a supplied still’s aspect. For a vertical 2160×3840 frame choose `9:16`.
+- `edit` needs `ratio` = `adaptive` and `duration` = -1. Check actual frames.
+- `extend` takes only `reference_video` with `ratio` = `adaptive`. Say before the first or after the last frame. For one end `duration` counts only the new segment returned. For both ends it counts the whole returned clip including the source.
 
 Last frame only, 6 s. “End on the supplied stack of towels. Wind drops. The top towel falls out of the air, lands folded over the corner and goes still. Only a soft slap on contact.” Check that the last fold matches, then inspect how it got there.
 
@@ -118,7 +124,9 @@ First frame, 5 s. **Set `is_rec` to false** on the start route to use your promp
 
 ### Grok Imagine
 
-[Generation](https://docs.grok.com/developers/model-capabilities/video/generation) `grok-imagine-video-1.5`, 1–15 s, 8 default. Up to 1080p from text. [Reference route](https://docs.grok.com/developers/model-capabilities/video/reference-to-video) up to 720p, 14 images, three preset voices, `last_frame` and up to four inner keyframes at ⅓ s steps. First reference is `<IMAGE_0>` unless `image` pins the opening and takes that index. In `reference_audios` send a preset `voice_id`. The first voice stays `<AUDIO_0>`. Own files require trusted-partner access. [Edit](https://docs.grok.com/developers/model-capabilities/video/editing) keeps source length up to 8.7 s. [Extend](https://docs.grok.com/developers/model-capabilities/video/extension) takes 2–15 s and adds 2–10 s. Both up to 720p.
+[Generation](https://docs.grok.com/developers/model-capabilities/video/generation) `grok-imagine-video-1.5`, 1–15 s, 8 default. Text or a first image up to native 1080p. Lite upscales. [Reference route](https://docs.grok.com/developers/model-capabilities/video/reference-to-video) up to 720p, 14 images, three preset voices, `last_frame` and up to four inner keyframes at ⅓ s steps. First reference is `<IMAGE_0>` unless `image` pins the opening and takes that index. In `reference_audios` send a preset `voice_id`. The first voice stays `<AUDIO_0>`. Own audio files require trusted-partner access.
+
+For an MP4 switch to `grok-imagine-video`. Send `prompt` and `video` (e.g. `{"url":"…"}`). Omit `aspect_ratio` and `resolution`. Both follow the source, capped at 720p. [Edit](https://docs.grok.com/developers/model-capabilities/video/editing) `/v1/videos/edits` keeps source length up to 8.7 s. Omit `duration`. [Extend](https://docs.grok.com/developers/model-capabilities/video/extension) `/v1/videos/extensions` takes 2–15 s. Set `duration` to the 2–10 added seconds (default 6). **The result includes the input.** Use the joined clip once.
 
 Pinned opening plus one reference. `Keep the empty shelf from <IMAGE_0>. The cook slides the enamel pan from <IMAGE_1> into the only dry gap. A single scrape ends at the back wall.` Check the pan came from the second input.
 

@@ -113,6 +113,46 @@ class ImageRecords(unittest.TestCase):
         self.r['target']['mode'] = 'generate'
         self.assertFalse(pr.check(dict(self.r, edit=None))[0])
 
+    def test_shared_task_mode_cannot_drop_an_image_edit(self):
+        for fields in (dict(target={'task_mode': 'edit'}), dict(task_mode='edit'),
+                       dict(target={'mode': 'EDIT', 'task_mode': 'edit'})):
+            data = dict(self.r, **fields)
+            for target, compile_ in (('ideogram', pr.compile_ideogram), ('flux2', pr.compile_flux2),
+                                     ('prose', pr.compile_image_prose)):
+                with self.subTest(fields=fields, target=target):
+                    self.assertTrue(any('change' in e for e in pr.check(data, target)[0]))
+                    with self.assertRaisesRegex(pr.RecordError, 'change'):
+                        compile_(data)
+                    updated = dict(data, edit={'change': 'Move the stamp left'})
+                    self.assertFalse(pr.check(updated, target)[0])
+                    self.assertIn('Move the stamp left', compile_(updated))
+        conflict = dict(self.r, target={'mode': 'generate', 'task_mode': 'edit'})
+        self.assertTrue(any('disagree' in e for e in pr.check(conflict)[0]))
+        with self.assertRaisesRegex(pr.RecordError, 'disagree'):
+            pr.compile_image_prose(conflict)
+
+    def test_a_new_image_cannot_inherit_a_previous_edit(self):
+        for fields in (dict(target={'mode': 'generate'}), dict(target={'task_mode': 'Generate'}),
+                       dict(task_mode=' generate '), dict(target={'task_mode': 'Text-to-Image'})):
+            fresh = dict(kind='image', summary='Ticket number 07 forms the awning.', **fields)
+            stale = dict(fresh, edit={'change': 'Replace 07 with 09'})
+            for target, render in (('prose', pr.compile_image_prose), ('ideogram', pr.compile_ideogram),
+                                   ('flux2', pr.compile_flux2)):
+                with self.subTest(fields=fields, target=target):
+                    self.assertTrue(any('generate' in e for e in pr.check(stale, target)[0]))
+                    with self.assertRaisesRegex(pr.RecordError, 'generate'):
+                        render(stale)
+                    self.assertFalse(pr.check(fresh, target)[0])
+                    self.assertIn('number 07', render(fresh))
+        paper = dict(kind='image', summary='Ticket number 07.', task_mode='generate',
+                     references=[{'role': 'paper texture'}])
+        self.assertFalse(pr.check(paper)[0])
+        self.assertIn('paper texture', pr.compile_image_prose(paper))
+        source = dict(paper, task_mode='image-to-image', summary='Ticket number 09.',
+                      edit={'change': 'Replace 07 with 09'})
+        self.assertFalse(pr.check(source)[0])
+        self.assertIn('Replace 07 with 09', pr.compile_image_prose(source))
+
     def test_an_omitted_background_cannot_erase_the_described_setting(self):
         record = dict(kind='image', summary='A moon in a black, crowded sky.')
         caption = json.loads(pr.compile_ideogram(record))
@@ -297,6 +337,47 @@ class VideoRecords(unittest.TestCase):
         errors = pr.check(self.r)[0]
         self.assertTrue(any('gaps' in e for e in errors) and any('duration_s' in e for e in errors), errors)
 
+    def test_direct_video_export_obeys_the_same_target_check(self):
+        for target in ('kling3', ['api'], 0, False):
+            record = dict(self.r, target=target)
+            for export in ('kling3', 'timestamps'):
+                with self.subTest(target=target, export=export):
+                    self.assertEqual(pr.check(record, export)[0], ['target must be an object'])
+                    with self.assertRaisesRegex(pr.RecordError, 'target must be an object'):
+                        pr.compile_video(record, export)
+        for target in (None, {}, {'model': 'kling3'}):
+            self.assertEqual(pr.compile_video(dict(self.r, target=target), 'kling3'),
+                             pr.compile_video(self.r, 'kling3'))
+
+    def test_kling3_checks_the_operation_from_the_shared_contract(self):
+        for mode in ('image-to-video', 'extension', 'source-video edit', 'interpolation', 'reference input'):
+            item = dict(self.r, target={'task_mode': mode})
+            with self.subTest(mode=mode):
+                self.assertTrue(any('text-to-video' in e for e in pr.check(item, 'kling3')[0]))
+                with self.assertRaisesRegex(pr.RecordError, 'text-to-video'):
+                    pr.compile_video(item, 'kling3')
+                self.assertIn('baker', pr.compile_video(item, 'timestamps'))
+        for mode in ([], {}, 0, ' ', 'image-to-video'):
+            item = dict(self.r, target={'mode': 'text-to-video', 'task_mode': mode})
+            with self.subTest(mixed=mode):
+                self.assertTrue(pr.check(item, 'kling3')[0])
+                with self.assertRaises(pr.RecordError):
+                    pr.compile_video(item, 'kling3')
+        for target in ({'task_mode': 'text-to-video'}, {'mode': 't2v', 'task_mode': 'text-to-video'}):
+            self.assertEqual(pr.compile_video(dict(self.r, target=target), 'kling3'),
+                             pr.compile_video(self.r, 'kling3'))
+
+    def test_kling_multishot_needs_an_operation_as_well_as_cuts(self):
+        item = dict(self.r, target={'task_mode': 'native multishot'})
+        errors = pr.check(item, 'kling3')[0]
+        self.assertTrue(any('text-to-video' in e and 'shots' in e for e in errors), errors)
+        with self.assertRaisesRegex(pr.RecordError, 'shots'):
+            pr.compile_video(item, 'kling3')
+        item['target']['task_mode'] = 'text-to-video'
+        request = json.loads(pr.compile_video(item, 'kling3'))
+        self.assertTrue(request['settings']['multi_shot'])
+        self.assertIn('shot 2,', request['prompt'])
+
     def test_kling_limits(self):
         self.r['settings']['duration_s'] = 20
         self.r['shots'][1]['end_s'] = 20
@@ -450,6 +531,93 @@ class VideoRecords(unittest.TestCase):
 class Cli(unittest.TestCase):
     def run_tool(self, *args):
         return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True)
+
+    def test_passport_assets_are_references_not_prompt_words(self):
+        source = PLUGIN / 'skills/pipeline-core/assets/passport/example.json'
+        asset = json.loads(source.read_text(encoding='utf-8'))['assets'][0]
+        valid = dict(asset, label='Image 1')
+        image = dict(kind='image', summary='A skiff under the harbour lights.')
+        video = dict(kind='video', shots=[dict(start_s=0, end_s=5, action='She rows.')],
+                     settings=dict(duration_s=5))
+        for target, data in (
+            ('ideogram', dict(image, background=asset)),
+            ('flux2', dict(image, references=[dict(valid, take=asset)])),
+            ('prose', dict(video, subjects=[dict(id='rower', anchors=[asset])])),
+            ('prose', dict(video, shots=[dict(video['shots'][0], dialogue=[dict(speaker=asset, line='Row.')])])),
+            ('timestamps', dict(video, audio=dict(path='rope.wav', mode='attach'))),
+            ('kling3', dict(video, style=asset)),
+        ):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as d:
+                path = pathlib.Path(d, 'record.json')
+                path.write_text(json.dumps(data))
+                self.assertTrue(any('references' in e for e in pr.check(data, target)[0]))
+                with self.assertRaises(pr.RecordError):
+                    if data['kind'] == 'image':
+                        pr.compile_image_prose(data)
+                    else:
+                        pr.compile_video(data, target)
+                result = self.run_tool('compile', str(path), '--to', target)
+                self.assertEqual(result.returncode, 1)
+                self.assertFalse(result.stdout)
+                for private in (asset['path'], asset['source'], 'rope.wav'):
+                    self.assertNotIn(private, result.stderr)
+        for data in (image, video):
+            data.update(references=[valid], style=dict(path='parallel to the quay', medium='ink'))
+            self.assertEqual(pr.check(data, 'prose'), ([], []))
+            text = pr.compile_image_prose(data) if data is image else pr.compile_video(data, 'prose')
+            self.assertIn(asset['role'], text)
+            self.assertIn('parallel to the quay', text)
+            self.assertNotIn(asset['path'], text)
+
+    def test_a_missing_licence_does_not_turn_an_asset_into_a_description(self):
+        source = PLUGIN / 'skills/pipeline-core/assets/passport/example.json'
+        photo = json.loads(source.read_text(encoding='utf-8'))['assets'][0]
+        licence = photo.pop('licence')
+        for ref in (photo, dict(photo, license=licence), dict(path=photo['path'], license=licence)):
+            for kind, field, target in (('image', 'background', 'prose'), ('video', 'audio', 'kling3')):
+                with self.subTest(ref=ref, kind=kind):
+                    data = dict(pr.EXAMPLES[kind], **{field: ref})
+                    self.assertTrue(any('file metadata' in e for e in pr.check(data, target)[0]))
+                    del data[field]
+                    data['references'] = [dict(ref, role='paper stock', label='Image 1')]
+                    data['lighting'] = dict(source='west window', path='across the print')
+                    self.assertFalse(pr.check(data, 'prose')[0])
+                    out = pr.compile_image_prose(data) if kind == 'image' else pr.compile_video(data, 'prose')
+                    self.assertIn('paper stock', out)
+                    self.assertIn('across the print', out)
+                    self.assertNotIn(photo['path'], out)
+                    self.assertNotIn(photo['source'], out)
+
+    def test_partial_project_assets_are_not_written_into_generation_cues(self):
+        outputs = PLUGIN / 'tests/fixtures/companion/open-assets-result.json'
+        sound = json.loads(outputs.read_text(encoding='utf-8'))['outputs'][0]
+        for asset in (dict(path='missing.jpg'), dict(path='private/red.tiff', role='material'),
+                      dict(path='private/ink', source='https://example.org/scan'),
+                      dict(path='shot-03'), sound):
+            for kind, key in (('image', 'background'), ('video', 'audio')):
+                with self.subTest(asset=asset, key=key):
+                    data = dict(pr.EXAMPLES[kind], **{key: [asset]})
+                    target = 'prose' if kind == 'image' else 'kling3'
+                    errors, _ = pr.check(data, target)
+                    self.assertTrue(any('references' in e for e in errors))
+                    with self.assertRaises(pr.RecordError):
+                        if kind == 'image':
+                            pr.compile_image_prose(data)
+                        else:
+                            pr.compile_video(data, target)
+                    self.assertNotIn(asset['path'], ' '.join(errors))
+
+    def test_visual_paths_can_describe_motion_but_not_a_file(self):
+        data = dict(kind='image', summary='An oar on a bench.')
+        for key in ('style', 'lighting', 'camera'):
+            for asset in (dict(path='hit.wav'), dict(path='private/roll'),
+                          dict(path=r'private\take'), dict(path='take', sha256='a' * 64),
+                          dict(path='scan', source='https://example.org/card')):
+                with self.subTest(field=key, asset=asset):
+                    self.assertTrue(pr.check(dict(data, **{key: asset}), 'prose')[0])
+            direction = dict(data, **{key: dict(path='across the grain')})
+            self.assertFalse(pr.check(direction, 'prose')[0])
+            self.assertIn('across the grain', pr.compile_image_prose(direction))
 
     def test_ideogram_export_labels_an_edit_as_a_layout_draft(self):
         with tempfile.TemporaryDirectory() as d:

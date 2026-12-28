@@ -24,9 +24,9 @@ Track the supplied mark to the oval. Carry the shadow over it. Inspect both ends
 ## Rules
 
 - **Map the protected moments first.** List every interval where a logo, text, interface or product must be exact and the layer that owns it. A start image guides the first frame's appearance; it does not hold the logo for every frame after it.
-- **Remove what the generator damaged.** If a generated shot contains a wrong logo, garbled text or a changed product, cover or remove it. A correct logo laid over a wrong one leaves both visible as soon as anything moves.
-- **Exact layers belong to the shot.** They are lit, masked, occluded and moved with it, not stuck on top.
-- **Leave it out when covering fails.** If the damaged element cannot be covered cleanly, generate the plate without it and build those moments in code (Motion Graphics (FrameMotion plugin, `framemotion`)) or in the edit.
+- **Generate a blank surface for a composite.** If the edit or Motion Graphics (FrameMotion plugin, `framemotion`) will restore the print, ask for the new surface **unprinted** on the first pass. For example, “Replace only the painted sign with blank brushed steel. Keep the bolt holes, the turning angle and the passing shadow.” Keep lettering outside the repair intact.
+- **Hide the replacement layer.** Check before, during and after an obstruction. Remove any stray lettering, false logo or damaged product that could show through or around the edges. If it cannot be covered, regenerate just the clean background for that interval.
+- **Show one approved copy.** Track it with the shot. Match the light, perspective, folds and motion blur. Pass the foreground and its shadow over the print. Check that it reappears in register.
 - **Check the export, not the plan.** Compare the composite with the source: spelling, geometry, colour, the readable hold and the final frame.
 
 For stills the same split is the [exact-copy route](../../pipeline-core/references/text-image-generation-policy.md).

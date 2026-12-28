@@ -124,7 +124,8 @@ Inspect the number and position of the birds across the cut.
 
 | Route | Write this way | Test |
 |---|---|---|
-| [Wan 3](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-prompt-guide) or [HappyWan](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) | “Use Image 1 for the kite and Video 1 for the flight path. Extend the flight past the roofline.” | Select the right task, respect each time budget, inspect the join. |
+| [Wan 3](https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-prompt-guide) or [HappyWan](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) | Mixed references. “Use Image 1 for the kite and Video 1 for its dive. The tail snags on the gutter.” | Check that the kite turns with the flight path. |
+| [HappyWan extension](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) | Only `reference_video`. “Extend Video 1 after its last frame. The wind frees the tail and the kite climbs above the roof.” | `extend` with `adaptive`. For an 8 s source plus 4 s set `duration` to 4. Join the new segment once. |
 | [Grok 1.5](https://docs.grok.com/developers/model-capabilities/video/reference-to-video) | Opening pinned, one reference, one preset. `The tailor holds up the bobbin from <IMAGE_1> and says “Last one” in the voice from <AUDIO_0>.` | Only the image count advanced. Check the voice separately. |
 | [PixVerse V7](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) | “@spool sets the spool. Its loose end unwinds in the draught.” | Include the space after the name. A reference cannot pin the end. |
 | [Vidu Q4 Preview](https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video.md) | “The violinist from @1 takes the bow from @2 and keeps the instrument tucked under her chin.” | Confirm the selected route resolves both labels. |
